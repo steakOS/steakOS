@@ -297,8 +297,8 @@
       "action": "Verstanden"
     },
     "serverStarting": {
-      "title": "Einen Moment — der Anwendungsserver startet möglicherweise noch. Prüfen Sie, dass die UI-URL Port :9001 nutzt",
-      "body": "",
+      "title": "Die Anwendung hat auf diese Anfrage nicht geantwortet",
+      "body": "Diese Seite ist offen. Versuchen Sie es gleich noch einmal.",
       "action": "Erneut versuchen"
     }
   },
@@ -388,7 +388,7 @@
       "setupTitle": "Einrichtung & Konfiguration",
       "wizard": "Einrichtungsassistent",
       "wizardHint": "(erstmalig oder nach Admin-Reset)",
-      "settingsHint": "— Setup-Status; Admin-Reset unter Konfiguration",
+      "settingsHint": "— Sprache, Schreibtische, Demos, Währungen und Steuer",
       "docsTitle": "Docs (Repo)",
       "legalTitle": "Datenschutz & Operator-Trust",
       "legalBody": "Sie sind der Verantwortliche für personenbezogene Daten in dieser Self-Host-Instanz. Die Kurzleitfäden (derzeit nur Englisch) öffnen in einem neuen Browser-Tab.",
@@ -555,14 +555,14 @@
       "inactive": "inaktiv",
       "related": "Verwandt",
       "relatedAbout": "Produktversion und Build-Stamp",
-      "relatedSettings": "Locale, Setup-Status und Admin-Reset",
+      "relatedSettings": "Sprache, Schreibtische, Demos, Währungen und Steuer",
       "relatedCatalogs": "Power-User-Domainlisten",
       "editInCatalog": "Im Katalog bearbeiten",
       "editInSettings": "In Einstellungen bearbeiten",
       "manageSites": "Standorte verwalten",
       "manageBanking": "Bankkonten verwalten",
       "openLedger": "Hauptbuch öffnen",
-      "reopenSetupHint": "Vorlage ändern oder Wizard neu starten: Einstellungen → Setup neu öffnen / zurücksetzen.",
+      "reopenSetupHint": "Schreibtische ändern Sie unter Einstellungen. Diese Seite zeigt die Firma nur zur Ansicht.",
       "families": {
         "core": "Kern / Plattform",
         "sales": "Vertrieb & Marketing",
@@ -663,7 +663,7 @@
       },
       "closedBeta": "Geschlossene Beta",
       "closedBetaNote": "Geschlossene-Beta-Welle ({{version}}) — auf 0.1.6 GOLDEN; Integrationen, Einkauf/Shop Floor, Hilfe/Ctrl+K; nur NDA-Einladung",
-      "ironNote": "Bronze ist das Team-Paket zur Metallauswahl. Silver und Gold dienen der Orientierung, bis diese Packs kommen.",
+      "ironNote": "Bronze, Silver und Gold sind zur Metallauswahl offen. Gold dient dem Entwicklungstest und ist kein 99-%-Anspruch.",
       "securityContact": "security@steakos.org",
       "securityReport": "Sicherheitsproblem melden"
     },
@@ -1031,7 +1031,7 @@
       "subtitle": "Gefahrenzone: Pack, Katalog, Konten und Setup-Reset.",
       "dangerTitle": "Gefahrenzone",
       "dangerBody": "Konfigurationsänderungen ohne Rücksicht auf bestehende Prozesse und Daten können verheerende Auswirkungen auf das Unternehmen haben.",
-      "settingsMovedHint": "Pack-Optionen, Prozesskatalog, deaktivierte Benutzer und Admin-Setup-Reset finden Sie unter System → Konfiguration."
+      "settingsMovedHint": ""
     }
   },
   "ph": {

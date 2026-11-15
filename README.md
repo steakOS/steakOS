@@ -45,6 +45,8 @@ When it finishes, the tour opens on port **9090**. After the tour, run the setup
 
 **0.2.17** is a security release. If you already run steakOS, upgrade to this version or a newer one as soon as you can. Sign-in attempts are limited. The company Nostr signing key belongs in `STEAKOS_BOT_NSEC` or `config/bot-nsec`, not in the database. User secret keys are not stored.
 
+**0.3.0** opens Gold for development testing. Desks stay the Silver set. You can record produced, installed, and serviced bills of materials, each up to 12 levels. This is not a 99% claim. WhatsApp, WeChat, and a list of 100 specialists are not in this version.
+
 ---
 
 ## What steakOS is
@@ -104,7 +106,7 @@ Think of desks in one building. They share customers, products, and company sett
 | **Strategy / Development / Assets / …** | Direction, product projects, physical asset register |
 | **Company / Settings / Help** | Profile, users, language, import, in-app Help |
 
-**Size tiers (Bronze → Silver → Gold)** mean starter → growing → large. Starter packs already cover the commercial desks most shops need first. Depth claims match what ships — helpers suggest; people approve money moves.
+**Size tiers (Bronze → Silver → Gold)** mean starter → growing → development testing. Bronze and Silver are the packs that ship for everyday use. Gold in 0.3.0 can be selected so a company can try the bill-of-materials stages. It is not a 99% claim. Depth claims match what ships — helpers suggest; people approve money moves.
 
 Most desks open with **tab pills** and a **full-width list**. An **Action** column holds View / Edit / Delete. Many details open in a **pop-up form** so the list stays in view.
 

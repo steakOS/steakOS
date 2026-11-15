@@ -86,6 +86,21 @@ class CompanyConfigService {
         return TemplateTiers.defaultFamilies(tier)
     }
 
+    /**
+     * Desk list for the company. A missing list is filled once from the stored families
+     * so older tenants keep Buyers and Production together until someone saves.
+     */
+    List<String> enabledDesks(String npubOwner) {
+        String tier = getString(npubOwner, 'template.tier', TemplateTiers.DEFAULT_OPERATOR_TIER)
+        Object raw = getJson(npubOwner, 'template.enabledDesks', null)
+        if (raw instanceof List) {
+            return TemplateTiers.sanitizeEnabledDesks(tier, raw as List)
+        }
+        List<String> fromFamilies = TemplateTiers.desksFromFamilies(tier, enabledFamilies(npubOwner))
+        putJson(npubOwner, 'template.enabledDesks', fromFamilies, 'template')
+        return fromFamilies
+    }
+
     private CompanySetting find(String npubOwner, String key) {
         CompanySetting.findByNpubOwnerAndSettingKey(npubOwner, key)
     }

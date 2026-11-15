@@ -38,6 +38,79 @@ class MatrixAccessFilterSpec extends Specification {
         0 * chain.doFilter(_, _)
     }
 
+    def "an open wizard can save a draft even when the account cannot be resolved"() {
+        given:
+        SecurityContextHolder.context.authentication = new UsernamePasswordAuthenticationToken(
+                'admin', null, [new SimpleGrantedAuthority('ROLE_ADMIN')])
+        def filter = new MatrixAccessFilter()
+        filter.authAccountService = Stub(AuthAccountService) {
+            findByUsername(_) >> null
+        }
+        filter.setupService = Stub(steakos.configuration.SetupService) {
+            statusMap(_) >> [setupComplete: false]
+        }
+        def request = new MockHttpServletRequest('PUT', '/api/setup/draft')
+        def response = new MockHttpServletResponse()
+        def chain = Mock(FilterChain)
+
+        when:
+        filter.doFilter(request, response, chain)
+
+        then:
+        1 * chain.doFilter(_, _)
+    }
+
+    def "a finished setup still rejects an account the filter cannot resolve"() {
+        given:
+        SecurityContextHolder.context.authentication = new UsernamePasswordAuthenticationToken(
+                'admin', null, [new SimpleGrantedAuthority('ROLE_ADMIN')])
+        def filter = new MatrixAccessFilter()
+        filter.authAccountService = Stub(AuthAccountService) {
+            findByUsername(_) >> null
+        }
+        filter.setupService = Stub(steakos.configuration.SetupService) {
+            statusMap(_) >> [setupComplete: true]
+        }
+        def request = new MockHttpServletRequest('PUT', '/api/setup/draft')
+        def response = new MockHttpServletResponse()
+        def chain = Mock(FilterChain)
+
+        when:
+        filter.doFilter(request, response, chain)
+
+        then:
+        response.status == 403
+        response.contentAsString.contains('MATRIX_USER_UNKNOWN')
+        0 * chain.doFilter(_, _)
+    }
+
+    def "an admin with no company npub can still change setup"() {
+        given:
+        SecurityContextHolder.context.authentication = new UsernamePasswordAuthenticationToken(
+                'admin', null, [new SimpleGrantedAuthority('ROLE_ADMIN')])
+        def filter = new MatrixAccessFilter()
+        filter.authAccountService = Stub(AuthAccountService) {
+            findByUsername('admin') >> new User(username: 'admin', npub: null)
+        }
+        filter.companyConfigService = Stub(steakos.configuration.CompanyConfigService) {
+            enabledDesks('user:admin') >> ['core', 'sales', 'finance', 'delivery']
+            enabledFamilies(_) >> ['core', 'sales']
+            getString(_, _, _) >> 'BRONZE'
+        }
+        filter.roleProfileService = Stub(RoleProfileService) {
+            effectivePermissions(_, _, _) >> [system: [setup: true, configuration: true], desks: [:]]
+        }
+        def request = new MockHttpServletRequest('POST', '/api/setup/template-tier')
+        def response = new MockHttpServletResponse()
+        def chain = Mock(FilterChain)
+
+        when:
+        filter.doFilter(request, response, chain)
+
+        then:
+        1 * chain.doFilter(_, _)
+    }
+
     def "a permission lookup failure does not let a mutation through"() {
         given:
         SecurityContextHolder.context.authentication = new UsernamePasswordAuthenticationToken(

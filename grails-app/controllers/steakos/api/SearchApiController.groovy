@@ -52,12 +52,16 @@ class SearchApiController {
         boolean elevated = authorities?.contains('ROLE_ADMIN') || authorities?.contains('ROLE_CEO')
 
         List enabledFamilies = null
+        List enabledDesks = null
         String templateTier = TemplateTiers.DEFAULT_OPERATOR_TIER
         try {
             String cfgNpub = npub ?: u?.npub ?: 'user:admin'
             templateTier = companyConfigService?.getString(cfgNpub, 'template.tier', TemplateTiers.DEFAULT_OPERATOR_TIER)
                     ?: TemplateTiers.DEFAULT_OPERATOR_TIER
-            enabledFamilies = companyConfigService?.enabledFamilies(cfgNpub) as List
+            enabledDesks = companyConfigService?.enabledDesks(cfgNpub) as List
+            enabledFamilies = enabledDesks
+                    ? steakos.configuration.TemplateTiers.familiesFromDesks(enabledDesks)
+                    : companyConfigService?.enabledFamilies(cfgNpub) as List
             if (u && roleProfileService) {
                 Map perms = roleProfileService.effectivePermissions(u, enabledFamilies, templateTier)
                 if (perms?.navFamilies) {
@@ -68,7 +72,7 @@ class SearchApiController {
         }
 
         Map result = searchService.search(
-                q, types, maxPerType, npub, u, enabledFamilies, templateTier, elevated)
+                q, types, maxPerType, npub, u, enabledFamilies, templateTier, elevated, enabledDesks)
         render(result as JSON)
     }
 }

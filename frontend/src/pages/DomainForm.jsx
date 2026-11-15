@@ -88,6 +88,9 @@ const emptyBom = {
   description: '',
   productId: '',
   bomStatus: 'ACTIVE',
+  bomStage: 'PBOM',
+  structureLevel: 1,
+  parentBomId: '',
   status: '',
 }
 
@@ -344,13 +347,13 @@ export default function DomainForm() {
   }, [needsProduct])
 
   useEffect(() => {
-    if (isBomItem) {
+    if (isBom || isBomItem) {
       domainsApi
         .list('production', 'BillOfMaterials')
         .then((data) => setBoms(data.items || []))
         .catch(() => setBoms([]))
     }
-  }, [isBomItem])
+  }, [isBom, isBomItem])
 
   // P2: load schema for non-pack, non-legacy resources
   useEffect(() => {
@@ -501,6 +504,9 @@ export default function DomainForm() {
             description: row.description || '',
             productId: row.productId != null ? String(row.productId) : '',
             bomStatus: row.bomStatus || 'ACTIVE',
+            bomStage: row.bomStage || 'PBOM',
+            structureLevel: row.structureLevel || 1,
+            parentBomId: row.parentBomId != null ? String(row.parentBomId) : '',
             status: row.status || '',
           })
         } else if (isBomItem) {
@@ -696,6 +702,9 @@ export default function DomainForm() {
         description: form.description || null,
         productId: form.productId,
         bomStatus: form.bomStatus || 'ACTIVE',
+        bomStage: form.bomStage || 'PBOM',
+        parentBomId: form.parentBomId || null,
+        structureLevel: form.parentBomId ? undefined : 1,
         status: form.status || form.bomStatus || null,
       }
     } else if (isBomItem) {
@@ -1171,16 +1180,62 @@ export default function DomainForm() {
         )}
 
         {isBom && (
-          <label>
-            BOM status
-            <select name="bomStatus" value={form.bomStatus} onChange={onChange}>
-              {['DRAFT', 'ACTIVE', 'OBSOLETE'].map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
+          <>
+            <label>
+              BOM status
+              <select name="bomStatus" value={form.bomStatus} onChange={onChange}>
+                {['DRAFT', 'ACTIVE', 'OBSOLETE'].map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Stage
+              <select
+                name="bomStage"
+                value={form.bomStage || 'PBOM'}
+                onChange={onChange}
+                disabled={!!form.parentBomId}
+              >
+                <option value="PBOM">Produced (pBOM)</option>
+                <option value="IBOM">Installed (iBOM)</option>
+                <option value="SBOM">Serviced (sBOM)</option>
+              </select>
+            </label>
+            <label>
+              Parent bill of materials
+              <select
+                name="parentBomId"
+                value={form.parentBomId || ''}
+                onChange={(e) => {
+                  const idVal = e.target.value
+                  const parent = boms.find((b) => String(b.id) === String(idVal))
+                  setForm((f) => ({
+                    ...f,
+                    parentBomId: idVal,
+                    bomStage: parent?.bomStage || f.bomStage || 'PBOM',
+                  }))
+                }}
+              >
+                <option value="">None — this is level 1</option>
+                {boms
+                  .filter((b) => String(b.id) !== String(id))
+                  .filter((b) => !b.bomStage || b.bomStage === (form.bomStage || 'PBOM'))
+                  .map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name || 'BOM'}
+                      {b.bomStage ? ` · ${b.bomStage}` : ''}
+                      {b.structureLevel ? ` · L${b.structureLevel}` : ''}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <p className="muted" style={{ margin: 0 }}>
+              Level {form.structureLevel || 1} of 12. A parent sets the next level. Produced, installed, and serviced stay in their own chain.
+            </p>
+          </>
         )}
 
         {isPayroll && (

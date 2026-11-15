@@ -37,6 +37,7 @@ import {
   AlertTriangle,
 } from 'lucide-react'
 import { domainGroups } from '../config/domainRegistry'
+import { deskAllowed, deskForPath, PACKAGE_DESK } from '../config/deskCatalog'
 import { setupApi, versionApi, meApi } from '../api/client'
 import HelpDrawer from '../components/HelpDrawer'
 import CommandPalette from '../components/CommandPalette'
@@ -221,10 +222,10 @@ function isAgentsMasterDataPath(pathname) {
   return pathname?.startsWith('/domains/agents/')
 }
 
-function NavGroup({ group, open, onToggle, showAdvanced = false }) {
+function NavGroup({ group, open, onToggle, showAdvanced = false, enabledDesks = null }) {
   const location = useLocation()
   const { t } = useTranslation(['common', 'domain', 'sales'])
-  const resources = (group.resources || []).map((r) => ({
+  let resources = (group.resources || []).map((r) => ({
     ...r,
     name: domainResourceLabel(
       (keys, opts) => t(keys, { ns: 'domain', ...opts }),
@@ -232,8 +233,20 @@ function NavGroup({ group, open, onToggle, showAdvanced = false }) {
       r.name,
     ),
   }))
+  if (group.package === 'capability' && Array.isArray(enabledDesks) && enabledDesks.length) {
+    resources = resources.filter((r) => {
+      const quality = /quality/i.test(`${r.path || ''} ${r.name || ''}`)
+      return quality ? enabledDesks.includes('quality') : enabledDesks.includes('capability')
+    })
+  }
 
-  const featureLinks = featureLinksForPackage(group.package, t, { showAdvanced })
+  let featureLinks = featureLinksForPackage(group.package, t, { showAdvanced })
+  if (group.package === 'capability' && Array.isArray(enabledDesks) && enabledDesks.length) {
+    featureLinks = featureLinks.filter((link) => {
+      const quality = String(link.path || '').startsWith('/capability/quality')
+      return quality ? enabledDesks.includes('quality') : enabledDesks.includes('capability')
+    })
+  }
   const nestMasterData =
     group.package === 'finance' ||
     group.package === 'sales' ||
@@ -385,6 +398,7 @@ export default function AppShell() {
   const [versionLabel, setVersionLabel] = useState(null)
   const [templateTier, setTemplateTier] = useState(null)
   const [enabledFamilies, setEnabledFamilies] = useState(null)
+  const [enabledDesks, setEnabledDesks] = useState(null)
   const [systemOpen, setSystemOpen] = useState(() =>
     location.pathname.startsWith('/settings') ||
     location.pathname.startsWith('/system/integrations') ||
@@ -492,7 +506,16 @@ export default function AppShell() {
       (Array.isArray(permissions?.navFamilies) && permissions.navFamilies.length
         ? permissions.navFamilies
         : enabledFamilies) || null
-    if (pack && pack.length) {
+    if (Array.isArray(enabledDesks) && enabledDesks.length) {
+      groups = groups.filter((g) => {
+        if (g.package === 'capability') {
+          return enabledDesks.includes('capability') || enabledDesks.includes('quality')
+        }
+        const desk = PACKAGE_DESK[g.package] || g.family
+        if (!desk) return true
+        return enabledDesks.includes(desk)
+      })
+    } else if (pack && pack.length) {
       groups = groups.filter((g) => {
         if (!g.family) return true
         return pack.includes(g.family)
@@ -511,7 +534,20 @@ export default function AppShell() {
       groups = groups.filter((g) => g.package !== 'agents')
     }
     return groups
-  }, [primaryGroups, enabledFamilies, permissions, elevated])
+  }, [primaryGroups, enabledFamilies, enabledDesks, permissions, elevated])
+
+  useEffect(() => {
+    if (!enabledDesks || !enabledDesks.length) return
+    if (deskAllowed(location.pathname, enabledDesks)) return
+    const canEdit = isAdmin || isCeo
+    navigate('/dashboard', {
+      replace: true,
+      state: {
+        deskOff: true,
+        settings: canEdit ? '/settings' : null,
+      },
+    })
+  }, [location.pathname, enabledDesks, isAdmin, isCeo, navigate])
 
   const sysLinks = useMemo(() => {
     const sys = permissions?.system
@@ -611,6 +647,9 @@ export default function AppShell() {
           setEnabledFamilies((prev) =>
             Array.isArray(prev) && prev.length ? prev : s.enabledFamilies || null,
           )
+          if (Array.isArray(s.enabledDesks) && s.enabledDesks.length) {
+            setEnabledDesks((prev) => (Array.isArray(prev) && prev.length ? prev : s.enabledDesks))
+          }
         }
       })
       .catch(() => {})
@@ -635,6 +674,9 @@ export default function AppShell() {
       if (me.templateTier) setTemplateTier(me.templateTier)
       if (Array.isArray(me.enabledFamilies) && me.enabledFamilies.length) {
         setEnabledFamilies(me.enabledFamilies)
+      }
+      if (Array.isArray(me.enabledDesks) && me.enabledDesks.length) {
+        setEnabledDesks(me.enabledDesks)
       }
       if (me.activeCompany) setActiveCompany(me.activeCompany)
       else setActiveCompany(null)
@@ -719,7 +761,7 @@ export default function AppShell() {
             >
               <ListTodo size={16} /> {t('pages.work.nav', { defaultValue: 'My work' })}
             </NavLink>
-            {showAdvanced && (
+            {showAdvanced && (!enabledDesks || enabledDesks.includes('analytics')) && (
               <NavLink
                 to="/analytics"
                 className={({ isActive }) => `nav-link top ${isActive ? 'active' : ''}`}
@@ -736,6 +778,7 @@ export default function AppShell() {
               open={openPackage === group.package}
               onToggle={() => toggle(group.package)}
               showAdvanced={showAdvanced}
+              enabledDesks={enabledDesks}
             />
           ))}
 
@@ -952,7 +995,7 @@ export default function AppShell() {
               {isAdmin ? (
                 <>
                   {' '}
-                  Admin: <Link to="/system/configuration">Reset</Link> in Configuration.
+                  Admin: <Link to="/settings">reset this demo</Link> under Settings.
                 </>
               ) : null}
             </div>
@@ -968,6 +1011,21 @@ export default function AppShell() {
                 defaultValue:
                   'Read-only session ({{user}}): all features are visible; create, edit, delete, and admin actions are blocked.',
               })}
+            </div>
+          )}
+          {location.state?.deskOff && (
+            <div className="banner-info" role="status" style={{ marginBottom: '0.75rem' }}>
+              {t('shell.deskOff', {
+                defaultValue: 'That desk is turned off for this company.',
+              })}
+              {location.state.settings ? (
+                <>
+                  {' '}
+                  <Link to={location.state.settings}>
+                    {t('shell.deskOffSettings', { defaultValue: 'Turn it on in Settings.' })}
+                  </Link>
+                </>
+              ) : null}
             </div>
           )}
           <Outlet />
@@ -994,6 +1052,7 @@ export default function AppShell() {
         onClose={() => setCmdOpen(false)}
         showAdvanced={showAdvanced}
         elevated={elevated}
+        enabledDesks={enabledDesks}
       />
     </div>
   )

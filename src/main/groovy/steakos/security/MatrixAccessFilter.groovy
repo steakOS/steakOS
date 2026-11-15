@@ -25,12 +25,21 @@ class MatrixAccessFilter extends OncePerRequestFilter {
     RoleProfileService roleProfileService
     AuthAccountService authAccountService
     CompanyConfigService companyConfigService
+    steakos.configuration.SetupService setupService
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         Authentication auth = SecurityContextHolder.context?.authentication
         if (auth == null || !auth.authenticated || auth.principal == null || auth.principal == 'anonymousUser') {
+            filterChain.doFilter(request, response)
+            return
+        }
+
+        // The first-run wizard is allowed before this filter can name the account.
+        // SetupApiController still checks the login and the setup token.
+        // After setup is finished, the same URLs go through the matrix.
+        if (openWizardWrite(request)) {
             filterChain.doFilter(request, response)
             return
         }
@@ -51,24 +60,57 @@ class MatrixAccessFilter extends OncePerRequestFilter {
 
         User user = resolveUser(auth)
         if (!user) {
+            log.warn('matrix user unknown for {}', auth?.name)
             forbid(response, 'Not authorized', 'MATRIX_USER_UNKNOWN')
             return
         }
 
-        String npub = user.npub?.trim()
+        // Company settings live on the tenant npub. A setup Admin can have a blank
+        // user.npub; refusing that user blocks Settings → desks with "Not authorized".
+        // A legacy plaintext npub must not fail the whole check.
+        String npub = null
+        try {
+            npub = user.npub?.trim()
+        } catch (Exception ignored) {
+            npub = null
+        }
+        if (!npub && user.username) {
+            npub = "user:${user.username}".toString()
+        }
         if (!npub) {
             forbid(response, 'Not authorized', 'MATRIX_USER_UNKNOWN')
             return
         }
 
         List enabledFamilies = null
+        List enabledDesks = null
         String templateTier = null
         try {
-            enabledFamilies = companyConfigService?.enabledFamilies(npub) as List
+            enabledDesks = companyConfigService?.enabledDesks(npub) as List
+            enabledFamilies = enabledDesks
+                    ? steakos.configuration.TemplateTiers.familiesFromDesks(enabledDesks)
+                    : companyConfigService?.enabledFamilies(npub) as List
             templateTier = companyConfigService?.getString(npub, 'template.tier', null)
         } catch (Exception e) {
-            log.warn('matrix company config failed')
+            log.error('matrix company config failed: {}', e.class.simpleName + (e.message ? ': ' + e.message : ''))
             unavailable(response, method)
+            return
+        }
+
+        String apiPath = path
+        String ctx = request.contextPath ?: ''
+        if (ctx && apiPath.startsWith(ctx)) apiPath = apiPath.substring(ctx.length())
+        String desk = steakos.configuration.TemplateTiers.deskForApiPath(apiPath)
+        if (desk && enabledDesks != null && !enabledDesks.contains(desk)) {
+            if ('GET'.equalsIgnoreCase(method) && steakos.configuration.TemplateTiers.apiCollectionGet(apiPath)) {
+                response.status = 200
+                response.contentType = 'application/json;charset=UTF-8'
+                response.writer.write('{"items":[],"total":0}')
+                return
+            }
+            response.status = 404
+            response.contentType = 'application/json;charset=UTF-8'
+            response.writer.write('{"error":"Desk is off","code":"DESK_DISABLED"}')
             return
         }
 
@@ -76,7 +118,7 @@ class MatrixAccessFilter extends OncePerRequestFilter {
         try {
             eff = roleProfileService.effectivePermissions(user, enabledFamilies, templateTier)
         } catch (Exception e) {
-            log.warn('matrix resolve failed')
+            log.error('matrix resolve failed: {}', e.class.simpleName + (e.message ? ': ' + e.message : ''))
             unavailable(response, method)
             return
         }
@@ -124,6 +166,19 @@ class MatrixAccessFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response)
+    }
+
+    private boolean openWizardWrite(HttpServletRequest request) {
+        String path = request.requestURI ?: ''
+        String ctx = request.contextPath ?: ''
+        if (ctx && path.startsWith(ctx)) path = path.substring(ctx.length())
+        if (!path.startsWith('/api/setup')) return false
+        try {
+            Map status = setupService?.statusMap(null) as Map
+            return status != null && status.setupComplete != true
+        } catch (Exception ignored) {
+            return false
+        }
     }
 
     private User resolveUser(Authentication auth) {

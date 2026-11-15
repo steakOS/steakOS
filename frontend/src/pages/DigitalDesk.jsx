@@ -429,7 +429,7 @@ export default function DigitalDesk() {
     setTicketContentMap(tm)
     if (failed.length) {
       setError(
-        `Hold on — some Digital data could not load (${failed.join('; ')}). The application server may still be starting on port 9001.`,
+        `Some Digital data could not load (${failed.join('; ')}). Try again in a moment.`,
       )
     } else {
       setError(null)

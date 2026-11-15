@@ -45,7 +45,7 @@ class RoleProfileService {
                         matrixJson      : JsonOutput.toJson(d.matrix),
                         matrixVersion   : MATRIX_VERSION,
                         systemPreset    : true
-                ).save(failOnError: true)
+                ).save(failOnError: true, flush: true)
             } else if (existing.systemPreset) {
                 // Keep system preset home in sync (admin was stuck on /settings after an old edit)
                 String wantHome = d.defaultHome as String
@@ -63,16 +63,30 @@ class RoleProfileService {
                     dirty = true
                 }
                 if (dirty) {
-                    existing.save(failOnError: true)
+                    existing.save(failOnError: true, flush: true)
                 }
             }
         }
-        // Backfill users missing profile id from authorities
-        User.list().each { User u ->
-            if (!u.roleProfileId) {
-                u.roleProfileId = inferProfileId(u)
-                u.save(failOnError: true)
+        // Do not User.list() here. That loads every npub and authenticator secret.
+        // One legacy plaintext field fails decryption, the seed transaction rolls
+        // back, and every later write returns 503 even though the API is up.
+        try {
+            List<Long> missing = User.executeQuery(
+                    'select u.id from User u where u.roleProfileId is null or u.roleProfileId = :empty',
+                    [empty: '']) as List<Long>
+            missing.each { Long id ->
+                try {
+                    User u = User.get(id)
+                    if (u && !u.roleProfileId) {
+                        u.roleProfileId = inferProfileId(u)
+                        u.save(failOnError: true, flush: true)
+                    }
+                } catch (Exception ignored) {
+                    log.warn('role profile backfill skipped one account')
+                }
             }
+        } catch (Exception e) {
+            log.warn('role profile backfill skipped: {}', e.class.simpleName)
         }
     }
 
@@ -110,8 +124,15 @@ class RoleProfileService {
      */
     Map effectivePermissions(User user, Collection<String> enabledFamilies = null, String templateTier = null) {
         ensureSeeded()
+        if (user?.id != null) {
+            User bound = User.get(user.id as Long)
+            if (bound != null) user = bound
+        }
         String pid = user?.roleProfileId ?: inferProfileId(user)
         RoleProfile profile = findByProfileId(pid) ?: findByProfileId('user')
+        if (!profile?.profileId) {
+            throw new IllegalStateException('role profile is not seeded')
+        }
         Map matrix = parseJsonMap(profile.matrixJson)
         Map override = user?.permissionOverrideJson ? parseJsonMap(user.permissionOverrideJson) : [:]
 
@@ -120,14 +141,10 @@ class RoleProfileService {
                 : ALL_DESK_FAMILIES as Set
 
         boolean elevatedSee = ELEVATED_SEE_PROFILES.contains(profile.profileId)
-        String tier = TemplateTiers.normalize(templateTier ?: TemplateTiers.DEFAULT_OPERATOR_TIER)
-        Set<String> metalPack = new LinkedHashSet<>(
-                TemplateTiers.defaultFamilies(tier).collect { it?.toString() }.findAll { it }
-        )
-        // Admin/CEO always See (+ work) the full metal pack so Bronze owners get every desk/data product.
+        // Desk strip: Admin/CEO See follows the tenant's enabled families, not the full metal catalogue.
         // CEO system exceptions (no setup / no catalogs by default) stay in matrix.system.
-        Set<String> seeFamilies = elevatedSee && metalPack ? metalPack : configured
-        Set<String> writeFamilies = elevatedSee && metalPack ? metalPack : configured
+        Set<String> seeFamilies = configured
+        Set<String> writeFamilies = configured
 
         boolean readOnly = user?.authorities*.authority?.contains('ROLE_READ_ONLY')
 

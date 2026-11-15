@@ -14,7 +14,6 @@
 // limitations under the License.
 
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   setupApi,
@@ -25,12 +24,13 @@ import {
   financeOpsApi,
 } from '../api/client'
 import { useLocaleBootstrap } from '../hooks/useLocaleBootstrap'
+import DeskChoice from '../components/DeskChoice'
+import { defaultDesks, optionalFor, spineFor } from '../config/deskCatalog'
 
 const L2_WARN_DISMISS_KEY = 'steakos.btcLevel2WarnDismissed'
 
 /**
- * System → Settings: locale, company, demos, currencies/tax, setup status.
- * Danger-zone controls live under System → Configuration.
+ * System → Settings: locale, company, demos, currencies, tax, desks, setup status.
  */
 export default function SettingsPage() {
   const { t } = useTranslation('common')
@@ -52,6 +52,8 @@ export default function SettingsPage() {
   const [mintedToken, setMintedToken] = useState(null)
   const [agentMsg, setAgentMsg] = useState(null)
   const [isAdmin, setIsAdmin] = useState(false)
+  const [deskSelection, setDeskSelection] = useState(null)
+  const [deskBusy, setDeskBusy] = useState(false)
   const [catalogCurrencies, setCatalogCurrencies] = useState([])
   const [inUseCodes, setInUseCodes] = useState([])
   const [companyCurrency, setCompanyCurrency] = useState(null)
@@ -127,6 +129,11 @@ export default function SettingsPage() {
     try {
       const st = await setupApi.status()
       setStatus(st)
+      setDeskSelection(
+        Array.isArray(st.enabledDesks) && st.enabledDesks.length
+          ? st.enabledDesks
+          : defaultDesks(st.templateTier),
+      )
       setCheck(await setupApi.check())
       try {
         const me = await meApi.get()
@@ -760,8 +767,66 @@ export default function SettingsPage() {
             </dd>
             <dt>{t('pages.settings.template')}</dt>
             <dd>{status.templateTier}</dd>
-            <dt>{t('pages.settings.enabledFamilies')}</dt>
-            <dd>{(status.enabledFamilies || []).join(', ')}</dd>
+            <dt>{t('pages.settings.enabledFamilies', { defaultValue: 'Desks' })}</dt>
+            <dd>
+              {isAdmin && deskSelection ? (
+                <div>
+                  <p className="muted" style={{ marginTop: 0 }}>
+                    {t('families.deskBlurb', {
+                      ns: 'setup',
+                      defaultValue:
+                        'Clear an optional desk to hide it from every user. Records stay stored.',
+                    })}
+                  </p>
+                  {spineFor(status.templateTier).map((code) => (
+                    <DeskChoice key={code} code={code} locked />
+                  ))}
+                  {optionalFor(status.templateTier).map((code) => (
+                    <DeskChoice
+                      key={code}
+                      code={code}
+                      checked={deskSelection.includes(code)}
+                      onChange={(next) => {
+                        const spine = spineFor(status.templateTier)
+                        const optional = optionalFor(status.templateTier).filter((item) =>
+                          item === code ? next : deskSelection.includes(item),
+                        )
+                        setDeskSelection([...spine, ...optional])
+                      }}
+                    />
+                  ))}
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={deskBusy}
+                    onClick={async () => {
+                      setDeskBusy(true)
+                      setError(null)
+                      try {
+                        const saved = await setupApi.templateTier({
+                          templateTier: status.templateTier,
+                          enabledDesks: deskSelection,
+                        })
+                        if (saved?.status) {
+                          setStatus(saved.status)
+                          if (Array.isArray(saved.status.enabledDesks)) {
+                            setDeskSelection(saved.status.enabledDesks)
+                          }
+                        }
+                      } catch (e) {
+                        setError(e.message || String(e))
+                      } finally {
+                        setDeskBusy(false)
+                      }
+                    }}
+                  >
+                    {deskBusy ? '…' : t('actions.save', { defaultValue: 'Save' })}
+                  </button>
+                </div>
+              ) : (
+                (status.enabledDesks || status.enabledFamilies || []).join(', ')
+              )}
+            </dd>
             <dt>{t('pages.settings.completed')}</dt>
             <dd>
               {status.completedAt
@@ -803,16 +868,6 @@ export default function SettingsPage() {
           </dl>
         )}
       </div>
-
-      <p className="muted" style={{ marginTop: 16 }}>
-        {t('pages.configuration.settingsMovedHint', {
-          defaultValue:
-            'Pack options, process catalogue, disabled users, and admin setup reset live under System → Configuration.',
-        })}{' '}
-        <Link to="/system/configuration">
-          {t('nav.configuration', { defaultValue: 'Configuration' })}
-        </Link>
-      </p>
     </div>
   )
 }

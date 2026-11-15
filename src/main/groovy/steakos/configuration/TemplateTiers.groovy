@@ -43,9 +43,10 @@ class TemplateTiers {
 
     /**
      * Metals open for metal selection in wizard/settings today.
-     * Bronze + Silver are productizable; Gold stays closed until productized.
+     * Bronze, Silver, and Gold are selectable. Gold in 0.3.0 is for development
+     * testing of the first slice. It is not a 99% APQC claim.
      */
-    static final List<String> OPEN_FOR_METAL_SELECTION = [BRONZE, SILVER].asImmutable()
+    static final List<String> OPEN_FOR_METAL_SELECTION = [BRONZE, SILVER, GOLD].asImmutable()
 
     /**
      * Family codes used in nav / enablement.
@@ -183,6 +184,170 @@ class TemplateTiers {
         return out.size() > 1 ? new ArrayList<>(out) : new ArrayList<>(defaults)
     }
 
+    // --- Desk strip (METAL-DESK-STRIP-CONCEPT). Families stay the RBAC projection. ---
+
+    static final List<String> BRONZE_SPINE = ['core', 'sales', 'finance', 'delivery'].asImmutable()
+    static final List<String> SILVER_SPINE = ['core', 'sales', 'finance', 'delivery', 'aftersales', 'human'].asImmutable()
+    static final List<String> BRONZE_OPTIONAL_DESKS = [
+            'aftersales', 'human', 'buyers', 'production', 'quality', 'capability',
+            'agents', 'digital', 'strategy', 'development', 'asset'
+    ].asImmutable()
+    static final List<String> SILVER_OPTIONAL_DESKS = [
+            'buyers', 'production', 'quality', 'capability', 'agents', 'digital',
+            'strategy', 'development', 'asset', 'grrc', 'stakeholder', 'analytics'
+    ].asImmutable()
+
+    static final Map<String, String> DESK_FAMILY = [
+            core: 'core', sales: 'sales', finance: 'finance', delivery: 'delivery',
+            aftersales: 'aftersales', human: 'human',
+            buyers: 'scm', production: 'scm',
+            quality: 'capability', capability: 'capability',
+            agents: 'agents', digital: 'digital', strategy: 'strategy',
+            development: 'development', asset: 'asset',
+            grrc: 'grrc', stakeholder: 'stakeholder'
+    ].asImmutable()
+
+    static List<String> spineDesks(String tier) {
+        String t = normalize(tier)
+        if (t == SILVER || t == GOLD || t == IRON) return new ArrayList<>(SILVER_SPINE)
+        return new ArrayList<>(BRONZE_SPINE)
+    }
+
+    static List<String> optionalDesks(String tier) {
+        String t = normalize(tier)
+        if (t == SILVER || t == GOLD || t == IRON) return new ArrayList<>(SILVER_OPTIONAL_DESKS)
+        if (t == BRONZE) return new ArrayList<>(BRONZE_OPTIONAL_DESKS)
+        return []
+    }
+
+    static List<String> defaultDesks(String tier) {
+        LinkedHashSet out = new LinkedHashSet()
+        out.addAll(spineDesks(tier))
+        out.addAll(optionalDesks(tier))
+        return new ArrayList<>(out)
+    }
+
+    /**
+     * Keep requested desks the metal offers and always inject the spine.
+     * Null request means a new company: every optional desk starts on.
+     */
+    static List<String> sanitizeEnabledDesks(String tier, List raw) {
+        if (raw == null) {
+            return defaultDesks(tier)
+        }
+        List<String> offered = defaultDesks(tier)
+        LinkedHashSet out = new LinkedHashSet(spineDesks(tier))
+        raw.each { Object item ->
+            String code = item?.toString()?.trim()?.toLowerCase()
+            if (code && offered.contains(code)) out.add(code)
+        }
+        return new ArrayList<>(out)
+    }
+
+    /** Family codes implied by the desks that are on. Analytics is not a family. */
+    static List<String> familiesFromDesks(Collection desks) {
+        LinkedHashSet out = new LinkedHashSet()
+        (desks ?: []).each { Object item ->
+            String family = DESK_FAMILY[item?.toString()?.trim()?.toLowerCase()]
+            if (family) out.add(family)
+        }
+        if (!out.contains('core')) out.add('core')
+        return new ArrayList<>(out)
+    }
+
+    /**
+     * Legacy tenants stored families only. scm opens Buyers and Production.
+     * capability opens Capability and Quality. Silver analytics starts on.
+     */
+    static List<String> desksFromFamilies(String tier, List families) {
+        List<String> requested = []
+        (families ?: []).each { Object item ->
+            String f = item?.toString()?.trim()?.toLowerCase()
+            if (!f) return
+            if (f == 'scm') {
+                requested.add('buyers')
+                requested.add('production')
+            } else if (f == 'capability') {
+                requested.add('capability')
+                requested.add('quality')
+            } else {
+                requested.add(f)
+            }
+        }
+        String t = normalize(tier)
+        if ((t == SILVER || t == GOLD || t == IRON) && !requested.contains('analytics')) {
+            requested.add('analytics')
+        }
+        return sanitizeEnabledDesks(tier, requested)
+    }
+
+    /**
+     * When the metal changes and the client does not send a new desk list,
+     * keep desks already off and turn on desks the new metal adds.
+     */
+    static List<String> desksForTierChange(String fromTier, String toTier, List current) {
+        List<String> kept = sanitizeEnabledDesks(toTier, current)
+        List<String> added = optionalDesks(toTier)
+        added.removeAll(optionalDesks(fromTier))
+        added.removeAll(spineDesks(toTier))
+        LinkedHashSet out = new LinkedHashSet(kept)
+        out.addAll(added)
+        return new ArrayList<>(out)
+    }
+
+    /** API path → desk, or null when the path is not desk-gated. Finance AR aging stays on Finance. */
+    static String deskForApiPath(String path) {
+        String p = stripApiPrefix(path)
+        if (!p) return null
+        if (p == '/api/kpi/ar-aging' || p.startsWith('/api/kpi/ar-aging/')) return null
+        if (p.startsWith('/api/kpi/') || p == '/api/kpi') return 'analytics'
+        if (p.startsWith('/api/scm/vendors') || p.startsWith('/api/scm/purchase-orders') || p.startsWith('/api/scm/receipts')) {
+            return 'buyers'
+        }
+        if (p.startsWith('/api/scm/production-orders') || p.startsWith('/api/scm/lots') || p.startsWith('/api/scm/inventory')) {
+            return 'production'
+        }
+        if (p.startsWith('/api/capability/quality')) return 'quality'
+        if (p.startsWith('/api/capability/')) return 'capability'
+        if (p.startsWith('/api/strategy')) return 'strategy'
+        if (p.startsWith('/api/development')) return 'development'
+        if (p.startsWith('/api/digital')) return 'digital'
+        if (p.startsWith('/api/assets') || p.startsWith('/api/asset')) return 'asset'
+        if (p.startsWith('/api/agents')) return 'agents'
+        if (p.startsWith('/api/grrc')) return 'grrc'
+        if (p.startsWith('/api/stakeholder')) return 'stakeholder'
+        if (p.startsWith('/api/human') || p.startsWith('/api/hr')) return 'human'
+        if (p.startsWith('/api/aftersales') || p.startsWith('/api/service')) return 'aftersales'
+        return null
+    }
+
+    static boolean apiCollectionGet(String path) {
+        String p = stripApiPrefix(path)
+        if (!p) return false
+        if (p.endsWith('/')) p = p.substring(0, p.length() - 1)
+        return p in [
+                '/api/kpi', '/api/kpi/catalogue', '/api/kpi/dashboard-hero',
+                '/api/scm/vendors', '/api/scm/purchase-orders', '/api/scm/receipts',
+                '/api/scm/production-orders', '/api/scm/lots', '/api/scm/inventory',
+                '/api/capability/quality', '/api/capability/quality-items',
+                '/api/capability/portfolios', '/api/capability/programs', '/api/capability/projects',
+                '/api/capability/processes', '/api/capability/procedures', '/api/capability/standards',
+                '/api/capability/changes', '/api/capability/knowledge',
+                '/api/strategy', '/api/development', '/api/digital', '/api/assets', '/api/asset',
+                '/api/agents', '/api/grrc', '/api/stakeholder', '/api/human', '/api/hr',
+                '/api/aftersales', '/api/service'
+        ]
+    }
+
+    private static String stripApiPrefix(String path) {
+        if (!path) return null
+        int i = path.indexOf('/api/')
+        if (i < 0) return null
+        String p = path.substring(i)
+        int q = p.indexOf('?')
+        return q >= 0 ? p.substring(0, q) : p
+    }
+
     // --- Plugin depth (Sales/Finance Advanced; stored in CompanySetting template.pluginDepth) ---
 
     static final String DEPTH_BASICS = 'BASICS'
@@ -260,7 +425,7 @@ class TemplateTiers {
                 [code: SILVER, label: 'Silver', openForMetalSelection: isOpenForMetalSelection(SILVER),
                  blurb: 'Growing company — Bronze plus Sales/Finance Advanced, Governance, and Stakeholder. Optional email/Telegram (off by default).'],
                 [code: GOLD, label: 'Gold', openForMetalSelection: isOpenForMetalSelection(GOLD),
-                 blurb: 'Full enterprise surface + family Pros (when productized). Coming soon.']
+                 blurb: 'Development testing — produced, installed, and serviced bills of materials. Not a 99% claim.']
         ]
     }
 }

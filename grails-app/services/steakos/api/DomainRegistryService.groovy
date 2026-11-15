@@ -27,6 +27,7 @@ import steakos.helper.Countries
 import steakos.human.Payroll
 import steakos.production.BillOfMaterials
 import steakos.production.BomItem
+import steakos.production.GoldBomRules
 import steakos.catalogue.CatalogueItem
 import steakos.configuration.DevelopmentModeService
 import steakos.helper.DateParse
@@ -80,7 +81,7 @@ class DomainRegistryService {
             'nature', 'currency', 'defaultTaxCode',
             // scm SC-S0
             'vendorNpub', 'poNumber', 'poStatus', 'receiptNumber', 'receiptStatus',
-            'sku', 'unit', 'bomStatus', 'prodStatus', 'lotCode', 'lotStatus',
+            'sku', 'unit', 'bomStatus', 'bomStage', 'prodStatus', 'lotCode', 'lotStatus',
             'checkResult', 'notes', 'reason', 'sourceType', 'sourceId',
             // delivery D-S0
             'slaCode', 'resourceKind', 'personRef', 'fulfillStatus', 'orderNumber',
@@ -126,7 +127,7 @@ class DomainRegistryService {
 
     private static final List INTEGER_FIELDS = [
             'urgency', 'importance', 'itemNo', 'stepNo', 'sortOrder', 'decimals',
-            'responseHours', 'resolveHours'
+            'responseHours', 'resolveHours', 'structureLevel'
     ].asImmutable()
 
     private static final Set SCHEMA_SKIP = [
@@ -967,6 +968,12 @@ class DomainRegistryService {
             } catch (ignored) {
             }
         }
+        if (instance instanceof BillOfMaterials) {
+            BillOfMaterials bom = (BillOfMaterials) instance
+            m.bomStage = bom.bomStage
+            m.structureLevel = bom.structureLevel
+            m.parentBomId = bom.parentBom?.id
+        }
         if (instance.respondsTo('formatLine')) {
             try {
                 m.formatted = instance.formatLine()
@@ -1109,12 +1116,27 @@ class DomainRegistryService {
 
         // Defaults for production / BOM
         if (instance instanceof BillOfMaterials) {
-            if (!instance.name && instance.catalogueItem) {
-                instance.name = "BOM ${instance.catalogueItem.name}"
+            BillOfMaterials bom = (BillOfMaterials) instance
+            if (body.parentBomId != null && body.parentBomId != '') {
+                BillOfMaterials parent = BillOfMaterials.get(body.parentBomId as Long)
+                if (!parent) {
+                    throw new IllegalArgumentException("bom not found: ${body.parentBomId}")
+                }
+                bom.parentBom = parent
+            } else if (body.containsKey('parentBomId')) {
+                bom.parentBom = null
+                bom.structureLevel = 1
             }
-            if (!instance.bomStatus) {
-                instance.bomStatus = 'ACTIVE'
+            if (!bom.name && bom.catalogueItem) {
+                bom.name = "BOM ${bom.catalogueItem.name}"
             }
+            if (!bom.bomStatus) {
+                bom.bomStatus = 'ACTIVE'
+            }
+            if (!bom.bomStage) {
+                bom.bomStage = 'PBOM'
+            }
+            GoldBomRules.apply(bom)
         }
         if (instance instanceof BomItem) {
             if (instance.lineNo == null) {

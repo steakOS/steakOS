@@ -24,12 +24,12 @@ class TemplateTiersPluginDepthSpec extends Specification {
 
     def "OPEN_FOR_METAL_SELECTION includes Bronze and Silver (PR-17)"() {
         expect:
-        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER]
+        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER, TemplateTiers.GOLD]
         TemplateTiers.isOpenForMetalSelection(TemplateTiers.SILVER)
         TemplateTiers.isOpenForMetalSelection(TemplateTiers.BRONZE)
-        !TemplateTiers.isOpenForMetalSelection(TemplateTiers.GOLD)
+        TemplateTiers.isOpenForMetalSelection(TemplateTiers.GOLD)
         TemplateTiers.normalizeMetalSelection('SILVER') == TemplateTiers.SILVER
-        TemplateTiers.normalizeMetalSelection('GOLD') == TemplateTiers.BRONZE
+        TemplateTiers.normalizeMetalSelection('GOLD') == TemplateTiers.GOLD
     }
 
     def "Bronze defaultPluginDepth is Basics for sales and finance"() {
@@ -102,7 +102,8 @@ class TemplateTiersPluginDepthSpec extends Specification {
         silver.openForMetalSelection == true
         !(silver.blurb as String).toLowerCase().contains('coming soon')
         (silver.blurb as String).toLowerCase().contains('advanced')
-        gold.openForMetalSelection == false
-        (gold.blurb as String).toLowerCase().contains('coming soon')
+        gold.openForMetalSelection == true
+        !(gold.blurb as String).toLowerCase().contains('coming soon')
+        (gold.blurb as String).toLowerCase().contains('development testing')
     }
 }

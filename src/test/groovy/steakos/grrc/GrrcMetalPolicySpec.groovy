@@ -42,7 +42,7 @@ class GrrcMetalPolicySpec extends Specification {
 
     def "OPEN_FOR_METAL_SELECTION includes Silver; GRRC still Silver-only family"() {
         expect:
-        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER]
+        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER, TemplateTiers.GOLD]
         TemplateTiers.isOpenForMetalSelection(TemplateTiers.SILVER)
         TemplateTiers.SILVER_FAMILIES.contains('grrc')
         !TemplateTiers.BRONZE_FAMILIES.contains('grrc')

@@ -30,9 +30,9 @@ export class ApiError extends Error {
   }
 }
 
-/** Operator-facing copy when the API / Vite proxy is still coming up (502/503/504). */
+/** Shown only when the proxy or API connection itself failed, not for an application JSON error. */
 export const SERVER_STARTING_MESSAGE =
-  'Hold on — the application server may still be starting on port 9001'
+  'The application did not answer that request. This page is open. Try again in a moment.'
 
 const GATEWAY_STATUSES = new Set([502, 503, 504])
 
@@ -59,13 +59,36 @@ function looksLikeGatewayText(text) {
  * @param {string|null|undefined} bodyText
  * @returns {ApiError|null}
  */
+function applicationJsonError(bodyText) {
+  if (!bodyText || typeof bodyText !== 'string') return null
+  const trimmed = bodyText.trim()
+  if (!trimmed.startsWith('{')) return null
+  try {
+    const data = JSON.parse(trimmed)
+    if (!data || typeof data !== 'object') return null
+    if (looksLikeGatewayText(data.error) || looksLikeGatewayText(data.message)) return null
+    if (data.code || data.error || data.message) return data
+  } catch {
+    return null
+  }
+  return null
+}
+
 export function gatewayApiError(status, statusText, bodyText) {
-  if (isGatewayStatus(status) || looksLikeGatewayText(statusText) || looksLikeGatewayText(bodyText)) {
+  // A JSON error from the application is not a down server. Port 9001 is this page.
+  if (applicationJsonError(bodyText)) return null
+  const body = typeof bodyText === 'string' ? bodyText.trim() : ''
+  // 503's reason phrase is always "Service Unavailable", including when this
+  // application answered. Treat that phrase as a dead proxy only for an empty,
+  // HTML, or proxy body.
+  const proxyBody = !body || isHtmlBody(body) || looksLikeGatewayText(body)
+  if (isGatewayStatus(status) && !proxyBody) return null
+  if (isGatewayStatus(status) || looksLikeGatewayText(body) || (proxyBody && looksLikeGatewayText(statusText))) {
     return new ApiError({
       message: SERVER_STARTING_MESSAGE,
       code: 'SERVER_STARTING',
       status: status ?? 502,
-      detail: statusText || (bodyText ? String(bodyText).slice(0, 200) : null),
+      detail: statusText || (body ? body.slice(0, 200) : null),
     })
   }
   return null
@@ -195,14 +218,6 @@ export async function api(path, options = {}) {
     return null
   }
 
-  const gatewayEarly = gatewayApiError(res.status, res.statusText, null)
-  if (gatewayEarly) {
-    // Still read body for detail, but always show the friendly message.
-    const peek = await res.text().catch(() => '')
-    gatewayEarly.detail = peek ? peek.slice(0, 200) : res.statusText || gatewayEarly.detail
-    throw gatewayEarly
-  }
-
   const text = await res.text()
 
   // Only treat HTML as session loss when it looks like a login page (or 403).
@@ -236,11 +251,7 @@ export async function api(path, options = {}) {
   }
 
   if (!res.ok) {
-    const gatewayJson = gatewayApiError(
-      res.status,
-      res.statusText,
-      data?.error || data?.message || text,
-    )
+    const gatewayJson = gatewayApiError(res.status, res.statusText, text)
     if (gatewayJson) throw gatewayJson
     if (res.status === 403 && data?.code === 'TOTP_REQUIRED') {
       const path = window.location.pathname || ''
@@ -518,8 +529,13 @@ export const setupApi = {
   packOptions: (body) => api('/api/setup/pack-options', { method: 'POST', body }),
   /** First-run: create Admin + CEO before any login exists */
   provisionAccounts: (body) => api('/api/setup/accounts', { method: 'POST', body }),
-  accountStatus: (ceo) =>
-    api(`/api/setup/accounts${ceo ? `?ceo=${encodeURIComponent(ceo)}` : ''}`),
+  accountStatus: (ceo, admin) => {
+    const q = new URLSearchParams()
+    if (ceo) q.set('ceo', ceo)
+    if (admin) q.set('admin', admin)
+    const s = q.toString()
+    return api(`/api/setup/accounts${s ? `?${s}` : ''}`)
+  },
   totpBegin: (username) => api('/api/setup/totp/begin', { method: 'POST', body: { username } }),
   totpConfirm: (username, code) =>
     api('/api/setup/totp/confirm', { method: 'POST', body: { username, code } }),

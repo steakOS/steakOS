@@ -6,6 +6,19 @@ import spock.lang.Specification
 
 class RoleProfileServiceSpec extends Specification {
 
+    def "default matrices fit the role profile columns"() {
+        when:
+        List sizes = RoleProfileService.defaults().collect { Map d ->
+            [
+                    groovy.json.JsonOutput.toJson(d.matrix).length(),
+                    groovy.json.JsonOutput.toJson(d.springRoles).length(),
+            ]
+        }
+
+        then:
+        sizes.every { it[0] <= 16000 && it[1] <= 2000 }
+    }
+
     def "defaults include seven presets"() {
         when:
         List ids = RoleProfileService.defaults()*.profileId

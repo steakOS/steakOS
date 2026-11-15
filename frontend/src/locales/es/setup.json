@@ -9,7 +9,10 @@
     "template": "Elegir el tamaño",
     "families": "Qué va a usar",
     "books": "Libros de finanzas",
-    "accounts": "Cuentas y autenticador",
+    "adminAccount": "Acceso de Admin",
+    "adminTotp": "Autenticador de Admin",
+    "ceoAccount": "Acceso de CEO",
+    "ceoTotp": "Autenticador de CEO",
     "summary": "Revisar y finalizar"
   },
   "tour": {
@@ -84,7 +87,7 @@
   },
   "site": {
     "title": "Sede principal",
-    "blurb": "Empiece con una sede. Puede añadir más adelante en Sistema → Configuración.",
+    "blurb": "Empiece con una sede. Más sedes se añaden desde Empresa.",
     "name": "Nombre de la sede",
     "type": "Tipo",
     "hq": "HQ / sede principal",
@@ -173,14 +176,14 @@
   },
   "template": {
     "title": "Elija su tamaño de inicio",
-    "blurb": "Bronze y Silver están abiertos a selección. Gold permanece en la escalera hasta que ese paquete llegue.",
+    "blurb": "Bronce, Plata y Oro están abiertos a selección. Oro es para pruebas de desarrollo y no es una afirmación del 99%.",
     "bronzeBlurb": "Paquete de equipo — inicio recomendado",
     "silverBlurb": "Empresa en crecimiento — ventas/finanzas Advanced, Gobernanza, Stakeholder, email/Telegram opcional (desactivado por defecto).",
-    "goldBlurb": "Superficie empresarial completa — próximamente",
+    "goldBlurb": "Prueba de desarrollo — listas de materiales de producción, instalación y servicio. No es una afirmación del 99%.",
     "available": "Abierto a selección",
     "comingSoon": "Próximamente",
     "previewOnly": "Solo vista previa",
-    "ladderNote": "Bronze y Silver son seleccionables ahora. Gold permanece visible como orientación hasta que se productice.",
+    "ladderNote": "Bronce, Plata y Oro son seleccionables. Oro es para pruebas de desarrollo.",
     "notAvailable": "Aún no productizado — no abierto a selección de metal",
     "silverLockedHint": "Aún no abierto. Cuando se productice: ventas/finanzas Advanced, escritorios de Gobernanza + Stakeholder, email/Telegram opcional (desactivado por defecto)."
   },
@@ -189,7 +192,106 @@
     "blurb": "Familias activadas para {{tier}}. Bronze incluye los escritorios de equipo (ventas, finanzas, cadena de suministro, personal, TI y estrategia ligera).",
     "blurbSilver": "Paquete fijo para {{tier}}: escritorios Bronze más Gobernanza y Stakeholder. Opciones de profundidad y mensajería abajo.",
     "seedCoa": "Sembrar un plan de cuentas inicial (recomendado)",
-    "seedDemo": "Cargar datos de demostración (clientes de ejemplo, proveedor, artículos de catálogo, tarea)"
+    "seedDemo": "Cargar datos de demostración (clientes de ejemplo, proveedor, artículos de catálogo, tarea)",
+    "desk": {
+      "core": "Plataforma",
+      "sales": "Ventas",
+      "finance": "Finanzas",
+      "delivery": "Entrega",
+      "aftersales": "Posventa",
+      "human": "Personas",
+      "buyers": "Compras",
+      "production": "Producción",
+      "quality": "Calidad",
+      "capability": "Capability",
+      "agents": "Agentes",
+      "digital": "Digital / TI",
+      "strategy": "Estrategia",
+      "development": "Desarrollo",
+      "asset": "Activos",
+      "grrc": "Gobernanza",
+      "stakeholder": "Partes interesadas",
+      "analytics": "Analítica"
+    },
+    "deskInfo": {
+      "pill": "Info",
+      "about": "Sobre {{name}}",
+      "goodForLabel": "Sirve para",
+      "whoLabel": "Para quién",
+      "close": "Cerrar",
+      "core": {
+        "goodFor": "La casa de la empresa: el nombre, los sitios y el catálogo compartido.",
+        "who": "Todo el mundo. Este escritorio sigue encendido."
+      },
+      "sales": {
+        "goodFor": "Clientes, ofertas y pedidos.",
+        "who": "Quien vende. Una tienda sin un vendedor aparte sigue necesitando la venta."
+      },
+      "finance": {
+        "goodFor": "Facturas, pagos y los libros.",
+        "who": "El dueño o quien lleva las cuentas y mira el dinero."
+      },
+      "delivery": {
+        "goodFor": "Llevar lo vendido a manos del cliente.",
+        "who": "Quien envía, entrega o agenda el trabajo."
+      },
+      "aftersales": {
+        "goodFor": "Ayuda después de la venta: devoluciones, reparaciones y seguimiento.",
+        "who": "Una tienda que cuida al cliente después del pago. Apáguelo si nunca hace eso."
+      },
+      "human": {
+        "goodFor": "Las personas que trabajan aquí.",
+        "who": "Una empresa con fichas de personal. Apáguelo si solo está usted. En Silver sigue encendido."
+      },
+      "buyers": {
+        "goodFor": "Proveedores, pedidos de compra y mercancía recibida.",
+        "who": "Quien compra materiales o servicios. Una tienda que compra poco puede apagarlo."
+      },
+      "production": {
+        "goodFor": "El taller: fabricar la cosa, lotes y stock en el suelo.",
+        "who": "Un taller o una fábrica. Una firma de servicios sin taller puede apagarlo. Los controles del suelo se quedan aquí, no en Calidad."
+      },
+      "quality": {
+        "goodFor": "La lista de calidad: normas y controles registrados, aparte del taller.",
+        "who": "Quien lleva la calidad como trabajo propio. Apáguelo si no lleva esa lista. Los controles del suelo siguen mientras Producción esté encendida."
+      },
+      "capability": {
+        "goodFor": "Proyectos, procesos y cómo la empresa hace el trabajo.",
+        "who": "Una firma que lleva los encargos como proyectos o escribe su forma de trabajar. No es la lista de calidad."
+      },
+      "agents": {
+        "goodFor": "Ayudantes de software que proponen trabajo para que una persona lo acepte.",
+        "who": "Una empresa que quiere esos ayudantes. Apáguelo si las personas hacen el trabajo solas."
+      },
+      "digital": {
+        "goodFor": "Los sistemas y el trabajo digital de la empresa.",
+        "who": "Quien lleva la TI dentro de la empresa. Una tienda sin escritorio de TI puede apagarlo."
+      },
+      "strategy": {
+        "goodFor": "Hacia dónde va la empresa: temas y planes.",
+        "who": "Un dueño que guarda la estrategia en el producto. Una tienda que no lo hace puede apagarlo."
+      },
+      "development": {
+        "goodFor": "Diseñar lo que venderá o construirá después.",
+        "who": "Una empresa que desarrolla sus propias ofertas. Un revendedor puro puede apagarlo."
+      },
+      "asset": {
+        "goodFor": "Equipos, herramientas y locales de la empresa.",
+        "who": "Una empresa con máquinas, herramientas o edificios que registrar. Apáguelo si no lleva una lista de activos."
+      },
+      "grrc": {
+        "goodFor": "Cómo se dirige la empresa: riesgo, reglas y supervisión.",
+        "who": "Una empresa que tiene que mostrarlo. Una tienda pequeña puede apagarlo."
+      },
+      "stakeholder": {
+        "goodFor": "Gente de fuera con un interés: socios, quienes aportan dinero y la comunidad.",
+        "who": "Quien guarda esas relaciones aquí. Apáguelo si no lo hace."
+      },
+      "analytics": {
+        "goodFor": "Unos números de cómo va la empresa.",
+        "who": "Un dueño que quiere una vista ligera. Apáguelo si lee los números en cada escritorio."
+      }
+    }
   },
   "books": {
     "title": "Libros de finanzas",
@@ -234,8 +336,50 @@
   },
   "review": {
     "title": "Revisar y finalizar",
-    "tip": "Finalizar crea LegalEntity, sede, ajustes, plan de cuentas opcional y marca la configuración como completa. Un administrador puede restablecer la configuración más adelante desde Sistema → Configuración.",
-    "lastCheck": "Última comprobación: {{issues}}"
+    "tip": "Finalizar crea LegalEntity, sede, ajustes y plan de cuentas opcional, y marca la configuración como completa. Los escritorios se cambian después en Ajustes.",
+    "lastCheck": "Última comprobación: {{issues}}",
+    "totpMissing": "Vuelva atrás y termine el paso del autenticador de Admin o de CEO antes de finalizar."
+  },
+  "adminAccount": {
+    "title": "Usuario y contraseña de Admin",
+    "body": "Este acceso dirige el sistema: usuarios, ajustes y seguridad. Elija el usuario y una contraseña fuerte. El siguiente paso conecta una app autenticadora.",
+    "username": "Usuario de Admin",
+    "password": "Contraseña de Admin",
+    "passwordRules": "Las contraseñas deben cumplir {{rules}}."
+  },
+  "adminTotp": {
+    "title": "Autenticador de Admin",
+    "why": "Una contraseña sola es una puerta débil. Quien ataca prueba contraseñas robadas y habituales de forma automática, y ese tanteo es barato. Un segundo paso — un código corto de una app en el teléfono — impide que una contraseña robada abra steakOS. La pausa extra molesta. También es una de las pocas comprobaciones que sigue valiendo cuando una contraseña se filtra.",
+    "guideTitle": "Instale una app autenticadora y conecte este acceso de Admin",
+    "working": "Trabajando…",
+    "start": "Mostrar el código QR de Admin",
+    "scan": "Escanee este QR",
+    "scanOrKey": "(o escriba la clave en la app):",
+    "qrAlt": "QR del autenticador de Admin",
+    "qrMissing": "Falta la imagen QR — use la clave manual de abajo.",
+    "code": "Código de la app",
+    "confirm": "Confirmar Admin",
+    "recovery": "Códigos de recuperación de Admin (guárdelos sin conexión)",
+    "done": "El autenticador de Admin está activo. Siga al acceso de CEO."
+  },
+  "ceoAccount": {
+    "title": "Usuario y contraseña de CEO",
+    "body": "El acceso de CEO es para quien dirige la empresa. El usuario y la contraseña son distintos de los de Admin.",
+    "username": "Usuario de CEO",
+    "password": "Contraseña de CEO",
+    "displayName": "Nombre visible del CEO"
+  },
+  "ceoTotp": {
+    "title": "Autenticador de CEO",
+    "body": "Abra la misma app autenticadora y añada una segunda cuenta para el CEO. Escanee el código y escriba el código de 6 dígitos que muestra la app.",
+    "moreUsers": "Cuando steakOS esté en marcha, añada más personas desde Usuarios en el menú de la app. Cada persona tiene su propio usuario. Active el autenticador en Seguridad.",
+    "working": "Trabajando…",
+    "start": "Mostrar el código QR de CEO",
+    "qrAlt": "QR del autenticador de CEO",
+    "code": "Código de la app",
+    "confirm": "Confirmar CEO",
+    "recovery": "Códigos de recuperación de CEO (guárdelos sin conexión)",
+    "done": "El autenticador de CEO está activo. Siga a la revisión."
   },
   "celebration": {
     "meta": "Listo",
@@ -243,16 +387,12 @@
     "title": "Listo para que empiece la fiesta de la parrilla",
     "lead": "Su cocina steakOS está aprovisionada. Perfil de empresa, sedes, marcadores bancarios y plantilla están en su sitio.",
     "forCompany": "Configurado para {{name}}.",
-    "body": "A continuación iniciará sesión. Tras la contraseña, steakOS pedirá un código de 6 dígitos de su aplicación autenticadora — lea las indicaciones siguientes antes de continuar.",
+    "body": "Inicie sesión con el usuario y la contraseña de Admin o CEO que eligió.",
     "credsTitle": "Sus accesos",
     "user": "Usuario",
     "password": "Contraseña",
     "credsHint": "Hemos creado el usuario admin (contraseña: admin) para usted. Cambie esta contraseña tras el primer inicio de sesión en cualquier red compartida.",
-    "credsHintAuth": "Inicie sesión con la contraseña de Admin o CEO del paso Cuentas. Tras la contraseña, steakOS pedirá un código de 6 dígitos de su aplicación autenticadora.",
-    "authGuideTitle": "Importante: se requiere aplicación autenticadora al iniciar sesión",
-    "authReadyAck": "Tengo una aplicación autenticadora instalada (o la instalaré ahora) y he guardado mis códigos de recuperación sin conexión.",
-    "authReadyRequired": "Confirme primero la lista de comprobación del autenticador anterior.",
-    "ctaCopy": "Cuando su autenticador esté listo, encienda la parrilla.",
+    "ctaCopy": "Encienda la parrilla.",
     "cta": "Empezar el BBQ → inicio de sesión"
   },
   "nav": {

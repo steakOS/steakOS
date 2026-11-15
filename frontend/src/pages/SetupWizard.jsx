@@ -15,9 +15,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { authApi, meApi, nostrApi, setupApi } from '../api/client'
+import { meApi, nostrApi, setupApi } from '../api/client'
 import AuthAppGuide from '../components/AuthAppGuide'
+import DeskChoice from '../components/DeskChoice'
 import { RULES_HINT, validatePassword } from '../util/passwordPolicy'
+import {
+  defaultDesks,
+  familiesFromDesks,
+  optionalFor,
+  spineFor,
+} from '../config/deskCatalog'
 import { validateBtcReceiveAddress } from '../util/btcAddress'
 import { companyNameSpecialCharWarn } from '../util/companyNameWarn'
 import { mainEmailFormatWarn } from '../util/mainEmailFormatWarn'
@@ -32,12 +39,13 @@ const STEP_IDS = [
   'template',
   'families',
   'books', // OI-F30 / PDR-027 PR7 — accounting mode + COA/posting seed
-  'accounts',
+  'adminAccount',
+  'adminTotp',
+  'ceoAccount',
+  'ceoTotp',
   'summary',
 ]
 const CELEBRATION_KEY = 'steakos.setupCelebration'
-/** Pack-fixed on Silver — not individually off (SI-04 / plan-wizard Q2). */
-const SILVER_FIXED_FAMILIES = ['grrc', 'stakeholder']
 
 function openMetalCodes(tiers) {
   return (tiers || [])
@@ -152,6 +160,7 @@ const EMPTY = {
   /** Bronze BR-R6 — people-data controller ack (persisted in draft so remount/TOTP does not lose it). */
   hrPrivacyAcknowledged: false,
   locale: 'en_US',
+  adminUsername: 'admin',
   adminPassword: '',
   ceoUsername: 'ceo',
   ceoPassword: '',
@@ -214,7 +223,7 @@ export default function SetupWizard() {
   const [ceoRecovery, setCeoRecovery] = useState(null)
   const [accountsMsg, setAccountsMsg] = useState(null)
   /** Celebration: user confirms they have auth apps + recovery codes before login. */
-  const [authReadyAck, setAuthReadyAck] = useState(false)
+
 
   /** OI-NOSTR01 — local relay install/start status on wizard Nostr step */
   const [nostrRelay, setNostrRelay] = useState(null)
@@ -255,6 +264,8 @@ export default function SetupWizard() {
   const load = useCallback(async () => {
     const gen = ++loadGenRef.current
     setError(null)
+    let lastError = null
+    for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const st = await setupApi.status()
       if (gen !== loadGenRef.current) return
@@ -370,9 +381,16 @@ export default function SetupWizard() {
       if (typeof d?.draftStep === 'number' && d.draftStep > 0) {
         setStep(Math.min(d.draftStep, STEP_IDS.length - 1))
       }
+      return
     } catch (e) {
+      if (gen !== loadGenRef.current) return
       if (e?.code === 'UNAUTHORIZED') return
-      setError(e.message || String(e))
+      lastError = e
+      await new Promise((resolve) => window.setTimeout(resolve, 400 * (attempt + 1)))
+    }
+    }
+    if (gen === loadGenRef.current) {
+      setError(lastError?.message || 'Setup status did not load.')
     }
   }, [t])
 
@@ -403,13 +421,22 @@ export default function SetupWizard() {
     [],
   )
 
-  const familiesForTier = useMemo(() => {
-    return (
-      draft.enabledFamilies ||
-      defaultFamiliesByTier[draft.templateTier] ||
-      defaultFamiliesByTier.BRONZE
-    )
-  }, [draft.enabledFamilies, draft.templateTier, defaultFamiliesByTier])
+  const chosenDesks = useMemo(() => {
+    if (Array.isArray(draft.enabledDesks) && draft.enabledDesks.length) {
+      const allowed = new Set(defaultDesks(draft.templateTier))
+      const kept = draft.enabledDesks.filter((code) => allowed.has(code))
+      spineFor(draft.templateTier).forEach((code) => {
+        if (!kept.includes(code)) kept.unshift(code)
+      })
+      return kept
+    }
+    return defaultDesks(draft.templateTier)
+  }, [draft.enabledDesks, draft.templateTier])
+
+  const familiesForTier = useMemo(
+    () => familiesFromDesks(chosenDesks),
+    [chosenDesks],
+  )
 
   const isSilverPack = useMemo(() => {
     const t = String(draft.templateTier || '').toUpperCase()
@@ -508,39 +535,47 @@ export default function SetupWizard() {
     try {
       const me = await meApi.get()
       setMeUser(me)
-      if (me?.totpEnabled) setAdminTotpOk(true)
-      const list = await authApi.usersList().catch(() => ({ items: [] }))
-      const ceoName = (draft.ceoUsername || 'ceo').trim().toLowerCase()
-      const ceo = (list.items || []).find((u) => u.username === ceoName)
-      if (ceo?.totpEnabled) setCeoTotpOk(true)
     } catch {
       /* non-fatal while loading */
     }
-  }, [draft.ceoUsername])
+  }, [])
 
   useEffect(() => {
-    if ((STEP_IDS[step] === 'accounts' || STEP_IDS[step] === 'summary') && phase === 'wizard') {
+    const id = STEP_IDS[step]
+    if (
+      phase === 'wizard' &&
+      (id === 'adminAccount' || id === 'adminTotp' || id === 'ceoAccount' || id === 'ceoTotp' || id === 'summary')
+    ) {
       refreshAccountTotpFlags()
     }
   }, [step, phase, refreshAccountTotpFlags])
 
-  const provisionAccounts = async () => {
-    const err = validatePassword(draft.adminPassword)
-    if (err) throw new Error(`Admin ${err}`)
-    const ceoName = (draft.ceoUsername || 'ceo').trim().toLowerCase()
-    if (!ceoName) throw new Error('CEO username required')
-    if (ceoName === 'admin') throw new Error('CEO username must be different from admin')
-    const ceoPwErr = validatePassword(draft.ceoPassword)
-    if (ceoPwErr) throw new Error(`CEO ${ceoPwErr}`)
-    const r = await setupApi.provisionAccounts({
-      adminPassword: draft.adminPassword,
-      ceoUsername: ceoName,
-      ceoPassword: draft.ceoPassword,
-      ceoDisplayName: draft.ceoDisplayName || 'CEO',
-    })
-    setMeUser({ username: r.admin?.username || 'admin', totpEnabled: !!r.admin?.totpEnabled })
-    setAdminTotpOk(!!r.admin?.totpEnabled)
-    setCeoTotpOk(!!r.ceo?.totpEnabled)
+  const adminLoginName = () => (draft.adminUsername || 'admin').trim().toLowerCase()
+
+  const provisionAccounts = async ({ admin = false, ceo = false } = {}) => {
+    const adminName = adminLoginName()
+    const body = {}
+    if (admin) {
+      if (!adminName) throw new Error('Admin username required')
+      const err = validatePassword(draft.adminPassword)
+      if (err) throw new Error(`Admin ${err}`)
+      body.adminUsername = adminName
+      body.adminPassword = draft.adminPassword
+    }
+    if (ceo) {
+      const ceoName = (draft.ceoUsername || 'ceo').trim().toLowerCase()
+      if (!ceoName) throw new Error('CEO username required')
+      if (ceoName === adminName) throw new Error('CEO username must be different from the Admin username')
+      const ceoPwErr = validatePassword(draft.ceoPassword)
+      if (ceoPwErr) throw new Error(`CEO ${ceoPwErr}`)
+      body.ceoUsername = ceoName
+      body.ceoPassword = draft.ceoPassword
+      body.ceoDisplayName = draft.ceoDisplayName || 'CEO'
+    }
+    const r = await setupApi.provisionAccounts(body)
+    if (r.admin?.username) {
+      setMeUser({ username: r.admin.username, totpEnabled: !!r.admin.totpEnabled })
+    }
     return r
   }
 
@@ -549,24 +584,15 @@ export default function SetupWizard() {
     setError(null)
     setAccountsMsg(null)
     try {
-      await provisionAccounts()
-      const r = await setupApi.totpBegin('admin')
+      if (draft.adminPassword && !validatePassword(draft.adminPassword)) {
+        await provisionAccounts({ admin: true })
+      }
+      const r = await setupApi.totpBegin(adminLoginName())
       if (!r?.secret && !r?.qrDataUrl) {
         throw new Error('Authenticator setup did not return a secret — try again or reload.')
       }
       setAdminEnrol(r)
-      if (draft.adminPassword?.trim()) {
-        try {
-          await saveAdminPassword()
-          setAccountsMsg('Admin password updated. Scan the QR with your authenticator app.')
-        } catch (pwErr) {
-          setAccountsMsg(
-            `Authenticator QR ready, but password was not saved: ${pwErr.message || pwErr}. You can retry the password later.`,
-          )
-        }
-      } else {
-        setAccountsMsg('Scan the QR (or enter the key) in your authenticator app, then confirm the code.')
-      }
+      setAccountsMsg('Scan the QR (or enter the key) in your authenticator app, then confirm the code.')
     } catch (e) {
       setError(e.message || String(e))
     } finally {
@@ -579,7 +605,7 @@ export default function SetupWizard() {
     setBusy(true)
     setError(null)
     try {
-      const r = await setupApi.totpConfirm('admin', adminCode.trim())
+      const r = await setupApi.totpConfirm(adminLoginName(), adminCode.trim())
       setAdminRecovery(r.recoveryCodes || [])
       setAdminEnrol(null)
       setAdminTotpOk(true)
@@ -596,8 +622,13 @@ export default function SetupWizard() {
     setError(null)
     setAccountsMsg(null)
     try {
-      const saved = await provisionAccounts()
-      const username = saved.ceo?.username || (draft.ceoUsername || 'ceo').trim().toLowerCase()
+      if (draft.ceoPassword && !validatePassword(draft.ceoPassword)) {
+        await provisionAccounts({
+          admin: !!(draft.adminPassword && !validatePassword(draft.adminPassword)),
+          ceo: true,
+        })
+      }
+      const username = (draft.ceoUsername || 'ceo').trim().toLowerCase()
       const r = await setupApi.totpBegin(username)
       if (!r?.secret && !r?.qrDataUrl) {
         throw new Error('CEO authenticator setup did not return a secret — try again.')
@@ -610,6 +641,25 @@ export default function SetupWizard() {
       setBusy(false)
     }
   }
+
+  // A previous authenticator must not skip these steps. Open the QR as soon as
+  // the operator arrives, then they type the code and the recovery codes appear.
+  const adminTotpBooted = useRef(false)
+  const ceoTotpBooted = useRef(false)
+  useEffect(() => {
+    if (phase !== 'wizard' || STEP_IDS[step] !== 'adminTotp') return undefined
+    if (adminTotpOk || adminEnrol || adminTotpBooted.current) return undefined
+    adminTotpBooted.current = true
+    beginAdminTotp()
+    return undefined
+  }, [step, phase, adminTotpOk, adminEnrol])
+  useEffect(() => {
+    if (phase !== 'wizard' || STEP_IDS[step] !== 'ceoTotp') return undefined
+    if (ceoTotpOk || ceoEnrol || ceoTotpBooted.current) return undefined
+    ceoTotpBooted.current = true
+    beginCeoTotp()
+    return undefined
+  }, [step, phase, ceoTotpOk, ceoEnrol])
 
   const confirmCeoTotp = async (e) => {
     e.preventDefault()
@@ -699,19 +749,23 @@ export default function SetupWizard() {
     setBusy(true)
     setError(null)
     try {
-      if (STEP_IDS[step] === 'accounts') {
-        const saved = await provisionAccounts()
-        const adminOk = !!saved.admin?.totpEnabled
-        const ceoOk = !!saved.ceo?.totpEnabled
-        setAdminTotpOk(adminOk)
-        setCeoTotpOk(ceoOk)
-        if (!adminOk || !ceoOk) {
-          const msg =
-            'Passwords saved. Set up the authenticator app for both Admin and CEO, then click Next again.'
-          setAccountsMsg(msg)
-          setError(msg)
-          return
-        }
+      if (STEP_IDS[step] === 'adminAccount') {
+        await provisionAccounts({ admin: true })
+      }
+      if (STEP_IDS[step] === 'adminTotp' && !adminTotpOk) {
+        const msg = 'Finish the Admin authenticator on this step before continuing.'
+        setAccountsMsg(msg)
+        setError(msg)
+        return
+      }
+      if (STEP_IDS[step] === 'ceoAccount') {
+        await provisionAccounts({ admin: true, ceo: true })
+      }
+      if (STEP_IDS[step] === 'ceoTotp' && !ceoTotpOk) {
+        const msg = 'Finish the CEO authenticator on this step before continuing.'
+        setAccountsMsg(msg)
+        setError(msg)
+        return
       }
       // Level ≥ 1 → auto-install + start local nostr-rs-relay (project-local)
       if (STEP_IDS[step] === 'nostr') {
@@ -783,7 +837,10 @@ export default function SetupWizard() {
     }
     // Always read live TOTP flags (React state can be stale after HMR / remount)
     try {
-      const flags = await setupApi.accountStatus((draft.ceoUsername || 'ceo').trim())
+      const flags = await setupApi.accountStatus(
+        (draft.ceoUsername || 'ceo').trim(),
+        adminLoginName(),
+      )
       const adminOk = !!flags?.admin?.totpEnabled
       const ceoOk = !!flags?.ceo?.totpEnabled
       setAdminTotpOk(adminOk)
@@ -793,7 +850,7 @@ export default function SetupWizard() {
       }
       if (!adminOk || !ceoOk) {
         showErr(
-          `Authenticator required before finish — Admin 2FA ${adminOk ? 'on' : 'off'}, CEO 2FA ${ceoOk ? 'on' : 'off'}. Go back to Accounts and enable both.`,
+          'Finish the Admin authenticator step and the CEO authenticator step before Finish.',
         )
         return
       }
@@ -826,7 +883,7 @@ export default function SetupWizard() {
         const ack = await setupApi.privacyHrAck({})
         setStatus(ack?.status || status)
       }
-      // Only apply metals that are open for selection (Gold stays closed; preview cannot escalate).
+      // Only apply metals that are open for selection. Preview cannot escalate a closed metal.
       const applyTier = openMetals.includes(String(draft.templateTier || '').toUpperCase())
         ? draft.templateTier
         : preferredTemplateFromTour(openMetals)
@@ -836,10 +893,8 @@ export default function SetupWizard() {
       await setupApi.apply({
         ...draft,
         templateTier: applyTier,
-        enabledFamilies:
-          draft.enabledFamilies ||
-          defaultFamiliesByTier[applyTier] ||
-          defaultFamiliesByTier.BRONZE,
+        enabledDesks: chosenDesks,
+        enabledFamilies: familiesFromDesks(chosenDesks),
         pluginDepth: applyDepth,
         messaging,
         seedCoa: draft.seedCoa,
@@ -926,64 +981,27 @@ export default function SetupWizard() {
                 {t('celebration.forCompany', { name: company })}
               </p>
             ) : null}
-            <p>{t('celebration.body')}</p>
+            <p>
+              {t('celebration.body', {
+                defaultValue: 'Sign in with the Admin or CEO username and password you chose.',
+              })}
+            </p>
             <div className="setup-finale-creds">
               <div className="setup-finale-creds-title">{t('celebration.credsTitle')}</div>
               <dl className="setup-summary">
                 <dt>Admin</dt>
-                <dd className="mono">{meUser?.username || 'admin'}</dd>
+                <dd className="mono">{draft.adminUsername || meUser?.username || 'admin'}</dd>
                 <dt>CEO</dt>
                 <dd className="mono">{draft.ceoUsername || 'ceo'}</dd>
               </dl>
-              <p className="setup-tip">
-                {t('celebration.credsHintAuth', {
-                  defaultValue:
-                    'Sign in with the Admin or CEO password from the Accounts step. After the password, steakOS will ask for a 6-digit code from your authenticator app.',
-                })}
-              </p>
             </div>
 
-            <AuthAppGuide
-              title={t('celebration.authGuideTitle', {
-                defaultValue: 'Important: authenticator app required at login',
-              })}
-            />
-
-            <label className="setup-check" style={{ display: 'block', marginTop: 12 }}>
-              <input
-                type="checkbox"
-                checked={authReadyAck}
-                onChange={(e) => setAuthReadyAck(e.target.checked)}
-              />{' '}
-              {t('celebration.authReadyAck', {
-                defaultValue:
-                  'I have an authenticator app installed (or will install one now), and I saved my recovery codes offline.',
-              })}
-            </label>
-
-            <p className="setup-finale-cta-copy">{t('celebration.ctaCopy')}</p>
-            <button
-              type="button"
-              className="btn btn-primary setup-finale-btn"
-              disabled={!authReadyAck}
-              onClick={launchSystem}
-              title={
-                authReadyAck
-                  ? undefined
-                  : t('celebration.authReadyRequired', {
-                      defaultValue: 'Confirm the authenticator checklist above first.',
-                    })
-              }
-            >
+            <p className="setup-finale-cta-copy">
+              {t('celebration.ctaCopy', { defaultValue: 'Fire up the grill.' })}
+            </p>
+            <button type="button" className="btn btn-primary setup-finale-btn" onClick={launchSystem}>
               {t('celebration.cta')}
             </button>
-            {!authReadyAck && (
-              <p className="muted" style={{ fontSize: '0.85rem', marginTop: 8 }}>
-                {t('celebration.authReadyRequired', {
-                  defaultValue: 'Confirm the authenticator checklist above first.',
-                })}
-              </p>
-            )}
           </section>
         </main>
       </div>
@@ -1851,9 +1869,10 @@ export default function SetupWizard() {
                       code: 'GOLD',
                       label: 'Gold',
                       blurb: t('template.goldBlurb', {
-                        defaultValue: 'Full enterprise surface — coming soon',
+                        defaultValue:
+                          'Development testing — produced, installed, and serviced bills of materials. Not a 99% claim.',
                       }),
-                      openForMetalSelection: false,
+                      openForMetalSelection: true,
                     },
                   ]
               ).map((tier) => {
@@ -1861,7 +1880,7 @@ export default function SetupWizard() {
                 const openForMetalSelection =
                   tier.openForMetalSelection === true ||
                   (tier.openForMetalSelection == null && tier.choosable === true)
-                // Gold stays locked; preview flag still unlocks Silver card for UI rehearsal if API lags
+                // Preview flag still unlocks the Silver card for UI rehearsal if the API lags
                 const code = String(tier.code || '').toUpperCase()
                 const previewUnlock = previewSilverWizard() && code === 'SILVER'
                 const locked = !openForMetalSelection && !previewUnlock
@@ -1872,7 +1891,17 @@ export default function SetupWizard() {
                           tier.blurb ||
                           'Growing company — Advanced sales/finance, Governance, Stakeholder, optional email/Telegram (off by default).',
                       })
-                    : tier.blurb
+                    : code === 'GOLD'
+                      ? t('template.goldBlurb', {
+                          defaultValue:
+                            tier.blurb ||
+                            'Development testing — produced, installed, and serviced bills of materials. Not a 99% claim.',
+                        })
+                      : code === 'BRONZE'
+                        ? t('template.bronzeBlurb', {
+                            defaultValue: tier.blurb || 'Team pack — recommended start',
+                          })
+                        : tier.blurb
                 return (
                   <button
                     key={tier.code}
@@ -1888,7 +1917,7 @@ export default function SetupWizard() {
                     className={`setup-tier ${draft.templateTier === tier.code ? 'is-selected' : ''} ${locked ? 'is-locked' : ''}`}
                     onClick={() => {
                       if (locked) return
-                      patch({ templateTier: tier.code, enabledFamilies: null })
+                      patch({ templateTier: tier.code, enabledFamilies: null, enabledDesks: null })
                     }}
                   >
                     <strong>
@@ -1925,39 +1954,32 @@ export default function SetupWizard() {
 
         {STEP_IDS[step] === 'families' && (
           <section className="setup-card">
-            <h1>{t('families.title')}</h1>
+            <h1>{t('families.title', { defaultValue: 'Desks' })}</h1>
             <p>
-              {isSilverPack
-                ? t('families.blurbSilver', {
-                    tier: draft.templateTier,
-                    defaultValue:
-                      'Fixed pack for {{tier}}: Bronze desks plus Governance and Stakeholder. Depth and messaging options below.',
-                  })
-                : t('families.blurb', { tier: draft.templateTier })}
-            </p>
-            <ul className="setup-family-list">
-              {familiesForTier.map((f) => {
-                const fixed = isSilverPack && SILVER_FIXED_FAMILIES.includes(f)
-                return (
-                  <li key={f}>
-                    {f}
-                    {fixed ? (
-                      <span className="badge badge-muted" style={{ marginLeft: 8, fontWeight: 600 }}>
-                        {t('silverOptions.packFixed', { defaultValue: 'Pack — required' })}
-                      </span>
-                    ) : null}
-                  </li>
-                )
+              {t('families.deskBlurb', {
+                defaultValue:
+                  'The desks below stay on. Clear an optional desk to hide it from every user. Records stay stored and come back if you turn the desk on again here or in Settings.',
               })}
-            </ul>
-            {isSilverPack && (
-              <p className="setup-tip">
-                {t('silverOptions.fixedPackNote', {
-                  defaultValue:
-                    'Governance and Stakeholder stay on for Silver — they are not individually switched off here.',
-                })}
-              </p>
-            )}
+            </p>
+            <h2 className="section-label">{t('families.always', { defaultValue: 'Always included' })}</h2>
+            {spineFor(draft.templateTier).map((code) => (
+              <DeskChoice key={code} code={code} locked />
+            ))}
+            <h2 className="section-label">{t('families.optional', { defaultValue: 'Optional desks' })}</h2>
+            {optionalFor(draft.templateTier).map((code) => (
+              <DeskChoice
+                key={code}
+                code={code}
+                checked={chosenDesks.includes(code)}
+                onChange={(next) => {
+                  const spine = spineFor(draft.templateTier)
+                  const optional = optionalFor(draft.templateTier).filter((item) =>
+                    item === code ? next : chosenDesks.includes(item),
+                  )
+                  patch({ enabledDesks: [...spine, ...optional] })
+                }}
+              />
+            ))}
             {showSilverOptions && (
               <div className="setup-silver-options">
                 <h2 className="section-label">
@@ -2142,20 +2164,25 @@ export default function SetupWizard() {
           </section>
         )}
 
-        {STEP_IDS[step] === 'accounts' && (
+        {STEP_IDS[step] === 'adminAccount' && (
           <section className="setup-card">
-            <h1>{t('steps.accounts', { defaultValue: 'Accounts & authenticator' })}</h1>
+            <h1>{t('adminAccount.title', { defaultValue: 'Admin username and password' })}</h1>
             <p>
-              Create distinct <strong>Admin</strong> and <strong>CEO</strong> logins and enable an
-              authenticator app for <strong>both</strong>. You need both before finishing setup.
-              After setup, every login asks for a code from that app.
+              {t('adminAccount.body', {
+                defaultValue:
+                  'This login runs the system: users, settings, and security. Choose the username and a strong password. The next step connects an authenticator app.',
+              })}
             </p>
-            <AuthAppGuide compact />
-            {accountsMsg && <p className="setup-tip">{accountsMsg}</p>}
-
-            <h2 className="section-label">Admin</h2>
             <label className="setup-field">
-              New Admin password
+              {t('adminAccount.username', { defaultValue: 'Admin username' })}
+              <input
+                value={draft.adminUsername}
+                autoComplete="username"
+                onChange={(e) => patch({ adminUsername: e.target.value })}
+              />
+            </label>
+            <label className="setup-field">
+              {t('adminAccount.password', { defaultValue: 'Admin password' })}
               <input
                 type="password"
                 autoComplete="new-password"
@@ -2164,14 +2191,30 @@ export default function SetupWizard() {
                 placeholder={RULES_HINT}
               />
             </label>
-            <p className="muted" style={{ fontSize: '0.9rem' }}>
-              Status: {adminTotpOk ? 'Authenticator enabled' : 'Authenticator not enabled yet'}
-              {meUser?.username ? ` · signed in as ${meUser.username}` : ''}
-            </p>
             <p className="setup-tip" style={{ fontSize: '0.85rem' }}>
-              Passwords must be {RULES_HINT}. Leave blank only if you already use the strong default
-              from install docs. Click the button to show a QR code.
+              {t('adminAccount.passwordRules', {
+                defaultValue: 'Passwords must be {{rules}}.',
+                rules: RULES_HINT,
+              })}
             </p>
+          </section>
+        )}
+
+        {STEP_IDS[step] === 'adminTotp' && (
+          <section className="setup-card">
+            <h1>{t('adminTotp.title', { defaultValue: 'Admin authenticator' })}</h1>
+            <p>
+              {t('adminTotp.why', {
+                defaultValue:
+                  'A password by itself is a weak door. Attackers try stolen and common passwords automatically, and that guessing is cheap. A second step — a short code from an app on your phone — stops a stolen password from opening steakOS. The extra pause is annoying. It is also one of the few checks that still works after a password leaks.',
+              })}
+            </p>
+            {accountsMsg && <p className="setup-tip">{accountsMsg}</p>}
+            <AuthAppGuide
+              title={t('adminTotp.guideTitle', {
+                defaultValue: 'Install an authenticator app, then connect this Admin login',
+              })}
+            />
             {!adminTotpOk && !adminEnrol && (
               <button
                 type="button"
@@ -2181,30 +2224,35 @@ export default function SetupWizard() {
                   beginAdminTotp().catch((e) => setError(e.message || String(e)))
                 }}
               >
-                {busy ? 'Working…' : 'Set up Admin authenticator'}
+                {busy
+                  ? t('adminTotp.working', { defaultValue: 'Working…' })
+                  : t('adminTotp.start', { defaultValue: 'Show the Admin QR code' })}
               </button>
             )}
             {adminEnrol && (
               <form onSubmit={confirmAdminTotp} className="form-grid" style={{ marginTop: 12 }}>
                 <p>
-                  <strong>Scan this QR</strong> (or type the key into your app):
+                  <strong>{t('adminTotp.scan', { defaultValue: 'Scan this QR' })}</strong>{' '}
+                  {t('adminTotp.scanOrKey', { defaultValue: '(or type the key into your app):' })}
                 </p>
                 {adminEnrol.qrDataUrl ? (
                   <img
                     src={adminEnrol.qrDataUrl}
-                    alt="Admin authenticator QR"
+                    alt={t('adminTotp.qrAlt', { defaultValue: 'Admin authenticator QR' })}
                     width={180}
                     height={180}
                     style={{ background: '#fff', padding: 8 }}
                   />
                 ) : (
-                  <p className="setup-tip">QR image missing — use the manual key below.</p>
+                  <p className="setup-tip">
+                    {t('adminTotp.qrMissing', { defaultValue: 'QR image missing — use the manual key below.' })}
+                  </p>
                 )}
                 <p className="mono" style={{ wordBreak: 'break-all', fontSize: 12 }}>
                   {adminEnrol.secret}
                 </p>
                 <label>
-                  Code from app
+                  {t('adminTotp.code', { defaultValue: 'Code from the app' })}
                   <input
                     value={adminCode}
                     onChange={(e) => setAdminCode(e.target.value)}
@@ -2214,13 +2262,13 @@ export default function SetupWizard() {
                   />
                 </label>
                 <button type="submit" className="btn btn-primary" disabled={busy}>
-                  Confirm Admin
+                  {t('adminTotp.confirm', { defaultValue: 'Confirm Admin' })}
                 </button>
               </form>
             )}
             {adminRecovery && (
               <div style={{ marginTop: 8 }}>
-                <strong>Admin recovery codes</strong> (save offline):
+                <strong>{t('adminTotp.recovery', { defaultValue: 'Admin recovery codes (save offline)' })}</strong>
                 <ul className="mono">
                   {adminRecovery.map((c) => (
                     <li key={c}>{c}</li>
@@ -2228,19 +2276,33 @@ export default function SetupWizard() {
                 </ul>
               </div>
             )}
+            {adminTotpOk && !adminEnrol && (
+              <p className="setup-tip">
+                {t('adminTotp.done', { defaultValue: 'Admin authenticator is on. Continue to the CEO login.' })}
+              </p>
+            )}
+          </section>
+        )}
 
-            <h2 className="section-label" style={{ marginTop: '1.5rem' }}>
-              CEO
-            </h2>
+        {STEP_IDS[step] === 'ceoAccount' && (
+          <section className="setup-card">
+            <h1>{t('ceoAccount.title', { defaultValue: 'CEO username and password' })}</h1>
+            <p>
+              {t('ceoAccount.body', {
+                defaultValue:
+                  'The CEO login is for the person who runs the company. It is a different username and password from Admin.',
+              })}
+            </p>
             <label className="setup-field">
-              CEO username
+              {t('ceoAccount.username', { defaultValue: 'CEO username' })}
               <input
                 value={draft.ceoUsername}
+                autoComplete="username"
                 onChange={(e) => patch({ ceoUsername: e.target.value })}
               />
             </label>
             <label className="setup-field">
-              CEO password
+              {t('ceoAccount.password', { defaultValue: 'CEO password' })}
               <input
                 type="password"
                 autoComplete="new-password"
@@ -2250,40 +2312,70 @@ export default function SetupWizard() {
               />
             </label>
             <label className="setup-field">
-              CEO display name
+              {t('ceoAccount.displayName', { defaultValue: 'CEO display name' })}
               <input
                 value={draft.ceoDisplayName}
                 onChange={(e) => patch({ ceoDisplayName: e.target.value })}
               />
             </label>
-            <p className="muted" style={{ fontSize: '0.9rem' }}>
-              Status: {ceoTotpOk ? 'Authenticator enabled' : 'Authenticator not enabled yet'}
+          </section>
+        )}
+
+        {STEP_IDS[step] === 'ceoTotp' && (
+          <section className="setup-card">
+            <h1>{t('ceoTotp.title', { defaultValue: 'CEO authenticator' })}</h1>
+            <p>
+              {t('ceoTotp.body', {
+                defaultValue:
+                  'Open the same authenticator app and add a second account for the CEO. Scan the code, then type the 6-digit code the app shows.',
+              })}
             </p>
+            <p className="setup-tip">
+              {t('ceoTotp.moreUsers', {
+                defaultValue:
+                  'After steakOS is running, add more people from Users in the app menu. Each person gets their own username. Turn on an authenticator for them under Security.',
+              })}
+            </p>
+            {accountsMsg && <p className="setup-tip">{accountsMsg}</p>}
             {!ceoTotpOk && !ceoEnrol && (
               <button type="button" className="btn btn-primary" disabled={busy} onClick={beginCeoTotp}>
-                Create CEO + set up authenticator
+                {busy
+                  ? t('ceoTotp.working', { defaultValue: 'Working…' })
+                  : t('ceoTotp.start', { defaultValue: 'Show the CEO QR code' })}
               </button>
             )}
             {ceoEnrol && (
               <form onSubmit={confirmCeoTotp} className="form-grid" style={{ marginTop: 12 }}>
                 {ceoEnrol.qrDataUrl && (
-                  <img src={ceoEnrol.qrDataUrl} alt="CEO authenticator QR" width={180} height={180} />
+                  <img
+                    src={ceoEnrol.qrDataUrl}
+                    alt={t('ceoTotp.qrAlt', { defaultValue: 'CEO authenticator QR' })}
+                    width={180}
+                    height={180}
+                    style={{ background: '#fff', padding: 8 }}
+                  />
                 )}
                 <p className="mono" style={{ wordBreak: 'break-all', fontSize: 12 }}>
                   {ceoEnrol.secret}
                 </p>
                 <label>
-                  Code from app
-                  <input value={ceoCode} onChange={(e) => setCeoCode(e.target.value)} required />
+                  {t('ceoTotp.code', { defaultValue: 'Code from the app' })}
+                  <input
+                    value={ceoCode}
+                    onChange={(e) => setCeoCode(e.target.value)}
+                    required
+                    autoComplete="one-time-code"
+                    inputMode="numeric"
+                  />
                 </label>
                 <button type="submit" className="btn btn-primary" disabled={busy}>
-                  Confirm CEO
+                  {t('ceoTotp.confirm', { defaultValue: 'Confirm CEO' })}
                 </button>
               </form>
             )}
             {ceoRecovery && (
               <div style={{ marginTop: 8 }}>
-                <strong>CEO recovery codes</strong> (save offline):
+                <strong>{t('ceoTotp.recovery', { defaultValue: 'CEO recovery codes (save offline)' })}</strong>
                 <ul className="mono">
                   {ceoRecovery.map((c) => (
                     <li key={c}>{c}</li>
@@ -2291,10 +2383,11 @@ export default function SetupWizard() {
                 </ul>
               </div>
             )}
-            <p className="setup-tip" style={{ marginTop: '1rem' }}>
-              Tip: most people use password + authenticator. Optional later: link a browser extension
-              under Security (never paste a secret key into steakOS).
-            </p>
+            {ceoTotpOk && !ceoEnrol && (
+              <p className="setup-tip">
+                {t('ceoTotp.done', { defaultValue: 'CEO authenticator is on. Continue to review.' })}
+              </p>
+            )}
           </section>
         )}
 
@@ -2374,8 +2467,11 @@ export default function SetupWizard() {
               </dd>
               <dt>Accounts</dt>
               <dd>
-                Admin 2FA {adminTotpOk ? 'on' : 'off'} · CEO ({draft.ceoUsername || 'ceo'}) 2FA{' '}
-                {ceoTotpOk ? 'on' : 'off'}
+                {draft.adminUsername || 'admin'}
+                {adminTotpOk ? '' : ' · authenticator not finished'}
+                {' · '}
+                {draft.ceoUsername || 'ceo'}
+                {ceoTotpOk ? '' : ' · authenticator not finished'}
               </dd>
               {needsHrPrivacyAck && (
                 <>
@@ -2430,8 +2526,9 @@ export default function SetupWizard() {
             <p className="setup-tip">{t('review.tip')}</p>
             {(!adminTotpOk || !ceoTotpOk) && (
               <p className="setup-tip" style={{ color: 'var(--danger, #b00020)' }}>
-                Admin or CEO authenticator is not marked complete in this browser session. Go back to
-                Accounts if needed, then Finish again.
+                {t('review.totpMissing', {
+                  defaultValue: 'Go back and finish the Admin or CEO authenticator step before Finish.',
+                })}
               </p>
             )}
           </section>
@@ -2449,7 +2546,14 @@ export default function SetupWizard() {
             disabled={
               busy ||
               (step === 1 && !draft.companyName?.trim()) ||
-              (STEP_IDS[step] === 'accounts' && (!adminTotpOk || !ceoTotpOk)) ||
+              (STEP_IDS[step] === 'adminAccount' &&
+                (!adminLoginName() || !!validatePassword(draft.adminPassword))) ||
+              (STEP_IDS[step] === 'adminTotp' && !adminTotpOk) ||
+              (STEP_IDS[step] === 'ceoAccount' &&
+                (!(draft.ceoUsername || '').trim() ||
+                  (draft.ceoUsername || '').trim().toLowerCase() === adminLoginName() ||
+                  !!validatePassword(draft.ceoPassword))) ||
+              (STEP_IDS[step] === 'ceoTotp' && !ceoTotpOk) ||
               (STEP_IDS[step] === 'bitcoin' &&
                 draft.btcIntegrationLevel === 'SINGLE_ADDRESS' &&
                 !draft.btcReceiveAddress?.trim()) ||

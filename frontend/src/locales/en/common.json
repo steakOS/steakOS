@@ -297,8 +297,8 @@
       "action": "Got it"
     },
     "serverStarting": {
-      "title": "Hold on — the application server may still be starting on port 9001",
-      "body": "",
+      "title": "The application did not answer that request",
+      "body": "This page is open. Try again in a moment.",
       "action": "Retry"
     }
   },
@@ -388,7 +388,7 @@
       "setupTitle": "Setup & configuration",
       "wizard": "Configuration wizard",
       "wizardHint": "(first-time or after admin reset)",
-      "settingsHint": "— setup status; admin reset is under Configuration",
+      "settingsHint": "— locale, desks, demos, currencies, and tax",
       "docsTitle": "Docs (repo)",
       "legalTitle": "Privacy & operator trust",
       "legalBody": "You are the controller for personal data on this self-hosted instance. These short guides open in a new browser tab.",
@@ -555,14 +555,14 @@
       "inactive": "inactive",
       "related": "Related",
       "relatedAbout": "product version and build stamp",
-      "relatedSettings": "locale, setup status; admin reset under Configuration",
+      "relatedSettings": "locale, desks, demos, currencies, and tax",
       "relatedCatalogs": "power-user domain lists",
       "editInCatalog": "Edit in catalog",
       "editInSettings": "Edit in Settings",
       "manageSites": "Manage sites",
       "manageBanking": "Manage bank accounts",
       "openLedger": "Open general ledger",
-      "reopenSetupHint": "To change template or re-run the wizard, use Settings → reopen / reset setup.",
+      "reopenSetupHint": "Desks are changed under Settings. This page is a read-only view of the company.",
       "families": {
         "core": "Core / platform",
         "sales": "Sales & marketing",
@@ -663,7 +663,7 @@
       },
       "closedBeta": "Closed beta",
       "closedBetaNote": "Closed-beta wave ({{version}}) — builds on 0.1.6 GOLDEN; Integrations hub, Buyers/Shop Floor, Help/Ctrl+K; NDA invite-only",
-      "ironNote": "Bronze is the team pack open for metal selection. Silver and Gold appear for orientation until those packs ship.",
+      "ironNote": "Bronze, Silver, and Gold are open for metal selection. Gold is for development testing and is not a 99% claim.",
       "securityContact": "security@steakos.org",
       "securityReport": "Report a security issue"
     },
@@ -682,7 +682,7 @@
       "subtitle": "Danger-zone controls for pack, catalogue, accounts, and setup reset.",
       "dangerTitle": "Danger zone",
       "dangerBody": "Changing configuration without consideration for existing processes and data can have disastrous effects on the company.",
-      "settingsMovedHint": "Pack options, process catalogue, disabled users, and admin setup reset live under System → Configuration."
+      "settingsMovedHint": ""
     },
     "settings": {
       "subtitle": "Locale, company, demos, currencies, tax, and setup status.",

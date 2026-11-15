@@ -63,12 +63,15 @@ class MeApiController {
         }
 
         List enabledFamilies = null
+        List enabledDesks = null
         String templateTier = TemplateTiers.DEFAULT_OPERATOR_TIER
         try {
             String npub = u?.npub?.trim()
+            if (!npub && u?.username) npub = "user:${u.username}"
             if (npub) {
                 templateTier = companyConfigService?.getString(npub, 'template.tier', TemplateTiers.DEFAULT_OPERATOR_TIER) ?: TemplateTiers.DEFAULT_OPERATOR_TIER
-                enabledFamilies = companyConfigService?.enabledFamilies(npub) as List
+                enabledDesks = companyConfigService?.enabledDesks(npub) as List
+                enabledFamilies = enabledDesks ? steakos.configuration.TemplateTiers.familiesFromDesks(enabledDesks) : companyConfigService?.enabledFamilies(npub) as List
             }
         } catch (ignored) {
         }
@@ -127,6 +130,7 @@ class MeApiController {
                 permissions   : permissions,
                 templateTier  : templateTier,
                 enabledFamilies: enabledFamilies,
+                enabledDesks  : enabledDesks,
                 companies       : companyCtx.companies ?: [],
                 activeCompanyId : companyCtx.activeCompanyId,
                 activeCompany   : companyCtx.activeCompany,

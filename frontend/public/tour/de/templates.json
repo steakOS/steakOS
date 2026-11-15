@@ -4,23 +4,27 @@
     {
       "title": "Startgröße wählen",
       "icon": "📏",
-      "text": "Es gibt fertige Startvorlagen, damit Sie nicht alles von Grund auf bauen müssen.\n\n**Bronze** ist das Team-Paket, das heute offen ist. Silver und Gold sind die Wachstumsleiter, sobald diese Packs kommen. Später können Sie jederzeit erweitern.",
+      "text": "Es gibt fertige Startvorlagen, damit Sie nicht alles von Grund auf bauen müssen.\n\n**Bronze**, **Silver** und **Gold** sind wählbar. Gold dient dem Entwicklungstest und ist kein 99-%-Anspruch. Das Metall können Sie später ändern.",
       "examples": [
         "Kleines Team mit etabliertem Portfolio (ca. 5–20 Personen) -> Bronze (empfohlener Start)",
-        "Wachsendes Unternehmen mit mehr Standorten und Prozessen -> Silver (demnächst)",
-        "Große / Multi-Entity-Organisation -> Gold (demnächst)"
+        "Wachsendes Unternehmen mit mehr Standorten und Prozessen -> Silver",
+        "Eine Firma, ein Satz Bücher, mit Stücklisten für Produktion, Installation und Service -> Gold (Entwicklungstest)"
       ],
       "choices": [
         "Bronze-Vorlage: Kleines Team mit Produktportfolio, ca. 5–20 Mitarbeitende (empfohlen)",
-        "Silver-Vorlage: Wachsendes Unternehmen, mehr Standorte, bis ca. 100 Mitarbeitende (demnächst)",
-        "Gold-Vorlage: Großunternehmen / Multi-Company-Komplexität (demnächst)"
+        "Silver-Vorlage: Wachsendes Unternehmen, mehr Standorte, bis ca. 100 Mitarbeitende",
+        "Gold-Vorlage: Entwicklungstest — Stücklisten für Produktion, Installation und Service. Kein 99-%-Anspruch"
       ],
       "contentchoice": [
         "templates/bronze.json",
         "templates/silver.json",
         "templates/gold.json"
       ],
-      "tierCodes": ["BRONZE", "SILVER", "GOLD"],
+      "tierCodes": [
+        "BRONZE",
+        "SILVER",
+        "GOLD"
+      ],
       "canSkip": false
     }
   ]

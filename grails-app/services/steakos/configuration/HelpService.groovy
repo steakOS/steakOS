@@ -621,12 +621,36 @@ Administrative first-run setup — not a desk SYSTEM processCode. Walks Tour →
 Company/legal entity, site, banking, Bitcoin level, and template tier. Primary value rail (books currency) is chosen separately from Bitcoin receive level.
 
 ## Special situations
-Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle. Incomplete wizard blocks normal desk use.
+Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle. Incomplete wizard blocks normal desk use. Bronze, Silver, and Gold can be selected. Gold is for development testing: produced, installed, and serviced bills of materials, up to 12 levels. It is not a 99% claim.
 
 ## Related
 - Integrations hub · Bitcoin integration level
 - Settings
+- Gold development testing
 - [Onboarding tour](/tour/)
+'''],
+            [key: 'help.gold.devTesting', title: 'Gold development testing', route: null, family: 'core',
+             body: '''# Gold development testing
+
+## Process overview
+Gold in 0.3.0 is open so a company can try it. It is not the finished Gold pack. Desks stay the Silver set. One company, one set of books.
+
+## Actions
+- Choose **Gold** in the setup wizard, or **Select Gold for development testing** under Settings
+- Open a bill of materials and set the stage: Produced (pBOM), Installed (iBOM), or Serviced (sBOM)
+- Add a parent bill of materials to go one level deeper, up to 12
+- Read `GET /api/setup/gold-coverage` for the honest map. `claim99` stays false
+
+## Fields
+Stage, parent bill of materials, and level. A root is level 1. A child uses the same stage as its parent.
+
+## Special situations
+WhatsApp, WeChat, a named list of 100 specialists, a second set of books, and screens for the eight unbound masters are not in this build. The three-lane process board is not part of Gold.
+
+## Related
+- Configuration wizard
+- Onboarding tour
+- Shop Floor Control
 '''],
             [key: 'training.btc.basic', title: 'Basic Bitcoin literacy', route: '/system/integrations', family: 'finance',
              body: '''# Basic Bitcoin literacy (Level 1 nudge)
@@ -2694,6 +2718,7 @@ Emitido/confirmado solo Ver.
             'agents.hub'         : 'KI- / Agenten-Hub',
             'finance.treasury'   : 'Treasury',
             'finance.invoices'   : 'Rechnungen',
+            'help.gold.devTesting': 'Gold-Entwicklungstest',
     ].asImmutable()
 
     private static final Map FEATURE_TITLES_ES = [
@@ -2727,9 +2752,32 @@ Emitido/confirmado solo Ver.
             'agents.hub'         : 'Hub de IA / agentes',
             'finance.treasury'   : 'Tesorería',
             'finance.invoices'   : 'Facturas',
+            'help.gold.devTesting': 'Prueba de desarrollo Gold',
     ].asImmutable()
 
     private static final Map FEATURE_BODIES_DE = [
+            'help.gold.devTesting': '''# Gold-Entwicklungstest
+
+## Prozessüberblick
+Gold in 0.3.0 ist offen, damit eine Firma es ausprobieren kann. Es ist nicht das fertige Gold-Paket. Die Desks bleiben die Silver-Desks. Eine Firma, ein Satz Bücher.
+
+## Aktionen
+- **Gold** im Einrichtungsassistenten wählen, oder unter Einstellungen **Gold für den Entwicklungstest wählen**
+- Eine Stückliste öffnen und die Stufe setzen: Produziert (pBOM), Installiert (iBOM) oder Service (sBOM)
+- Eine übergeordnete Stückliste setzen, um eine Ebene tiefer zu gehen, bis 12
+- `GET /api/setup/gold-coverage` lesen. `claim99` bleibt false
+
+## Felder
+Stufe, übergeordnete Stückliste und Ebene. Eine Wurzel ist Ebene 1. Ein Kind nutzt dieselbe Stufe wie die übergeordnete Liste.
+
+## Besondere Situationen
+WhatsApp, WeChat, eine Liste von 100 Spezialisten, ein zweiter Satz Bücher und Bildschirme für die acht ungebundenen Stammdaten sind nicht in diesem Stand. Die Drei-Bahnen-Prozesssicht gehört nicht zu Gold.
+
+## Verwandt
+- Konfigurationsassistent
+- Einführungstour
+- Shopfloor
+''',
             'app.dashboard': '''# CEO-Dashboard
 
 ## Prozessüberblick
@@ -3416,7 +3464,7 @@ Administratives Erst-Setup — kein Desk-SYSTEM-processCode. Ablauf: Tour → Fi
 Firma/Rechtsträger, Standort, Banking, Bitcoin-Stufe und Vorlagen-Tier. Primärschiene (Bücherwährung) ist getrennt von der Bitcoin-Empfangsstufe.
 
 ## Besondere Situationen
-Admin kann Setup unter **Einstellungen** für Demos zurücksetzen. DEMO-Firmen bleiben auf Mock-Settle. Unvollständiger Assistent blockiert normalen Desk-Betrieb.
+Admin kann Setup unter **Einstellungen** für Demos zurücksetzen. DEMO-Firmen bleiben auf Mock-Settle. Unvollständiger Assistent blockiert normalen Desk-Betrieb. Bronze, Silver und Gold sind wählbar. Gold dient dem Entwicklungstest: Stücklisten für Produktion, Installation und Service, bis zu 12 Ebenen. Kein 99-%-Anspruch.
 
 ## Verwandt
 - Integrationen · Bitcoin-Integrationsstufe
@@ -3740,6 +3788,28 @@ Kein E-Invoice-XML, keine digitale Signatur. Sprache friert nach Senden/Bestäti
     ].asImmutable()
 
     private static final Map FEATURE_BODIES_ES = [
+            'help.gold.devTesting': '''# Prueba de desarrollo Gold
+
+## Resumen del proceso
+Gold en 0.3.0 está abierto para que una empresa lo pruebe. No es el paquete Gold terminado. Los escritorios siguen siendo los de Plata. Una empresa, un juego de libros.
+
+## Acciones
+- Elegir **Gold** en el asistente, o **Seleccionar Gold para pruebas de desarrollo** en Configuración
+- Abrir una lista de materiales y fijar la etapa: Producida (pBOM), Instalada (iBOM) o Servicio (sBOM)
+- Añadir una lista padre para bajar un nivel, hasta 12
+- Leer `GET /api/setup/gold-coverage`. `claim99` sigue en false
+
+## Campos
+Etapa, lista padre y nivel. Una raíz es el nivel 1. Un hijo usa la misma etapa que su padre.
+
+## Situaciones especiales
+WhatsApp, WeChat, una lista de 100 especialistas, un segundo juego de libros y las pantallas de los ocho maestros sin vincular no están en esta versión. El tablero de tres carriles no forma parte de Gold.
+
+## Relacionado
+- Asistente de configuración
+- Tour de incorporación
+- Control de taller
+''',
             'app.dashboard': '''# Panel CEO
 
 ## Resumen del proceso
@@ -4370,7 +4440,7 @@ Configuración administrativa inicial — sin processCode SYSTEM de escritorio. 
 Empresa/entidad legal, sitio, banca, nivel Bitcoin y nivel de plantilla. El rail primario (moneda de libros) se elige aparte del nivel de recepción Bitcoin.
 
 ## Situaciones especiales
-Admin puede restablecer el setup en **Configuración** para demos. Empresas DEMO se quedan en settle mock. Un asistente incompleto bloquea el uso normal de escritorios.
+Admin puede restablecer el setup en **Configuración** para demos. Empresas DEMO se quedan en settle mock. Un asistente incompleto bloquea el uso normal de escritorios. Bronce, Plata y Oro son seleccionables. Oro es para pruebas de desarrollo: listas de materiales de producción, instalación y servicio, hasta 12 niveles. No es una afirmación del 99%.
 
 ## Relacionado
 - Integraciones · Nivel de integración Bitcoin

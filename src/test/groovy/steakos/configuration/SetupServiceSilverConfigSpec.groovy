@@ -87,7 +87,7 @@ class SetupServiceSilverConfigSpec extends Specification implements DataTest {
         status.messaging.emailEnabled == false
         status.messaging.telegramEnabled == false
         status.tiers.find { it.code == 'SILVER' }.openForMetalSelection == true
-        status.tiers.find { it.code == 'GOLD' }.openForMetalSelection == false
+        status.tiers.find { it.code == 'GOLD' }.openForMetalSelection == true
     }
 
     def "readPluginDepth returns stored Advanced map"() {
@@ -122,13 +122,17 @@ class SetupServiceSilverConfigSpec extends Specification implements DataTest {
         status.messaging.telegramEnabled == false
     }
 
-    def "setTemplateTier GOLD while closed throws METAL_NOT_OPEN"() {
+    def "setTemplateTier GOLD is open for development testing"() {
+        given:
+        String npub = 'user:admin'
+        stored.put("${npub}|privacy.hrAcknowledged".toString(), 'true')
+
         when:
-        setupService.setTemplateTier('user:admin', 'GOLD')
+        Map status = setupService.setTemplateTier(npub, 'GOLD')
 
         then:
-        IllegalArgumentException ex = thrown()
-        ex.message.contains('not open for selection')
+        status.templateTier == 'GOLD'
+        (status.enabledFamilies as List).containsAll(['grrc', 'stakeholder', 'human'])
     }
 
     def "setTemplateTier BRONZE writes Basics depth and messaging defaults when missing"() {

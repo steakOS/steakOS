@@ -131,14 +131,12 @@ export default function About() {
       <header className="page-header">
         <h1>{t('pages.about.title')}</h1>
         <p className="page-sub">{t('pages.about.subtitle')}</p>
-        {(tier === 'IRON' || !tier) && (
-          <p className="muted" style={{ maxWidth: 42 + 'rem' }}>
-            {t('pages.about.ironNote', {
-              defaultValue:
-                'Iron is the alpha / MVP platform demo of the monorepo — not a commercial plugin pack. Copper+ tiers appear for orientation only until productized.',
-            })}
-          </p>
-        )}
+        <p className="muted" style={{ maxWidth: 42 + 'rem' }}>
+          {t('pages.about.ironNote', {
+            defaultValue:
+              'Bronze, Silver, and Gold are open for metal selection. Gold is for development testing and is not a 99% claim.',
+          })}
+        </p>
       </header>
 
       {loading && <p className="muted">{t('actions.loading')}</p>}

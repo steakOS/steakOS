@@ -49,9 +49,9 @@ class StakeholderMetalPolicySpec extends Specification {
 
     def "OPEN_FOR_METAL_SELECTION includes Silver after PR-17"() {
         expect:
-        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER]
+        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER, TemplateTiers.GOLD]
         TemplateTiers.isOpenForMetalSelection(TemplateTiers.SILVER)
-        !TemplateTiers.isOpenForMetalSelection(TemplateTiers.GOLD)
+        TemplateTiers.isOpenForMetalSelection(TemplateTiers.GOLD)
     }
 
     def "StakeholderGateException carries code and tier"() {

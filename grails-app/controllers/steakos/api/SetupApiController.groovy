@@ -36,6 +36,7 @@ class SetupApiController {
 
     static allowedMethods = [
             status       : 'GET',
+            goldCoverage : 'GET',
             draftGet     : 'GET',
             draftPut     : 'PUT',
             apply        : 'POST',
@@ -98,7 +99,7 @@ class SetupApiController {
     }
 
     private static final Set<String> OPEN_READS = [
-            'status', 'check', 'profile', 'accountStatus', 'draftGet'
+            'status', 'check', 'profile', 'accountStatus', 'draftGet', 'goldCoverage'
     ] as Set
 
     private static final Set<String> MAINTENANCE_ACTIONS = [
@@ -125,6 +126,11 @@ class SetupApiController {
         }
         body.setupTokenRequired = tokenRequired
         render(body as JSON)
+    }
+
+    /** GET /api/setup/gold-coverage — honest first-slice map, not a 99% claim. */
+    def goldCoverage() {
+        render(new steakos.configuration.GoldCoverageService().report() as JSON)
     }
 
     /** GET /api/setup/draft */
@@ -360,6 +366,7 @@ class SetupApiController {
             Map options = [:]
             if (body.pluginDepth instanceof Map) options.pluginDepth = body.pluginDepth
             if (body.messaging instanceof Map) options.messaging = body.messaging
+            if (body.enabledDesks instanceof List) options.enabledDesks = body.enabledDesks
             Map status = setupService.setTemplateTier(resolveNpub(body), tier, override, options ?: null)
             render([ok: true, status: status] as JSON)
         } catch (IllegalArgumentException e) {
@@ -409,37 +416,55 @@ class SetupApiController {
     }
 
     /**
-     * POST /api/setup/accounts — create Admin and CEO on a fresh install (no session yet).
-     * Body: adminPassword, ceoUsername, ceoPassword, ceoDisplayName
+     * POST /api/setup/accounts — create Admin and/or CEO on a fresh install (no session yet).
+     * Body: adminUsername, adminPassword, ceoUsername, ceoPassword, ceoDisplayName.
+     * Either password may be omitted so the wizard can save Admin before CEO exists.
      */
     def provisionAccounts() {
         if (setupClosed()) return
         try {
             Map body = (request.JSON as Map) ?: [:]
+            String adminUsername = ((body.adminUsername as String) ?: 'admin').trim().toLowerCase()
             String adminPassword = body.adminPassword as String
-            String ceoUsername = ((body.ceoUsername as String) ?: 'ceo').trim().toLowerCase()
+            String ceoUsername = ((body.ceoUsername as String) ?: '').trim().toLowerCase()
             String ceoPassword = body.ceoPassword as String
             String ceoDisplayName = (body.ceoDisplayName as String) ?: 'CEO'
-            if (!adminPassword || !ceoPassword) {
-                render(status: 400, text: ([error: 'Admin and CEO passwords are required'] as JSON))
+            boolean doAdmin = adminPassword?.trim()
+            boolean doCeo = ceoPassword?.trim()
+            if (!doAdmin && !doCeo) {
+                render(status: 400, text: ([error: 'Admin or CEO password is required'] as JSON))
                 return
             }
-            if (ceoUsername == 'admin') {
-                render(status: 400, text: ([error: 'CEO username must be different from admin'] as JSON))
+            if (doAdmin && !adminUsername) {
+                render(status: 400, text: ([error: 'Admin username is required'] as JSON))
                 return
             }
-            User admin = authAccountService.createOrUpdateUser(
-                    'admin', adminPassword, ['ROLE_USER', 'ROLE_ADMIN'], 'Admin')
-            User ceo = authAccountService.createOrUpdateUser(
-                    ceoUsername, ceoPassword, ['ROLE_USER', 'ROLE_CEO', 'ROLE_ADMIN'], ceoDisplayName)
-            try {
-                springSecurityService?.reauthenticate('admin')
-            } catch (ignored) {
+            if (doCeo && !ceoUsername) {
+                render(status: 400, text: ([error: 'CEO username is required'] as JSON))
+                return
+            }
+            if (doCeo && ceoUsername == adminUsername) {
+                render(status: 400, text: ([error: 'CEO username must be different from the Admin username'] as JSON))
+                return
+            }
+            User admin = null
+            User ceo = null
+            if (doAdmin) {
+                admin = authAccountService.createOrUpdateUser(
+                        adminUsername, adminPassword, ['ROLE_USER', 'ROLE_ADMIN'], 'Admin')
+                try {
+                    springSecurityService?.reauthenticate(adminUsername)
+                } catch (ignored) {
+                }
+            }
+            if (doCeo) {
+                ceo = authAccountService.createOrUpdateUser(
+                        ceoUsername, ceoPassword, ['ROLE_USER', 'ROLE_CEO', 'ROLE_ADMIN'], ceoDisplayName)
             }
             render([
                     ok   : true,
-                    admin: [username: admin.username, totpEnabled: !!admin.totpEnabled],
-                    ceo  : [username: ceo.username, totpEnabled: !!ceo.totpEnabled],
+                    admin: admin ? [username: admin.username, totpEnabled: !!admin.totpEnabled] : null,
+                    ceo  : ceo ? [username: ceo.username, totpEnabled: !!ceo.totpEnabled] : null,
             ] as JSON)
         } catch (IllegalArgumentException e) {
             render(status: 400, text: ([error: e.message] as JSON))
@@ -450,7 +475,15 @@ class SetupApiController {
 
     /** GET /api/setup/accounts — totp flags for the wizard finish check */
     def accountStatus() {
-        User admin = authAccountService?.findByUsername('admin')
+        String adminName = params.admin as String
+        User admin = adminName ? authAccountService?.findByUsername(adminName.trim().toLowerCase()) : null
+        if (!admin) admin = authAccountService?.findByUsername('admin')
+        if (!admin) {
+            admin = User.list().find { User u ->
+                Collection a = u.authorities*.authority ?: []
+                a.contains('ROLE_ADMIN') && !a.contains('ROLE_CEO')
+            }
+        }
         String ceoName = params.ceo as String
         User ceo = ceoName ? authAccountService.findByUsername(ceoName) : null
         if (!ceo) {
@@ -470,10 +503,8 @@ class SetupApiController {
         try {
             Map body = (request.JSON as Map) ?: [:]
             User target = setupOperator(body.username as String)
-            if (target.totpEnabled) {
-                render(status: 400, text: ([error: 'Authenticator already enabled for this user'] as JSON))
-                return
-            }
+            // The wizard always issues a fresh QR. An authenticator left on from
+            // an earlier run must not hide setup. Confirm replaces the recovery codes.
             render(authAccountService.beginTotpEnrol(target) as JSON)
         } catch (IllegalArgumentException e) {
             render(status: 400, text: ([error: e.message] as JSON))
@@ -489,9 +520,11 @@ class SetupApiController {
             Map body = (request.JSON as Map) ?: [:]
             User target = setupOperator(body.username as String)
             Map result = authAccountService.confirmTotpEnrol(target, body.code as String)
-            if (target.username == 'admin') {
+            Collection auths = target.authorities*.authority ?: []
+            boolean setupAdmin = auths.contains('ROLE_ADMIN') && !auths.contains('ROLE_CEO')
+            if (setupAdmin || target.username == 'admin') {
                 try {
-                    springSecurityService?.reauthenticate('admin')
+                    springSecurityService?.reauthenticate(target.username)
                 } catch (ignored) {
                 }
                 session?.setAttribute(steakos.security.TotpGateFilter.SESSION_TOTP_OK, Boolean.TRUE)
@@ -564,8 +597,10 @@ class SetupApiController {
         if (!user) {
             throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
         }
-        boolean allowed = u == 'admin' || user.authorities*.authority?.contains('ROLE_CEO')
-        if (!allowed) {
+        Collection auths = user.authorities*.authority ?: []
+        boolean ceo = auths.contains('ROLE_CEO')
+        boolean admin = (auths.contains('ROLE_ADMIN') && !ceo) || u == 'admin'
+        if (!admin && !ceo) {
             throw new IllegalArgumentException('Only the Admin and CEO accounts can be enrolled during setup')
         }
         user

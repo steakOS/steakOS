@@ -1,7 +1,15 @@
 {
   "title": "Plantilla de oro",
-  "description": "Capacidades empresariales completas",
+  "description": "Prueba de desarrollo — los mismos escritorios que Plata, más listas de materiales de producción, instalación y servicio. No es una afirmación del 99%.",
   "pages": [
+    {
+      "title": "Prueba de desarrollo",
+      "icon": "🧪",
+      "text": "Gold se puede elegir en esta versión para pruebas de desarrollo. Usa los mismos escritorios que Plata. Puede registrar tres listas de materiales: producida (pBOM), instalada (iBOM) y de servicio (sBOM). Cada una puede tener hasta 12 niveles.\n\nNo es una afirmación del 99%. Una empresa y un juego de libros. WhatsApp, WeChat y una lista de 100 especialistas no están en esta versión. Las páginas siguientes describen la dirección de Gold. No son una lista de pantallas terminadas.",
+      "examples": [
+        "Un taller registra cómo se produce un producto, cómo se instala y cómo se mantiene"
+      ]
+    },
     {
       "title": "Estrategia, iniciativas y gestión de cartera",
       "icon": "🎯",

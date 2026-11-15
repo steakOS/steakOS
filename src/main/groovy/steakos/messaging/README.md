@@ -1,7 +1,7 @@
 # steakos.messaging — Email + Telegram adapters (ADR-022 / PR-8)
 
 CORE_PLATFORM outbound adapters for the Silver messaging bar. **Not** a family plugin.
-WhatsApp / WeChat are Gold — out of scope here.
+WhatsApp / WeChat are later Gold gates. They are not in the 0.3.0 development-testing slice.
 
 ## Pieces
 

@@ -131,7 +131,7 @@ class SearchService {
      */
     Map search(String q, Collection<String> types, Integer maxPerType,
                String npub, User user, Collection<String> enabledFamilies,
-               String templateTier, boolean elevated) {
+               String templateTier, boolean elevated, Collection<String> enabledDesks = null) {
         String term = q?.trim() ?: ''
         if (term.length() < MIN_QUERY_LEN) {
             return [q: term, items: [], truncated: false]
@@ -147,7 +147,7 @@ class SearchService {
             if (want && !(type in want)) {
                 continue
             }
-            if (!maySee(entry, user, enabledFamilies, templateTier, elevated)) {
+            if (!maySee(entry, user, enabledFamilies, templateTier, elevated, enabledDesks)) {
                 continue
             }
             if (items.size() >= GLOBAL_MAX) {
@@ -176,7 +176,11 @@ class SearchService {
     }
 
     private boolean maySee(Map entry, User user, Collection<String> enabledFamilies,
-                           String templateTier, boolean elevated) {
+                           String templateTier, boolean elevated, Collection<String> enabledDesks = null) {
+        String desk = entry.desk as String
+        if (desk && enabledDesks != null && !enabledDesks.contains(desk)) {
+            return false
+        }
         if (entry.elevatedOnly) {
             return elevated
         }
@@ -211,13 +215,14 @@ class SearchService {
                 [
                         type    : 'vendor',
                         family  : 'scm',
+                        desk    : 'buyers',
                         fetch   : { String term, String npub, int max ->
                             searchVendor(term, npub, max)
                         }
                 ],
                 [
                         type    : 'catalogueItem',
-                        family  : 'scm',
+                        family  : 'core',
                         fetch   : { String term, String npub, int max ->
                             searchCatalogueItem(term, npub, max)
                         }
@@ -246,6 +251,7 @@ class SearchService {
                 [
                         type    : 'purchaseOrder',
                         family  : 'scm',
+                        desk    : 'buyers',
                         fetch   : { String term, String npub, int max ->
                             searchPurchaseOrder(term, npub, max)
                         }

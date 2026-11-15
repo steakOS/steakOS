@@ -47,6 +47,7 @@ beans = {
         roleProfileService = ref('roleProfileService')
         authAccountService = ref('authAccountService')
         companyConfigService = ref('companyConfigService')
+        setupService = ref('setupService')
     }
 
     totpService(TotpService)

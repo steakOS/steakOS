@@ -134,6 +134,7 @@ class UrlMappings {
 
         // Config wizard / SetupState (ADR-026, OI-W01–W02)
         "/api/setup/status"(controller: 'setupApi', action: 'status', method: 'GET')
+        "/api/setup/gold-coverage"(controller: 'setupApi', action: 'goldCoverage', method: 'GET')
         "/api/setup/draft"(controller: 'setupApi') {
             action = [GET: 'draftGet', PUT: 'draftPut']
         }

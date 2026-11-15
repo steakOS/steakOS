@@ -24,6 +24,7 @@ import {
   featureLinksForPackage,
   paletteGroupForPackage,
 } from '../nav/featureLinks'
+import { deskAllowed } from '../config/deskCatalog'
 
 const RESULT_LIMIT = 32
 
@@ -51,7 +52,7 @@ const FEATURE_PACKAGES = [
  * Feature entries share builders with AppShell so desks (Opportunities, Governance, …) stay in sync.
  * Help entries navigate to the page and open Help with ?help=<key>.
  */
-export default function CommandPalette({ open, onClose, showAdvanced = false, elevated = false }) {
+export default function CommandPalette({ open, onClose, showAdvanced = false, elevated = false, enabledDesks = null }) {
   const navigate = useNavigate()
   const { t } = useTranslation(['common', 'domain', 'desks', 'sales'])
   const [q, setQ] = useState('')
@@ -177,6 +178,7 @@ export default function CommandPalette({ open, onClose, showAdvanced = false, el
     const seen = new Set()
     const deduped = []
     for (const item of staticItems) {
+      if (!deskAllowed(item.path, enabledDesks)) continue
       const key = `${item.path}|${item.helpKey || ''}|${item.label}`
       if (seen.has(key)) continue
       seen.add(key)
@@ -201,7 +203,7 @@ export default function CommandPalette({ open, onClose, showAdvanced = false, el
       })
     })
     return [...deduped, ...domainItems]
-  }, [t, showAdvanced, elevated])
+  }, [t, showAdvanced, elevated, enabledDesks])
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()

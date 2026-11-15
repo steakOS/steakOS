@@ -21,6 +21,7 @@ import steakos.catalogue.CatalogueItem
 import steakos.catalogue.CatalogueService
 import steakos.production.BillOfMaterials
 import steakos.production.BomItem
+import steakos.production.GoldBomRules
 
 @Slf4j
 class ScmBomService {
@@ -33,14 +34,27 @@ class ScmBomService {
         Object cid = CatalogueService.resolveId(fields)
         if (!cid) throw new IllegalArgumentException('catalogueItemId (or productId) is required')
         CatalogueItem item = catalogueService.requireGoods(npub, cid)
+        String stage = GoldBomRules.normalizeStage(fields.bomStage)
+        BillOfMaterials parent = null
+        if (fields.parentBomId) {
+            parent = load(fields.parentBomId as Long, npub)
+        }
+        Integer requestedLevel = null
+        if (!parent && fields.structureLevel != null && fields.structureLevel.toString().trim()) {
+            requestedLevel = GoldBomRules.normalizeLevel(fields.structureLevel)
+        }
         BillOfMaterials bom = new BillOfMaterials(
-                npubOwner     : npub,
-                name          : (fields.name ?: "BOM ${item.name}") as String,
-                description   : fields.description as String,
-                catalogueItem : item,
-                bomStatus     : (fields.bomStatus ?: 'ACTIVE') as String,
-                status        : 'ACTIVE'
+                npubOwner      : npub,
+                name           : (fields.name ?: "BOM ${item.name}") as String,
+                description    : fields.description as String,
+                catalogueItem  : item,
+                bomStatus      : (fields.bomStatus ?: 'ACTIVE') as String,
+                bomStage       : stage,
+                structureLevel : requestedLevel ?: 1,
+                parentBom      : parent,
+                status         : 'ACTIVE'
         )
+        GoldBomRules.apply(bom)
         bom.save(failOnError: true, flush: true)
 
         List items = (fields.items instanceof List) ? (List) fields.items : []
@@ -67,9 +81,18 @@ class ScmBomService {
 
     @Transactional(readOnly = true)
     BillOfMaterials getBomForProduct(Long catalogueItemId, String npubOwner) {
+        getBomForProduct(catalogueItemId, npubOwner, null)
+    }
+
+    /** When stage is set, return the active BOM for that stage only. */
+    BillOfMaterials getBomForProduct(Long catalogueItemId, String npubOwner, String stage) {
         String npub = requireNpub(npubOwner)
         CatalogueItem p = catalogueService.requireGoods(npub, catalogueItemId)
-        BillOfMaterials.findByNpubOwnerAndCatalogueItemAndBomStatus(npub, p, 'ACTIVE')
+        if (stage == null || !stage.toString().trim()) {
+            return BillOfMaterials.findByNpubOwnerAndCatalogueItemAndBomStatus(npub, p, 'ACTIVE')
+        }
+        String st = GoldBomRules.normalizeStage(stage)
+        BillOfMaterials.findByNpubOwnerAndCatalogueItemAndBomStatusAndBomStage(npub, p, 'ACTIVE', st)
     }
 
     Map toMap(BillOfMaterials bom, boolean includeItems = true) {
@@ -82,6 +105,9 @@ class ScmBomService {
                 catalogueItemId : bom.catalogueItem?.id,
                 productName     : bom.catalogueItem?.name,
                 bomStatus       : bom.bomStatus,
+                bomStage        : bom.bomStage,
+                structureLevel  : bom.structureLevel,
+                parentBomId     : bom.parentBom?.id,
                 npubOwner       : bom.npubOwner
         ]
         if (includeItems) {

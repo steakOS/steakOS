@@ -112,6 +112,7 @@ class SetupService {
                 completedAt    : s.completedAt?.time,
                 completedBy    : s.completedBy,
                 enabledFamilies: companyConfigService.enabledFamilies(npub),
+                enabledDesks   : companyConfigService.enabledDesks(npub),
                 // Silver config (exposed even while Silver card locked — for future wizard)
                 pluginDepth    : readPluginDepth(npub, tier),
                 messaging      : readMessagingFlags(npub),
@@ -305,13 +306,17 @@ class SetupService {
             }
         }
 
-        List<String> families
-        if (d.enabledFamilies instanceof List) {
-            families = TemplateTiers.sanitizeEnabledFamilies(tier, d.enabledFamilies as List)
+        List<String> desks
+        if (d.enabledDesks instanceof List) {
+            desks = TemplateTiers.sanitizeEnabledDesks(tier, d.enabledDesks as List)
+        } else if (d.enabledFamilies instanceof List) {
+            desks = TemplateTiers.desksFromFamilies(tier, d.enabledFamilies as List)
         } else {
-            families = TemplateTiers.defaultFamilies(tier)
+            desks = TemplateTiers.defaultDesks(tier)
         }
+        List<String> families = TemplateTiers.familiesFromDesks(desks)
         companyConfigService.put(npub, 'template.tier', tier, 'template', 'string')
+        companyConfigService.putJson(npub, 'template.enabledDesks', desks, 'template')
         companyConfigService.putJson(npub, 'template.enabledFamilies', families, 'template')
         // Silver config keys (defaults: Advanced when Silver pack; messaging off)
         Map depthRaw = extractPluginDepthFromDraft(d)
@@ -527,18 +532,28 @@ class SetupService {
         if (!TemplateTiers.isOpenForMetalSelection(tier)) {
             throw new IllegalArgumentException("metal not open for selection: ${tierCode}")
         }
-        List<String> families
-        if (enabledFamiliesOverride instanceof List && enabledFamiliesOverride) {
-            families = TemplateTiers.sanitizeEnabledFamilies(tier, enabledFamiliesOverride)
+        String previousTier = companyConfigService.getString(npub, 'template.tier', TemplateTiers.DEFAULT_OPERATOR_TIER)
+        List<String> desks
+        if (options?.enabledDesks instanceof List) {
+            desks = TemplateTiers.sanitizeEnabledDesks(tier, options.enabledDesks as List)
         } else {
-            families = TemplateTiers.defaultFamilies(tier)
+            Object stored = companyConfigService.getJson(npub, 'template.enabledDesks', null)
+            if (stored instanceof List) {
+                desks = TemplateTiers.desksForTierChange(previousTier, tier, stored as List)
+            } else if (enabledFamiliesOverride instanceof List && enabledFamiliesOverride) {
+                desks = TemplateTiers.desksFromFamilies(tier, enabledFamiliesOverride)
+            } else {
+                desks = TemplateTiers.defaultDesks(tier)
+            }
         }
+        List<String> families = TemplateTiers.familiesFromDesks(desks)
         // Bronze BR-R6: enabling human requires privacy ack first
         if (families.contains('human') && !companyConfigService.getBoolean(npub, 'privacy.hrAcknowledged', false)) {
             throw new IllegalArgumentException(
                     'HR privacy acknowledgement required before enabling people data (POST /api/setup/privacy/hr-ack)')
         }
         companyConfigService.put(npub, 'template.tier', tier, 'template', 'string')
+        companyConfigService.putJson(npub, 'template.enabledDesks', desks, 'template')
         companyConfigService.putJson(npub, 'template.enabledFamilies', families, 'template')
         // Depth: use override when provided, else pack defaults (Silver → Advanced)
         Map depthRaw = options?.pluginDepth instanceof Map ? (options.pluginDepth as Map) : null

@@ -28,7 +28,9 @@ import steakos.traits.DomainTraitConstraints
 import steakos.catalogue.CatalogueItem
 
 /**
- * Simple single-level BOM (SC-S0 / APQC 4.3.2).
+ * Bill of materials (SC-S0 / APQC 4.3.2).
+ * Gold stages (DW-06): PBOM produced, IBOM installed, SBOM serviced.
+ * A root is level 1. A parent sets the next level, at most 12.
  * Parent finished good = catalogue item (nature GOODS).
  */
 @GrailsCompileStatic
@@ -47,6 +49,14 @@ class BillOfMaterials implements NpubOwned, AccessControl, Classifiable, Attacha
 	/** ACTIVE | DRAFT | OBSOLETE */
 	String bomStatus = 'ACTIVE'
 
+	/** PBOM produced, IBOM installed, SBOM serviced (DW-06). */
+	String bomStage = 'PBOM'
+
+	/** 1 is the root. A parent makes this level parent+1, at most 12. */
+	Integer structureLevel = 1
+
+	BillOfMaterials parentBom
+
 	static hasMany = [items: BomItem]
 
 	static constraints = {
@@ -62,9 +72,16 @@ class BillOfMaterials implements NpubOwned, AccessControl, Classifiable, Attacha
 		catalogueItem nullable: false
 		bomStatus nullable: false, blank: false, maxSize: 32,
 				inList: ['DRAFT', 'ACTIVE', 'OBSOLETE']
+		bomStage nullable: false, blank: false, maxSize: 16, inList: GoldBomRules.STAGES
+		structureLevel nullable: false, min: 1, max: GoldBomRules.MAX_LEVEL
+		parentBom nullable: true
 	}
 
 	static mapping = {
 		description type: 'text'
+	}
+
+	def beforeValidate() {
+		GoldBomRules.apply(this)
 	}
 }

@@ -297,8 +297,8 @@
       "action": "Entendido"
     },
     "serverStarting": {
-      "title": "Un momento — el servidor de la aplicación puede estar arrancando. Compruebe que la URL de la UI usa el puerto :9001",
-      "body": "",
+      "title": "La aplicación no respondió a esa petición",
+      "body": "Esta página está abierta. Inténtelo de nuevo en un momento.",
       "action": "Reintentar"
     }
   },
@@ -388,7 +388,7 @@
       "setupTitle": "Instalación y configuración",
       "wizard": "Asistente de configuración",
       "wizardHint": "(primera vez o después del reinicio del administrador)",
-      "settingsHint": "— estado de setup; reinicio admin en Configuración",
+      "settingsHint": "— idioma, escritorios, demos, monedas e impuestos",
       "docsTitle": "Documentos (repositorio)",
       "legalTitle": "Privacidad y confianza del operador",
       "legalBody": "Usted es el responsable del tratamiento de los datos personales en esta instancia autoalojada. Las guías breves pueden estar aún en inglés en algunas áreas; el resto de la interfaz alfa está en español. Consulte también Seguridad y la política de divulgación.",
@@ -555,14 +555,14 @@
       "inactive": "inactivo",
       "related": "Relacionado",
       "relatedAbout": "versión del producto y sello de compilación",
-      "relatedSettings": "configuración regional, estado de configuración y reinicio de administrador",
+      "relatedSettings": "idioma, escritorios, demos, monedas e impuestos",
       "relatedCatalogs": "listas de dominios de usuarios avanzados",
       "editInCatalog": "Editar en catálogo",
       "editInSettings": "Editar en Configuración",
       "manageSites": "Administrar sitios",
       "manageBanking": "Administrar cuentas bancarias",
       "openLedger": "Abrir libro mayor",
-      "reopenSetupHint": "Para cambiar la plantilla o volver a ejecutar el asistente, use Configuración → reabrir/restablecer configuración.",
+      "reopenSetupHint": "Los escritorios se cambian en Ajustes. Esta página solo muestra la empresa.",
       "families": {
         "core": "Núcleo/plataforma",
         "sales": "Ventas y marketing",
@@ -663,7 +663,7 @@
       },
       "closedBeta": "Beta cerrada",
       "closedBetaNote": "Ola beta cerrada ({{version}}): se basa en 0.1.6 GOLDEN; Centro de integraciones, Compradores/Planta de producción, Ayuda/Ctrl+K; NDA solo por invitación",
-      "ironNote": "Bronce es el paquete de equipo abierto a la selección de metales. Plata y Oro aparecen como orientación hasta que se envíen esos paquetes.",
+      "ironNote": "Bronce, Plata y Oro están abiertos a la selección. Oro es para pruebas de desarrollo y no es una afirmación del 99%.",
       "securityContact": "seguridad@steakos.org",
       "securityReport": "Informar un problema de seguridad"
     },
@@ -1031,7 +1031,7 @@
       "subtitle": "Zona de peligro: pack, catálogo, cuentas y reinicio de setup.",
       "dangerTitle": "Zona de peligro",
       "dangerBody": "Cambiar la configuración sin considerar los procesos y datos existentes puede tener efectos desastrosos en la empresa.",
-      "settingsMovedHint": "Opciones del pack, catálogo de procesos, usuarios deshabilitados y reinicio de setup están en Sistema → Configuración."
+      "settingsMovedHint": ""
     }
   },
   "ph": {

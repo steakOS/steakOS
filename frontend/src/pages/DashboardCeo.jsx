@@ -102,7 +102,7 @@ export default function DashboardCeo() {
         {starting ? (
           t('errors.serverStarting.title', {
             defaultValue:
-              'Hold on — the application server may still be starting on port 9001',
+              'The application did not answer that request. This page is open. Try again in a moment.',
           })
         ) : (
           <>

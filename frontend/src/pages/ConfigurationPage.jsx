@@ -100,6 +100,9 @@ export default function ConfigurationPage() {
     return tiers.filter((x) => x?.openForMetalSelection).map((x) => String(x.code).toUpperCase())
   }, [status?.tiers])
   const silverOpen = openMetals.includes('SILVER')
+  const goldOpen = openMetals.includes('GOLD')
+  const showSilverUpgrade = !isSilverTenant && silverOpen
+  const showGoldUpgrade = goldOpen && currentTier !== 'GOLD'
   const pluginDepth = status?.pluginDepth || {}
 
   const savePackOptions = async () => {
@@ -308,21 +311,36 @@ export default function ConfigurationPage() {
             </span>
           )}
         </p>
-        {!isSilverTenant && (
+        {(showSilverUpgrade || showGoldUpgrade) && (
           <div style={{ marginTop: 12 }}>
-            {silverOpen ? (
-              !upgradeConfirmOpen ? (
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  disabled={packBusy}
-                  onClick={() => beginUpgrade('SILVER')}
-                >
-                  {t('pages.settings.templateUpgradeSilver', {
-                    defaultValue: 'Upgrade to Silver',
-                  })}
-                </button>
-              ) : (
+            {!upgradeConfirmOpen ? (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {showSilverUpgrade && (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={packBusy}
+                    onClick={() => beginUpgrade('SILVER')}
+                  >
+                    {t('pages.settings.templateUpgradeSilver', {
+                      defaultValue: 'Upgrade to Silver',
+                    })}
+                  </button>
+                )}
+                {showGoldUpgrade && (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={packBusy}
+                    onClick={() => beginUpgrade('GOLD')}
+                  >
+                    {t('pages.settings.templateUpgradeGold', {
+                      defaultValue: 'Select Gold for development testing',
+                    })}
+                  </button>
+                )}
+              </div>
+            ) : (
                 <div
                   className="setup-error"
                   role="alertdialog"
@@ -342,10 +360,15 @@ export default function ConfigurationPage() {
                     })}
                   </p>
                   <p>
-                    {t('pages.settings.templateUpgradeConfirmBody', {
-                      defaultValue:
-                        'Adds Governance and Stakeholder desks, Sales/Finance Advanced depth, and optional email/Telegram (off by default). Existing Bronze data stays.',
-                    })}
+                    {upgradeTarget === 'GOLD'
+                      ? t('pages.settings.templateUpgradeConfirmBodyGold', {
+                          defaultValue:
+                            'Selects Gold for development testing. Desks stay the Silver set. Produced, installed, and serviced bills of materials can be recorded up to 12 levels. This is not a 99% claim. Existing data stays.',
+                        })
+                      : t('pages.settings.templateUpgradeConfirmBody', {
+                          defaultValue:
+                            'Adds Governance and Stakeholder desks, Sales/Finance Advanced depth, and optional email/Telegram (off by default). Existing Bronze data stays.',
+                        })}
                   </p>
                   {upgradeError && (
                     <p className="setup-error" style={{ marginTop: 8 }}>
@@ -375,18 +398,10 @@ export default function ConfigurationPage() {
                     </button>
                   </div>
                 </div>
-              )
-            ) : (
-              <p className="muted" style={{ fontSize: 13 }}>
-                {t('pages.settings.templateUpgradeSilverLocked', {
-                  defaultValue:
-                    'Silver is not open for metal selection yet. Pack options appear here once this tenant is on Silver.',
-                })}
-              </p>
             )}
           </div>
         )}
-        {packMsg && !isSilverTenant && (
+        {packMsg && (
           <p className="muted" style={{ marginTop: 8 }}>
             {packMsg}
           </p>

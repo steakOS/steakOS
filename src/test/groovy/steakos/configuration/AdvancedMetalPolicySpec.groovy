@@ -39,11 +39,11 @@ class AdvancedMetalPolicySpec extends Specification {
         'nope'                       | false
     }
 
-    def "OPEN_FOR_METAL_SELECTION includes Silver after PR-17; Gold stays closed"() {
+    def "OPEN_FOR_METAL_SELECTION includes Silver and Gold for development testing"() {
         expect:
-        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER]
+        TemplateTiers.OPEN_FOR_METAL_SELECTION == [TemplateTiers.BRONZE, TemplateTiers.SILVER, TemplateTiers.GOLD]
         TemplateTiers.isOpenForMetalSelection(TemplateTiers.SILVER)
-        !TemplateTiers.isOpenForMetalSelection(TemplateTiers.GOLD)
+        TemplateTiers.isOpenForMetalSelection(TemplateTiers.GOLD)
     }
 
     @Unroll
