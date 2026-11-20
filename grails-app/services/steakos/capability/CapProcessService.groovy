@@ -383,6 +383,15 @@ class CapProcessService {
         return sb.toString()
     }
 
+    /**
+     * Catalogue map for GET /api/capability/process-map.
+     * Built from classpath JSON, not from tenant rows.
+     */
+    Map processMap(String npubOwner) {
+        requireNpub(npubOwner)
+        ProcessCatalogueMap.build(loadCatalog(), loadProcessMap())
+    }
+
     Map toProcessMap(steakos.capability.Process p) {
         if (!p) return null
         [
@@ -481,9 +490,17 @@ class CapProcessService {
     }
 
     private static Map loadCatalog() {
-        InputStream is = CapProcessService.classLoader.getResourceAsStream('steakos/capability/system-processes.json')
+        loadClasspathJson('steakos/capability/system-processes.json', 'system-processes.json not found on classpath')
+    }
+
+    private static Map loadProcessMap() {
+        loadClasspathJson('steakos/capability/process-map.json', 'process-map.json not found on classpath')
+    }
+
+    private static Map loadClasspathJson(String path, String missingMessage) {
+        InputStream is = CapProcessService.classLoader.getResourceAsStream(path)
         if (!is) {
-            throw new IllegalStateException('system-processes.json not found on classpath')
+            throw new IllegalStateException(missingMessage)
         }
         try {
             return new JsonSlurper().parse(is) as Map

@@ -11,6 +11,9 @@
       "products": "Productos",
       "services": "Servicios",
       "purchase": "Órdenes de compra",
+      "contracts": "Contrato",
+      "sourcingCategories": "Categoría de abastecimiento",
+      "sourcingPlans": "Plan de abastecimiento",
       "production": "Producción",
       "quality": "Calidad",
       "inventory": "Inventario"
@@ -35,6 +38,12 @@
     "createPo": "Crear orden de compra",
     "poList": "Órdenes de compra",
     "emptyPos": "Aún no hay órdenes de compra.",
+    "emptyContracts": "Aún no hay contratos.",
+    "emptySourcingCategories": "Aún no hay categorías de abastecimiento.",
+    "emptySourcingPlans": "Aún no hay planes de abastecimiento.",
+    "newContract": "Nuevo contrato",
+    "newSourcingCategory": "Nueva categoría de abastecimiento",
+    "newSourcingPlan": "Nuevo plan de abastecimiento",
     "selectPo": "Seleccione una orden de compra",
     "confirmPo": "Confirmar → Financiación a pagar",
     "receive": "Recibir",
@@ -112,8 +121,11 @@
       "warranties": "Garantías",
       "claims": "Reclamos",
       "rmas": "Devoluciones",
-      "levels": "Niveles de servicio"
+      "levels": "Niveles de servicio",
+      "satisfaction": "Satisfacción"
     },
+    "emptySatisfaction": "Aún no hay registros de satisfacción.",
+    "newSatisfaction": "Nueva satisfacción",
     "salesDesk": "Mesa de ventas →",
     "deliveryDesk": "Mostrador de entrega →",
     "newCustomer": "Nuevo cliente",
@@ -260,8 +272,11 @@
       "budgets": "Budgets",
       "tax": "Tax",
       "payroll": "Payroll",
-      "control": "Control"
+      "control": "Control",
+      "paymentOptions": "Opción de pago"
     },
+    "emptyPaymentOptions": "Aún no hay opciones de pago.",
+    "newPaymentOption": "Nueva opción de pago",
     "seedTreasury": "Seed default positions",
     "treasuryReady": "Default treasury positions ready",
     "positions": "Positions",
@@ -513,7 +528,27 @@
       "agents": "Agentes",
       "hives": "Urticaria",
       "hitl": "HITL",
-      "memory": "Memoria"
+      "memory": "Memoria",
+      "specialists": "Especialistas"
+    },
+    "catalogueNote": "Son plantillas. Promover añade un agente en borrador. No inicia el agente.",
+    "promote": "Promover",
+    "promoted": "Promovido",
+    "families": {
+      "sales": "Ventas",
+      "supply": "Abastecimiento",
+      "delivery": "Entrega",
+      "aftersales": "Posventa",
+      "finance": "Finanzas",
+      "people": "Personas",
+      "capability": "Capacidad",
+      "development": "Desarrollo",
+      "strategy": "Estrategia",
+      "governance": "Gobernanza",
+      "stakeholders": "Partes interesadas",
+      "it": "TI",
+      "assets": "Activos",
+      "agents": "Agentes"
     },
     "newAgent": "Nuevo agente",
     "createAgent": "Crear agente",
@@ -557,7 +592,13 @@
     "competitors": "Competidores",
     "competitorsHint": "Registra a los competidores que miras.",
     "items": "Temas de estrategia",
-    "itemsHint": "Visión, misión, estrategias, necesidades y factores (notas ligeras)."
+    "itemsHint": "Visión, misión, estrategias, necesidades y factores (notas ligeras).",
+    "startSample": "Iniciar ejemplo",
+    "sampleAlreadyStarted": "Ejemplo ya iniciado",
+    "sampleCompetitor": "Competidor",
+    "sampleFactor": "Factor estratégico",
+    "sampleStrategy": "Estrategia de negocio",
+    "sampleProject": "Proyecto estratégico"
   },
   "development": {
     "title": "Desarrollo",

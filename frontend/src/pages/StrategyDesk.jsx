@@ -15,8 +15,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { Target, Users, Plus, Eye, Pencil, Trash2, RefreshCw } from 'lucide-react'
-import { agentsApi, deliveryApi, domainsApi, meApi } from '../api/client'
+import { agentsApi, deliveryApi, domainsApi, meApi, strategyApi } from '../api/client'
 import MasterEntityFields from '../forms/MasterEntityFields'
 import { getMasterFormSpec } from '../forms/masterFormSpecs'
 import ResponsiveDataList from '../components/ResponsiveDataList'
@@ -66,6 +67,7 @@ function statusBadgeClass(s) {
  */
 export default function StrategyDesk() {
   const { t } = useTranslation(['desks', 'common'])
+  const navigate = useNavigate()
   const loadAllRef = useRef(async () => {})
   const deepLinkOpened = useRef(null)
 
@@ -145,6 +147,7 @@ export default function StrategyDesk() {
   const [topicContentMap, setTopicContentMap] = useState({})
   const [error, setError] = useState(null)
   const [info, setInfo] = useState(null)
+  const [samplePath, setSamplePath] = useState(null)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(null)
   const competitorsRef = useRef([])
@@ -591,6 +594,25 @@ export default function StrategyDesk() {
     }
   }
 
+  const onStartSample = async () => {
+    setBusy('sample')
+    setError(null)
+    try {
+      const result = await strategyApi.startSample()
+      setSamplePath(result || null)
+      if (result?.alreadyStarted) {
+        setInfo(t('strategy.sampleAlreadyStarted', { defaultValue: 'Sample already started' }))
+      } else {
+        setInfo(null)
+      }
+      await loadAll()
+    } catch (err) {
+      setError(err.message || String(err))
+    } finally {
+      setBusy(null)
+    }
+  }
+
   const newLabel =
     tab === 'competitors'
       ? t('strategy.newCompetitor', { defaultValue: 'New competitor' })
@@ -876,7 +898,26 @@ export default function StrategyDesk() {
         <button type="button" className="btn" onClick={refresh} disabled={loading || !!busy}>
           <RefreshCw size={16} /> {t('actions.refresh', { ns: 'common' })}
         </button>
+        <button type="button" className="btn" onClick={onStartSample} disabled={loading || !!busy}>
+          {t('strategy.startSample', { defaultValue: 'Start sample' })}
+        </button>
       </div>
+      {samplePath ? (
+        <div className="toolbar" style={{ marginBottom: '1.5rem' }}>
+          <button type="button" className="btn" onClick={() => requestTabChange('competitors')}>
+            {t('strategy.sampleCompetitor', { defaultValue: 'Competitor' })}
+          </button>
+          <button type="button" className="btn" onClick={() => requestTabChange('topics')}>
+            {t('strategy.sampleFactor', { defaultValue: 'Strategic factor' })}
+          </button>
+          <button type="button" className="btn" onClick={() => requestTabChange('topics')}>
+            {t('strategy.sampleStrategy', { defaultValue: 'Business strategy' })}
+          </button>
+          <button type="button" className="btn" onClick={() => navigate('/capability/projects')}>
+            {t('strategy.sampleProject', { defaultValue: 'Strategic project' })}
+          </button>
+        </div>
+      ) : null}
 
       <DeskShell
         layout="single"

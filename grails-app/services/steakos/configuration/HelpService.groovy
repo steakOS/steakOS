@@ -447,13 +447,13 @@ Finance policy reseeds may open CHANGE-prefixed tickets.
 Automation agents paired with **AR_HITL_APPROVAL**, Hives, and Memory on the Agents hub.
 
 ## Actions
-- Seed core agents; activate/pause/retire; HITL approve/reject proposals
+- On Agents, open New and press **Seed 5 core agents**. Running it again does not create duplicates. Activate/pause/retire; HITL approve/reject proposals
 
 ## Fields
 Identity, status, hive links.
 
 ## Special situations
-Agent Basics only; agents must not settle/pay by default.
+The five are APQC Navigator, Compliance & Audit, Reporting & Insight, Bitcoin/Nostr Integration, and Optimization Suggester. They are created active. They are registry rows, not running runtimes, and they are not the Gold specialist catalogue. When development mode is on, the same action also adds Coder. A hive is not seeded. A hive is a team of two to four agents for one area, with a hive master. The five agents do not need a hive. After they exist, you may create one hive, choose one agent as master, and leave the hive in draft until you mean to activate it. Do not create a hive for every area yet. Agent Basics only; agents must not settle/pay by default.
 
 ## Related
 - Agents hub · Hermes activate
@@ -645,7 +645,7 @@ Gold in 0.3.0 is open so a company can try it. It is not the finished Gold pack.
 Stage, parent bill of materials, and level. A root is level 1. A child uses the same stage as its parent.
 
 ## Special situations
-WhatsApp, WeChat, a named list of 100 specialists, a second set of books, and screens for the eight unbound masters are not in this build. The three-lane process board is not part of Gold.
+WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane process board is not part of Gold.
 
 ## Related
 - Configuration wizard
@@ -765,7 +765,7 @@ DEMO companies do not publish. Without bot key, publish stays honest (`stubbed`)
              body: '''# Sales desk
 
 ## Process overview
-SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/reject → order → confirm. Confirming an order can create a draft invoice and connects downstream to **FIN_INVOICE_SETTLE**.
+SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/reject → order → confirm. Confirming an order can create a draft invoice and connects downstream to **FIN_INVOICE_SETTLE**. Gold companies also get Market, Go to market, and Sales plan tabs on this desk.
 
 ## Actions
 - **New** customer / quote / order — start the commercial path
@@ -896,7 +896,7 @@ Do not invent balances by hand — posting only through the ledger service. Bad 
              body: '''# Treasury hub
 
 ## Process overview
-Treasury positions and payables lean on **FIN_PAYABLE** (and related treasury position views). Tabs cover positions, payables, budgets, tax, payroll stub, control. Dual fiat bank + Bitcoin wallet positions share one COA.
+Treasury positions and payables lean on **FIN_PAYABLE** (and related treasury position views). Tabs cover positions, payables, budgets, tax, payroll stub, control. Gold companies also get a Payment option tab on this desk. Dual fiat bank + Bitcoin wallet positions share one COA.
 
 ## Actions
 - Open section tabs on this hub
@@ -938,7 +938,7 @@ Bad or missing rules **block** settle/pay (`POSTING_RULES_*`) — no silent fall
              body: '''# Buyers Desk
 
 ## Process overview
-SYSTEM process **SCM_PO_FULFILL**: vendor → purchase order → send → confirm → receive (stock / Finance payable). Shop floor make-to-stock is a separate process on Shop Floor Control (**SCM_MAKE_TO_STOCK**).
+SYSTEM process **SCM_PO_FULFILL**: vendor → purchase order → send → confirm → receive (stock / Finance payable). Shop floor make-to-stock is a separate process on Shop Floor Control (**SCM_MAKE_TO_STOCK**). Gold companies also get Contract, Sourcing category, and Sourcing plan tabs on this desk.
 
 ## Actions
 - **New** vendor / product / service / PO — start procurement
@@ -1006,7 +1006,7 @@ No free resource or unscheduled order blocks start. Sales-origin orders need a c
              body: '''# AfterSales desk
 
 ## Process overview
-SYSTEM processes **AS_INQUIRY** (customer questions/cases: start → resolve → close) and **AS_RMA** (returns). Claims may create Finance credit drafts; RMAs can post stock receipts. Tab-aware: Inquiry vs RMA use their own processCode.
+SYSTEM processes **AS_INQUIRY** (customer questions/cases: start → resolve → close) and **AS_RMA** (returns). Claims may create Finance credit drafts; RMAs can post stock receipts. Tab-aware: Inquiry vs RMA use their own processCode. Gold companies also get a Satisfaction tab on this desk.
 
 ## Actions
 - **New** inquiry / warranty / claim / RMA
@@ -1099,6 +1099,8 @@ SYSTEM processes **STR_STRATEGY_ITEM** (strategy topics) and **STR_COMPETITOR_WA
 - Tabs + **New** for competitors or strategy topics
 - View / Edit / Delete; content rail on the record
 - Green **Process** pill — opens the tab’s processCode
+
+Start sample creates one competitor, one strategic factor, one business strategy, and one strategic project. Running it again does not duplicate them. This is Basics, not Strategy Pro.
 
 ## Fields
 Competitor: name, type, sources, status. Strategy topic: name, type, description, kind, status.
@@ -1257,7 +1259,7 @@ Tips marked **planned / stub** are honest about unfinished depth. SYSTEM seeds a
 SYSTEM process **AR_HITL_APPROVAL** for human-in-the-loop approvals. Hub also covers Agents, Hives, and Memory. Closed beta claims **Agent Basics** only — not Agent Pro.
 
 ## Actions
-- Seed core agents on first use; activate / pause / retire
+- On Agents, open New and press **Seed 5 core agents**. Running it again does not create duplicates. Activate / pause / retire
 - **HITL** tab — approve or reject agent proposals
 - Green **Process** pill — opens AR_HITL_APPROVAL
 - Connect operator runtime via Hermes token (Integrations)
@@ -1266,7 +1268,9 @@ SYSTEM process **AR_HITL_APPROVAL** for human-in-the-loop approvals. Hub also co
 Agent identity/status; hive membership; HITL proposal payload; memory entries.
 
 ## Special situations
-Agents use the API (not the browser). They do **not** settle or pay money by default — humans keep money risk. Detail empty until row select.
+The five are APQC Navigator, Compliance & Audit, Reporting & Insight, Bitcoin/Nostr Integration, and Optimization Suggester. They are created active. They are registry rows, not running runtimes, and they are not the Gold specialist catalogue. When development mode is on, the same action also adds Coder. A hive is not seeded. A hive is a team of two to four agents for one area, with a hive master. The five agents do not need a hive. After they exist, you may create one hive, choose one agent as master, and leave the hive in draft until you mean to activate it. Do not create a hive for every area yet. Agents use the API (not the browser). They do **not** settle or pay money by default — humans keep money risk. Detail empty until row select.
+
+A specialist is a template. Promote on the Specialists tab creates a draft agent from that template. Running Promote again does not create a duplicate. The agent is not running and is not in a hive until you add it yourself. The five core agents are still seeded separately with Seed 5 core agents.
 
 ## Related
 - Hermes agent (API tokens) · Integrations hub
@@ -1968,12 +1972,9 @@ If a desk is missing from nav, check Roles **See** and company-enabled families.
      * Data products that sit alone (no desk / process binding) — reference / future use.
      * Keep in sync with frontend isUnboundDataProduct (domainRegistry.js).
      */
-    private static final Set UNBOUND_DATA_PRODUCTS = [
-            'sales.Market', 'sales.GoToMarket', 'sales.SalesPlan',
-            'procurement.Contract', 'procurement.SourcingCategory', 'procurement.SourcingPlan',
-            'service.Satisfaction',
-            'finance.PaymentOption',
-    ].asImmutable() as Set
+    // GS-01 bound Market, GoToMarket, SalesPlan, Contract, SourcingCategory,
+    // SourcingPlan, Satisfaction, and PaymentOption onto existing desks.
+    private static final Set UNBOUND_DATA_PRODUCTS = [].asImmutable() as Set
 
     private static boolean isUnboundDataProduct(String pkg, String res) {
         pkg && res && ("${pkg}.${res}" in UNBOUND_DATA_PRODUCTS)
@@ -2771,7 +2772,7 @@ Gold in 0.3.0 ist offen, damit eine Firma es ausprobieren kann. Es ist nicht das
 Stufe, übergeordnete Stückliste und Ebene. Eine Wurzel ist Ebene 1. Ein Kind nutzt dieselbe Stufe wie die übergeordnete Liste.
 
 ## Besondere Situationen
-WhatsApp, WeChat, eine Liste von 100 Spezialisten, ein zweiter Satz Bücher und Bildschirme für die acht ungebundenen Stammdaten sind nicht in diesem Stand. Die Drei-Bahnen-Prozesssicht gehört nicht zu Gold.
+WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Prozesssicht gehört nicht zu Gold.
 
 ## Verwandt
 - Konfigurationsassistent
@@ -2822,7 +2823,7 @@ Fehlt ein Desk in der Nav: Rollen-**See** und freigeschaltete Familien prüfen.
             'sales.desk': '''# Innendienst
 
 ## Prozessüberblick
-SYSTEM-Prozess **SALES_QUOTE_TO_ORDER**: Kunde → Angebot → senden → annehmen/ablehnen → Auftrag → bestätigen. Verbindet sich mit **FIN_INVOICE_SETTLE**.
+SYSTEM-Prozess **SALES_QUOTE_TO_ORDER**: Kunde → Angebot → senden → annehmen/ablehnen → Auftrag → bestätigen. Verbindet sich mit **FIN_INVOICE_SETTLE**. Gold-Firmen sehen hier zusätzlich die Tabs Markt, Markteinführung und Vertriebsplan.
 
 ## Aktionen
 - **Neu** Kunde/Angebot/Auftrag
@@ -2843,7 +2844,7 @@ Office darf anlegen, aber kein Geld ausgleichen. Ohne Kunde kein Angebot.
             'scm.desk': '''# Einkaufs-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozess **SCM_PO_FULFILL**: Lieferant → Bestellung → senden → bestätigen → Wareneingang. Shopfloor separat (**SCM_MAKE_TO_STOCK**).
+SYSTEM-Prozess **SCM_PO_FULFILL**: Lieferant → Bestellung → senden → bestätigen → Wareneingang. Shopfloor separat (**SCM_MAKE_TO_STOCK**). Gold-Firmen sehen hier zusätzlich die Tabs Vertrag, Beschaffungskategorie und Beschaffungsplan.
 
 ## Aktionen
 - **Neu** Lieferant/Produkt/Service/Bestellung
@@ -2904,7 +2905,7 @@ Ohne Ressource/Plan kein Start. Verkaufsaufträge brauchen Bestätigung upstream
             'aftersales.desk': '''# AfterSales-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozesse **AS_INQUIRY** und **AS_RMA**. Claims können Finanz-Gutschriften erzeugen; RMAs Wareneingang.
+SYSTEM-Prozesse **AS_INQUIRY** und **AS_RMA**. Claims können Finanz-Gutschriften erzeugen; RMAs Wareneingang. Gold-Firmen sehen hier zusätzlich den Tab Zufriedenheit.
 
 ## Aktionen
 - Neu Anfrage/Garantie/Claim/RMA; Status voranbringen
@@ -2985,6 +2986,8 @@ SYSTEM-Prozesse **STR_STRATEGY_ITEM** und **STR_COMPETITOR_WATCH**.
 ## Aktionen
 - Tabs + Neu; Ansehen/Bearbeiten; Content-Leiste
 - Grüne **Prozess**-Pille — processCode des Tabs
+
+Beispiel starten legt einen Wettbewerber, einen strategischen Faktor, eine Geschäftsstrategie und ein Strategieprojekt an. Ein erneuter Lauf dupliziert sie nicht. Das ist Basics, nicht Strategy Pro.
 
 ## Felder
 Wettbewerber: Name, Typ, Quellen, Status. Thema: Name, Typ, Beschreibung, Art, Status.
@@ -3103,14 +3106,16 @@ SYSTEM nur lesen; Reseed unter Einstellungen/Capability.
 SYSTEM-Prozess **AR_HITL_APPROVAL**. Agents, Hives, Memory. Closed Beta: nur Agent Basics.
 
 ## Aktionen
-- Agents seeden/aktivieren; HITL freigeben/ablehnen
+- Auf Agents **Neu** öffnen und **Seed 5 core agents** drücken. Erneutes Ausführen erzeugt keine Duplikate. Aktivieren; HITL freigeben/ablehnen
 - Grüne **Prozess**-Pille — AR_HITL_APPROVAL
 
 ## Felder
 Agent-Status; Hive; HITL-Vorschlag; Memory.
 
 ## Besondere Situationen
-Agenten zahlen/settlen nicht standardmäßig. Detail erst nach Auswahl.
+Die fünf sind APQC Navigator, Compliance & Audit, Reporting & Insight, Bitcoin/Nostr Integration und Optimization Suggester. Sie werden aktiv angelegt. Es sind Registry-Zeilen, keine laufenden Runtimes, und sie sind nicht der Gold-Spezialistenkatalog. Wenn der Development-Modus an ist, legt dieselbe Aktion auch Coder an. Ein Hive wird nicht geseedet. Ein Hive ist ein Team von zwei bis vier Agenten für einen Bereich, mit einem Hive-Master. Die fünf Agenten brauchen kein Hive. Danach darf ein Hive angelegt werden, ein Agent als Master gewählt und das Hive im Entwurf gelassen werden, bis es aktiviert werden soll. Noch kein Hive für jeden Bereich anlegen. Agenten zahlen/settlen nicht standardmäßig. Detail erst nach Auswahl.
+
+Ein Spezialist ist eine Vorlage. Übernehmen auf dem Tab Spezialisten legt aus dieser Vorlage einen Agenten im Entwurf an. Erneutes Übernehmen erzeugt kein Duplikat. Der Agent läuft nicht und ist in keinem Hive, bis Sie ihn selbst hinzufügen. Die fünf Kernagenten werden weiterhin getrennt mit Seed 5 core agents angelegt.
 
 ## Verwandt
 - Hermes-Tokens · Integrationen · Digital-Desk
@@ -3138,7 +3143,7 @@ DEMO nur Mock-Settle. Fehlende Buchungsregeln blockieren (`POSTING_RULES_*`).
             'finance.treasury': '''# Treasury
 
 ## Prozessüberblick
-**FIN_PAYABLE** und Treasury-Positionen. Tabs: Positionen, Verbindlichkeiten, Budgets, Steuer, Payroll-Stub. Fiat-Bank + Bitcoin-Wallet, ein Kontenplan.
+**FIN_PAYABLE** und Treasury-Positionen. Tabs: Positionen, Verbindlichkeiten, Budgets, Steuer, Payroll-Stub. Gold-Firmen sehen hier zusätzlich den Tab Zahlungsoption. Fiat-Bank + Bitcoin-Wallet, ein Kontenplan.
 
 ## Aktionen
 - Abschnitt-Tabs; Verbindlichkeiten/Positionen bearbeiten
@@ -3803,7 +3808,7 @@ Gold en 0.3.0 está abierto para que una empresa lo pruebe. No es el paquete Gol
 Etapa, lista padre y nivel. Una raíz es el nivel 1. Un hijo usa la misma etapa que su padre.
 
 ## Situaciones especiales
-WhatsApp, WeChat, una lista de 100 especialistas, un segundo juego de libros y las pantallas de los ocho maestros sin vincular no están en esta versión. El tablero de tres carriles no forma parte de Gold.
+WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles no forma parte de Gold.
 
 ## Relacionado
 - Asistente de configuración
@@ -3852,7 +3857,7 @@ Si falta un escritorio en la nav: revisar **See** y familias habilitadas.
             'sales.desk': '''# Escritorio de ventas
 
 ## Resumen del proceso
-Proceso SYSTEM **SALES_QUOTE_TO_ORDER**: cliente → oferta → enviar → aceptar/rechazar → pedido → confirmar. Conecta con **FIN_INVOICE_SETTLE**.
+Proceso SYSTEM **SALES_QUOTE_TO_ORDER**: cliente → oferta → enviar → aceptar/rechazar → pedido → confirmar. Conecta con **FIN_INVOICE_SETTLE**. Las empresas Gold también ven aquí las pestañas Mercado, Salida al mercado y Plan de ventas.
 
 ## Acciones
 - **Nuevo** cliente/oferta/pedido
@@ -3873,7 +3878,7 @@ Office puede crear pero no liquidar dinero. Sin cliente no hay oferta.
             'scm.desk': '''# Escritorio de compradores
 
 ## Resumen del proceso
-Proceso SYSTEM **SCM_PO_FULFILL**: proveedor → OC → enviar → confirmar → recibir. Taller aparte (**SCM_MAKE_TO_STOCK**).
+Proceso SYSTEM **SCM_PO_FULFILL**: proveedor → OC → enviar → confirmar → recibir. Taller aparte (**SCM_MAKE_TO_STOCK**). Las empresas Gold también ven aquí las pestañas Contrato, Categoría de abastecimiento y Plan de abastecimiento.
 
 ## Acciones
 - **Nuevo** proveedor/producto/servicio/OC
@@ -3932,7 +3937,7 @@ Sin recurso/plan no se inicia. Pedidos de venta necesitan confirmación upstream
             'aftersales.desk': '''# Escritorio posventa
 
 ## Resumen del proceso
-Procesos SYSTEM **AS_INQUIRY** y **AS_RMA**. Claims pueden crear abonos; RMAs reciben stock.
+Procesos SYSTEM **AS_INQUIRY** y **AS_RMA**. Claims pueden crear abonos; RMAs reciben stock. Las empresas Gold también ven aquí la pestaña Satisfacción.
 
 ## Acciones
 - Nueva consulta/garantía/claim/RMA; avanzar estado
@@ -4013,6 +4018,8 @@ Procesos SYSTEM **STR_STRATEGY_ITEM** y **STR_COMPETITOR_WATCH**.
 ## Acciones
 - Pestañas + Nuevo; ver/editar; barra de contenido
 - Pastilla verde **Proceso** — código de la pestaña
+
+Iniciar ejemplo crea un competidor, un factor estratégico, una estrategia de negocio y un proyecto estratégico. Ejecutarlo de nuevo no los duplica. Esto es Basics, no Strategy Pro.
 
 ## Campos
 Competidor: nombre, tipo, fuentes, estado. Tema: nombre, tipo, descripción, kind, estado.
@@ -4131,14 +4138,16 @@ SYSTEM solo lectura; reseed en Ajustes/Capability.
 Proceso SYSTEM **AR_HITL_APPROVAL**. Agents, Hives, Memory. Closed beta: solo Agent Basics.
 
 ## Acciones
-- Sembrar/activar agentes; aprobar/rechazar HITL
+- En Agents, abrir Nuevo y pulsar **Seed 5 core agents**. Ejecutarlo de nuevo no crea duplicados. Activar; aprobar/rechazar HITL
 - Pastilla verde **Proceso** — AR_HITL_APPROVAL
 
 ## Campos
 Estado del agente; hive; propuesta HITL; memoria.
 
 ## Situaciones especiales
-Los agentes no liquidan/pagan por defecto. Detalle tras seleccionar fila.
+Los cinco son APQC Navigator, Compliance & Audit, Reporting & Insight, Bitcoin/Nostr Integration y Optimization Suggester. Se crean activos. Son filas de registro, no runtimes en ejecución, y no son el catálogo de especialistas Gold. Con el modo de desarrollo activado, la misma acción también añade Coder. Un hive no se siembra. Un hive es un equipo de dos a cuatro agentes para un área, con un hive master. Los cinco agentes no necesitan un hive. Cuando existan, se puede crear un hive, elegir un agente como master y dejar el hive en borrador hasta activarlo. No crear todavía un hive para cada área. Los agentes no liquidan/pagan por defecto. Detalle tras seleccionar fila.
+
+Un especialista es una plantilla. Promover en la pestaña Especialistas crea un agente en borrador a partir de esa plantilla. Volver a promover no crea un duplicado. El agente no está en ejecución y no está en un hive hasta que usted lo añada. Los cinco agentes principales se siguen sembrando aparte con Seed 5 core agents.
 
 ## Relacionado
 - Tokens Hermes · Integraciones · Digital
@@ -4166,7 +4175,7 @@ DEMO solo mock settle. Reglas de asiento rotas bloquean (`POSTING_RULES_*`).
             'finance.treasury': '''# Tesorería
 
 ## Resumen del proceso
-**FIN_PAYABLE** y posiciones de tesorería. Pestañas: posiciones, payables, presupuestos, impuestos, nómina stub. Banco fiat + monedero Bitcoin, un plan contable.
+**FIN_PAYABLE** y posiciones de tesorería. Pestañas: posiciones, payables, presupuestos, impuestos, nómina stub. Las empresas Gold también ven aquí la pestaña Opción de pago. Banco fiat + monedero Bitcoin, un plan contable.
 
 ## Acciones
 - Pestañas; trabajar payables/posiciones

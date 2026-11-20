@@ -527,6 +527,8 @@ export const setupApi = {
   templateTier: (body) => api('/api/setup/template-tier', { method: 'POST', body }),
   /** Settings pack options — messaging toggles / pluginDepth without tier change */
   packOptions: (body) => api('/api/setup/pack-options', { method: 'POST', body }),
+  /** Gold WhatsApp opt-in. accessToken is write-only and is not returned. */
+  whatsapp: (body) => api('/api/setup/whatsapp', { method: 'POST', body }),
   /** First-run: create Admin + CEO before any login exists */
   provisionAccounts: (body) => api('/api/setup/accounts', { method: 'POST', body }),
   accountStatus: (ceo, admin) => {
@@ -1040,6 +1042,11 @@ export const stakeholderApi = {
   },
 }
 
+/** StrategyBasics sample (GS-10). Idempotent for the signed-in company. */
+export const strategyApi = {
+  startSample: () => api('/api/strategy/sample', { method: 'POST', body: {} }),
+}
+
 export const aftersalesApi = {
   serviceLevels: {
     list: (params = {}) => {
@@ -1153,6 +1160,7 @@ export const capabilityApi = {
       const qs = q.toString()
       return api(`/api/capability/processes${qs ? `?${qs}` : ''}`)
     },
+    map: () => api('/api/capability/process-map'),
     get: (id) => api(`/api/capability/processes/${id}`),
     byCode: (code) => api(`/api/capability/processes/by-code/${encodeURIComponent(code)}`),
     create: (body) => api('/api/capability/processes', { method: 'POST', body }),
@@ -1696,6 +1704,12 @@ export const digitalApi = {
 
 /** Agentic Resources (AR-S0–AR-S3) — /api/agents/* */
 export const agentsApi = {
+  specialists: () => api('/api/agents/specialists'),
+  promoteSpecialist: (code) =>
+    api(`/api/agents/specialists/${encodeURIComponent(code)}/promote`, {
+      method: 'POST',
+      body: {},
+    }),
   agents: {
     list: (params = {}) => {
       const q = new URLSearchParams()

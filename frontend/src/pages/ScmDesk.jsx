@@ -31,8 +31,13 @@ import {
   Eye,
   Pencil,
   Trash2,
+  FileSignature,
+  Tags,
+  ClipboardList,
 } from 'lucide-react'
 import { scmApi, catalogueApi, domainsApi, meApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
 import CurrencySelect from '../components/CurrencySelect'
 import DocumentLinesEditor, {
   emptyDocLine,
@@ -79,6 +84,13 @@ const SHOP_FLOOR_TABS = [
   { id: 'inventory', labelKey: 'scm.tabs.inventory', icon: Boxes },
 ]
 
+const BUYER_GOLD_TABS = [
+  { id: 'contracts', labelKey: 'scm.tabs.contracts', icon: FileSignature },
+  { id: 'sourcing-categories', labelKey: 'scm.tabs.sourcingCategories', icon: Tags },
+  { id: 'sourcing-plans', labelKey: 'scm.tabs.sourcingPlans', icon: ClipboardList },
+]
+const BUYER_GOLD_TAB_IDS = new Set(BUYER_GOLD_TABS.map((d) => d.id))
+
 /**
  * Buyers Desk (/scm/buyers) or Shop Floor Control (/scm/shopfloor).
  * @param {'buyers'|'shopfloor'} desk
@@ -95,11 +107,16 @@ export default function ScmDesk({ desk = 'buyers' }) {
   const busyRef = useRef(null)
   const posRef = useRef([])
   const runPoRef = useRef(async () => {})
+  const [gold, setGold] = useState(null)
   const TAB_DEFS = isBuyers ? BUYERS_TABS : SHOP_FLOOR_TABS
-  const tabs = useMemo(
-    () => TAB_DEFS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon })),
-    [t, isBuyers],
-  )
+  const tabs = useMemo(() => {
+    const base = TAB_DEFS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon }))
+    if (!isBuyers || gold !== true) return base
+    return [
+      ...base,
+      ...BUYER_GOLD_TABS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon })),
+    ]
+  }, [t, isBuyers, gold, TAB_DEFS])
   const deskKey = isBuyers ? 'scm' : 'scm-shopfloor'
   const defaultTab = isBuyers ? 'purchase' : 'production'
   const narrow = useNarrowViewport()
@@ -117,6 +134,8 @@ export default function ScmDesk({ desk = 'buyers' }) {
     return isBuyers ? 'purchase' : 'production'
   })
   useEffect(() => {
+    const urlTab = new URLSearchParams(window.location.search).get('tab')
+    if (urlTab) return
     setTab(isBuyers ? 'purchase' : 'production')
     setSelectedId(null)
   }, [isBuyers])
@@ -161,10 +180,13 @@ export default function ScmDesk({ desk = 'buyers' }) {
       .get()
       .then((me) => {
         if (cancelled) return
+        setGold(isGoldMetal(me?.templateTier))
         const cid = me?.activeCompanyId ?? me?.activeCompany?.id
         if (cid != null && cid !== '') setCompanyId(String(cid))
       })
-      .catch(() => {})
+      .catch(() => {
+        if (!cancelled) setGold(false)
+      })
     return () => {
       cancelled = true
     }
@@ -278,6 +300,63 @@ export default function ScmDesk({ desk = 'buyers' }) {
     getBelowFields: (ctx) => getBelowFieldsRef.current?.(ctx) ?? null,
     getFooterExtra: (ctx) => getFooterExtraRef.current?.(ctx) ?? null,
   })
+
+  useEffect(() => {
+    if (!BUYER_GOLD_TAB_IDS.has(tab)) return
+    if (!isBuyers) {
+      setTab('production')
+      setNewExpanded(false)
+      return
+    }
+    if (gold == null) return
+    if (!gold) {
+      setTab('purchase')
+      setNewExpanded(false)
+    }
+  }, [tab, isBuyers, gold])
+
+  useEffect(() => {
+    if (gold !== true || !isBuyers) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('new') !== '1' || !BUYER_GOLD_TAB_IDS.has(tab)) return
+    setNewExpanded(true)
+    params.delete('new')
+    const qs = params.toString()
+    window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`)
+  }, [gold, isBuyers, tab])
+
+  const goldRegisterOpts = {
+    openView,
+    selectedId,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    onCreated: () => setNewExpanded(false),
+  }
+  const contractReg = useGoldDomainRegister({
+    ...goldRegisterOpts,
+    pkg: 'procurement',
+    resource: 'Contract',
+    enabled: isBuyers && gold === true && tab === 'contracts',
+    empty: t('scm.emptyContracts'),
+  })
+  const sourcingCategoryReg = useGoldDomainRegister({
+    ...goldRegisterOpts,
+    pkg: 'procurement',
+    resource: 'SourcingCategory',
+    enabled: isBuyers && gold === true && tab === 'sourcing-categories',
+    empty: t('scm.emptySourcingCategories'),
+  })
+  const sourcingPlanReg = useGoldDomainRegister({
+    ...goldRegisterOpts,
+    pkg: 'procurement',
+    resource: 'SourcingPlan',
+    enabled: isBuyers && gold === true && tab === 'sourcing-plans',
+    empty: t('scm.emptySourcingPlans'),
+  })
+
+  const resetContracts = contractReg.reset
+  const resetSourcingCategories = sourcingCategoryReg.reset
+  const resetSourcingPlans = sourcingPlanReg.reset
 
   const PO_SORT_MENU = useMemo(
     () => [
@@ -1062,7 +1141,10 @@ export default function ScmDesk({ desk = 'buyers' }) {
     setPendingProdContent([])
     setLotForm({ catalogueItemId: '', quantity: '1', name: '', notes: '' })
     setSalesOrderId('')
-  }, [])
+    resetContracts()
+    resetSourcingCategories()
+    resetSourcingPlans()
+  }, [resetContracts, resetSourcingCategories, resetSourcingPlans])
 
   const createDirty = useMemo(() => {
     if (tab === 'vendors') {
@@ -1093,8 +1175,14 @@ export default function ScmDesk({ desk = 'buyers' }) {
     if (tab === 'quality') {
       return Boolean(lotForm.catalogueItemId || lotForm.name || lotForm.notes || lotForm.quantity !== '1')
     }
+    if (tab === 'contracts') return contractReg.dirty
+    if (tab === 'sourcing-categories') return sourcingCategoryReg.dirty
+    if (tab === 'sourcing-plans') return sourcingPlanReg.dirty
     return false
   }, [
+    contractReg.dirty,
+    sourcingCategoryReg.dirty,
+    sourcingPlanReg.dirty,
     tab,
     vendorForm,
     productForm,
@@ -1178,6 +1266,9 @@ export default function ScmDesk({ desk = 'buyers' }) {
     if (tab === 'purchase') return t('scm.newPo')
     if (tab === 'production') return t('scm.newProduct') + 'ion order'
     if (tab === 'quality') return t('scm.newLot', { defaultValue: 'New lot / manual QA' })
+    if (tab === 'contracts') return t('scm.newContract')
+    if (tab === 'sourcing-categories') return t('scm.newSourcingCategory')
+    if (tab === 'sourcing-plans') return t('scm.newSourcingPlan')
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
 
@@ -1564,7 +1655,13 @@ export default function ScmDesk({ desk = 'buyers' }) {
               ? prodCreatePanel
               : tab === 'quality'
                 ? lotCreatePanel
-                : null
+                : gold === true && tab === 'contracts'
+                  ? contractReg.createPanel
+                  : gold === true && tab === 'sourcing-categories'
+                    ? sourcingCategoryReg.createPanel
+                    : gold === true && tab === 'sourcing-plans'
+                      ? sourcingPlanReg.createPanel
+                      : null
 
   const vendorsList = (
     <>
@@ -2174,7 +2271,13 @@ export default function ScmDesk({ desk = 'buyers' }) {
                 ? qualityList
                 : tab === 'inventory'
                   ? inventoryList
-                  : null
+                  : gold === true && tab === 'contracts'
+                    ? contractReg.list
+                    : gold === true && tab === 'sourcing-categories'
+                      ? sourcingCategoryReg.list
+                      : gold === true && tab === 'sourcing-plans'
+                        ? sourcingPlanReg.list
+                        : null
 
   let detail = null
   let detailFooter = null

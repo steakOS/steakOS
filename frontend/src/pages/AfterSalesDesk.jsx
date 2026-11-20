@@ -32,8 +32,11 @@ import {
   FileWarning,
   Users,
   FileText,
+  Smile,
 } from 'lucide-react'
 import { aftersalesApi, agentsApi, salesApi, catalogueApi, deliveryApi, domainsApi, meApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
 import CatalogueItemSelect from '../components/CatalogueItemSelect'
 import ContentRail from '../components/ContentRail'
 import ContentChannelIcons from '../components/ContentChannelIcons'
@@ -70,6 +73,8 @@ const TAB_DEFS = [
   { id: 'levels', labelKey: 'aftersales.tabs.levels', icon: Headphones },
 ]
 
+const AFTERSALES_GOLD_TAB = 'satisfaction'
+
 /**
  * AfterSales desk (AS-S0–AS-S3) — Buyers UI 2.0 (ADR-050): single-column + modal registers.
  */
@@ -89,10 +94,15 @@ export default function AfterSalesDesk() {
   const claimsRef = useRef([])
   const rmasRef = useRef([])
   const busyRef = useRef(null)
-  const tabs = useMemo(
-    () => TAB_DEFS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon })),
-    [t],
-  )
+  const [gold, setGold] = useState(null)
+  const tabs = useMemo(() => {
+    const base = TAB_DEFS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon }))
+    if (gold !== true) return base
+    return [
+      ...base,
+      { id: AFTERSALES_GOLD_TAB, label: t('aftersales.tabs.satisfaction'), icon: Smile },
+    ]
+  }, [t, gold])
   const [tab, setTab] = useState(() => {
     if (typeof window === 'undefined') return 'inquiries'
     const urlTab = new URLSearchParams(window.location.search).get('tab')
@@ -147,10 +157,13 @@ export default function AfterSalesDesk() {
       .get()
       .then((me) => {
         if (cancelled) return
+        setGold(isGoldMetal(me?.templateTier))
         const cid = me?.activeCompanyId ?? me?.activeCompany?.id
         if (cid != null && cid !== '') setCompanyId(String(cid))
       })
-      .catch(() => {})
+      .catch(() => {
+        if (!cancelled) setGold(false)
+      })
     return () => {
       cancelled = true
     }
@@ -355,7 +368,7 @@ export default function AfterSalesDesk() {
     updateViewingRecord,
   } = useRecordView({
     modalEdit: true,
-    canModalEdit: () => true,
+    canModalEdit: ({ resource }) => resource !== 'Satisfaction',
     onSaved: (updated) => {
       loadAllRef.current().catch(() => {})
       if (!updated?.id) return
@@ -370,6 +383,39 @@ export default function AfterSalesDesk() {
     getBelowFields: (ctx) => getBelowFieldsRef.current?.(ctx) ?? null,
     getFooterExtra: (ctx) => getFooterExtraRef.current?.(ctx) ?? null,
   })
+
+  useEffect(() => {
+    if (tab !== AFTERSALES_GOLD_TAB) return
+    if (gold == null) return
+    if (!gold) {
+      setTab('inquiries')
+      setNewExpanded(false)
+    }
+  }, [tab, gold])
+
+  useEffect(() => {
+    if (gold !== true || tab !== AFTERSALES_GOLD_TAB) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('new') !== '1') return
+    setNewExpanded(true)
+    params.delete('new')
+    const qs = params.toString()
+    window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`)
+  }, [gold, tab])
+
+  const satisfactionReg = useGoldDomainRegister({
+    pkg: 'service',
+    resource: 'Satisfaction',
+    enabled: gold === true && tab === AFTERSALES_GOLD_TAB,
+    empty: t('aftersales.emptySatisfaction'),
+    openView,
+    selectedId,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    onCreated: () => setNewExpanded(false),
+  })
+
+  const resetSatisfaction = satisfactionReg.reset
 
   const customerLabel = (c) => {
     if (!c) return '—'
@@ -1107,7 +1153,8 @@ export default function AfterSalesDesk() {
     setPendingInqContent([])
     setPendingClaimContent([])
     setPendingRmaContent([])
-  }, [])
+    resetSatisfaction()
+  }, [resetSatisfaction])
 
   const createDirty = useMemo(() => {
     if (tab === 'levels') {
@@ -1158,8 +1205,9 @@ export default function AfterSalesDesk() {
           pendingRmaContent.length,
       )
     }
+    if (tab === AFTERSALES_GOLD_TAB) return satisfactionReg.dirty
     return false
-  }, [tab, levelForm, inqForm, warForm, claimForm, rmaForm, pendingInqContent, pendingClaimContent, pendingRmaContent])
+  }, [tab, levelForm, inqForm, warForm, claimForm, rmaForm, pendingInqContent, pendingClaimContent, pendingRmaContent, satisfactionReg.dirty])
 
   const applyCollapseCreate = useCallback(() => {
     setNewExpanded(false)
@@ -1231,6 +1279,7 @@ export default function AfterSalesDesk() {
     if (tab === 'claims') return t('aftersales.newClaim', { defaultValue: 'New claim' })
     if (tab === 'rmas') return t('aftersales.newRma', { defaultValue: 'New RMA' })
     if (tab === 'levels') return t('aftersales.newLevel', { defaultValue: 'New service level' })
+    if (tab === AFTERSALES_GOLD_TAB) return t('aftersales.newSatisfaction')
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
 
@@ -1636,7 +1685,9 @@ export default function AfterSalesDesk() {
             ? claimCreatePanel
             : tab === 'rmas'
               ? rmaCreatePanel
-              : null
+              : gold === true && tab === AFTERSALES_GOLD_TAB
+                ? satisfactionReg.createPanel
+                : null
 
   const levelsList = (
     <>
@@ -2268,7 +2319,9 @@ export default function AfterSalesDesk() {
             ? claimsList
             : tab === 'rmas'
               ? rmasList
-              : null
+              : gold === true && tab === AFTERSALES_GOLD_TAB
+                ? satisfactionReg.list
+                : null
 
   getBelowFieldsRef.current = ({ resource, record }) => {
     if (!record) return null

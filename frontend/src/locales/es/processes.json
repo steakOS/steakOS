@@ -21,7 +21,14 @@
     "renderError": "No se pudo renderizar el diagrama",
     "noSteps": "Sin pasos",
     "closeTip": "Cerrar consejo",
-    "dependsOn": "Depende de"
+    "dependsOn": "Depende de",
+    "implemented": "Implementado",
+    "planned": "Planificado",
+    "yours": "Propios",
+    "related": "Relacionado",
+    "mapTitle": "Mapa del catálogo",
+    "mapNote": "{{implemented}} de {{total}} procesos del catálogo están implementados. El resto está planificado. Esto no es una afirmación del 99%.",
+    "mapEmpty": "No hay procesos del catálogo que mostrar."
   },
   "labels": {
     "AS_INQUIRY": "Consulta",

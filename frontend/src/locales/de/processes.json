@@ -21,7 +21,14 @@
     "renderError": "Diagramm konnte nicht gerendert werden",
     "noSteps": "Keine Schritte",
     "closeTip": "Hinweis schließen",
-    "dependsOn": "Abhängig von"
+    "dependsOn": "Abhängig von",
+    "implemented": "Umgesetzt",
+    "planned": "Geplant",
+    "yours": "Eigene",
+    "related": "Verwandt",
+    "mapTitle": "Katalogübersicht",
+    "mapNote": "{{implemented}} von {{total}} Katalogprozessen sind umgesetzt. Der Rest ist geplant. Das ist keine 99%-Behauptung.",
+    "mapEmpty": "Keine Katalogprozesse zum Anzeigen."
   },
   "labels": {
     "AS_INQUIRY": "Anfrage",

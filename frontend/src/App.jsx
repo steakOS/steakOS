@@ -46,6 +46,7 @@ const AnalyticsDesk = lazy(() => import('./pages/AnalyticsDesk'))
 const FinanceCollectionsPage = lazy(() => import('./pages/FinanceCollectionsPage'))
 const FinanceMatchPage = lazy(() => import('./pages/FinanceMatchPage'))
 const CapabilityHub = lazy(() => import('./pages/CapabilityHub'))
+const AgentSamplePage = lazy(() => import('./pages/AgentSamplePage'))
 const AgentHub = lazy(() => import('./pages/AgentHub'))
 const SetupWizard = lazy(() => import('./pages/SetupWizard'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
@@ -228,6 +229,7 @@ export default function App() {
             <Route path="capability" element={<Navigate to="/capability/projects" replace />} />
             <Route path="capability/:section" element={<CapabilityHub />} />
             <Route path="agents" element={<Navigate to="/agents/agents" replace />} />
+            <Route path="agents/sample" element={<AgentSamplePage />} />
             <Route path="agents/:section" element={<AgentHub />} />
             <Route path="finance/transactions" element={<FinanceTransactions />} />
             <Route path="finance/invoices" element={<FinanceInvoices />} />

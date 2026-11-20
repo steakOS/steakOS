@@ -1,0 +1,655 @@
+{
+  "ui": {
+    "openBrowser": "Open process browser",
+    "seedHint": "If the catalogue is empty, use Seed common processes on Capability → Processes.",
+    "hoverHint": "Hover or focus a step for What / Who / Where. On touch, tap to pin the tip. Esc closes.",
+    "tipWhat": "What",
+    "tipWho": "Who",
+    "tipWhere": "Where",
+    "tipPitfall": "Pitfall",
+    "tipStub": "planned / stub",
+    "noTip": "No tip text yet — reseed SYSTEM processes after tips land.",
+    "helpKey": "Help key",
+    "helpCenter": "Help center",
+    "openDesk": "Open",
+    "flow": "Flow",
+    "stepsHeading": "Steps",
+    "systemReadonly": "SYSTEM process steps are read-only. Clone as a HUMAN process to customize.",
+    "diagramAria": "Process flowchart",
+    "stepAria": "Process step {{stepNo}}",
+    "stepTipAria": "Step {{stepNo}} tip",
+    "renderError": "Could not render diagram",
+    "noSteps": "No steps",
+    "closeTip": "Close tip",
+    "dependsOn": "Depends on",
+    "implemented": "Implemented",
+    "planned": "Planned",
+    "yours": "Yours",
+    "related": "Related",
+    "mapTitle": "Catalogue map",
+    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.",
+    "mapEmpty": "No catalogue processes to show."
+  },
+  "labels": {
+    "AS_INQUIRY": "Inquiry",
+    "AS_RMA": "RMA",
+    "SCM_PO_FULFILL": "PO",
+    "SCM_MAKE_TO_STOCK": "Make→stock",
+    "SALES_QUOTE_TO_ORDER": "Quote→Order",
+    "FIN_INVOICE_SETTLE": "Invoice",
+    "FIN_LEDGER": "Ledger",
+    "DEL_SERVICE_ORDER": "Service order",
+    "HR_CANDIDATE_HIRE": "Hire",
+    "CAP_PROJECT": "Project",
+    "DIG_IT_TICKET": "IT ticket",
+    "DIG_IT_CHANGE": "IT change",
+    "AR_HITL_APPROVAL": "HITL",
+    "AST_ASSET_LIFECYCLE": "Asset",
+    "DEV_PROJECT_DELIVER": "Dev project",
+    "STR_STRATEGY_ITEM": "Strategy item",
+    "STR_COMPETITOR_WATCH": "Competitor watch",
+    "GRC_RISK_TREAT": "Risk",
+    "GRC_COMPLIANCE_ITEM": "Compliance",
+    "STK_PARTY_ENGAGE": "Stakeholder",
+    "FIN_PAYABLE": "Payable",
+    "SALES_OPPORTUNITY": "Opportunity",
+    "SALES_PRICE_LIST": "Price list"
+  },
+  "catalogue": {
+    "SCM_PO_FULFILL": {
+      "name": "Purchase order",
+      "description": "Happy path: create PO → send → confirm receipt → payable → payment → vendor paid. Implemented on the SCM desk.",
+      "steps": {
+        "scm.po.create": {
+          "name": "Create purchase order (draft)"
+        },
+        "scm.po.send": {
+          "name": "Send purchase order"
+        },
+        "scm.po.receive": {
+          "name": "Confirm receipt"
+        },
+        "scm.po.payable": {
+          "name": "Payable item"
+        },
+        "scm.po.pay": {
+          "name": "Payment run / pay"
+        },
+        "scm.po.paid": {
+          "name": "Confirmed vendor payment"
+        }
+      }
+    },
+    "SCM_MAKE_TO_STOCK": {
+      "name": "Make to stock",
+      "description": "Release → start → complete (OPEN lot) → quality check → PASS posts stock. Shop floor.",
+      "steps": {
+        "scm.prod.release": {
+          "name": "Release production order",
+          "tipWhat": "Release a draft production order so the floor can start it.",
+          "tipWho": "Shop floor / planner",
+          "tipWhere": "Shop floor → Production",
+          "tipPitfall": "Completing without release skips the planned sequence but is still allowed from DRAFT."
+        },
+        "scm.prod.start": {
+          "name": "Start production",
+          "tipWhat": "Mark the order in progress on the floor.",
+          "tipWho": "Shop floor",
+          "tipWhere": "Shop floor → Production",
+          "tipPitfall": "Starting a cancelled order is blocked."
+        },
+        "scm.prod.complete": {
+          "name": "Complete production (create lot)",
+          "tipWhat": "Finish the make order. For goods this creates an OPEN lot — stock is not posted yet.",
+          "tipWho": "Shop floor",
+          "tipWhere": "Shop floor → Production",
+          "tipPitfall": "Expecting on-hand to rise at complete — it rises only after QA PASS."
+        },
+        "scm.qa.check": {
+          "name": "Quality check (PASS / FAIL / HOLD)",
+          "tipWhat": "Inspect the lot. PASS releases quantity into stock; FAIL rejects; HOLD quarantines.",
+          "tipWho": "Quality / shop floor",
+          "tipWhere": "Shop floor → Quality",
+          "tipPitfall": "Skipping QA leaves finished goods invisible in on-hand."
+        },
+        "scm.inv.available": {
+          "name": "Stock available (on hand)",
+          "tipWhat": "After PASS, a PRODUCTION stock move posts and on-hand increases.",
+          "tipWho": "System",
+          "tipWhere": "Shop floor → Inventory",
+          "tipPitfall": "Manual lots for stock already on hand do not post a second receipt on PASS."
+        }
+      }
+    },
+    "SALES_QUOTE_TO_ORDER": {
+      "name": "Quote to sales order",
+      "description": "Create quote → send → accept → confirm sales order (optional draft invoice). Sales desk.",
+      "steps": {
+        "sales.quote.create": {
+          "name": "Create customer quote",
+          "tipWhat": "Start a quote for a customer with lines and amounts.",
+          "tipWho": "Sales / office",
+          "tipWhere": "Sales desk",
+          "tipPitfall": "Missing customer or empty lines block sending."
+        },
+        "sales.quote.send": {
+          "name": "Send quote",
+          "tipWhat": "Mark the quote sent so the customer can respond.",
+          "tipWho": "Sales / office",
+          "tipWhere": "Sales desk",
+          "tipPitfall": "Editing after send can confuse acceptance state."
+        },
+        "sales.quote.accept": {
+          "name": "Accept quote",
+          "tipWhat": "Record customer acceptance of the quote.",
+          "tipWho": "Sales / office",
+          "tipWhere": "Sales desk",
+          "tipPitfall": "Accepting the wrong quote version."
+        },
+        "sales.order.confirm": {
+          "name": "Confirm sales order",
+          "tipWhat": "Confirm the sales order from the accepted quote.",
+          "tipWho": "Sales / ops",
+          "tipWhere": "Sales desk",
+          "tipPitfall": "Confirming before acceptance skips the commercial handshake."
+        },
+        "sales.order.invoice": {
+          "name": "Optional draft invoice",
+          "tipWhat": "Optionally open a draft invoice for Finance to issue.",
+          "tipWho": "System / Finance",
+          "tipWhere": "Finance → Invoices",
+          "tipPitfall": "Draft is not payment — still issue and settle in Finance."
+        }
+      }
+    },
+    "FIN_INVOICE_SETTLE": {
+      "name": "Customer invoice settle",
+      "description": "Create invoice → issue → settle via payment rails. Finance revenue desk.",
+      "steps": {
+        "fin.inv.create": {
+          "name": "Create invoice (draft)",
+          "tipWhat": "Create a draft invoice for the customer amount.",
+          "tipWho": "Finance / revenue owner",
+          "tipWhere": "Finance → Invoices",
+          "tipPitfall": "Settling a draft before issue leaves rails inconsistent."
+        },
+        "fin.inv.issue": {
+          "name": "Issue invoice",
+          "tipWhat": "Issue the draft so the customer can pay (rails / PDF).",
+          "tipWho": "Finance / revenue owner",
+          "tipWhere": "Finance → Invoices",
+          "tipPitfall": "Issuing without checking amount or customer name."
+        },
+        "fin.inv.settle": {
+          "name": "Settle / record payment",
+          "tipWhat": "Record payment (fiat settle, wallet address, or live BTCPay on LIVE company).",
+          "tipWho": "Finance (human — agents need HITL)",
+          "tipWhere": "Finance → Invoices / Payments",
+          "tipPitfall": "DEMO companies force mock settle; live BTCPay is LIVE-only."
+        }
+      }
+    },
+    "DEL_SERVICE_ORDER": {
+      "name": "Service order fulfillment",
+      "description": "Create service order → schedule/assign → start → complete. Delivery desk.",
+      "steps": {
+        "del.so.create": {
+          "name": "Create service order"
+        },
+        "del.so.assign": {
+          "name": "Schedule / assign resource"
+        },
+        "del.so.start": {
+          "name": "Start service"
+        },
+        "del.so.complete": {
+          "name": "Complete service order"
+        }
+      }
+    },
+    "AS_INQUIRY": {
+      "name": "Customer inquiry",
+      "description": "Create inquiry → start work → resolve → close. After-sales desk.",
+      "steps": {
+        "as.inq.create": {
+          "name": "Create inquiry"
+        },
+        "as.inq.start": {
+          "name": "Start work"
+        },
+        "as.inq.resolve": {
+          "name": "Resolve inquiry"
+        },
+        "as.inq.close": {
+          "name": "Close inquiry"
+        }
+      }
+    },
+    "HR_CANDIDATE_HIRE": {
+      "name": "Hire candidate",
+      "description": "Create candidate → advance stages → hire → HR file. HR desk.",
+      "steps": {
+        "hr.cand.create": {
+          "name": "Create candidate"
+        },
+        "hr.cand.advance": {
+          "name": "Advance hiring stage"
+        },
+        "hr.cand.hire": {
+          "name": "Hire candidate"
+        },
+        "hr.file.open": {
+          "name": "Open HR file"
+        }
+      }
+    },
+    "CAP_PROJECT": {
+      "name": "Project lifecycle",
+      "description": "Create project → start → complete or cancel. Capability hub.",
+      "steps": {
+        "cap.proj.create": {
+          "name": "Create project (draft)"
+        },
+        "cap.proj.start": {
+          "name": "Start project"
+        },
+        "cap.proj.complete": {
+          "name": "Complete project"
+        },
+        "cap.proj.cancel": {
+          "name": "Or cancel project"
+        }
+      }
+    },
+    "AR_HITL_APPROVAL": {
+      "name": "HITL approval",
+      "description": "Submit agent proposal → human approve or reject. Agents hub.",
+      "steps": {
+        "ar.hitl.submit": {
+          "name": "Submit proposal"
+        },
+        "ar.hitl.approve": {
+          "name": "Approve proposal"
+        },
+        "ar.hitl.reject": {
+          "name": "Or reject proposal"
+        }
+      }
+    },
+    "FIN_LEDGER": {
+      "name": "Chart of accounts & ledger",
+      "description": "Seed chart of accounts → post journal entries → trial balance → reverse / soft-close. Finance transactions desk.",
+      "steps": {
+        "fin.coa.seed": {
+          "name": "Seed / maintain chart of accounts"
+        },
+        "fin.journal.post": {
+          "name": "Post journal entry"
+        },
+        "fin.tb.review": {
+          "name": "Review trial balance"
+        },
+        "fin.period.close": {
+          "name": "Reverse or soft-close period"
+        }
+      }
+    },
+    "AS_RMA": {
+      "name": "Return merchandise (RMA)",
+      "description": "Request RMA → confirm (stock receipt) → close. After-sales desk.",
+      "steps": {
+        "as.rma.create": {
+          "name": "Create RMA request"
+        },
+        "as.rma.confirm": {
+          "name": "Confirm RMA (receipt)"
+        },
+        "as.rma.close": {
+          "name": "Close RMA"
+        }
+      }
+    },
+    "DIG_IT_TICKET": {
+      "name": "IT support ticket",
+      "description": "Open ticket → start work → resolve → close. Digital desk.",
+      "steps": {
+        "dig.ticket.open": {
+          "name": "Open ticket"
+        },
+        "dig.ticket.start": {
+          "name": "Start work"
+        },
+        "dig.ticket.resolve": {
+          "name": "Resolve ticket"
+        },
+        "dig.ticket.close": {
+          "name": "Close ticket"
+        }
+      }
+    },
+    "DIG_IT_CHANGE": {
+      "name": "IT change",
+      "description": "Plan change → start → complete (or cancel). Digital desk — tech change, not org change.",
+      "steps": {
+        "dig.change.plan": {
+          "name": "Plan IT change"
+        },
+        "dig.change.start": {
+          "name": "Start change"
+        },
+        "dig.change.complete": {
+          "name": "Complete change"
+        },
+        "dig.change.cancel": {
+          "name": "Or cancel change"
+        }
+      }
+    },
+    "AST_ASSET_LIFECYCLE": {
+      "name": "Asset lifecycle",
+      "description": "Register asset → put in service → maintain → retire. Asset desk.",
+      "steps": {
+        "ast.asset.register": {
+          "name": "Register asset (draft)"
+        },
+        "ast.asset.inService": {
+          "name": "Put in service"
+        },
+        "ast.asset.maintain": {
+          "name": "Maintenance"
+        },
+        "ast.asset.retire": {
+          "name": "Retire asset"
+        }
+      }
+    },
+    "DEV_PROJECT_DELIVER": {
+      "name": "Development project",
+      "description": "Create NPD/revision project → activate → complete or cancel. Development desk.",
+      "steps": {
+        "dev.proj.create": {
+          "name": "Create project (draft)"
+        },
+        "dev.proj.activate": {
+          "name": "Activate project"
+        },
+        "dev.proj.complete": {
+          "name": "Complete project"
+        },
+        "dev.proj.cancel": {
+          "name": "Or cancel project"
+        }
+      }
+    },
+    "STR_STRATEGY_ITEM": {
+      "name": "Strategy item",
+      "description": "Capture vision/mission/strategy/need → activate → archive. Strategy desk topics.",
+      "steps": {
+        "str.item.draft": {
+          "name": "Draft strategy item"
+        },
+        "str.item.activate": {
+          "name": "Activate item"
+        },
+        "str.item.archive": {
+          "name": "Archive item"
+        }
+      }
+    },
+    "STR_COMPETITOR_WATCH": {
+      "name": "Competitor watch",
+      "description": "Track competitor as active → watchlist → inactive. Strategy desk competitors.",
+      "steps": {
+        "str.comp.active": {
+          "name": "Track competitor (active)"
+        },
+        "str.comp.watch": {
+          "name": "Move to watchlist"
+        },
+        "str.comp.inactive": {
+          "name": "Mark inactive"
+        }
+      }
+    },
+    "GRC_RISK_TREAT": {
+      "name": "Risk treatment",
+      "description": "Open risk → mitigate → close or accept. Governance desk.",
+      "steps": {
+        "grc.risk.open": {
+          "name": "Open risk"
+        },
+        "grc.risk.mitigate": {
+          "name": "Mitigate"
+        },
+        "grc.risk.close": {
+          "name": "Close risk"
+        },
+        "grc.risk.accept": {
+          "name": "Or accept risk"
+        }
+      }
+    },
+    "GRC_COMPLIANCE_ITEM": {
+      "name": "Compliance item",
+      "description": "Draft policy/obligation/control → activate → retire. Governance desk.",
+      "steps": {
+        "grc.comp.draft": {
+          "name": "Draft compliance item"
+        },
+        "grc.comp.activate": {
+          "name": "Activate item"
+        },
+        "grc.comp.retire": {
+          "name": "Retire item"
+        }
+      }
+    },
+    "STK_PARTY_ENGAGE": {
+      "name": "Stakeholder party",
+      "description": "Register party as active → watch → inactive. Stakeholder desk.",
+      "steps": {
+        "stk.party.active": {
+          "name": "Register party (active)"
+        },
+        "stk.party.watch": {
+          "name": "Watch party"
+        },
+        "stk.party.inactive": {
+          "name": "Mark inactive"
+        }
+      }
+    },
+    "FIN_PAYABLE": {
+      "name": "Vendor payable",
+      "description": "Create payable → open → pay or void. Finance hub payables.",
+      "steps": {
+        "fin.pay.create": {
+          "name": "Create payable (draft)"
+        },
+        "fin.pay.open": {
+          "name": "Open payable"
+        },
+        "fin.pay.paid": {
+          "name": "Mark paid"
+        },
+        "fin.pay.void": {
+          "name": "Or void payable"
+        }
+      }
+    },
+    "SALES_OPPORTUNITY": {
+      "name": "Opportunity pipeline",
+      "description": "Lead → qualify → proposal → negotiate → won or lost. Sales CRM.",
+      "steps": {
+        "sales.opp.lead": {
+          "name": "Capture lead"
+        },
+        "sales.opp.qualify": {
+          "name": "Qualify"
+        },
+        "sales.opp.proposal": {
+          "name": "Proposal"
+        },
+        "sales.opp.negotiate": {
+          "name": "Negotiate"
+        },
+        "sales.opp.won": {
+          "name": "Won"
+        },
+        "sales.opp.lost": {
+          "name": "Or lost"
+        }
+      }
+    },
+    "SALES_PRICE_LIST": {
+      "name": "Price list",
+      "description": "Create price list → keep active → deactivate. Sales pricing.",
+      "steps": {
+        "sales.price.create": {
+          "name": "Create price list"
+        },
+        "sales.price.active": {
+          "name": "Maintain active list"
+        },
+        "sales.price.inactive": {
+          "name": "Deactivate list"
+        }
+      }
+    }
+  },
+  "strip": {
+    "SALES_QUOTE_TO_ORDER": {
+      "quote": "Quote",
+      "accept": "Accept",
+      "order": "Order",
+      "invoice": "Invoice"
+    },
+    "SCM_PO_FULFILL": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "received": "Received",
+      "payable": "Payable",
+      "paid": "Paid"
+    },
+    "FIN_INVOICE_SETTLE": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "settled": "Settled"
+    },
+    "DEL_SERVICE_ORDER": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "AS_INQUIRY": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "HR_CANDIDATE_HIRE": {
+      "applied": "Applied",
+      "interview": "Interview",
+      "hired": "Hired",
+      "active": "Active"
+    },
+    "SCM_MAKE_TO_STOCK": {
+      "draft": "Draft",
+      "released": "Released",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "qa": "QA"
+    },
+    "FIN_LEDGER": {
+      "ready": "Ready",
+      "posted": "Posted",
+      "balanced": "Balanced",
+      "closed": "Closed"
+    },
+    "AS_RMA": {
+      "requested": "Requested",
+      "confirmed": "Confirmed",
+      "closed": "Closed"
+    },
+    "DIG_IT_TICKET": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "DIG_IT_CHANGE": {
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "CAP_PROJECT": {
+      "draft": "Draft",
+      "active": "Active",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "AR_HITL_APPROVAL": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "AST_ASSET_LIFECYCLE": {
+      "draft": "Draft",
+      "in_service": "In service",
+      "maintenance": "Maintenance",
+      "retired": "Retired"
+    },
+    "DEV_PROJECT_DELIVER": {
+      "draft": "Draft",
+      "active": "Active",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "STR_STRATEGY_ITEM": {
+      "draft": "Draft",
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "STR_COMPETITOR_WATCH": {
+      "active": "Active",
+      "watch": "Watch",
+      "inactive": "Inactive"
+    },
+    "GRC_RISK_TREAT": {
+      "open": "Open",
+      "mitigating": "Mitigating",
+      "closed": "Closed",
+      "accepted": "Accepted"
+    },
+    "GRC_COMPLIANCE_ITEM": {
+      "draft": "Draft",
+      "active": "Active",
+      "retired": "Retired"
+    },
+    "STK_PARTY_ENGAGE": {
+      "active": "Active",
+      "watch": "Watch",
+      "inactive": "Inactive"
+    },
+    "FIN_PAYABLE": {
+      "draft": "Draft",
+      "open": "Open",
+      "paid": "Paid",
+      "void": "Void"
+    },
+    "SALES_OPPORTUNITY": {
+      "lead": "Lead",
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "SALES_PRICE_LIST": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  }
+}

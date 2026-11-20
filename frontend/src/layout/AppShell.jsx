@@ -42,6 +42,7 @@ import { setupApi, versionApi, meApi } from '../api/client'
 import HelpDrawer from '../components/HelpDrawer'
 import CommandPalette from '../components/CommandPalette'
 import GlobalSearch from '../components/GlobalSearch'
+import CountryFlagSwitch from '../components/CountryFlagSwitch'
 import { useLocaleBootstrap } from '../hooks/useLocaleBootstrap'
 import useNarrowViewport from '../hooks/useNarrowViewport'
 import { postLogout } from '../i18n'
@@ -390,7 +391,7 @@ export default function AppShell() {
   const location = useLocation()
   const navigate = useNavigate()
   const { t } = useTranslation('common')
-  const { locale } = useLocaleBootstrap()
+  const { locale, changeLocale } = useLocaleBootstrap()
   const narrow = useNarrowViewport()
   const [navOpen, setNavOpen] = useState(false)
   /** Accordion: at most one primary nav group open (Task 7626). */
@@ -943,6 +944,7 @@ export default function AppShell() {
             >
               ⌘K
             </button>
+            <CountryFlagSwitch localeCode={locale} onLocaleChange={changeLocale} />
             {(activeCompany?.companyCurrency || meCompanyCurrency) && (
               <span
                 className="mono"

@@ -56,6 +56,7 @@ class SetupApiController {
             setupTotpConfirm: 'POST',
             templateTier : 'POST',
             packOptions  : 'POST',
+            whatsapp     : 'POST',
             privacyHrAck : 'POST'
     ]
 
@@ -412,6 +413,28 @@ class SetupApiController {
             render(status: 400, text: ([error: e.message] as JSON))
         } catch (Exception e) {
             render(status: 400, text: ([error: e.message] as JSON))
+        }
+    }
+
+    /**
+     * POST /api/setup/whatsapp — Gold opt-in credentials.
+     * Body: whatsappEnabled, phoneNumberId, optional apiBase, optional accessToken (write-only).
+     * Response never includes the access token.
+     */
+    def whatsapp() {
+        if (isAgentPrincipal()) {
+            render(status: 403, text: ([error: 'Agents cannot change WhatsApp settings', code: 'AGENT_WHATSAPP_DENIED'] as JSON))
+            return
+        }
+        try {
+            Map body = (request.JSON as Map) ?: [:]
+            Map saved = setupService.saveWhatsAppSettings(resolveNpub(body), body)
+            Map status = setupService.statusMap(resolveNpub(body))
+            render([ok: true, whatsapp: saved, status: status] as JSON)
+        } catch (IllegalArgumentException e) {
+            render(status: 400, text: ([error: e.message] as JSON))
+        } catch (Exception ignored) {
+            render(status: 400, text: ([error: 'WhatsApp settings could not be saved'] as JSON))
         }
     }
 

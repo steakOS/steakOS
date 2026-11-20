@@ -836,8 +836,13 @@
       "messagingBlurb": "Optional outbound messaging. Leave off until you add credentials under System → Integrations.",
       "emailEnabled": "Enable outbound email (configure later)",
       "telegramEnabled": "Enable Telegram notifies (configure later)",
+      "whatsappEnabled": "Enable WhatsApp notifies",
+      "whatsappAccessToken": "access token",
+      "whatsappPhoneNumberId": "phone number id",
+      "whatsappTokenKept": "Leave blank to keep the stored access token",
       "emailShort": "Email",
       "telegramShort": "Telegram",
+      "whatsappShort": "WhatsApp",
       "on": "On",
       "off": "Off",
       "packFixed": "Pack — required",
@@ -883,6 +888,9 @@
       "messagingDisabled": "Messaging is off for this company. Turn on email or Telegram under Settings → Pack options when on Silver.",
       "messagingEmailOn": "Outbound email enabled — configure SMTP credentials here soon.",
       "messagingTelegramOn": "Telegram notifies enabled — configure bot token here soon.",
+      "whatsappTitle": "WhatsApp",
+      "whatsappHint": "Opt-in for a Gold company. The access token is stored encrypted and is not shown again.",
+      "whatsappSaved": "WhatsApp settings saved.",
       "openSettingsPack": "Open Settings → Pack options"
     },
     "security": {
@@ -1360,5 +1368,30 @@
       "VND": "Vietnamese Dong",
       "ZAR": "South African Rand"
     }
+  },
+  "countryMenu": {
+    "choose": "Choose country"
+  },
+  "countryNames": {
+    "DE": "Germany",
+    "AT": "Austria",
+    "CH": "Switzerland",
+    "US": "United States",
+    "GB": "United Kingdom",
+    "CA": "Canada",
+    "AU": "Australia",
+    "IE": "Ireland",
+    "NG": "Nigeria",
+    "SG": "Singapore",
+    "ES": "Spain",
+    "MX": "Mexico",
+    "AR": "Argentina",
+    "CO": "Colombia",
+    "CL": "Chile",
+    "BR": "Brazil",
+    "PT": "Portugal",
+    "IN": "India",
+    "VN": "Vietnam",
+    "JP": "Japan"
   }
 }

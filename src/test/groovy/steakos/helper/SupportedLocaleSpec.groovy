@@ -29,11 +29,17 @@ class SupportedLocaleSpec extends Specification {
         loc.toJavaLocale().country == 'CH'
     }
 
-    def "catalog lists six official codes including Spanish"() {
+    def "catalog lists official codes including Hindi, Portuguese, Vietnamese, and Japanese"() {
         expect:
-        SupportedLocaleCodes.ALL.size() == 6
+        SupportedLocaleCodes.ALL.size() == 20
         SupportedLocaleCodes.isValid('en_SG')
         SupportedLocaleCodes.isValid('es_ES')
+        SupportedLocaleCodes.isValid('en_GB')
+        SupportedLocaleCodes.isValid('pt_BR')
+        SupportedLocaleCodes.isValid('pt_PT')
+        SupportedLocaleCodes.isValid('hi_IN')
+        SupportedLocaleCodes.isValid('vi_VN')
+        SupportedLocaleCodes.isValid('ja_JP')
         !SupportedLocaleCodes.isValid('en-SG')
         !SupportedLocaleCodes.isValid('fr_FR')
     }

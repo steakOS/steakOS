@@ -52,10 +52,41 @@ class TemplateTiersPluginDepthSpec extends Specification {
         TemplateTiers.advancedFamilies(TemplateTiers.SILVER) == ['sales', 'finance']
     }
 
-    def "Gold defaultPluginDepth is Advanced for sales and finance"() {
-        expect:
-        TemplateTiers.defaultPluginDepth(TemplateTiers.GOLD).sales == TemplateTiers.DEPTH_ADVANCED
-        TemplateTiers.defaultPluginDepth(TemplateTiers.GOLD).finance == TemplateTiers.DEPTH_ADVANCED
+    def "GOLD sales depth resolves to PRO and SILVER sales depth stays ADVANCED"() {
+        when:
+        def goldDefault = TemplateTiers.defaultPluginDepth(TemplateTiers.GOLD)
+        def silverDefault = TemplateTiers.defaultPluginDepth(TemplateTiers.SILVER)
+        def goldRaised = TemplateTiers.sanitizePluginDepth(TemplateTiers.GOLD, [
+                sales: 'ADVANCED', finance: 'ADVANCED'
+        ])
+        def goldKept = TemplateTiers.sanitizePluginDepth(TemplateTiers.GOLD, [
+                sales: 'PRO', finance: 'ADVANCED'
+        ])
+        def goldBasics = TemplateTiers.sanitizePluginDepth(TemplateTiers.GOLD, [
+                sales: 'BASICS', finance: 'BASICS'
+        ])
+        def silverBasics = TemplateTiers.sanitizePluginDepth(TemplateTiers.SILVER, [
+                sales: 'BASICS', finance: 'BASICS'
+        ])
+        def silverKept = TemplateTiers.sanitizePluginDepth(TemplateTiers.SILVER, [
+                sales: 'ADVANCED', finance: 'ADVANCED'
+        ])
+
+        then:
+        goldDefault.sales == TemplateTiers.DEPTH_PRO
+        goldDefault.finance == TemplateTiers.DEPTH_ADVANCED
+        silverDefault.sales == TemplateTiers.DEPTH_ADVANCED
+        silverDefault.finance == TemplateTiers.DEPTH_ADVANCED
+        goldRaised.sales == TemplateTiers.DEPTH_PRO
+        goldRaised.finance == TemplateTiers.DEPTH_ADVANCED
+        goldKept.sales == TemplateTiers.DEPTH_PRO
+        goldKept.finance == TemplateTiers.DEPTH_ADVANCED
+        goldBasics.sales == TemplateTiers.DEPTH_PRO
+        goldBasics.finance == TemplateTiers.DEPTH_ADVANCED
+        silverBasics.sales == TemplateTiers.DEPTH_ADVANCED
+        silverBasics.finance == TemplateTiers.DEPTH_ADVANCED
+        silverKept.sales == TemplateTiers.DEPTH_ADVANCED
+        silverKept.finance == TemplateTiers.DEPTH_ADVANCED
     }
 
     def "sanitizePluginDepth drops unknown families and normalizes depth codes"() {

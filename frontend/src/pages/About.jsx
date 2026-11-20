@@ -354,6 +354,20 @@ export default function About() {
                   <dd className="mono">{fmtNum(stats.vitals.userStories)}</dd>
                 </div>
               </dl>
+              <h3 className="section-label" style={{ marginTop: 0 }}>
+                {t('pages.about.stats.grailsPlugins', { defaultValue: 'Grails plugins' })}
+              </h3>
+              {Array.isArray(stats.vitals.pluginNames) && stats.vitals.pluginNames.length > 0 ? (
+                <ul className="inv-list" style={{ marginBottom: '1rem' }}>
+                  {stats.vitals.pluginNames.map((name) => (
+                    <li key={name} className="mono">{name}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="muted about-note" style={{ marginBottom: '1rem' }}>
+                  {t('pages.about.stats.noGrailsPlugins', { defaultValue: 'No Grails plugins reported.' })}
+                </p>
+              )}
               <p className="muted about-note" style={{ marginBottom: 0 }}>
                 {t('pages.about.statsArch', {
                   arch: stats.vitals.architecture || stats.inventory?.architecture || '',

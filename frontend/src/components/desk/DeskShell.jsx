@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next'
 export default function DeskShell({
   title,
   subtitle,
+  beforeTabs,
   tabs,
   activeTab,
   onTabChange,
@@ -73,10 +74,11 @@ export default function DeskShell({
 
   return (
     <div className={`desk-shell-root ${className}`.trim()} {...helpAttrs}>
-      {(title || subtitle || showTabRow) && (
+      {(title || subtitle || beforeTabs || showTabRow) && (
         <header className="desk-shell-header page-header" style={{ marginBottom: '1rem' }}>
           {title && <h1 className="page-title">{title}</h1>}
           {subtitle && <p className="page-sub">{subtitle}</p>}
+          {beforeTabs}
           {showTabRow && (
             <div
               className="tab-row desk-tabs desk-shell-tabs toolbar-scroll"

@@ -76,6 +76,9 @@ class UrlMappings {
             action = [GET: 'commsShow', PUT: 'commsUpdate', DELETE: 'commsDelete']
         }
 
+        // StrategyBasics (GS-10) — /api/strategy/*
+        "/api/strategy/sample"(controller: 'strategyApi', action: 'sample', method: 'POST')
+
         // Product version (VERSIONS.md V7) + system vitals
         "/api/version"(controller: 'versionApi', action: 'index', method: 'GET')
         "/api/version/stats"(controller: 'versionApi', action: 'stats', method: 'GET')
@@ -151,6 +154,7 @@ class UrlMappings {
         "/api/setup/twenty-one-toys-reset"(controller: 'setupApi', action: 'twentyOneToysReset', method: 'POST')
         "/api/setup/template-tier"(controller: 'setupApi', action: 'templateTier', method: 'POST')
         "/api/setup/pack-options"(controller: 'setupApi', action: 'packOptions', method: 'POST')
+        "/api/setup/whatsapp"(controller: 'setupApi', action: 'whatsapp', method: 'POST')
         "/api/setup/privacy/hr-ack"(controller: 'setupApi', action: 'privacyHrAck', method: 'POST')
         "/api/setup/accounts"(controller: 'setupApi', action: 'provisionAccounts', method: 'POST')
         "/api/setup/accounts"(controller: 'setupApi', action: 'accountStatus', method: 'GET')
@@ -563,6 +567,7 @@ class UrlMappings {
         "/api/capability/processes/$id/steps"(controller: 'capabilityApi') {
             action = [GET: 'processSteps', POST: 'processStepCreate']
         }
+        "/api/capability/process-map"(controller: 'capabilityApi', action: 'processMap', method: 'GET')
         "/api/capability/procedures"(controller: 'capabilityApi') {
             action = [GET: 'procedureList', POST: 'procedureCreate']
         }
@@ -618,6 +623,8 @@ class UrlMappings {
         }
 
         // Agentic Resources (AR-S0–AR-S3) — /api/agents/*
+        "/api/agents/specialists/$code/promote"(controller: 'agentsApi', action: 'promoteSpecialist', method: 'POST')
+        "/api/agents/specialists"(controller: 'agentsApi', action: 'specialists', method: 'GET')
         "/api/agents/agents"(controller: 'agentsApi') {
             action = [GET: 'agentList', POST: 'agentCreate']
         }

@@ -348,7 +348,7 @@ class TemplateTiers {
         return q >= 0 ? p.substring(0, q) : p
     }
 
-    // --- Plugin depth (Sales/Finance Advanced; stored in CompanySetting template.pluginDepth) ---
+    // --- Plugin depth (stored in CompanySetting template.pluginDepth) ---
 
     static final String DEPTH_BASICS = 'BASICS'
     static final String DEPTH_ADVANCED = 'ADVANCED'
@@ -372,20 +372,29 @@ class TemplateTiers {
     }
 
     /**
-     * Default pluginDepth map for a metal. Silver/Gold → Advanced sales+finance; else Basics.
+     * Default pluginDepth map for a metal.
+     * Silver → Advanced sales and finance. Gold → Pro sales and Advanced finance. Else Basics.
      */
     static Map<String, String> defaultPluginDepth(String tier) {
         Map<String, String> out = new LinkedHashMap<>()
-        List<String> advanced = advancedFamilies(tier)
+        String t = normalize(tier)
+        List<String> advanced = advancedFamilies(t)
         DEPTH_FAMILIES.each { String f ->
-            out[f] = advanced.contains(f) ? DEPTH_ADVANCED : DEPTH_BASICS
+            if (t == GOLD && f == 'sales') {
+                out[f] = DEPTH_PRO
+            } else if (advanced.contains(f)) {
+                out[f] = DEPTH_ADVANCED
+            } else {
+                out[f] = DEPTH_BASICS
+            }
         }
         return out
     }
 
     /**
      * Sanitize a raw pluginDepth map. Unknown families dropped; invalid depths → BASICS.
-     * When tier is Silver+, sales/finance are forced to at least ADVANCED (G5 pack-mandatory).
+     * Silver+ sales/finance are at least ADVANCED (G5). Gold sales is always PRO (GS-03).
+     * Finance is not raised to PRO.
      */
     static Map<String, String> sanitizePluginDepth(String tier, Map raw) {
         Map<String, String> defaults = defaultPluginDepth(tier)
@@ -404,6 +413,10 @@ class TemplateTiers {
             if (d == DEPTH_BASICS) {
                 out[f] = DEPTH_ADVANCED
             }
+        }
+        // GS-03: Gold sales is the one Pro path. Do not leave a stored Advanced (or lower) sales depth.
+        if (normalize(tier) == GOLD) {
+            out.sales = DEPTH_PRO
         }
         return out
     }

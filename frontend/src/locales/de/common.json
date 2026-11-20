@@ -821,8 +821,13 @@
       "messagingBlurb": "Optionales ausgehendes Messaging. Aus lassen, bis unter System → Integrationen Zugangsdaten hinterlegt sind.",
       "emailEnabled": "Ausgehende E-Mail aktivieren (später konfigurieren)",
       "telegramEnabled": "Telegram-Benachrichtigungen aktivieren (später konfigurieren)",
+      "whatsappEnabled": "WhatsApp-Benachrichtigungen aktivieren",
+      "whatsappAccessToken": "Zugriffstoken",
+      "whatsappPhoneNumberId": "Telefonnummer-ID",
+      "whatsappTokenKept": "Leer lassen, um das gespeicherte Zugriffstoken zu behalten",
       "emailShort": "E-Mail",
       "telegramShort": "Telegram",
+      "whatsappShort": "WhatsApp",
       "on": "An",
       "off": "Aus",
       "packFixed": "Pack — erforderlich",
@@ -868,6 +873,9 @@
       "messagingDisabled": "Messaging ist für dieses Unternehmen aus. E-Mail oder Telegram unter Einstellungen → Pack-Optionen aktivieren, wenn auf Silber.",
       "messagingEmailOn": "Ausgehende E-Mail aktiv — SMTP-Zugangsdaten folgen hier bald.",
       "messagingTelegramOn": "Telegram-Benachrichtigungen aktiv — Bot-Token folgt hier bald.",
+      "whatsappTitle": "WhatsApp",
+      "whatsappHint": "Opt-in für eine Gold-Firma. Das Zugriffstoken wird verschlüsselt gespeichert und nicht wieder angezeigt.",
+      "whatsappSaved": "WhatsApp-Einstellungen gespeichert.",
       "openSettingsPack": "Einstellungen → Pack-Optionen öffnen"
     },
     "security": {
@@ -1351,5 +1359,30 @@
       "VND": "Vietnamesischer Dong",
       "ZAR": "Südafrikanischer Rand"
     }
+  },
+  "countryMenu": {
+    "choose": "Land wählen"
+  },
+  "countryNames": {
+    "DE": "Deutschland",
+    "AT": "Österreich",
+    "CH": "Schweiz",
+    "US": "Vereinigte Staaten",
+    "GB": "Vereinigtes Königreich",
+    "CA": "Kanada",
+    "AU": "Australien",
+    "IE": "Irland",
+    "NG": "Nigeria",
+    "SG": "Singapur",
+    "ES": "Spanien",
+    "MX": "Mexiko",
+    "AR": "Argentinien",
+    "CO": "Kolumbien",
+    "CL": "Chile",
+    "BR": "Brasilien",
+    "PT": "Portugal",
+    "IN": "Indien",
+    "VN": "Vietnam",
+    "JP": "Japan"
   }
 }

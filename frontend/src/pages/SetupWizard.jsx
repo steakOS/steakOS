@@ -72,9 +72,8 @@ function previewSilverWizard() {
 
 function defaultPluginDepthForTier(tier) {
   const t = String(tier || 'BRONZE').toUpperCase()
-  if (t === 'SILVER' || t === 'GOLD' || t === 'IRON') {
-    return { sales: 'ADVANCED', finance: 'ADVANCED' }
-  }
+  if (t === 'GOLD') return { sales: 'PRO', finance: 'ADVANCED' }
+  if (t === 'SILVER' || t === 'IRON') return { sales: 'ADVANCED', finance: 'ADVANCED' }
   return { sales: 'BASICS', finance: 'BASICS' }
 }
 
@@ -340,8 +339,15 @@ export default function SetupWizard() {
               ? merged.pluginDepth
               : {}),
           }
-          // Silver+ forces Advanced (G5) — UI badges are fixed, not toggles
-          if (['SILVER', 'GOLD', 'IRON'].includes(String(merged.templateTier).toUpperCase())) {
+          // Pack depth is fixed, not a toggle. Silver stays Advanced. Gold sales is Pro.
+          const tierCode = String(merged.templateTier).toUpperCase()
+          if (tierCode === 'GOLD') {
+            merged.pluginDepth = {
+              ...merged.pluginDepth,
+              sales: 'PRO',
+              finance: 'ADVANCED',
+            }
+          } else if (tierCode === 'SILVER' || tierCode === 'IRON') {
             merged.pluginDepth = {
               ...merged.pluginDepth,
               sales: 'ADVANCED',
@@ -501,15 +507,24 @@ export default function SetupWizard() {
     }))
   }
 
-  const buildDraftPayload = (base = draft, extra = {}) => ({
-    ...base,
-    ...extra,
-    enabledFamilies: familiesForTier,
-    pluginDepth: isSilverPack
-      ? { ...pluginDepth, sales: 'ADVANCED', finance: 'ADVANCED' }
-      : pluginDepth,
-    messaging,
-  })
+  const buildDraftPayload = (base = draft, extra = {}) => {
+    const tier = String(
+      (extra.templateTier != null ? extra.templateTier : base.templateTier) || '',
+    ).toUpperCase()
+    const depth =
+      tier === 'GOLD'
+        ? { ...pluginDepth, sales: 'PRO', finance: 'ADVANCED' }
+        : tier === 'SILVER' || tier === 'IRON'
+          ? { ...pluginDepth, sales: 'ADVANCED', finance: 'ADVANCED' }
+          : pluginDepth
+    return {
+      ...base,
+      ...extra,
+      enabledFamilies: familiesForTier,
+      pluginDepth: depth,
+      messaging,
+    }
+  }
 
   const saveDraft = async (nextStep = step, extra = {}) => {
     await setupApi.saveDraft({
@@ -887,9 +902,13 @@ export default function SetupWizard() {
       const applyTier = openMetals.includes(String(draft.templateTier || '').toUpperCase())
         ? draft.templateTier
         : preferredTemplateFromTour(openMetals)
-      const applyDepth = ['SILVER', 'GOLD', 'IRON'].includes(String(applyTier).toUpperCase())
-        ? { sales: 'ADVANCED', finance: 'ADVANCED' }
-        : defaultPluginDepthForTier(applyTier)
+      const applyTierUpper = String(applyTier || '').toUpperCase()
+      const applyDepth =
+        applyTierUpper === 'GOLD'
+          ? { sales: 'PRO', finance: 'ADVANCED' }
+          : applyTierUpper === 'SILVER' || applyTierUpper === 'IRON'
+            ? { sales: 'ADVANCED', finance: 'ADVANCED' }
+            : defaultPluginDepthForTier(applyTier)
       await setupApi.apply({
         ...draft,
         templateTier: applyTier,
@@ -1661,7 +1680,7 @@ export default function SetupWizard() {
               {[
                 {
                   code: 'DEFERRED',
-                  title: t('nostr.level0Title', { defaultValue: 'Level 0 — Not now' }),
+                  title: t('nostr.level0Title', { defaultValue: 'Level 1 — Not now' }),
                   body: t('nostr.level0Body', {
                     defaultValue:
                       'Skip company publish. People can still link Alby under Security for extension login. Local relay may stay idle.',
@@ -1669,7 +1688,7 @@ export default function SetupWizard() {
                 },
                 {
                   code: 'LOGIN_AUDIT',
-                  title: t('nostr.level1Title', { defaultValue: 'Level 1 — Login + private audit' }),
+                  title: t('nostr.level1Title', { defaultValue: 'Level 2 — Login + private audit' }),
                   body: t('nostr.level1Body', {
                     defaultValue:
                       'Publish selected audit events to the private local relay (LIVE only). DEMO stays mock-safe. Each person still links Alby under Security for their own login.',
@@ -1678,7 +1697,7 @@ export default function SetupWizard() {
                 {
                   code: 'LOGIN_AUDIT_NOTIFY',
                   title: t('nostr.level2Title', {
-                    defaultValue: 'Level 2 — Login + audit + notify',
+                    defaultValue: 'Level 3 — Login + audit + notify',
                   }),
                   body: t('nostr.level2Body', {
                     defaultValue:
@@ -1722,7 +1741,7 @@ export default function SetupWizard() {
                       })
                     : t('nostr.relayDown', {
                         defaultValue:
-                          'Not running yet. Choosing Level 1 or 2 will auto-install and start the project-local relay (loopback). Level 0 skips this.',
+                          'Not running yet. Choosing Level 2 or 3 will auto-install and start the project-local relay (loopback). Level 1 skips this.',
                       })}
               </div>
               {nostrRelay && (
@@ -1825,7 +1844,7 @@ export default function SetupWizard() {
             <p className="setup-tip">
               {t('nostr.extensionGuide', {
                 defaultValue:
-                  'To use Alby on the login page: install Alby → finish setup → sign in with password → Security → Link browser extension → approve in Alby. Then “Sign in with browser extension” works. Skip is fine (Level 0).',
+                  'To use Alby on the login page: install Alby → finish setup → sign in with password → Security → Link browser extension → approve in Alby. Then “Sign in with browser extension” works. Skip is fine (Level 1).',
               })}
             </p>
           </section>
@@ -1930,11 +1949,7 @@ export default function SetupWizard() {
                         <span className="badge badge-muted" style={{ marginLeft: 8, fontWeight: 600 }}>
                           {t('template.previewOnly', { defaultValue: 'Preview only' })}
                         </span>
-                      ) : (
-                        <span className="badge badge-ok" style={{ marginLeft: 8, fontWeight: 600 }}>
-                          {t('template.available', { defaultValue: 'Open for selection' })}
-                        </span>
-                      )}
+                      ) : null}
                     </strong>
                     <span>{blurb}</span>
                     {locked && code === 'SILVER' && (
@@ -2427,10 +2442,10 @@ export default function SetupWizard() {
               <dt>{t('nostr.title', { defaultValue: 'Nostr' })}</dt>
               <dd>
                 {draft.nostrIntegrationLevel === 'LOGIN_AUDIT_NOTIFY'
-                  ? 'Level 2 — Login + audit + notify'
+                  ? t('nostr.level2Title', { defaultValue: 'Level 3 — Login + audit + notify' })
                   : draft.nostrIntegrationLevel === 'LOGIN_AUDIT'
-                    ? 'Level 1 — Login + private audit'
-                    : 'Level 0 — Not now'}
+                    ? t('nostr.level1Title', { defaultValue: 'Level 2 — Login + private audit' })
+                    : t('nostr.level0Title', { defaultValue: 'Level 1 — Not now' })}
                 {draft.nostrRelayUrl ? ` · ${draft.nostrRelayUrl}` : ''}
               </dd>
               <dt>{t('families.title')}</dt>

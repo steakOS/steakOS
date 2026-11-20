@@ -40,6 +40,38 @@ import esDesks from './locales/es/desks.json'
 import esContent from './locales/es/content.json'
 import esSetup from './locales/es/setup.json'
 import esProcesses from './locales/es/processes.json'
+import hiCommon from './locales/hi/common.json'
+import hiSales from './locales/hi/sales.json'
+import hiDomain from './locales/hi/domain.json'
+import hiHelp from './locales/hi/help.json'
+import hiDesks from './locales/hi/desks.json'
+import hiContent from './locales/hi/content.json'
+import hiSetup from './locales/hi/setup.json'
+import hiProcesses from './locales/hi/processes.json'
+import ptCommon from './locales/pt/common.json'
+import ptSales from './locales/pt/sales.json'
+import ptDomain from './locales/pt/domain.json'
+import ptHelp from './locales/pt/help.json'
+import ptDesks from './locales/pt/desks.json'
+import ptContent from './locales/pt/content.json'
+import ptSetup from './locales/pt/setup.json'
+import ptProcesses from './locales/pt/processes.json'
+import viCommon from './locales/vi/common.json'
+import viSales from './locales/vi/sales.json'
+import viDomain from './locales/vi/domain.json'
+import viHelp from './locales/vi/help.json'
+import viDesks from './locales/vi/desks.json'
+import viContent from './locales/vi/content.json'
+import viSetup from './locales/vi/setup.json'
+import viProcesses from './locales/vi/processes.json'
+import jaCommon from './locales/ja/common.json'
+import jaSales from './locales/ja/sales.json'
+import jaDomain from './locales/ja/domain.json'
+import jaHelp from './locales/ja/help.json'
+import jaDesks from './locales/ja/desks.json'
+import jaContent from './locales/ja/content.json'
+import jaSetup from './locales/ja/setup.json'
+import jaProcesses from './locales/ja/processes.json'
 
 export const LOCALE_STORAGE_KEY = 'steakos.ui.locale'
 /** Must match I18nWebConfig.COOKIE_NAME — GSP login/logout locale. */
@@ -52,6 +84,10 @@ export function languageFromLocale(localeCode) {
   const c = String(localeCode).replace('-', '_')
   if (c.startsWith('de')) return 'de'
   if (c.startsWith('es')) return 'es'
+  if (c.startsWith('hi')) return 'hi'
+  if (c.startsWith('pt')) return 'pt'
+  if (c.startsWith('vi')) return 'vi'
+  if (c.startsWith('ja')) return 'ja'
   return 'en'
 }
 
@@ -71,6 +107,19 @@ export function normalizeLocaleCode(code) {
   }
   if (c === 'es' || c.startsWith('es_')) {
     return c === 'es' ? 'es_ES' : c
+  }
+  if (c === 'pt' || c.startsWith('pt_')) {
+    if (c === 'pt_PT') return 'pt_PT'
+    return c === 'pt' ? 'pt_BR' : c
+  }
+  if (c === 'hi' || c.startsWith('hi_')) {
+    return c === 'hi' ? 'hi_IN' : c
+  }
+  if (c === 'vi' || c.startsWith('vi_')) {
+    return c === 'vi' ? 'vi_VN' : c
+  }
+  if (c === 'ja' || c.startsWith('ja_')) {
+    return c === 'ja' ? 'ja_JP' : c
   }
   return c
 }
@@ -208,6 +257,46 @@ void i18n.use(initReactI18next).init({
       content: esContent,
       setup: esSetup,
       processes: esProcesses,
+    },
+    hi: {
+      common: hiCommon,
+      sales: hiSales,
+      domain: hiDomain,
+      help: hiHelp,
+      desks: hiDesks,
+      content: hiContent,
+      setup: hiSetup,
+      processes: hiProcesses,
+    },
+    pt: {
+      common: ptCommon,
+      sales: ptSales,
+      domain: ptDomain,
+      help: ptHelp,
+      desks: ptDesks,
+      content: ptContent,
+      setup: ptSetup,
+      processes: ptProcesses,
+    },
+    vi: {
+      common: viCommon,
+      sales: viSales,
+      domain: viDomain,
+      help: viHelp,
+      desks: viDesks,
+      content: viContent,
+      setup: viSetup,
+      processes: viProcesses,
+    },
+    ja: {
+      common: jaCommon,
+      sales: jaSales,
+      domain: jaDomain,
+      help: jaHelp,
+      desks: jaDesks,
+      content: jaContent,
+      setup: jaSetup,
+      processes: jaProcesses,
     },
   },
   lng: languageFromLocale(readStoredLocale() || readLoginLocaleCookie() || 'en_US'),

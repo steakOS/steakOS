@@ -29,3 +29,8 @@ export function normalizeMetalTier(tier) {
 export function allowsSilverSurfaces(tier) {
   return ADVANCED_ALLOWED.has(normalizeMetalTier(tier))
 }
+
+/** GS-01 desk tabs for the eight masters. Iron and Silver stay hidden. */
+export function isGoldMetal(tier) {
+  return normalizeMetalTier(tier) === 'GOLD'
+}

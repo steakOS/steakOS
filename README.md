@@ -47,6 +47,10 @@ When it finishes, the tour opens on port **9090**. After the tour, run the setup
 
 **0.3.0** opens Gold for development testing. Desks stay the Silver set. You can record produced, installed, and serviced bills of materials, each up to 12 levels. This is not a 99% claim. WhatsApp, WeChat, and a list of 100 specialists are not in this version.
 
+**0.3.1** lets a Gold company promote a specialist template into a draft agent. The specialist list is still not a set of running agents.
+
+**0.3.2** adds a Strategy sample on the existing Strategy desk, and Hindi, Portuguese, Vietnamese, and Japanese. A country flag to the left of the currency pill sets the language. Switzerland is German. India is Hindi. Brazil and Portugal are Portuguese.
+
 ---
 
 ## What steakOS is

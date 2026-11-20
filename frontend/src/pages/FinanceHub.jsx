@@ -26,9 +26,11 @@ import {
   RefreshCw,
   Eye,
   Pencil,
+  CreditCard,
 } from 'lucide-react'
 import { financeOpsApi, meApi } from '../api/client'
-import { allowsSilverSurfaces } from '../utils/silverSurfaces'
+import { allowsSilverSurfaces, isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
 import { hasMasterFormSpec } from '../forms/masterFormSpecs'
 import useRecordView from '../hooks/useRecordView'
 import ResponsiveDataList from '../components/ResponsiveDataList'
@@ -123,16 +125,28 @@ export default function FinanceHub() {
     },
     [openEdit, openView, t],
   )
-  const TABS = useMemo(
-    () => TAB_DEFS.map((d) => ({ ...d, label: t(d.labelKey) })),
-    [t],
-  )
+  const [gold, setGold] = useState(null)
+  const TABS = useMemo(() => {
+    const base = TAB_DEFS.map((d) => ({ ...d, label: t(d.labelKey) }))
+    if (gold !== true) return base
+    return [
+      ...base,
+      {
+        id: 'payment-options',
+        label: t('finance.tabs.paymentOptions'),
+        icon: CreditCard,
+      },
+    ]
+  }, [t, gold])
   const tabs = useMemo(
     () => TABS.map((s) => ({ id: s.id, label: s.label, icon: s.icon })),
     [TABS],
   )
   const { section } = useParams()
-  const tab = TABS.some((tabDef) => tabDef.id === section) ? section : 'treasury'
+  const tab =
+    TABS.some((tabDef) => tabDef.id === section) || section === 'payment-options'
+      ? section
+      : 'treasury'
 
   const [selectedId, setSelectedId] = useState(() => {
     if (typeof window === 'undefined') return null
@@ -194,7 +208,8 @@ export default function FinanceHub() {
   // Command palette / deep-link: ?new=1 expands create once
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    if (params.get('new') === '1' && CREATE_TABS.has(tab)) {
+    const goldCreate = gold === true && tab === 'payment-options'
+    if (params.get('new') === '1' && (CREATE_TABS.has(tab) || goldCreate)) {
       setNewExpanded(true)
       params.delete('new')
       const qs = params.toString()
@@ -204,7 +219,7 @@ export default function FinanceHub() {
         `${window.location.pathname}${qs ? `?${qs}` : ''}`,
       )
     }
-  }, [tab])
+  }, [tab, gold])
 
   const [error, setError] = useState(null)
   const [info, setInfo] = useState(null)
@@ -217,15 +232,41 @@ export default function FinanceHub() {
     meApi
       .get()
       .then((me) => {
-        if (!cancelled) setShowAdvanced(allowsSilverSurfaces(me?.templateTier))
+        if (!cancelled) {
+          setShowAdvanced(allowsSilverSurfaces(me?.templateTier))
+          setGold(isGoldMetal(me?.templateTier))
+        }
       })
       .catch(() => {
-        if (!cancelled) setShowAdvanced(false)
+        if (!cancelled) {
+          setShowAdvanced(false)
+          setGold(false)
+        }
       })
     return () => {
       cancelled = true
     }
   }, [])
+
+  useEffect(() => {
+    if (section !== 'payment-options' || gold == null || gold) return
+    setNewExpanded(false)
+    navigate('/finance/treasury', { replace: true })
+  }, [section, gold, navigate])
+
+  const paymentReg = useGoldDomainRegister({
+    pkg: 'finance',
+    resource: 'PaymentOption',
+    enabled: gold === true && tab === 'payment-options',
+    empty: t('finance.emptyPaymentOptions'),
+    showDelete: false,
+    openView,
+    selectedId,
+    onSelect: (row) => setSelectedId(String(row.id)),
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    onCreated: () => setNewExpanded(false),
+  })
 
   const [positions, setPositions] = useState([])
   const [treasuryPage, setTreasuryPage] = useState({ max: 25, offset: 0, total: 0 })
@@ -485,11 +526,13 @@ export default function FinanceHub() {
               ? taxes
               : tab === 'payroll'
                 ? payroll
-                : audit
+                : tab === 'payment-options'
+                  ? paymentReg.items
+                  : audit
     if (!list.length) return
     const still = list.some((row) => String(row.id) === String(selectedId))
     if (!still) setSelectedId(null)
-  }, [tab, selectedId, positions, payables, budgets, taxes, payroll, audit])
+  }, [tab, selectedId, positions, payables, budgets, taxes, payroll, audit, paymentReg.items])
 
   useEffect(() => {
     if (!selectedId) return
@@ -511,15 +554,20 @@ export default function FinanceHub() {
               ? taxes
               : tab === 'payroll'
                 ? payroll
-                : audit
+                : tab === 'payment-options'
+                  ? paymentReg.items
+                  : audit
     return list.find((row) => String(row.id) === String(selectedId)) || null
-  }, [tab, selectedId, positions, payables, budgets, taxes, payroll, audit])
+  }, [tab, selectedId, positions, payables, budgets, taxes, payroll, audit, paymentReg.items])
+
+  const resetPaymentOptions = paymentReg.reset
 
   const resetCreateForms = useCallback(() => {
     setApForm({ vendorName: '', amountEur: '50', name: '' })
     setBudForm({ name: '', description: '', amountEur: '1000', period: periodNow() })
     setPayForm({ personRef: '', amountEur: '100', period: periodNow() })
-  }, [])
+    resetPaymentOptions()
+  }, [resetPaymentOptions])
 
   const createDirty = useMemo(() => {
     if (tab === 'payables') {
@@ -544,16 +592,19 @@ export default function FinanceHub() {
           payForm.period !== periodNow(),
       )
     }
+    if (tab === 'payment-options') return paymentReg.dirty
     return false
-  }, [tab, apForm, budForm, payForm])
+  }, [tab, apForm, budForm, payForm, paymentReg.dirty])
 
   const applyCollapseCreate = useCallback(() => {
     setNewExpanded(false)
     resetCreateForms()
   }, [resetCreateForms])
 
+  const canCreateOnTab = CREATE_TABS.has(tab) || (gold === true && tab === 'payment-options')
+
   const requestToggleNew = useCallback(() => {
-    if (!CREATE_TABS.has(tab)) return
+    if (!canCreateOnTab) return
     if (newExpanded && createDirty) {
       setPendingNav({ type: 'collapse' })
       setDiscardOpen(true)
@@ -561,7 +612,7 @@ export default function FinanceHub() {
     }
     if (newExpanded) applyCollapseCreate()
     else setNewExpanded(true)
-  }, [tab, newExpanded, createDirty, applyCollapseCreate])
+  }, [canCreateOnTab, newExpanded, createDirty, applyCollapseCreate])
 
   const clearSelection = useCallback(() => setSelectedId(null), [])
 
@@ -604,15 +655,16 @@ export default function FinanceHub() {
     if (tab === 'tax') return taxes.map((x) => x.id)
     if (tab === 'payroll') return payroll.map((p) => p.id)
     if (tab === 'control') return audit.map((a) => a.id)
+    if (tab === 'payment-options') return paymentReg.itemIds
     return []
-  }, [tab, positions, payables, budgets, taxes, payroll, audit])
+  }, [tab, positions, payables, budgets, taxes, payroll, audit, paymentReg.itemIds])
 
   useDeskKeyboard({
     enabled: !newExpanded,
     itemIds: keyboardIds,
     selectedId,
     setSelectedId,
-    onToggleNew: CREATE_TABS.has(tab) ? requestToggleNew : undefined,
+    onToggleNew: canCreateOnTab ? requestToggleNew : undefined,
   })
 
   const sectionMeta = TABS.find((s) => s.id === tab)
@@ -622,6 +674,7 @@ export default function FinanceHub() {
     if (tab === 'payables') return t('finance.newPayable')
     if (tab === 'budgets') return t('finance.newBudget')
     if (tab === 'payroll') return t('finance.newPayrollLine')
+    if (tab === 'payment-options') return t('finance.newPaymentOption')
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
 
@@ -653,7 +706,9 @@ export default function FinanceHub() {
               ? 'Tax'
               : tab === 'payroll'
                 ? 'PayrollItem'
-                : 'JournalEntry'
+                : tab === 'payment-options'
+                  ? 'PaymentOption'
+                  : 'JournalEntry'
     const status =
       selected.payableStatus ||
       selected.taxStatus ||
@@ -812,6 +867,8 @@ export default function FinanceHub() {
         </p>
       </form>
     )
+  } else if (gold === true && tab === 'payment-options') {
+    newPanel = paymentReg.createPanel
   }
 
   // —— lists ——
@@ -1441,6 +1498,8 @@ export default function FinanceHub() {
         />
       </>
     )
+  } else if (gold === true && tab === 'payment-options') {
+    list = paymentReg.list
   }
 
   // —— detail ——
@@ -1633,6 +1692,25 @@ export default function FinanceHub() {
         </button>
       </div>
     )
+  } else if (gold === true && tab === 'payment-options' && selected) {
+    detail = (
+      <div className="card" style={{ boxShadow: 'none', border: 'none', padding: 0 }}>
+        <h2 className="section-label" style={{ marginTop: 0 }}>
+          {selected.name || '—'}
+        </h2>
+        <dl className="about-grid">
+          <div>
+            <dt>{t('wb.description', { ns: 'common', defaultValue: 'Description' })}</dt>
+            <dd>{selected.description || '—'}</dd>
+          </div>
+          <div>
+            <dt>{t('finance.rail', { defaultValue: 'Rail' })}</dt>
+            <dd className="mono">{selected.rail || '—'}</dd>
+          </div>
+        </dl>
+        <ViewButton pkg="finance" resource="PaymentOption" record={selected} />
+      </div>
+    )
   } else if (tab === 'control' && selected) {
     detail = (
       <div className="card" style={{ boxShadow: 'none', border: 'none', padding: 0 }}>
@@ -1816,9 +1894,9 @@ export default function FinanceHub() {
         tabs={tabs}
         activeTab={tab}
         onTabChange={requestTabChange}
-        newLabel={CREATE_TABS.has(tab) ? newLabel : undefined}
+        newLabel={canCreateOnTab ? newLabel : undefined}
         newExpanded={newExpanded}
-        onToggleNew={CREATE_TABS.has(tab) ? requestToggleNew : undefined}
+        onToggleNew={canCreateOnTab ? requestToggleNew : undefined}
         newPanel={newPanel}
         toolbar={toolbar}
         list={list}
@@ -1833,7 +1911,7 @@ export default function FinanceHub() {
         onCloseSheet={clearSelection}
       />
 
-      {CREATE_TABS.has(tab) && (
+      {canCreateOnTab && (
         <DeskNewFab label={newLabel} onClick={() => !newExpanded && requestToggleNew()} />
       )}
 

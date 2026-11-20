@@ -821,8 +821,13 @@
       "messagingBlurb": "Mensajería saliente opcional. Déjela desactivada hasta añadir credenciales en Sistema → Integraciones.",
       "emailEnabled": "Activar email saliente (configurar después)",
       "telegramEnabled": "Activar avisos de Telegram (configurar después)",
+      "whatsappEnabled": "Activar avisos de WhatsApp",
+      "whatsappAccessToken": "token de acceso",
+      "whatsappPhoneNumberId": "id de número de teléfono",
+      "whatsappTokenKept": "Dejar en blanco para conservar el token de acceso guardado",
       "emailShort": "Email",
       "telegramShort": "Telegram",
+      "whatsappShort": "WhatsApp",
       "on": "Activado",
       "off": "Desactivado",
       "packFixed": "Pack — obligatorio",
@@ -868,6 +873,9 @@
       "messagingDisabled": "La mensajería está desactivada. Active email o Telegram en Ajustes → Opciones del pack cuando esté en Silver.",
       "messagingEmailOn": "Email saliente activado — configure SMTP aquí pronto.",
       "messagingTelegramOn": "Avisos de Telegram activados — configure el token del bot aquí pronto.",
+      "whatsappTitle": "WhatsApp",
+      "whatsappHint": "Opt-in para una empresa Gold. El token de acceso se guarda cifrado y no se vuelve a mostrar.",
+      "whatsappSaved": "Ajustes de WhatsApp guardados.",
       "openSettingsPack": "Abrir Ajustes → Opciones del pack"
     },
     "security": {
@@ -1351,5 +1359,30 @@
       "VND": "Dong vietnamita",
       "ZAR": "Rand sudafricano"
     }
+  },
+  "countryMenu": {
+    "choose": "Elegir país"
+  },
+  "countryNames": {
+    "DE": "Alemania",
+    "AT": "Austria",
+    "CH": "Suiza",
+    "US": "Estados Unidos",
+    "GB": "Reino Unido",
+    "CA": "Canadá",
+    "AU": "Australia",
+    "IE": "Irlanda",
+    "NG": "Nigeria",
+    "SG": "Singapur",
+    "ES": "España",
+    "MX": "México",
+    "AR": "Argentina",
+    "CO": "Colombia",
+    "CL": "Chile",
+    "BR": "Brasil",
+    "PT": "Portugal",
+    "IN": "India",
+    "VN": "Vietnam",
+    "JP": "Japón"
   }
 }

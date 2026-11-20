@@ -1,7 +1,7 @@
-# steakos.messaging — Email + Telegram adapters (ADR-022 / PR-8)
+# steakos.messaging — Email + Telegram + WhatsApp adapters (ADR-022 / PR-8 / GS-05)
 
-CORE_PLATFORM outbound adapters for the Silver messaging bar. **Not** a family plugin.
-WhatsApp / WeChat are later Gold gates. They are not in the 0.3.0 development-testing slice.
+CORE_PLATFORM outbound adapters. **Not** a family plugin.
+WhatsApp is an opt-in Gold channel (token encrypted). WeChat is a later gate.
 
 ## Pieces
 
@@ -10,6 +10,7 @@ WhatsApp / WeChat are later Gold gates. They are not in the 0.3.0 development-te
 | `MessagingAdapter` | Channel port: `isEnabled` / `isConfigured` / `send` / `health` |
 | `EmailSmtpSender` | SMTP adapter; no-op when `messaging.emailEnabled` is false |
 | `TelegramBotSender` | Telegram Bot API adapter; no-op when `messaging.telegramEnabled` is false |
+| `WhatsAppCloudSender` | WhatsApp Cloud API adapter; no-op when `messaging.whatsappEnabled` is false |
 | `MessagingOutboundService` | Façade + domain-event triggers → outbound; publishes `messaging.outbound.sent` |
 | `PartnerOutboundMessageService` | OI-I18N02 PR4a — partner-locale email subject/body (+ `to` from Customer/Vendor) |
 | `MessagingMessageBundle` | EN/DE packs under `steakos/messaging/messages_*.properties` |
@@ -23,12 +24,14 @@ WhatsApp / WeChat are later Gold gates. They are not in the 0.3.0 development-te
 | `messaging.telegramEnabled` | `false` | Opt-in |
 | `messaging.email.smtpHost` / `.smtpPort` / `.username` / `.password` / `.fromAddress` | empty | Password encrypted |
 | `messaging.telegram.botToken` / `.chatId` / `.apiBase` | empty | Token encrypted; apiBase defaults to `https://api.telegram.org` |
+| `messaging.whatsappEnabled` | `false` | Opt-in. Gold UI only |
+| `messaging.whatsapp.accessToken` / `.phoneNumberId` / `.apiBase` | empty | Token encrypted; apiBase defaults to `https://graph.facebook.com/v27.0` |
 
 ## Behaviour
 
 - **Disabled (default):** `send` returns `skipped` / `disabled` — no network.
 - **Enabled but not configured:** `skipped` / `not_configured`.
-- **Enabled + configured:** deliver via SMTP / Telegram HTTP; audit event on success.
+- **Enabled + configured:** deliver via SMTP / Telegram / WhatsApp HTTP; audit event on success. Token values are not logged.
 - Triggers (Si-M): `finance.invoice.*`, `stakeholder.communication.logged`, `agent.proposal.*`.
 
 ## Usage

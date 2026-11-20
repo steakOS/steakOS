@@ -27,6 +27,7 @@ final class MessagingKeys {
 
     static final String EMAIL_ENABLED = 'messaging.emailEnabled'
     static final String TELEGRAM_ENABLED = 'messaging.telegramEnabled'
+    static final String WHATSAPP_ENABLED = 'messaging.whatsappEnabled'
 
     static final String EMAIL_SMTP_HOST = 'messaging.email.smtpHost'
     static final String EMAIL_SMTP_PORT = 'messaging.email.smtpPort'
@@ -38,9 +39,17 @@ final class MessagingKeys {
     static final String TELEGRAM_CHAT_ID = 'messaging.telegram.chatId'
     static final String TELEGRAM_API_BASE = 'messaging.telegram.apiBase'
 
+    /** Cloud API access token. Stored encrypted; never returned to the browser. */
+    static final String WHATSAPP_ACCESS_TOKEN = 'messaging.whatsapp.accessToken'
+    static final String WHATSAPP_PHONE_NUMBER_ID = 'messaging.whatsapp.phoneNumberId'
+    static final String WHATSAPP_API_BASE = 'messaging.whatsapp.apiBase'
+
     static final String DEFAULT_TELEGRAM_API_BASE = 'https://api.telegram.org'
+    /** Official Cloud API host plus the current Graph version used by the messages endpoint. */
+    static final String DEFAULT_WHATSAPP_API_BASE = 'https://graph.facebook.com/v27.0'
     static final String DEFAULT_SMTP_PORT = '587'
 
     static final String CHANNEL_EMAIL = 'email'
     static final String CHANNEL_TELEGRAM = 'telegram'
+    static final String CHANNEL_WHATSAPP = 'whatsapp'
 }

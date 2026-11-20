@@ -7,9 +7,24 @@
       "quotes": "Angebote",
       "orders": "Aufträge",
       "products": "Produkte",
-      "services": "Leistungen"
+      "services": "Leistungen",
+      "markets": "Markt",
+      "goToMarket": "Markteinführung",
+      "salesPlans": "Vertriebsplan"
     },
-    "financeInvoices": "Forderungen →"
+    "emptyMarkets": "Noch keine Märkte.",
+    "emptyGoToMarket": "Noch keine Markteinführung.",
+    "emptySalesPlans": "Noch keine Vertriebspläne.",
+    "newMarket": "Neuer Markt",
+    "newGoToMarket": "Neue Markteinführung",
+    "newSalesPlan": "Neuer Vertriebsplan",
+    "financeInvoices": "Forderungen →",
+    "proPath": {
+      "label": "Pro-Pfad",
+      "salesPlan": "Vertriebsplan",
+      "opportunity": "Verkaufschance",
+      "quote": "Angebot"
+    }
   },
   "product": {
     "new": "Neues Produkt",

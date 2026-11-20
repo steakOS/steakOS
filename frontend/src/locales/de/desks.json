@@ -11,6 +11,9 @@
       "products": "Produkte",
       "services": "Services",
       "purchase": "Bestellungen",
+      "contracts": "Vertrag",
+      "sourcingCategories": "Beschaffungskategorie",
+      "sourcingPlans": "Beschaffungsplan",
       "production": "Produktion",
       "quality": "Qualität",
       "inventory": "Lager"
@@ -35,6 +38,12 @@
     "createPo": "Bestellung anlegen",
     "poList": "Bestellungen",
     "emptyPos": "Noch keine Bestellungen.",
+    "emptyContracts": "Noch keine Verträge.",
+    "emptySourcingCategories": "Noch keine Beschaffungskategorien.",
+    "emptySourcingPlans": "Noch keine Beschaffungspläne.",
+    "newContract": "Neuer Vertrag",
+    "newSourcingCategory": "Neue Beschaffungskategorie",
+    "newSourcingPlan": "Neuer Beschaffungsplan",
     "selectPo": "Bestellung wählen",
     "confirmPo": "Bestätigen → Verbindlichkeit",
     "receive": "Wareneingang",
@@ -112,8 +121,11 @@
       "warranties": "Garantien",
       "claims": "Schäden / Claims",
       "rmas": "Retouren",
-      "levels": "Service Levels"
+      "levels": "Service Levels",
+      "satisfaction": "Zufriedenheit"
     },
+    "emptySatisfaction": "Noch keine Zufriedenheitseinträge.",
+    "newSatisfaction": "Neue Zufriedenheit",
     "salesDesk": "Innendienst →",
     "deliveryDesk": "Dashboard Auslieferung →",
     "newCustomer": "Neuer Kunde",
@@ -260,8 +272,11 @@
       "budgets": "Budgets",
       "tax": "Steuern",
       "payroll": "Lohnbuchhaltung",
-      "control": "Controlling"
+      "control": "Controlling",
+      "paymentOptions": "Zahlungsoption"
     },
+    "emptyPaymentOptions": "Noch keine Zahlungsoptionen.",
+    "newPaymentOption": "Neue Zahlungsoption",
     "postingRules": {
       "title": "Buchungsregeln",
       "subtitle": "Firmen-Journalregeln für Begleichen, Lieferantenzahlung und Lohn · Admin bearbeitet · CEO liest",
@@ -513,7 +528,27 @@
       "agents": "Agenten",
       "hives": "Schwärme",
       "hitl": "HITL",
-      "memory": "Gedächtnis"
+      "memory": "Gedächtnis",
+      "specialists": "Spezialisten"
+    },
+    "catalogueNote": "Das sind Vorlagen. Übernehmen legt einen Agenten im Entwurf an. Der Agent wird nicht gestartet.",
+    "promote": "Übernehmen",
+    "promoted": "Übernommen",
+    "families": {
+      "sales": "Vertrieb",
+      "supply": "Beschaffung",
+      "delivery": "Auslieferung",
+      "aftersales": "Kundendienst",
+      "finance": "Finanzen",
+      "people": "Personal",
+      "capability": "Fähigkeiten",
+      "development": "Entwicklung",
+      "strategy": "Strategie",
+      "governance": "Governance",
+      "stakeholders": "Stakeholder",
+      "it": "IT",
+      "assets": "Anlagen",
+      "agents": "Agenten"
     },
     "newAgent": "Neuer Agent",
     "createAgent": "Agent anlegen",
@@ -557,7 +592,13 @@
     "competitors": "Wettbewerber",
     "competitorsHint": "Wettbewerber erfassen, die Sie beobachten.",
     "items": "Strategiethemen",
-    "itemsHint": "Vision, Mission, Strategien, Bedarfe und Faktoren (leichte Notizen)."
+    "itemsHint": "Vision, Mission, Strategien, Bedarfe und Faktoren (leichte Notizen).",
+    "startSample": "Beispiel starten",
+    "sampleAlreadyStarted": "Beispiel bereits gestartet",
+    "sampleCompetitor": "Wettbewerber",
+    "sampleFactor": "Strategischer Faktor",
+    "sampleStrategy": "Geschäftsstrategie",
+    "sampleProject": "Strategieprojekt"
   },
   "development": {
     "title": "Entwicklung",

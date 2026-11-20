@@ -24,9 +24,16 @@ class SupportedLocaleCodesSpec extends Specification {
         def countries = SupportedLocaleCodes.uniqueCountries()
 
         then:
-        countries*.code as Set == ['DE', 'CH', 'AT', 'US', 'SG', 'ES'] as Set
+        countries*.code as Set == [
+                'DE', 'CH', 'AT', 'US', 'GB', 'CA', 'AU', 'IE', 'NG', 'SG',
+                'ES', 'MX', 'AR', 'CO', 'CL', 'BR', 'PT', 'IN', 'VN', 'JP',
+        ] as Set
         countries.find { it.code == 'DE' }.name == 'Germany'
         countries.find { it.code == 'ES' }.name == 'Spain'
+        countries.find { it.code == 'CH' }.name == 'Switzerland'
+        countries.find { it.code == 'IN' }.name == 'India'
+        countries.find { it.code == 'BR' }.name == 'Brazil'
+        countries.find { it.code == 'JP' }.name == 'Japan'
     }
 
     def "unique currencies collapse shared EUR"() {
@@ -34,9 +41,17 @@ class SupportedLocaleCodesSpec extends Specification {
         def currencies = SupportedLocaleCodes.uniqueCurrencies()
 
         then:
-        currencies*.code as Set == ['EUR', 'CHF', 'USD', 'SGD'] as Set
+        currencies*.code as Set == [
+                'EUR', 'CHF', 'USD', 'SGD', 'GBP', 'CAD', 'AUD', 'NGN',
+                'MXN', 'ARS', 'COP', 'CLP', 'BRL', 'INR', 'VND', 'JPY',
+        ] as Set
         currencies.find { it.code == 'EUR' }.name == 'Euro'
-        // DE + AT share EUR → only one entry
+        currencies.find { it.code == 'BRL' }.name == 'Brazilian Real'
+        currencies.find { it.code == 'INR' }.name == 'Indian Rupee'
+        currencies.find { it.code == 'VND' }.name == 'Vietnamese Dong'
+        currencies.find { it.code == 'JPY' }.name == 'Japanese Yen'
+        currencies.find { it.code == 'GBP' }.name == 'Pound Sterling'
+        // DE + AT + ES + IE + PT share EUR → only one entry
         currencies.count { it.code == 'EUR' } == 1
     }
 }

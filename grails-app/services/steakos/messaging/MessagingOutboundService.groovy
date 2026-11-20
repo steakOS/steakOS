@@ -25,7 +25,7 @@ import steakos.events.DomainEventNames
 
 /**
  * Outbound messaging façade (ADR-022 / Silver PR-8).
- * Routes to email / Telegram adapters when tenant flags are on and configured;
+ * Routes to email / Telegram / WhatsApp adapters when tenant flags are on and configured;
  * no-ops when disabled (defaults false). Publishes {@code messaging.outbound.sent} on success.
  */
 @Slf4j
@@ -49,6 +49,7 @@ class MessagingOutboundService {
     /** Injectable adapters (tests). Null → built from config services. */
     EmailSmtpSender emailSmtpSender
     TelegramBotSender telegramBotSender
+    WhatsAppCloudSender whatsAppSender
 
     private final List<Closure> unsubscribers = []
 
@@ -67,6 +68,12 @@ class MessagingOutboundService {
         }
         if (!telegramBotSender && companyConfigService) {
             telegramBotSender = new TelegramBotSender(
+                    companyConfigService: companyConfigService,
+                    fieldEncryptionService: fieldEncryptionService
+            )
+        }
+        if (!whatsAppSender && companyConfigService) {
+            whatsAppSender = new WhatsAppCloudSender(
                     companyConfigService: companyConfigService,
                     fieldEncryptionService: fieldEncryptionService
             )
@@ -121,7 +128,8 @@ class MessagingOutboundService {
         ensureAdapters()
         [
                 email   : emailSmtpSender?.health(npubOwner),
-                telegram: telegramBotSender?.health(npubOwner)
+                telegram: telegramBotSender?.health(npubOwner),
+                whatsapp: whatsAppSender?.health(npubOwner)
         ]
     }
 
@@ -160,6 +168,7 @@ class MessagingOutboundService {
         // Prefer explicit recipient fields from publishers when present
         if (!p.to && p.email) p.to = p.email
         if (!p.chatId && p.telegramChatId) p.chatId = p.telegramChatId
+        if (!p.whatsappTo && p.phone) p.whatsappTo = p.phone
         return p
     }
 
@@ -182,15 +191,16 @@ class MessagingOutboundService {
         }
     }
 
-    private MessagingAdapter adapterFor(String channel) {
+    MessagingAdapter adapterFor(String channel) {
         switch (channel?.toLowerCase()) {
             case MessagingKeys.CHANNEL_EMAIL: return emailSmtpSender
             case MessagingKeys.CHANNEL_TELEGRAM: return telegramBotSender
+            case MessagingKeys.CHANNEL_WHATSAPP: return whatsAppSender
             default: return null
         }
     }
 
     private List<MessagingAdapter> adapters() {
-        [emailSmtpSender, telegramBotSender].findAll { it != null }
+        [emailSmtpSender, telegramBotSender, whatsAppSender].findAll { it != null }
     }
 }

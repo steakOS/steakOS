@@ -17,6 +17,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { agentsApi, nostrApi, financeOpsApi, meApi, agentTokenApi, setupApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import WhatsAppNotifyBlock from '../components/WhatsAppNotifyBlock'
 
 const L2_WARN_DISMISS_KEY = 'steakos.btcLevel2WarnDismissed'
 
@@ -30,6 +32,7 @@ export default function IntegrationsPage() {
   const [isCeo, setIsCeo] = useState(false)
   const [nostr, setNostr] = useState(null)
   const [btcLevel, setBtcLevel] = useState(null)
+  const [templateTier, setTemplateTier] = useState('')
   const [messaging, setMessaging] = useState({ emailEnabled: false, telegramEnabled: false })
   const [probe, setProbe] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -79,9 +82,13 @@ export default function IntegrationsPage() {
       ])
       setNostr(n)
       setBtcLevel(b)
+      setTemplateTier(st?.templateTier || '')
       setMessaging({
         emailEnabled: !!st?.messaging?.emailEnabled,
         telegramEnabled: !!st?.messaging?.telegramEnabled,
+        whatsappEnabled: !!st?.messaging?.whatsappEnabled,
+        whatsappConfigured: !!st?.messaging?.whatsappConfigured,
+        whatsappPhoneNumberId: st?.messaging?.whatsappPhoneNumberId || '',
       })
       if (n) {
         setForm({
@@ -579,6 +586,23 @@ export default function IntegrationsPage() {
           </div>
         )}
       </div>
+
+      {isGoldMetal(templateTier) && (
+        <WhatsAppNotifyBlock
+          messaging={messaging}
+          onSaved={(st) => {
+            if (!st) return
+            setTemplateTier(st.templateTier || templateTier)
+            setMessaging({
+              emailEnabled: !!st.messaging?.emailEnabled,
+              telegramEnabled: !!st.messaging?.telegramEnabled,
+              whatsappEnabled: !!st.messaging?.whatsappEnabled,
+              whatsappConfigured: !!st.messaging?.whatsappConfigured,
+              whatsappPhoneNumberId: st.messaging?.whatsappPhoneNumberId || '',
+            })
+          }}
+        />
+      )}
 
       <div className="card" style={{ marginTop: 16 }}>
         <h2>{t('pages.settings.hermesTitle')}</h2>

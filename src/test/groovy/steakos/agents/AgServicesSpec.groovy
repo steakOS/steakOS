@@ -34,7 +34,7 @@ class AgServicesSpec extends Specification implements DataTest {
     }
 
     def setup() {
-        agentService = new AgAgentService()
+        agentService = new AgAgentService(specialistCatalogueService: new SpecialistCatalogueService())
         hiveService = new AgHiveService(agAgentService: agentService)
         approvalService = new AgApprovalService(agAgentService: agentService)
         memoryService = new AgMemoryService(agAgentService: agentService)
@@ -52,6 +52,27 @@ class AgServicesSpec extends Specification implements DataTest {
         agentService.list('npub-a').size() == 5
         agentService.getByKey('npub-a', 'bitcoin-nostr').runtimeKind == 'HERMES'
         agentService.getByKey('npub-a', 'optimization-suggester').agentStatus == 'ACTIVE'
+    }
+
+    def "promote specialist builds a draft and a second call returns the same agent"() {
+        when:
+        def first = agentService.promoteSpecialist('npub-promo', 'sales-quote-clerk')
+        def second = agentService.promoteSpecialist('npub-promo', 'sales-quote-clerk')
+        Map template = new SpecialistCatalogueService().find('sales-quote-clerk')
+
+        then:
+        first.id == second.id
+        first.agentKey == 'sales-quote-clerk'
+        first.name == template.name
+        first.description == template.description
+        first.taskContext == template.taskContext
+        first.soul == template.soul
+        first.runtimeKind == 'HERMES'
+        first.agentStatus == 'DRAFT'
+        second.agentStatus == 'DRAFT'
+        first.hiveId == null
+        agentService.list('npub-promo').size() == 1
+        agentService.promoteSpecialist('npub-promo', 'not-a-specialist') == null
     }
 
     def "multi-runtime create and persona fields"() {

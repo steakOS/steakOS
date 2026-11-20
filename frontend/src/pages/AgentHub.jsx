@@ -21,6 +21,7 @@ import {
   Network,
   ShieldCheck,
   Brain,
+  Library,
   RefreshCw,
   Plus,
   Play,
@@ -31,7 +32,8 @@ import {
   Eye,
   Pencil,
 } from 'lucide-react'
-import { agentsApi, agentTokenApi } from '../api/client'
+import { agentsApi, agentTokenApi, meApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ContentRail from '../components/ContentRail'
 import ContentChannelIcons from '../components/ContentChannelIcons'
@@ -61,6 +63,40 @@ const SECTION_DEFS = [
   { id: 'memory', labelKey: 'agents.tabs.memory', icon: Brain },
 ]
 
+const SPECIALIST_FAMILIES = [
+  'sales',
+  'supply',
+  'delivery',
+  'aftersales',
+  'finance',
+  'people',
+  'capability',
+  'development',
+  'strategy',
+  'governance',
+  'stakeholders',
+  'it',
+  'assets',
+  'agents',
+]
+
+function groupSpecialists(rows) {
+  const buckets = new Map()
+  ;(rows || []).forEach((row) => {
+    const family = String(row?.family || '')
+    if (!buckets.has(family)) buckets.set(family, [])
+    buckets.get(family).push(row)
+  })
+  const ordered = []
+  SPECIALIST_FAMILIES.forEach((family) => {
+    if (buckets.has(family)) ordered.push({ family, rows: buckets.get(family) })
+  })
+  buckets.forEach((groupRows, family) => {
+    if (!SPECIALIST_FAMILIES.includes(family)) ordered.push({ family, rows: groupRows })
+  })
+  return ordered
+}
+
 /** Finance / payroll money path — human settles after HITL; agents never pay. */
 function isMoneyProposal(a) {
   if (!a) return false
@@ -79,7 +115,7 @@ function needsHitlRiskConfirm(a) {
 
 /**
  * Agentic Resources — DeskShell master–detail (ADR-047 / Nielsen).
- * Route sections: /agents/:section — agents · hives · hitl · memory. Selection via ?id=.
+ * Route sections: /agents/:section — agents · hives · hitl · memory · specialists (Gold catalogue). Selection via ?id=.
  */
 const ROW_ACTION_CLASS = 'btn btn-ghost btn-danger'
 const ACTION_TH = (t) => t('wb.action', { ns: 'common', defaultValue: 'Action' })
@@ -139,10 +175,34 @@ export default function AgentHub() {
   const navigate = useNavigate()
   const location = useLocation()
   const narrow = useNarrowViewport()
-  const SECTIONS = useMemo(
-    () => SECTION_DEFS.map((d) => ({ ...d, label: t(d.labelKey), icon: d.icon })),
-    [t],
-  )
+  const [gold, setGold] = useState(null)
+  useEffect(() => {
+    let cancelled = false
+    meApi
+      .get()
+      .catch(() => null)
+      .then((me) => {
+        if (cancelled) return
+        if (!me) {
+          setGold(false)
+          return
+        }
+        setGold(isGoldMetal(me.templateTier))
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+  const SECTIONS = useMemo(() => {
+    const defs =
+      gold === true
+        ? [
+            ...SECTION_DEFS,
+            { id: 'specialists', labelKey: 'agents.tabs.specialists', icon: Library },
+          ]
+        : SECTION_DEFS
+    return defs.map((d) => ({ ...d, label: t(d.labelKey), icon: d.icon }))
+  }, [t, gold])
   const tabs = useMemo(
     () => SECTIONS.map((s) => ({ id: s.id, label: s.label, icon: s.icon })),
     [SECTIONS],
@@ -170,6 +230,8 @@ export default function AgentHub() {
   const [hives, setHives] = useState([])
   const [approvals, setApprovals] = useState([])
   const [memories, setMemories] = useState([])
+  const [specialists, setSpecialists] = useState([])
+  const [specialistTotal, setSpecialistTotal] = useState(0)
   const [links, setLinks] = useState([])
   const [agentOptions, setAgentOptions] = useState([])
   const [selectedHive, setSelectedHive] = useState(null)
@@ -399,6 +461,11 @@ export default function AgentHub() {
           offset: m.offset ?? pg.offset,
           total: m.total ?? items.length,
         }))
+      } else if (tab === 'specialists') {
+        const cat = await agentsApi.specialists()
+        const rows = cat.specialists || []
+        setSpecialists(rows)
+        setSpecialistTotal(cat.total ?? rows.length)
       }
     } catch (e) {
       setError(e.message || String(e))
@@ -429,6 +496,12 @@ export default function AgentHub() {
     loadSection().finally(() => setLoading(false))
   }, [loadSection])
 
+  useEffect(() => {
+    if (gold === false && section === 'specialists') {
+      navigate('/agents/agents', { replace: true })
+    }
+  }, [gold, section, navigate])
+
   const run = async (label, fn) => {
     setBusy(label)
     setError(null)
@@ -441,6 +514,36 @@ export default function AgentHub() {
     } finally {
       setBusy(null)
     }
+  }
+
+  const promoteSpecialist = (row) => {
+    if (!row?.code) return
+    run(`promote-${row.code}`, async () => {
+      const created = await agentsApi.promoteSpecialist(row.code)
+      const listed = await agentsApi.agents.list({
+        max: agentPage.max,
+        offset: agentPage.offset,
+        sort: agentSort,
+        order: agentOrder,
+      })
+      let ag = listed.items || []
+      if (created?.agentKey && !ag.some((a) => a.agentKey === created.agentKey)) {
+        ag = [created, ...ag]
+      }
+      setAgents(ag)
+      setAgentOptions((prev) => {
+        if (!created?.agentKey) return prev
+        if ((prev || []).some((a) => a.agentKey === created.agentKey)) return prev
+        return [created, ...(prev || [])]
+      })
+      setAgentPage((pg) => ({
+        ...pg,
+        max: listed.max ?? pg.max,
+        offset: listed.offset ?? pg.offset,
+        total: listed.total ?? ag.length,
+      }))
+      setInfo(t('agents.promoted', { defaultValue: 'Promoted', name: row.name }))
+    })
   }
 
   const clearSelection = useCallback(() => {
@@ -723,7 +826,7 @@ export default function AgentHub() {
     itemIds: keyboardIds,
     selectedId: keyboardSelectedId,
     setSelectedId: setKeyboardSelectedId,
-    onToggleNew: requestToggleNew,
+    onToggleNew: tab === 'specialists' ? undefined : requestToggleNew,
   })
 
   const sectionMeta = SECTIONS.find((s) => s.id === tab)
@@ -1684,6 +1787,85 @@ export default function AgentHub() {
     </>
   )
 
+  const specialistName = (row) => (
+    <>
+      {row.name}
+      {row.description ? (
+        <div className="muted" style={{ fontSize: 12, maxWidth: 220 }}>
+          {row.description}
+        </div>
+      ) : null}
+    </>
+  )
+  const promoteButton = (row) => (
+    <button
+      type="button"
+      className={ROW_ACTION_CLASS}
+      disabled={!!busy}
+      title={t('agents.promote', { defaultValue: 'Promote' })}
+      aria-label={t('agents.promote', { defaultValue: 'Promote' })}
+      onClick={() => promoteSpecialist(row)}
+    >
+      {t('agents.promote', { defaultValue: 'Promote' })}
+    </button>
+  )
+  const specialistGroups = groupSpecialists(specialists)
+  const specialistsList = (
+    <>
+      <p className="muted" style={{ marginTop: 0 }}>
+        {t('agents.catalogueNote', {
+          defaultValue: 'These are templates. Promote adds a draft agent. It does not start the agent.',
+        })}
+      </p>
+      <h2 className="section-label" style={{ marginTop: 0 }}>
+        {t('agents.tabs.specialists')} ({specialistTotal || specialists.length})
+      </h2>
+      {specialistGroups.map((group) => (
+        <div key={group.family}>
+          <h3 className="section-label">
+            {t(`agents.families.${group.family}`, { defaultValue: group.family })} ({group.rows.length})
+          </h3>
+          <ResponsiveDataList
+            items={group.rows}
+            getKey={(row) => row.code}
+            empty="—"
+            loading={loading}
+            fields={[
+              { id: 'name', primary: true, render: (row) => specialistName(row) },
+              {
+                id: 'code',
+                secondary: true,
+                render: (row) => <span className="mono">{row.code}</span>,
+              },
+            ]}
+            actions={(row) => promoteButton(row)}
+          >
+            <div className="table-wrap">
+              <table className="data">
+                <thead>
+                  <tr>
+                    <th>{t('wb.name', { ns: 'common' })}</th>
+                    <th className="col-priority-low">{t('wb.code', { ns: 'common' })}</th>
+                    <th>{ACTION_TH(t)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.rows.map((row) => (
+                    <tr key={row.code}>
+                      <td>{specialistName(row)}</td>
+                      <td className="mono col-priority-low">{row.code}</td>
+                      <td onClick={(e) => e.stopPropagation()}>{promoteButton(row)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </ResponsiveDataList>
+        </div>
+      ))}
+    </>
+  )
+
   const list =
     tab === 'agents'
       ? agentsList
@@ -1693,7 +1875,9 @@ export default function AgentHub() {
           ? hitlList
           : tab === 'memory'
             ? memoryList
-            : null
+            : tab === 'specialists'
+              ? specialistsList
+              : null
 
   // —— detail ——
   let detail = null
@@ -2190,9 +2374,9 @@ export default function AgentHub() {
         activeTab={tab}
         onTabChange={requestTabChange}
         newLabel={newLabel}
-        newExpanded={newExpanded}
-        onToggleNew={requestToggleNew}
-        newPanel={newPanel}
+        newExpanded={tab === 'specialists' ? false : newExpanded}
+        onToggleNew={tab === 'specialists' ? undefined : requestToggleNew}
+        newPanel={tab === 'specialists' ? null : newPanel}
         list={list}
         hasSelection={hasSelection}
         emptyTitle={t('desk.emptyTitle', { ns: 'common', defaultValue: 'Select an item' })}
@@ -2208,7 +2392,9 @@ export default function AgentHub() {
         onCloseSheet={clearSelection}
       />
 
-      <DeskNewFab label={newLabel} onClick={() => !newExpanded && requestToggleNew()} />
+      {tab !== 'specialists' && (
+        <DeskNewFab label={newLabel} onClick={() => !newExpanded && requestToggleNew()} />
+      )}
 
       <ConfirmDialog
         open={discardOpen}

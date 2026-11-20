@@ -657,6 +657,19 @@ class DomainRegistryService {
             fields = fields.findAll { Map f -> !(f.name in SUPPLYCHAIN_FORM_HIDE) }
         }
 
+        // PaymentOption.invoice is an association, not invoiceId. The binder already accepts invoiceId.
+        if (domainClass?.simpleName == 'PaymentOption' && !seen.contains('invoiceId')) {
+            fields << [
+                    name       : 'invoiceId',
+                    label      : 'invoiceId',
+                    type       : 'ref',
+                    required   : true,
+                    refPackage : 'finance',
+                    refResource: 'Invoice',
+            ]
+            seen.add('invoiceId')
+        }
+
         // Attach picker metadata for known FK id fields
         fields.each { Map f ->
             Map meta = REF_META[f.name]

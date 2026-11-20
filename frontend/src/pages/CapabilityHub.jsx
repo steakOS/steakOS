@@ -38,6 +38,7 @@ import ContentChannelIcons from '../components/ContentChannelIcons'
 import ListPager from '../components/ListPager'
 import ListSortHeader from '../components/ListSortHeader'
 import ProcessDiagram from '../components/ProcessDiagram'
+import ProcessMap from '../components/ProcessMap'
 import TaskAssigneeSelect from '../components/TaskAssigneeSelect'
 import { hasMasterFormSpec } from '../forms/masterFormSpecs'
 import useRecordView from '../hooks/useRecordView'
@@ -791,6 +792,23 @@ export default function CapabilityHub() {
     }
   }
 
+  const selectProcessByCode = async (code) => {
+    if (!code) return
+    const hit =
+      processes.find((p) => p.processCode === code) ||
+      processOptions.find((p) => p.processCode === code)
+    if (hit) {
+      await selectProcess(hit)
+      return
+    }
+    try {
+      const detail = await capabilityApi.processes.byCode(code)
+      if (detail) await selectProcess(detail)
+    } catch (e) {
+      setError(e.message || String(e))
+    }
+  }
+
   const kindBadge = (k) => {
     const kind = (k || 'HUMAN').toLowerCase()
     return `badge badge-kind-${kind}`
@@ -1166,9 +1184,30 @@ export default function CapabilityHub() {
     onToggleNew: requestToggleNew,
   })
 
+  const showProcessOverview = useCallback(() => {
+    clearSelection()
+    setNewExpanded(false)
+    resetCreateForms()
+    navigate('/capability/processes', { replace: true })
+    queueMicrotask(() => {
+      document.getElementById('capability-process-map')?.scrollIntoView({ block: 'start' })
+    })
+  }, [clearSelection, resetCreateForms, navigate])
+
   const requestTabChange = useCallback(
     (nextTab) => {
-      if (nextTab === tab) return
+      if (nextTab === tab) {
+        // Clicking Processes again leaves the selected chart and returns to the map.
+        if (nextTab === 'processes' && (selectedProcess || deepCode || newExpanded)) {
+          if (newExpanded && createDirty) {
+            setPendingNav({ type: 'overview' })
+            setDiscardOpen(true)
+            return
+          }
+          showProcessOverview()
+        }
+        return
+      }
       if (newExpanded && createDirty) {
         setPendingNav({ type: 'tab', tab: nextTab })
         setDiscardOpen(true)
@@ -1179,7 +1218,7 @@ export default function CapabilityHub() {
       clearSelection()
       navigate(`/capability/${nextTab}`)
     },
-    [tab, newExpanded, createDirty, resetCreateForms, clearSelection, navigate],
+    [tab, newExpanded, createDirty, resetCreateForms, clearSelection, navigate, selectedProcess, deepCode, showProcessOverview],
   )
 
   const confirmDiscard = useCallback(() => {
@@ -1187,11 +1226,15 @@ export default function CapabilityHub() {
     setDiscardOpen(false)
     setPendingNav(null)
     applyCollapseCreate()
+    if (nav?.type === 'overview') {
+      showProcessOverview()
+      return
+    }
     if (nav?.type === 'tab' && nav.tab) {
       clearSelection()
       navigate(`/capability/${nav.tab}`)
     }
-  }, [pendingNav, applyCollapseCreate, clearSelection, navigate])
+  }, [pendingNav, applyCollapseCreate, clearSelection, navigate, showProcessOverview])
 
   const cancelDiscard = useCallback(() => {
     setDiscardOpen(false)
@@ -1321,22 +1364,12 @@ export default function CapabilityHub() {
   ])
 
   const processSlot = useMemo(() => {
-    if (
-      tab === 'processes' &&
-      selectedProcess?.processCode &&
-      (selectedProcess.processKind === 'SYSTEM' || selectedProcess.systemLocked)
-    ) {
-      return (
-        <DeskProcessSlot
-          processCode={selectedProcess.processCode}
-          status={selectedProcess.processStatus}
-        />
-      )
-    }
+    // The processes page is the map. A second Process pill and its diagram modal repeat it.
+    if (tab === 'processes') return null
     return (
       <DeskProcessSlot processCode="CAP_PROJECT" status={selectedProject?.projectStatus} />
     )
-  }, [tab, selectedProject?.projectStatus, selectedProcess])
+  }, [tab, selectedProject?.projectStatus])
 
   // Default kind filter is SYSTEM (A7 browser). Treat ALL/SYSTEM empty as “catalogue empty”
   // so first visit shows the seed CTA; HUMAN/AGENTIC/OTHER empty means “no matches”.
@@ -2665,6 +2698,14 @@ export default function CapabilityHub() {
 
   const processesList = (
     <>
+      {tab === 'processes' ? (
+        <div id="capability-process-map">
+          <ProcessMap
+            onSelectCode={selectProcessByCode}
+            selectedCode={selectedProcess?.processCode || ''}
+          />
+        </div>
+      ) : null}
       <h2 className="section-label" style={{ marginTop: 0 }}>
         {t('capability.processesCount', {
           count: procPage.total || visibleProcesses.length,

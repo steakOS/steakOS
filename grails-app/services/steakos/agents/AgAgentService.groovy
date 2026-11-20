@@ -26,6 +26,24 @@ import steakos.configuration.DevelopmentModeService
 class AgAgentService {
 
     DevelopmentModeService developmentModeService
+    SpecialistCatalogueService specialistCatalogueService
+
+    /**
+     * Fields copied from a specialist template onto a new draft agent.
+     * Runtime stays HERMES. Status stays DRAFT. No hive.
+     */
+    static Map draftFields(Map row) {
+        if (!row) return null
+        [
+                name        : row.name?.toString(),
+                description : row.description?.toString(),
+                agentKey    : (row.code ?: row.agentKey)?.toString()?.trim(),
+                runtimeKind : 'HERMES',
+                agentStatus : 'DRAFT',
+                taskContext : row.taskContext?.toString(),
+                soul        : row.soul?.toString(),
+        ]
+    }
 
     private static final List<Map> CORE_AGENTS = [
             [agentKey: 'apqc-navigator', name: 'APQC Navigator',
@@ -128,6 +146,33 @@ Coordination: may work with Conductor and other BCR lane agents; distribute slic
 
     @Transactional
     Agent retire(Long id, String npubOwner) { setStatus(id, npubOwner, 'RETIRED') }
+
+    /**
+     * Promote a specialist template into one draft agent for this company.
+     * A second call with the same code returns the existing row and does not activate it.
+     * @return the agent, or null when {@code code} is not in the catalogue
+     */
+    @Transactional
+    Agent promoteSpecialist(String npubOwner, String code) {
+        String npub = requireNpub(npubOwner)
+        String key = code?.toString()?.trim()
+        if (!key) throw new IllegalArgumentException('code is required')
+        if (!specialistCatalogueService) {
+            throw new IllegalStateException('specialist catalogue unavailable')
+        }
+        Map row = specialistCatalogueService.find(key)
+        if (!row) return null
+        String agentKey = row.code?.toString()?.trim()
+        Agent existing = Agent.findByNpubOwnerAndAgentKey(npub, agentKey)
+        if (existing) return existing
+        try {
+            return create(npub, draftFields(row))
+        } catch (IllegalArgumentException ex) {
+            Agent again = Agent.findByNpubOwnerAndAgentKey(npub, agentKey)
+            if (again) return again
+            throw ex
+        }
+    }
 
     /**
      * Idempotent seed of ADR-027 core agents (AR5 D).

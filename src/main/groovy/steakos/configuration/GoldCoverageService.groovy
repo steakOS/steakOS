@@ -17,13 +17,13 @@ class GoldCoverageService {
         int implemented = map.count { it.implemented == true } as int
         int total = map.size()
         [
-                version     : '0.3.0',
+                version     : '0.3.2',
                 denominator : 'steakOS process map',
                 implemented : implemented,
                 total       : total,
                 percent     : total ? ((implemented * 100) / total) : 0,
                 claim99     : false,
-                note        : 'Development testing. Not the 99% Gold claim. WhatsApp, WeChat, and the 100-agent list are later gates.',
+                note        : 'Development testing. Not the 99% Gold claim. WeChat is a later gate.',
                 items       : map
         ]
     }
@@ -33,13 +33,14 @@ class GoldCoverageService {
                 item('BOM-PBOM', 'Produced BOM, up to 12 levels', true),
                 item('BOM-IBOM', 'Installed BOM, up to 12 levels', true),
                 item('BOM-SBOM', 'Serviced BOM, up to 12 levels', true),
-                item('PRO-PATH', 'Advanced sales and finance desks stand in for one Pro path. No new Pro screen in 0.3.0.', true),
+                item('PRO-PATH', 'Sales plan → opportunity → quote is the Pro path. Finance stays Advanced.', true),
                 item('COVERAGE', 'This report, gaps visible', true),
-                item('AGENTS-100', 'Named list of 100 specialists', false),
-                item('CHANNEL-WA', 'WhatsApp adapter', false),
+                item('AGENTS-100', 'Named catalogue of 100 specialists on the Agents desk. They are not running.', true),
+                item('CHANNEL-WA', 'WhatsApp adapter, opt-in, secret encrypted', true),
                 item('CHANNEL-WC', 'WeChat adapter', false),
                 item('MULTI-ENTITY', 'Second ledger and intercompany entries', false),
-                item('UNBOUND-8', 'Screens for the eight bound masters', false)
+                item('UNBOUND-8', 'Eight masters have screens on the existing desks', true),
+                item('PROCESS-MAP', 'Process browser shows implemented and planned, with links', true)
         ]
     }
 

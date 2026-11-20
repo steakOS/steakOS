@@ -7,9 +7,24 @@
       "quotes": "Quotes",
       "orders": "Orders",
       "products": "Products",
-      "services": "Services"
+      "services": "Services",
+      "markets": "Market",
+      "goToMarket": "Go to market",
+      "salesPlans": "Sales plan"
     },
-    "financeInvoices": "Receivables →"
+    "emptyMarkets": "No markets yet.",
+    "emptyGoToMarket": "No go to market yet.",
+    "emptySalesPlans": "No sales plans yet.",
+    "newMarket": "New market",
+    "newGoToMarket": "New go to market",
+    "newSalesPlan": "New sales plan",
+    "financeInvoices": "Receivables →",
+    "proPath": {
+      "label": "Pro path",
+      "salesPlan": "Sales plan",
+      "opportunity": "Opportunity",
+      "quote": "Quote"
+    }
   },
   "product": {
     "new": "New product",

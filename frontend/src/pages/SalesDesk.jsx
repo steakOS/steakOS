@@ -32,9 +32,13 @@ import {
   Eye,
   Pencil,
   Trash2,
+  Store,
+  Megaphone,
+  ClipboardList,
 } from 'lucide-react'
-import { agentsApi, contentApi, salesApi, catalogueApi, deliveryApi, domainsApi, meApi } from '../api/client'
-import { allowsSilverSurfaces } from '../utils/silverSurfaces'
+import { agentsApi, contentApi, salesApi, catalogueApi, deliveryApi, domainsApi, meApi, setupApi } from '../api/client'
+import { allowsSilverSurfaces, isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
 import CurrencySelect from '../components/CurrencySelect'
 import DocumentLinesEditor, {
   emptyDocLine,
@@ -77,6 +81,7 @@ import {
 } from '../utils/taskAssignee'
 
 const ROW_ACTION_CLASS = 'btn btn-ghost btn-danger'
+const SALES_GOLD_TABS = new Set(['markets', 'go-to-market', 'sales-plans'])
 
 const DEFAULT_QUOTE_LINES = () => [
   emptyDocLine({ name: 'Consulting day', quantity: '1', unitPriceEur: '500' }),
@@ -144,16 +149,24 @@ export default function SalesDesk() {
   const onRejectQuoteRef = useRef(async () => {})
   const onConfirmOrderRef = useRef(async () => {})
   const onCancelOrderRef = useRef(async () => {})
-  const tabs = useMemo(
-    () => [
+  const [gold, setGold] = useState(null)
+  const [salesDepth, setSalesDepth] = useState('')
+  const tabs = useMemo(() => {
+    const base = [
       { id: 'customers', label: t('desk.tabs.customers'), icon: Users },
       { id: 'quotes', label: t('desk.tabs.quotes'), icon: FileText },
       { id: 'orders', label: t('desk.tabs.orders'), icon: Package },
       { id: 'products', label: t('desk.tabs.products'), icon: Boxes },
       { id: 'services', label: t('desk.tabs.services'), icon: Briefcase },
-    ],
-    [t],
-  )
+    ]
+    if (gold !== true) return base
+    return [
+      ...base,
+      { id: 'markets', label: t('desk.tabs.markets'), icon: Store },
+      { id: 'go-to-market', label: t('desk.tabs.goToMarket'), icon: Megaphone },
+      { id: 'sales-plans', label: t('desk.tabs.salesPlans'), icon: ClipboardList },
+    ]
+  }, [t, gold])
 
   const [tab, setTab] = useState(() => {
     if (typeof window === 'undefined') return 'quotes'
@@ -260,16 +273,26 @@ export default function SalesDesk() {
 
   useEffect(() => {
     let cancelled = false
-    meApi
-      .get()
-      .then((me) => {
+    Promise.all([meApi.get().catch(() => null), setupApi.status().catch(() => null)])
+      .then(([me, st]) => {
         if (cancelled) return
+        if (!me) {
+          setShowAdvanced(false)
+          setGold(false)
+          setSalesDepth('')
+          return
+        }
         setShowAdvanced(allowsSilverSurfaces(me?.templateTier))
+        setGold(isGoldMetal(me?.templateTier))
+        const reported = st?.pluginDepth?.sales
+        const depth = reported
+          ? String(reported).toUpperCase()
+          : isGoldMetal(me?.templateTier)
+            ? 'PRO'
+            : ''
+        setSalesDepth(depth)
         const cid = me?.activeCompanyId ?? me?.activeCompany?.id
         if (cid != null && cid !== '') setCompanyId(String(cid))
-      })
-      .catch(() => {
-        if (!cancelled) setShowAdvanced(false)
       })
     return () => {
       cancelled = true
@@ -402,6 +425,47 @@ export default function SalesDesk() {
     getBelowFields: (ctx) => getBelowFieldsRef.current?.(ctx) ?? null,
     getFooterExtra: (ctx) => getFooterExtraRef.current?.(ctx) ?? null,
   })
+
+  useEffect(() => {
+    if (gold == null || gold) return
+    if (SALES_GOLD_TABS.has(tab)) {
+      setTab('quotes')
+      setNewExpanded(false)
+    }
+  }, [gold, tab])
+
+  const goldRegisterOpts = {
+    openView,
+    selectedId,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    onCreated: () => setNewExpanded(false),
+  }
+  const marketsReg = useGoldDomainRegister({
+    ...goldRegisterOpts,
+    pkg: 'sales',
+    resource: 'Market',
+    enabled: gold === true && tab === 'markets',
+    empty: t('desk.emptyMarkets'),
+  })
+  const goToMarketReg = useGoldDomainRegister({
+    ...goldRegisterOpts,
+    pkg: 'sales',
+    resource: 'GoToMarket',
+    enabled: gold === true && tab === 'go-to-market',
+    empty: t('desk.emptyGoToMarket'),
+  })
+  const salesPlanReg = useGoldDomainRegister({
+    ...goldRegisterOpts,
+    pkg: 'sales',
+    resource: 'SalesPlan',
+    enabled: gold === true && tab === 'sales-plans',
+    empty: t('desk.emptySalesPlans'),
+  })
+
+  const resetMarkets = marketsReg.reset
+  const resetGoToMarket = goToMarketReg.reset
+  const resetSalesPlans = salesPlanReg.reset
 
   const canEditRecord = useCallback((resource, record) => {
     if (resource === 'Customer' || resource === 'CatalogueItem') return true
@@ -785,7 +849,10 @@ export default function SalesDesk() {
     setPendingProductContent([])
     setSvcForm(serviceMasterSpec.empty())
     setPendingServiceContent([])
-  }, [])
+    resetMarkets()
+    resetGoToMarket()
+    resetSalesPlans()
+  }, [resetMarkets, resetGoToMarket, resetSalesPlans])
 
   const createDirty = useMemo(() => {
     if (tab === 'quotes') {
@@ -832,9 +899,15 @@ export default function SalesDesk() {
           pendingServiceContent.length,
       )
     }
+    if (tab === 'markets') return marketsReg.dirty
+    if (tab === 'go-to-market') return goToMarketReg.dirty
+    if (tab === 'sales-plans') return salesPlanReg.dirty
     return false
   }, [
     tab,
+    marketsReg.dirty,
+    goToMarketReg.dirty,
+    salesPlanReg.dirty,
     quoteForm,
     quoteLines,
     pendingQuoteContent,
@@ -883,8 +956,11 @@ export default function SalesDesk() {
     if (tab === 'customers') return customers.map((c) => c.id)
     if (tab === 'products') return products.map((p) => p.id)
     if (tab === 'services') return services.map((s) => s.id)
+    if (tab === 'markets') return marketsReg.itemIds
+    if (tab === 'go-to-market') return goToMarketReg.itemIds
+    if (tab === 'sales-plans') return salesPlanReg.itemIds
     return []
-  }, [tab, quotes, orders, customers, products, services])
+  }, [tab, quotes, orders, customers, products, services, marketsReg.itemIds, goToMarketReg.itemIds, salesPlanReg.itemIds])
 
   useDeskKeyboard({
     enabled: !newExpanded,
@@ -1295,6 +1371,9 @@ export default function SalesDesk() {
     if (tab === 'orders') return t('order.direct')
     if (tab === 'products') return t('product.new')
     if (tab === 'services') return t('service.new')
+    if (tab === 'markets') return t('desk.newMarket')
+    if (tab === 'go-to-market') return t('desk.newGoToMarket')
+    if (tab === 'sales-plans') return t('desk.newSalesPlan')
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
 
@@ -1573,7 +1652,13 @@ export default function SalesDesk() {
             ? productCreatePanel
             : tab === 'services'
               ? serviceCreatePanel
-              : null
+              : gold === true && tab === 'markets'
+                ? marketsReg.createPanel
+                : gold === true && tab === 'go-to-market'
+                  ? goToMarketReg.createPanel
+                  : gold === true && tab === 'sales-plans'
+                    ? salesPlanReg.createPanel
+                    : null
 
   // —— lists —— (no page search / status filter toolbar — ADR-050; use top-bar FTS)
   const quotesList = (
@@ -2145,7 +2230,13 @@ export default function SalesDesk() {
             ? productsList
             : tab === 'services'
               ? servicesList
-              : null
+              : gold === true && tab === 'markets'
+                ? marketsReg.list
+                : gold === true && tab === 'go-to-market'
+                  ? goToMarketReg.list
+                  : gold === true && tab === 'sales-plans'
+                    ? salesPlanReg.list
+                    : null
 
   const toolbar = null
 
@@ -2449,6 +2540,30 @@ export default function SalesDesk() {
   // silence unused picker list (kept for future typeahead)
   void customerOptions
 
+  const salesPro = gold === true && salesDepth === 'PRO'
+  const proPath = salesPro ? (
+    <nav className="toolbar toolbar-scroll" aria-label={t('desk.proPath.label')}>
+      <span className="muted">{t('desk.proPath.label')}</span>
+      <button
+        type="button"
+        className={tab === 'sales-plans' ? 'btn btn-primary' : 'btn btn-ghost'}
+        onClick={() => requestTabChange('sales-plans')}
+      >
+        {t('desk.proPath.salesPlan')}
+      </button>
+      <Link className="btn btn-ghost" to="/sales/opportunities">
+        {t('desk.proPath.opportunity')}
+      </Link>
+      <button
+        type="button"
+        className={tab === 'quotes' ? 'btn btn-primary' : 'btn btn-ghost'}
+        onClick={() => requestTabChange('quotes')}
+      >
+        {t('desk.proPath.quote')}
+      </button>
+    </nav>
+  ) : null
+
   return (
     <div className="page sales-desk-page">
       {error && <div className="banner-error">{error}</div>}
@@ -2483,6 +2598,7 @@ export default function SalesDesk() {
           </>
         }
         subtitle={null}
+        beforeTabs={proPath}
         tabs={tabs}
         activeTab={tab}
         onTabChange={requestTabChange}

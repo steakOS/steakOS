@@ -11,6 +11,9 @@
       "products": "Products",
       "services": "Services",
       "purchase": "Purchase orders",
+      "contracts": "Contract",
+      "sourcingCategories": "Sourcing category",
+      "sourcingPlans": "Sourcing plan",
       "production": "Production",
       "quality": "Quality",
       "inventory": "Inventory"
@@ -35,6 +38,12 @@
     "createPo": "Create PO",
     "poList": "Purchase orders",
     "emptyPos": "No purchase orders yet.",
+    "emptyContracts": "No contracts yet.",
+    "emptySourcingCategories": "No sourcing categories yet.",
+    "emptySourcingPlans": "No sourcing plans yet.",
+    "newContract": "New contract",
+    "newSourcingCategory": "New sourcing category",
+    "newSourcingPlan": "New sourcing plan",
     "selectPo": "Select a PO",
     "confirmPo": "Confirm → Finance payable",
     "receive": "Receive",
@@ -112,8 +121,11 @@
       "warranties": "Warranties",
       "claims": "Claims",
       "rmas": "Returns",
-      "levels": "Service levels"
+      "levels": "Service levels",
+      "satisfaction": "Satisfaction"
     },
+    "emptySatisfaction": "No satisfaction records yet.",
+    "newSatisfaction": "New satisfaction",
     "salesDesk": "Sales desk →",
     "deliveryDesk": "Delivery desk →",
     "newCustomer": "New customer",
@@ -260,8 +272,11 @@
       "budgets": "Budgets",
       "tax": "Tax",
       "payroll": "Payroll",
-      "control": "Control"
+      "control": "Control",
+      "paymentOptions": "Payment option"
     },
+    "emptyPaymentOptions": "No payment options yet.",
+    "newPaymentOption": "New payment option",
     "postingRules": {
       "title": "Posting rules",
       "subtitle": "Company journal rules for settle, vendor pay, and payroll · Admin edits · CEO view",
@@ -513,7 +528,27 @@
       "agents": "Agents",
       "hives": "Hives",
       "hitl": "HITL",
-      "memory": "Memory"
+      "memory": "Memory",
+      "specialists": "Specialists"
+    },
+    "catalogueNote": "These are templates. Promote adds a draft agent. It does not start the agent.",
+    "promote": "Promote",
+    "promoted": "Promoted",
+    "families": {
+      "sales": "Sales",
+      "supply": "Supply",
+      "delivery": "Delivery",
+      "aftersales": "Aftersales",
+      "finance": "Finance",
+      "people": "People",
+      "capability": "Capability",
+      "development": "Development",
+      "strategy": "Strategy",
+      "governance": "Governance",
+      "stakeholders": "Stakeholders",
+      "it": "IT",
+      "assets": "Assets",
+      "agents": "Agents"
     },
     "newAgent": "New agent",
     "createAgent": "Create agent",
@@ -565,7 +600,13 @@
     "newCompetitor": "New competitor",
     "createCompetitor": "Create competitor",
     "newTopic": "New topic",
-    "createTopic": "Create topic"
+    "createTopic": "Create topic",
+    "startSample": "Start sample",
+    "sampleAlreadyStarted": "Sample already started",
+    "sampleCompetitor": "Competitor",
+    "sampleFactor": "Strategic factor",
+    "sampleStrategy": "Business strategy",
+    "sampleProject": "Strategic project"
   },
   "development": {
     "title": "Development",

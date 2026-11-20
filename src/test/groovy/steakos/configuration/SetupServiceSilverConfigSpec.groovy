@@ -210,4 +210,51 @@ class SetupServiceSilverConfigSpec extends Specification implements DataTest {
         status.pluginDepth.sales == 'ADVANCED'
         status.pluginDepth.finance == 'ADVANCED'
     }
+
+    def "whatsapp settings encrypt the access token and do not return it"() {
+        given:
+        String npub = 'user:admin'
+        String secret = 'EAAG-plain-token'
+        setupService.fieldEncryptionService = Stub(steakos.FieldEncryptionService) {
+            encrypt(_) >> { args -> "enc:${args[0]}" }
+            decrypt(_) >> { args -> args[0] }
+        }
+
+        when:
+        Map pub = setupService.saveWhatsAppSettings(npub, [
+                whatsappEnabled: true,
+                accessToken    : secret,
+                phoneNumberId  : '106540352242922'
+        ])
+        Map status = setupService.statusMap(npub)
+
+        then:
+        pub.enabled == true
+        pub.configured == true
+        pub.phoneNumberId == '106540352242922'
+        !pub.containsKey('accessToken')
+        !pub.toString().contains(secret)
+        stored.get("${npub}|${SetupService.KEY_MESSAGING_WHATSAPP}".toString()) == 'true'
+        stored.get("${npub}|${SetupService.KEY_WHATSAPP_ACCESS_TOKEN}".toString()) == "enc:${secret}"
+        stored.get("${npub}|${SetupService.KEY_WHATSAPP_PHONE_NUMBER_ID}".toString()) == '106540352242922'
+        status.messaging.whatsappEnabled == true
+        status.messaging.whatsappConfigured == true
+        status.messaging.whatsappPhoneNumberId == '106540352242922'
+        !status.messaging.containsKey('accessToken')
+        !status.messaging.toString().contains(secret)
+        SetupService.KEY_MESSAGING_WHATSAPP == 'messaging.whatsappEnabled'
+        SetupService.KEY_WHATSAPP_ACCESS_TOKEN == 'messaging.whatsapp.accessToken'
+
+        when:
+        Map kept = setupService.saveWhatsAppSettings(npub, [
+                whatsappEnabled: true,
+                accessToken    : '   ',
+                phoneNumberId  : '106540352242922'
+        ])
+
+        then:
+        kept.configured == true
+        !kept.toString().contains(secret)
+        stored.get("${npub}|${SetupService.KEY_WHATSAPP_ACCESS_TOKEN}".toString()) == "enc:${secret}"
+    }
 }

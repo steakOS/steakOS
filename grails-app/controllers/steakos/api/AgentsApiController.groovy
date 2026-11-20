@@ -35,8 +35,37 @@ class AgentsApiController {
     AgApprovalService agApprovalService
     AgMemoryService agMemoryService
     AgLinkService agLinkService
+    SpecialistCatalogueService specialistCatalogueService
     SpringSecurityService springSecurityService
     steakos.configuration.TenantNpubService tenantNpubService
+
+    /** GS-04 catalogue. No rows, no seed. */
+    def specialists() {
+        try {
+            render(specialistCatalogueService.catalogue() as JSON)
+        } catch (IllegalStateException e) {
+            render(status: 500, text: ([code: 'AGENTS_ERROR', error: e.message] as JSON))
+        }
+    }
+
+    /** Promote one specialist template into a draft agent. Idempotent. Does not start it. */
+    def promoteSpecialist() {
+        try {
+            Map body = (request.JSON instanceof Map) ? (request.JSON as Map) : [:]
+            String npub = resolveNpub(body)
+            Agent agent = agAgentService.promoteSpecialist(npub, params.code as String)
+            if (!agent) {
+                render(status: 404, text: ([code: 'NOT_FOUND', error: "specialist not found: ${params.code}"] as JSON))
+                return
+            }
+            render(agAgentService.toMap(agent) as JSON)
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            render(status: 400, text: ([code: 'BAD_REQUEST', error: e.message] as JSON))
+        } catch (Exception e) {
+            log.error('Agents API error', e)
+            render(status: 500, text: ([code: 'AGENTS_ERROR', error: e.message] as JSON))
+        }
+    }
 
     // ----- Agents -----
     def agentList() {

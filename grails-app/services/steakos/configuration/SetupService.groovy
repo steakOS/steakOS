@@ -19,8 +19,10 @@ import grails.gorm.transactions.Transactional
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import groovy.util.logging.Slf4j
+import steakos.FieldEncryptionService
 import steakos.User
 import steakos.finance.Account
+import steakos.messaging.MessagingKeys
 import steakos.finance.FinanceLedgerService
 import steakos.finance.FinanceTreasuryService
 import steakos.finance.PostingRulesetService
@@ -38,6 +40,7 @@ class SetupService {
     FinanceTreasuryService financeTreasuryService
     PostingRulesetService postingRulesetService
     CompanyConfigService companyConfigService
+    FieldEncryptionService fieldEncryptionService
     CapProcessService capProcessService
     CompanyContextService companyContextService
     CompanyCurrencyService companyCurrencyService
@@ -58,11 +61,17 @@ class SetupService {
     static final String KEY_MESSAGING_EMAIL = 'messaging.emailEnabled'
     /** CompanySetting: Telegram notifies opt-in (default false). */
     static final String KEY_MESSAGING_TELEGRAM = 'messaging.telegramEnabled'
+    /** CompanySetting: WhatsApp notifies opt-in (default false). Gold only in the UI. */
+    static final String KEY_MESSAGING_WHATSAPP = MessagingKeys.WHATSAPP_ENABLED
+    static final String KEY_WHATSAPP_ACCESS_TOKEN = MessagingKeys.WHATSAPP_ACCESS_TOKEN
+    static final String KEY_WHATSAPP_PHONE_NUMBER_ID = MessagingKeys.WHATSAPP_PHONE_NUMBER_ID
+    static final String KEY_WHATSAPP_API_BASE = MessagingKeys.WHATSAPP_API_BASE
     /**
      * Nested secret / config keys (Integrations only — never written by wizard draft plaintext):
      * messaging.email.smtpHost, messaging.email.smtpPort, messaging.email.username,
      * messaging.email.password (encrypted), messaging.email.fromAddress;
-     * messaging.telegram.botToken (encrypted), messaging.telegram.chatId, messaging.telegram.apiBase.
+     * messaging.telegram.botToken (encrypted), messaging.telegram.chatId, messaging.telegram.apiBase;
+     * messaging.whatsapp.accessToken (encrypted), messaging.whatsapp.phoneNumberId, messaging.whatsapp.apiBase.
      */
 
     SetupState ensureState(String npubOwner) {
@@ -555,7 +564,7 @@ class SetupService {
         companyConfigService.put(npub, 'template.tier', tier, 'template', 'string')
         companyConfigService.putJson(npub, 'template.enabledDesks', desks, 'template')
         companyConfigService.putJson(npub, 'template.enabledFamilies', families, 'template')
-        // Depth: use override when provided, else pack defaults (Silver → Advanced)
+        // Depth: override when provided, else pack defaults (Silver Advanced; Gold sales Pro, finance Advanced)
         Map depthRaw = options?.pluginDepth instanceof Map ? (options.pluginDepth as Map) : null
         persistPluginDepth(npub, TemplateTiers.sanitizePluginDepth(tier, depthRaw))
         // Messaging: override when provided; else keep existing or default false
@@ -572,7 +581,8 @@ class SetupService {
 
     /**
      * Settings → Pack options: update messaging toggles (and optional pluginDepth) without
-     * changing template tier or requiring metal-open. Silver+ depth stays pack-mandatory Advanced.
+     * changing template tier or requiring metal-open. Silver depth stays pack-mandatory Advanced.
+     * Gold sales stays pack-mandatory Pro; finance stays Advanced.
      *
      * @param options map: messaging {emailEnabled, telegramEnabled}, optional pluginDepth
      */
@@ -826,10 +836,79 @@ class SetupService {
 
     /** Messaging toggles only — never secrets. Defaults off. */
     Map readMessagingFlags(String npub) {
+        Map wa = whatsAppPublic(npub)
         [
-                emailEnabled   : companyConfigService.getBoolean(npub, KEY_MESSAGING_EMAIL, false),
-                telegramEnabled: companyConfigService.getBoolean(npub, KEY_MESSAGING_TELEGRAM, false)
+                emailEnabled          : companyConfigService.getBoolean(npub, KEY_MESSAGING_EMAIL, false),
+                telegramEnabled       : companyConfigService.getBoolean(npub, KEY_MESSAGING_TELEGRAM, false),
+                whatsappEnabled       : wa.enabled,
+                whatsappConfigured    : wa.configured,
+                whatsappPhoneNumberId : wa.phoneNumberId
         ]
+    }
+
+    /**
+     * Public WhatsApp view. Configured is true/false only — the access token is never returned.
+     */
+    Map whatsAppPublic(String npub) {
+        String storedToken = companyConfigService.getString(npub, KEY_WHATSAPP_ACCESS_TOKEN, null)
+        String phone = companyConfigService.getString(npub, KEY_WHATSAPP_PHONE_NUMBER_ID, null)?.trim()
+        [
+                enabled      : companyConfigService.getBoolean(npub, KEY_MESSAGING_WHATSAPP, false),
+                configured   : !!(storedToken?.trim() && phone),
+                phoneNumberId: phone ?: null
+        ]
+    }
+
+    /**
+     * Persist WhatsApp opt-in and credentials. A blank access token keeps the stored ciphertext.
+     * The returned map does not contain the token.
+     */
+    Map saveWhatsAppSettings(String npubOwner, Map body) {
+        String npub = resolveNpub(npubOwner)
+        Map src = body ?: [:]
+        boolean touched = false
+        if (src.containsKey('whatsappEnabled') || src.containsKey('enabled')) {
+            boolean on = coerceBool(src.containsKey('whatsappEnabled') ? src.whatsappEnabled : src.enabled, false)
+            companyConfigService.put(npub, KEY_MESSAGING_WHATSAPP, on ? 'true' : 'false', 'messaging', 'boolean')
+            touched = true
+        }
+        if (src.containsKey('phoneNumberId') || src.containsKey('whatsappPhoneNumberId')) {
+            String phone = (src.containsKey('phoneNumberId') ? src.phoneNumberId : src.whatsappPhoneNumberId)
+                    ?.toString()?.trim() ?: ''
+            if (phone.length() > 64) phone = phone.substring(0, 64)
+            companyConfigService.put(npub, KEY_WHATSAPP_PHONE_NUMBER_ID, phone, 'messaging', 'string')
+            touched = true
+        }
+        if (src.containsKey('apiBase') || src.containsKey('whatsappApiBase')) {
+            String apiBase = (src.containsKey('apiBase') ? src.apiBase : src.whatsappApiBase)?.toString()?.trim() ?: ''
+            if (apiBase && !apiBase.toLowerCase().startsWith('https://')) {
+                throw new IllegalArgumentException('whatsapp apiBase must start with https://')
+            }
+            companyConfigService.put(npub, KEY_WHATSAPP_API_BASE, apiBase, 'messaging', 'string')
+            touched = true
+        }
+        String token = null
+        if (src.containsKey('accessToken')) token = src.accessToken?.toString()
+        else if (src.containsKey('whatsappAccessToken')) token = src.whatsappAccessToken?.toString()
+        if (token?.trim()) {
+            companyConfigService.put(npub, KEY_WHATSAPP_ACCESS_TOKEN, encryptWhatsAppToken(token.trim()), 'messaging', 'string')
+            touched = true
+        }
+        if (!touched) {
+            throw new IllegalArgumentException('whatsapp settings required')
+        }
+        whatsAppPublic(npub)
+    }
+
+    private String encryptWhatsAppToken(String plain) {
+        if (!fieldEncryptionService) {
+            throw new IllegalStateException('Field encryption is not available')
+        }
+        try {
+            return fieldEncryptionService.encrypt(plain)
+        } catch (RuntimeException ignored) {
+            throw new IllegalStateException('WhatsApp access token could not be stored')
+        }
     }
 
     private void persistPluginDepth(String npub, Map<String, String> depth) {
@@ -841,6 +920,10 @@ class SetupService {
         boolean telegram = coerceBool(flags?.telegramEnabled, false)
         companyConfigService.put(npub, KEY_MESSAGING_EMAIL, email ? 'true' : 'false', 'messaging', 'boolean')
         companyConfigService.put(npub, KEY_MESSAGING_TELEGRAM, telegram ? 'true' : 'false', 'messaging', 'boolean')
+        if (flags?.containsKey('whatsappEnabled')) {
+            boolean whatsapp = coerceBool(flags.whatsappEnabled, false)
+            companyConfigService.put(npub, KEY_MESSAGING_WHATSAPP, whatsapp ? 'true' : 'false', 'messaging', 'boolean')
+        }
     }
 
     private static Map extractPluginDepthFromDraft(Map d) {
@@ -853,8 +936,10 @@ class SetupService {
         Map out = [:]
         if (d.emailEnabled != null) out.emailEnabled = d.emailEnabled
         if (d.telegramEnabled != null) out.telegramEnabled = d.telegramEnabled
+        if (d.whatsappEnabled != null) out.whatsappEnabled = d.whatsappEnabled
         if (d.containsKey('messaging.emailEnabled')) out.emailEnabled = d['messaging.emailEnabled']
         if (d.containsKey('messaging.telegramEnabled')) out.telegramEnabled = d['messaging.telegramEnabled']
+        if (d.containsKey('messaging.whatsappEnabled')) out.whatsappEnabled = d['messaging.whatsappEnabled']
         return out
     }
 

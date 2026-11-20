@@ -7,9 +7,24 @@
       "quotes": "Ofertas",
       "orders": "Pedidos",
       "products": "Productos",
-      "services": "Servicios"
+      "services": "Servicios",
+      "markets": "Mercado",
+      "goToMarket": "Salida al mercado",
+      "salesPlans": "Plan de ventas"
     },
-    "financeInvoices": "Cuentas por cobrar →"
+    "emptyMarkets": "Aún no hay mercados.",
+    "emptyGoToMarket": "Aún no hay salida al mercado.",
+    "emptySalesPlans": "Aún no hay planes de ventas.",
+    "newMarket": "Nuevo mercado",
+    "newGoToMarket": "Nueva salida al mercado",
+    "newSalesPlan": "Nuevo plan de ventas",
+    "financeInvoices": "Cuentas por cobrar →",
+    "proPath": {
+      "label": "Ruta Pro",
+      "salesPlan": "Plan de ventas",
+      "opportunity": "Oportunidad",
+      "quote": "Oferta"
+    }
   },
   "product": {
     "new": "Nuevo producto",

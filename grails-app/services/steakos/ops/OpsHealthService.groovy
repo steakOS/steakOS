@@ -5,6 +5,9 @@ package steakos.ops
 import grails.gorm.transactions.Transactional
 import groovy.sql.Sql
 import groovy.util.logging.Slf4j
+import steakos.configuration.CompanySetting
+import steakos.configuration.LegalEntity
+import steakos.configuration.SetupState
 import steakos.configuration.TemplateTiers
 import steakos.version.ProductVersionService
 
@@ -136,12 +139,33 @@ class OpsHealthService {
         }
     }
 
+    /**
+     * The metal the operator configured. The primary company wins.
+     * A blank install config must not report Bronze over that choice.
+     */
     private String configuredTier() {
         try {
-            String t = configString('steakos.template.tier', '')
-            if (t) return TemplateTiers.normalize(t)
-        } catch (ignored) {}
-        return TemplateTiers.DEFAULT_OPERATOR_TIER ?: 'BRONZE'
+            String companyTier = null
+            String setupTier = null
+            LegalEntity primary = LegalEntity.findByCodeAndKind(LegalEntity.CODE_PRIMARY, LegalEntity.KIND_LIVE)
+                    ?: LegalEntity.findByCode(LegalEntity.CODE_PRIMARY)
+            if (primary?.npubOwner) {
+                companyTier = CompanySetting.findByNpubOwnerAndSettingKey(primary.npubOwner, 'template.tier')?.settingValue
+                setupTier = SetupState.findByNpubOwner(primary.npubOwner)?.templateTier
+            }
+            return resolveReportedTier(companyTier, setupTier, configString('steakos.template.tier', ''))
+        } catch (ignored) {
+            return TemplateTiers.DEFAULT_OPERATOR_TIER ?: 'BRONZE'
+        }
+    }
+
+    /** Company setting, then setup state, then an explicit install config, then Bronze. */
+    static String resolveReportedTier(String companyTier, String setupTier, String configTier) {
+        String chosen = companyTier?.trim() ?: setupTier?.trim() ?: configTier?.trim()
+        if (!chosen) {
+            return TemplateTiers.DEFAULT_OPERATOR_TIER ?: 'BRONZE'
+        }
+        TemplateTiers.normalize(chosen)
     }
 
     private String configString(String key, String defVal) {

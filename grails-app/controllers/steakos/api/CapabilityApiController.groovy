@@ -128,6 +128,13 @@ class CapabilityApiController {
         }
     }
 
+    /** GET — one catalogue map (implemented / planned, depends and related). */
+    def processMap() {
+        wrap { String npub ->
+            capProcessService.processMap(npub)
+        }
+    }
+
     /** POST — reseed SYSTEM catalogue (D4 admin). */
     def processReseed() {
         wrapBody { String npub, Map body ->

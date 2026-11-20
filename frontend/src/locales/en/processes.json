@@ -21,7 +21,14 @@
     "renderError": "Could not render diagram",
     "noSteps": "No steps",
     "closeTip": "Close tip",
-    "dependsOn": "Depends on"
+    "dependsOn": "Depends on",
+    "implemented": "Implemented",
+    "planned": "Planned",
+    "yours": "Yours",
+    "related": "Related",
+    "mapTitle": "Catalogue map",
+    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.",
+    "mapEmpty": "No catalogue processes to show."
   },
   "labels": {
     "AS_INQUIRY": "Inquiry",

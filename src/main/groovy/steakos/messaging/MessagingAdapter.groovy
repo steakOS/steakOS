@@ -21,7 +21,7 @@ package steakos.messaging
  */
 interface MessagingAdapter {
 
-    /** Channel id: {@link MessagingKeys#CHANNEL_EMAIL} or {@link MessagingKeys#CHANNEL_TELEGRAM}. */
+    /** Channel id: email, telegram, or whatsapp. */
     String getChannel()
 
     /** Tenant opt-in flag (default false). */

@@ -1,0 +1,83 @@
+{
+  "groups": [
+    {
+      "name": "Sales",
+      "codes": ["SALES_OPPORTUNITY", "SALES_QUOTE_TO_ORDER", "SALES_PRICE_LIST"]
+    },
+    {
+      "name": "Supply",
+      "codes": ["SCM_PO_FULFILL", "SCM_MAKE_TO_STOCK"]
+    },
+    {
+      "name": "Delivery",
+      "codes": ["DEL_SERVICE_ORDER"]
+    },
+    {
+      "name": "After-sales",
+      "codes": ["AS_INQUIRY", "AS_RMA"]
+    },
+    {
+      "name": "Finance",
+      "codes": ["FIN_LEDGER", "FIN_INVOICE_SETTLE", "FIN_PAYABLE"]
+    },
+    {
+      "name": "People",
+      "codes": ["HR_CANDIDATE_HIRE"]
+    },
+    {
+      "name": "Capability",
+      "codes": ["CAP_PROJECT"]
+    },
+    {
+      "name": "Development",
+      "codes": ["DEV_PROJECT_DELIVER"]
+    },
+    {
+      "name": "Strategy",
+      "codes": ["STR_COMPETITOR_WATCH", "STR_STRATEGY_ITEM"]
+    },
+    {
+      "name": "Governance",
+      "codes": ["GRC_RISK_TREAT", "GRC_COMPLIANCE_ITEM"]
+    },
+    {
+      "name": "Stakeholders",
+      "codes": ["STK_PARTY_ENGAGE"]
+    },
+    {
+      "name": "IT",
+      "codes": ["DIG_IT_TICKET", "DIG_IT_CHANGE"]
+    },
+    {
+      "name": "Assets",
+      "codes": ["AST_ASSET_LIFECYCLE"]
+    },
+    {
+      "name": "Agents",
+      "codes": ["AR_HITL_APPROVAL"]
+    }
+  ],
+  "related": [
+    { "from": "SALES_OPPORTUNITY", "to": "SALES_QUOTE_TO_ORDER" },
+    { "from": "SALES_PRICE_LIST", "to": "SALES_QUOTE_TO_ORDER" },
+    { "from": "SALES_QUOTE_TO_ORDER", "to": "FIN_INVOICE_SETTLE" },
+    { "from": "SALES_QUOTE_TO_ORDER", "to": "DEL_SERVICE_ORDER" },
+    { "from": "SCM_PO_FULFILL", "to": "SCM_MAKE_TO_STOCK" },
+    { "from": "SCM_PO_FULFILL", "to": "FIN_PAYABLE" },
+    { "from": "SCM_MAKE_TO_STOCK", "to": "DEL_SERVICE_ORDER" },
+    { "from": "DEL_SERVICE_ORDER", "to": "AS_INQUIRY" },
+    { "from": "AS_INQUIRY", "to": "AS_RMA" },
+    { "from": "FIN_LEDGER", "to": "FIN_INVOICE_SETTLE" },
+    { "from": "FIN_LEDGER", "to": "FIN_PAYABLE" },
+    { "from": "STR_COMPETITOR_WATCH", "to": "STR_STRATEGY_ITEM" },
+    { "from": "STR_STRATEGY_ITEM", "to": "CAP_PROJECT" },
+    { "from": "CAP_PROJECT", "to": "DEV_PROJECT_DELIVER" },
+    { "from": "GRC_RISK_TREAT", "to": "GRC_COMPLIANCE_ITEM" },
+    { "from": "GRC_RISK_TREAT", "to": "FIN_LEDGER" },
+    { "from": "STK_PARTY_ENGAGE", "to": "SALES_OPPORTUNITY" },
+    { "from": "DIG_IT_TICKET", "to": "DIG_IT_CHANGE" },
+    { "from": "AST_ASSET_LIFECYCLE", "to": "FIN_LEDGER" },
+    { "from": "AR_HITL_APPROVAL", "to": "FIN_PAYABLE" },
+    { "from": "HR_CANDIDATE_HIRE", "to": "CAP_PROJECT" }
+  ]
+}
