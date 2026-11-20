@@ -948,7 +948,10 @@ export default function AppShell() {
             {(activeCompany?.companyCurrency || meCompanyCurrency) && (
               <span
                 className="mono"
-                title={t('shell.companyCurrency', { defaultValue: 'Company currency' })}
+                title={t('shell.companyCurrencyHint', {
+                  defaultValue:
+                    'Company currency. A country flag changes the language only, not this currency. To use another currency, open Settings and change Currencies we use. Posted amounts stay in the currency they were written in.',
+                })}
                 style={{
                   fontSize: 13,
                   fontWeight: 600,

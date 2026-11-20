@@ -25,8 +25,8 @@ class SupportedLocaleCodesSpec extends Specification {
 
         then:
         countries*.code as Set == [
-                'DE', 'CH', 'AT', 'US', 'GB', 'CA', 'AU', 'IE', 'NG', 'SG',
-                'ES', 'MX', 'AR', 'CO', 'CL', 'BR', 'PT', 'IN', 'VN', 'JP',
+                'DE', 'CH', 'AT', 'US', 'GB', 'CA', 'AU', 'NZ', 'IE', 'NG', 'SG',
+                'ES', 'MX', 'AR', 'CO', 'CL', 'SV', 'BR', 'PT', 'IN', 'VN', 'JP',
         ] as Set
         countries.find { it.code == 'DE' }.name == 'Germany'
         countries.find { it.code == 'ES' }.name == 'Spain'
@@ -42,7 +42,7 @@ class SupportedLocaleCodesSpec extends Specification {
 
         then:
         currencies*.code as Set == [
-                'EUR', 'CHF', 'USD', 'SGD', 'GBP', 'CAD', 'AUD', 'NGN',
+                'EUR', 'CHF', 'USD', 'SGD', 'GBP', 'CAD', 'AUD', 'NZD', 'NGN',
                 'MXN', 'ARS', 'COP', 'CLP', 'BRL', 'INR', 'VND', 'JPY',
         ] as Set
         currencies.find { it.code == 'EUR' }.name == 'Euro'

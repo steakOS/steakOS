@@ -26,6 +26,10 @@ class CurrencyCatalogCodesSpec extends Specification {
         CurrencyCatalogCodes.isValid('EUR')
         CurrencyCatalogCodes.isValid('USD')
         CurrencyCatalogCodes.isValid('JPY')
+        ['NGN', 'ARS', 'COP', 'CLP', 'NZD', 'BRL', 'INR', 'VND', 'CHF', 'GBP'].every {
+            CurrencyCatalogCodes.isValid(it)
+        }
+        CurrencyCatalogCodes.rowFor('CLP').decimals == 0
         !CurrencyCatalogCodes.isValid('BTC')
         !CurrencyCatalogCodes.isValid('XBT')
         !CurrencyCatalogCodes.isValid('SATS')

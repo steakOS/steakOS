@@ -524,6 +524,12 @@ export default function SettingsPage() {
                 'Short list for dropdowns. Company currency stays enabled. Enable a code before writing it on partners, catalogue, or documents.',
             })}
           </p>
+          <p className="banner-warn" role="note" style={{ marginTop: 8 }}>
+            {t('pages.settings.currencyChangeWarning', {
+              defaultValue:
+                'Changing currencies does not convert money already posted. Documents, prices, and open balances stay in the currency they were written in. Turning on another code does not rewrite the books. Check the rate and the tax treatment before you use it.',
+            })}
+          </p>
           {companyCurrency && (
             <p className="muted" style={{ fontSize: 13 }}>
               {t('pages.settings.companyCurrencyLabel', { defaultValue: 'Company currency:' })}{' '}

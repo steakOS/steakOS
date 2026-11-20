@@ -120,6 +120,23 @@ function Flag({ code }) {
           <circle cx="20.8" cy="12.2" r="0.7" fill="#fff" />
         </svg>
       )
+    case 'NZ':
+      return (
+        <svg {...FLAG}>
+          <rect width="24" height="16" fill="#012169" />
+          <path d="M0,0 L10,6.5 M10,0 L0,6.5" stroke="#fff" strokeWidth="1.4" />
+          <path d="M5,0 V6.5 M0,3.25 H10" stroke="#fff" strokeWidth="2.2" />
+          <path d="M5,0 V6.5 M0,3.25 H10" stroke="#C8102E" strokeWidth="1.1" />
+          <circle cx="16" cy="4.2" r="1.15" fill="#fff" />
+          <circle cx="16" cy="4.2" r="0.7" fill="#C8102E" />
+          <circle cx="19.4" cy="7.2" r="1.15" fill="#fff" />
+          <circle cx="19.4" cy="7.2" r="0.7" fill="#C8102E" />
+          <circle cx="17.2" cy="11.2" r="1.15" fill="#fff" />
+          <circle cx="17.2" cy="11.2" r="0.7" fill="#C8102E" />
+          <circle cx="20.6" cy="12.6" r="0.85" fill="#fff" />
+          <circle cx="20.6" cy="12.6" r="0.5" fill="#C8102E" />
+        </svg>
+      )
     case 'IE':
       return (
         <svg {...FLAG}>
@@ -184,6 +201,14 @@ function Flag({ code }) {
           <rect y="8" width="24" height="8" fill="#D52B1E" />
           <rect width="8" height="8" fill="#0039A6" />
           <polygon points={star(4, 4, 2.05, 0.85)} fill="#fff" />
+        </svg>
+      )
+    case 'SV':
+      return (
+        <svg {...FLAG}>
+          <rect width="24" height="16" fill="#0F47AF" />
+          <rect y="5.2" width="24" height="5.6" fill="#fff" />
+          <circle cx="12" cy="8" r="1.7" fill="#F7C31A" />
         </svg>
       )
     case 'BR':
@@ -275,6 +300,7 @@ export default function CountryFlagSwitch({ localeCode, onLocaleChange }) {
     writeStoredCountryCode(row.countryCode)
     setChosenCode(row.countryCode)
     setOpen(false)
+    // Country choice sets the language only. It must not change company currency.
     writeStoredLocale(row.localeCode)
     const lang = languageFromLocale(row.localeCode)
     document.documentElement.lang = lang

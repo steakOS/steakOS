@@ -31,7 +31,9 @@ class SupportedLocaleSpec extends Specification {
 
     def "catalog lists official codes including Hindi, Portuguese, Vietnamese, and Japanese"() {
         expect:
-        SupportedLocaleCodes.ALL.size() == 20
+        SupportedLocaleCodes.ALL.size() == 22
+        SupportedLocaleCodes.isValid('en_NZ')
+        SupportedLocaleCodes.isValid('es_SV')
         SupportedLocaleCodes.isValid('en_SG')
         SupportedLocaleCodes.isValid('es_ES')
         SupportedLocaleCodes.isValid('en_GB')
