@@ -17,7 +17,7 @@ class GoldCoverageService {
         int implemented = map.count { it.implemented == true } as int
         int total = map.size()
         [
-                version     : '0.1.0',
+                version     : '0.3.3',
                 denominator : 'steakOS process map',
                 implemented : implemented,
                 total       : total,

@@ -80,7 +80,7 @@ steakos:
     frontend:
         url: ${STEAKOS_FRONTEND_URL:http://localhost:9001}
     # Product release stamp — docs/versions/VERSIONS.md (V1–V7)
-    # Software V comes from Gradle version (info.app.version). SMB resets at 0.x until SMB GA.
+    # Software V comes from Gradle version (info.app.version). It does not reset when the product line changes. Stay on 0.x until the first general release.
     version:
         productLine: ${STEAKOS_PRODUCT_LINE:SMB}
         releaseMajor: ${STEAKOS_RELEASE_MAJOR:2}

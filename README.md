@@ -51,7 +51,7 @@ When it finishes, the tour opens on port **9090**. After the tour, run the setup
 
 **0.3.2** adds a Strategy sample on the existing Strategy desk, and Hindi, Portuguese, Vietnamese, and Japanese. A country flag to the left of the currency pill sets the language. Switzerland is German. India is Hindi. Brazil and Portugal are Portuguese.
 
-**SMB R2.0 V0.1.0** is the first cut of the Small & Mid-Size Business line. The software version starts again at 0.1.0. SBM R1 stays the previous line. Gold is still development testing and is not a 99% claim.
+**SMB R2.0 V0.3.3** keeps the Small & Mid-Size Business line and release 2. The software version continues from 0.3.2. It does not start again at 0.1.0. Gold is still development testing and is not a 99% claim.
 
 ---
 
