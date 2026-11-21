@@ -14,14 +14,15 @@ if [[ -n "${STEAKOS_JAR:-}" ]]; then
 elif [[ -f "$ROOT/build/libs/steakOS.jar" ]]; then
   JAR="$ROOT/build/libs/steakOS.jar"
 else
-  # Prefer highest SemVer filename; fail clearly if none.
-  mapfile -t CANDIDATES < <(ls -1 "$ROOT"/build/libs/steakOS-*.jar 2>/dev/null | sort -V || true)
+  # Prefer the jar built last. A new product line resets SemVer, so 0.1.0
+  # is newer than a leftover 0.3.2 from the previous line.
+  mapfile -t CANDIDATES < <(ls -1t "$ROOT"/build/libs/steakOS-*.jar 2>/dev/null || true)
   if [[ ${#CANDIDATES[@]} -eq 0 ]]; then
     echo "steakos-api-start: no bootJar under $ROOT/build/libs/" >&2
     echo "Build once: cd \"$ROOT\" && ./gradlew bootJar" >&2
     exit 1
   fi
-  JAR="${CANDIDATES[-1]}"
+  JAR="${CANDIDATES[0]}"
 fi
 
 [[ -f "$JAR" ]] || { echo "steakos-api-start: missing jar: $JAR" >&2; exit 1; }
