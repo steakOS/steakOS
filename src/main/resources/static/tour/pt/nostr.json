@@ -1,0 +1,45 @@
+{
+  "title": "Nostr no steakOS",
+  "pages": [
+    {
+      "title": "Nostr — afinal, o que é o Nostr?",
+      "icon": "🔓",
+      "text": "Nostr significa “Notes and Other Stuff Transmitted by Relays” (notas e outras coisas transmitidas por retransmissores). É um sistema descentralizado simples e poderoso, que permite a pessoas e empresas se comunicarem e compartilharem informações sem o controle de uma única companhia ou plataforma.\n\nPense em ferramentas conhecidas como o **Twitter** (hoje X): úteis para comunicação, mas administradas por uma empresa, com algoritmos não revelados que decidem o que você vê e podem mudar as regras da noite para o dia. O Nostr é a ideia oposta — retransmissores abertos, sem um dono único e sem um algoritmo oculto no meio.\n\nEm termos simples: o Nostr dá uma identidade digital que é sua de verdade e permite enviar mensagens e registros que uma autoridade central não consegue censurar nem apagar.",
+      "examples": [
+        "A identidade do negócio fica com você, não dentro do sistema fechado de uma empresa",
+        "Registros importantes enviados pelo Nostr não podem ser alterados nem apagados sem você saber"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "As 5 perguntas sobre o Nostr",
+      "icon": "❓",
+      "text": "Quem pode usar? Qualquer pessoa — autônomos, pequenas empresas e grandes companhias.\n\nPara que serve? Identidade, mensagens, compartilhamento de documentos e registros verificáveis.\n\nQuando é útil? Sempre que você quiser independência das grandes plataformas ou precisar de registros que não possam ser alterados.\n\nOnde funciona? No mundo todo — não há um servidor central que possa ser bloqueado ou derrubado.\n\nPor que usar? Porque dá liberdade, privacidade, propriedade dos seus dados e proteção contra censura.",
+      "examples": [
+        "Um autônomo pode provar que entregou um trabalho numa data específica usando registros no Nostr",
+        "Uma empresa pode compartilhar contratos ou faturas verificados, que não dá para adulterar"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Benefícios de usar o Nostr nos negócios",
+      "icon": "✅",
+      "text": "Usar o Nostr no steakOS traz várias vantagens práticas:\n\n• Você não fica preso à plataforma de uma única empresa\n• Registros importantes do negócio (faturas, contratos, comunicações) ficam verificáveis e à prova de adulteração\n• Você continua trabalhando mesmo quando as plataformas tradicionais têm problemas\n• Ele sustenta privacidade forte e a propriedade de verdade da sua presença digital",
+      "examples": [
+        "Quem é dono do negócio sabe que os documentos importantes não podem ser alterados em segredo",
+        "As equipes continuam trabalhando mesmo quando o e-mail ou a plataforma cai"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Você escolhe quanto Nostr usar",
+      "icon": "⚖️",
+      "text": "Assim como com o Bitcoin, você decide até que ponto quer integrar o Nostr na configuração do steakOS. Você pode:\n\n• Usar de leve (sobretudo para identidade e verificação básica)\n• Usar de forma mais ativa (para compartilhar documentos e criar registros verificáveis)\n• Aumentar o uso aos poucos, conforme se sentir à vontade\n\nNão há obrigação de usar com intensidade. Muitos negócios começam leve e aprofundam com o tempo.",
+      "examples": [
+        "Um pequeno negócio começa usando o Nostr só para identidade e verificação de faturas",
+        "Uma empresa em crescimento passa aos poucos os registros e as comunicações mais importantes para o Nostr"
+      ],
+      "canSkip": true
+    }
+  ]
+}

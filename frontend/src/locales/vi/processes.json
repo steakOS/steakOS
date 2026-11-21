@@ -1,655 +1,655 @@
 {
   "ui": {
-    "openBrowser": "Open process browser",
-    "seedHint": "If the catalogue is empty, use Seed common processes on Capability → Processes.",
-    "hoverHint": "Hover or focus a step for What / Who / Where. On touch, tap to pin the tip. Esc closes.",
-    "tipWhat": "What",
-    "tipWho": "Who",
-    "tipWhere": "Where",
-    "tipPitfall": "Pitfall",
-    "tipStub": "planned / stub",
-    "noTip": "No tip text yet — reseed SYSTEM processes after tips land.",
-    "helpKey": "Help key",
-    "helpCenter": "Help center",
-    "openDesk": "Open",
-    "flow": "Flow",
-    "stepsHeading": "Steps",
-    "systemReadonly": "SYSTEM process steps are read-only. Clone as a HUMAN process to customize.",
-    "diagramAria": "Process flowchart",
-    "stepAria": "Process step {{stepNo}}",
-    "stepTipAria": "Step {{stepNo}} tip",
-    "renderError": "Could not render diagram",
-    "noSteps": "No steps",
-    "closeTip": "Close tip",
-    "dependsOn": "Depends on",
-    "implemented": "Implemented",
-    "planned": "Planned",
-    "yours": "Yours",
-    "related": "Related",
-    "mapTitle": "Catalogue map",
-    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.",
-    "mapEmpty": "No catalogue processes to show."
+    "openBrowser": "Mở trình duyệt quy trình",
+    "seedHint": "Nếu danh mục trống, dùng Nạp quy trình thường dùng tại Năng lực → Quy trình.",
+    "hoverHint": "Đưa chuột hoặc focus một bước để xem Việc gì / Ai / Ở đâu. Trên cảm ứng, chạm để ghim mẹo. Esc đóng.",
+    "tipWhat": "Việc gì",
+    "tipWho": "Ai",
+    "tipWhere": "Ở đâu",
+    "tipPitfall": "Bẫy",
+    "tipStub": "dự kiến / tạm",
+    "noTip": "Chưa có nội dung mẹo — nạp lại quy trình SYSTEM sau khi mẹo vào.",
+    "helpKey": "Khóa trợ giúp",
+    "helpCenter": "Trung tâm trợ giúp",
+    "openDesk": "Mở",
+    "flow": "Luồng",
+    "stepsHeading": "Các bước",
+    "systemReadonly": "Các bước quy trình SYSTEM chỉ đọc. Nhân bản thành quy trình HUMAN để tùy chỉnh.",
+    "diagramAria": "Sơ đồ quy trình",
+    "stepAria": "Bước quy trình {{stepNo}}",
+    "stepTipAria": "Mẹo bước {{stepNo}}",
+    "renderError": "Không kết xuất được sơ đồ",
+    "noSteps": "Không có bước",
+    "closeTip": "Đóng mẹo",
+    "dependsOn": "Phụ thuộc vào",
+    "implemented": "Đã triển khai",
+    "planned": "Dự kiến",
+    "yours": "Của bạn",
+    "related": "Liên quan",
+    "mapTitle": "Bản đồ danh mục",
+    "mapNote": "{{implemented}} trong {{total}} quy trình danh mục đã được làm. Phần còn lại là dự kiến. Đây không phải tuyên bố 99%.",
+    "mapEmpty": "Không có quy trình danh mục để hiện."
   },
   "labels": {
-    "AS_INQUIRY": "Inquiry",
+    "AS_INQUIRY": "Yêu cầu",
     "AS_RMA": "RMA",
-    "SCM_PO_FULFILL": "PO",
-    "SCM_MAKE_TO_STOCK": "Make→stock",
-    "SALES_QUOTE_TO_ORDER": "Quote→Order",
-    "FIN_INVOICE_SETTLE": "Invoice",
-    "FIN_LEDGER": "Ledger",
-    "DEL_SERVICE_ORDER": "Service order",
-    "HR_CANDIDATE_HIRE": "Hire",
-    "CAP_PROJECT": "Project",
-    "DIG_IT_TICKET": "IT ticket",
-    "DIG_IT_CHANGE": "IT change",
+    "SCM_PO_FULFILL": "Đơn mua",
+    "SCM_MAKE_TO_STOCK": "Sản xuất→kho",
+    "SALES_QUOTE_TO_ORDER": "Báo giá→Đơn",
+    "FIN_INVOICE_SETTLE": "Hóa đơn",
+    "FIN_LEDGER": "Sổ",
+    "DEL_SERVICE_ORDER": "Đơn dịch vụ",
+    "HR_CANDIDATE_HIRE": "Tuyển",
+    "CAP_PROJECT": "Dự án",
+    "DIG_IT_TICKET": "Phiếu CNTT",
+    "DIG_IT_CHANGE": "Thay đổi CNTT",
     "AR_HITL_APPROVAL": "HITL",
-    "AST_ASSET_LIFECYCLE": "Asset",
-    "DEV_PROJECT_DELIVER": "Dev project",
-    "STR_STRATEGY_ITEM": "Strategy item",
-    "STR_COMPETITOR_WATCH": "Competitor watch",
-    "GRC_RISK_TREAT": "Risk",
-    "GRC_COMPLIANCE_ITEM": "Compliance",
-    "STK_PARTY_ENGAGE": "Stakeholder",
-    "FIN_PAYABLE": "Payable",
-    "SALES_OPPORTUNITY": "Opportunity",
-    "SALES_PRICE_LIST": "Price list"
+    "AST_ASSET_LIFECYCLE": "Tài sản",
+    "DEV_PROJECT_DELIVER": "Dự án phát triển",
+    "STR_STRATEGY_ITEM": "Hạng mục chiến lược",
+    "STR_COMPETITOR_WATCH": "Theo dõi đối thủ",
+    "GRC_RISK_TREAT": "Rủi ro",
+    "GRC_COMPLIANCE_ITEM": "Tuân thủ",
+    "STK_PARTY_ENGAGE": "Bên liên quan",
+    "FIN_PAYABLE": "Khoản phải trả",
+    "SALES_OPPORTUNITY": "Cơ hội",
+    "SALES_PRICE_LIST": "Bảng giá"
   },
   "catalogue": {
     "SCM_PO_FULFILL": {
-      "name": "Purchase order",
-      "description": "Happy path: create PO → send → confirm receipt → payable → payment → vendor paid. Implemented on the SCM desk.",
+      "name": "Đơn mua",
+      "description": "Đường thuận: tạo đơn mua → gửi → xác nhận nhận hàng → phải trả → thanh toán → đã trả nhà cung cấp. Đã làm trên bàn SCM.",
       "steps": {
         "scm.po.create": {
-          "name": "Create purchase order (draft)"
+          "name": "Tạo đơn mua (nháp)"
         },
         "scm.po.send": {
-          "name": "Send purchase order"
+          "name": "Gửi đơn mua"
         },
         "scm.po.receive": {
-          "name": "Confirm receipt"
+          "name": "Xác nhận nhận hàng"
         },
         "scm.po.payable": {
-          "name": "Payable item"
+          "name": "Hạng mục phải trả"
         },
         "scm.po.pay": {
-          "name": "Payment run / pay"
+          "name": "Đợt thanh toán / trả"
         },
         "scm.po.paid": {
-          "name": "Confirmed vendor payment"
+          "name": "Đã xác nhận thanh toán nhà cung cấp"
         }
       }
     },
     "SCM_MAKE_TO_STOCK": {
-      "name": "Make to stock",
-      "description": "Release → start → complete (OPEN lot) → quality check → PASS posts stock. Shop floor.",
+      "name": "Sản xuất nhập kho",
+      "description": "Ban hành → bắt đầu → hoàn thành (lô OPEN) → kiểm chất lượng → PASS nhập kho. Xưởng.",
       "steps": {
         "scm.prod.release": {
-          "name": "Release production order",
-          "tipWhat": "Release a draft production order so the floor can start it.",
-          "tipWho": "Shop floor / planner",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Completing without release skips the planned sequence but is still allowed from DRAFT."
+          "name": "Ban hành lệnh sản xuất",
+          "tipWhat": "Ban hành lệnh sản xuất nháp để xưởng có thể bắt đầu.",
+          "tipWho": "Xưởng / người lập kế hoạch",
+          "tipWhere": "Xưởng → Sản xuất",
+          "tipPitfall": "Hoàn thành khi chưa ban hành bỏ qua trình tự dự kiến nhưng vẫn được phép từ DRAFT."
         },
         "scm.prod.start": {
-          "name": "Start production",
-          "tipWhat": "Mark the order in progress on the floor.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Starting a cancelled order is blocked."
+          "name": "Bắt đầu sản xuất",
+          "tipWhat": "Đánh dấu lệnh đang làm trên xưởng.",
+          "tipWho": "Xưởng",
+          "tipWhere": "Xưởng → Sản xuất",
+          "tipPitfall": "Không được bắt đầu đơn đã hủy."
         },
         "scm.prod.complete": {
-          "name": "Complete production (create lot)",
-          "tipWhat": "Finish the make order. For goods this creates an OPEN lot — stock is not posted yet.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Expecting on-hand to rise at complete — it rises only after QA PASS."
+          "name": "Hoàn thành sản xuất (tạo lô)",
+          "tipWhat": "Kết thúc lệnh sản xuất. Với hàng hóa, việc này tạo lô OPEN — tồn chưa được hạch toán.",
+          "tipWho": "Xưởng",
+          "tipWhere": "Xưởng → Sản xuất",
+          "tipPitfall": "Tưởng tồn tăng lúc hoàn thành — tồn chỉ tăng sau QA PASS."
         },
         "scm.qa.check": {
-          "name": "Quality check (PASS / FAIL / HOLD)",
-          "tipWhat": "Inspect the lot. PASS releases quantity into stock; FAIL rejects; HOLD quarantines.",
-          "tipWho": "Quality / shop floor",
-          "tipWhere": "Shop floor → Quality",
-          "tipPitfall": "Skipping QA leaves finished goods invisible in on-hand."
+          "name": "Kiểm tra chất lượng (PASS / FAIL / HOLD)",
+          "tipWhat": "Kiểm lô. PASS đưa số lượng vào tồn; FAIL từ chối; HOLD cách ly.",
+          "tipWho": "Chất lượng / xưởng",
+          "tipWhere": "Xưởng → Chất lượng",
+          "tipPitfall": "Bỏ QA khiến thành phẩm không hiện trong tồn kho."
         },
         "scm.inv.available": {
-          "name": "Stock available (on hand)",
-          "tipWhat": "After PASS, a PRODUCTION stock move posts and on-hand increases.",
-          "tipWho": "System",
-          "tipWhere": "Shop floor → Inventory",
-          "tipPitfall": "Manual lots for stock already on hand do not post a second receipt on PASS."
+          "name": "Tồn kho sẵn (trong kho)",
+          "tipWhat": "Sau PASS, một phiếu chuyển kho PRODUCTION được hạch toán và tồn tăng.",
+          "tipWho": "Hệ thống",
+          "tipWhere": "Xưởng → Tồn kho",
+          "tipPitfall": "Lô thủ công cho hàng đã có trong kho không hạch toán phiếu nhận thứ hai khi PASS."
         }
       }
     },
     "SALES_QUOTE_TO_ORDER": {
-      "name": "Quote to sales order",
-      "description": "Create quote → send → accept → confirm sales order (optional draft invoice). Sales desk.",
+      "name": "Báo giá thành đơn bán",
+      "description": "Tạo báo giá → gửi → chấp nhận → xác nhận đơn bán (hóa đơn nháp tùy chọn). Bàn bán hàng.",
       "steps": {
         "sales.quote.create": {
-          "name": "Create customer quote",
-          "tipWhat": "Start a quote for a customer with lines and amounts.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Missing customer or empty lines block sending."
+          "name": "Tạo báo giá khách hàng",
+          "tipWhat": "Bắt đầu báo giá cho khách với các dòng và số tiền.",
+          "tipWho": "Bán hàng / văn phòng",
+          "tipWhere": "Bàn bán hàng",
+          "tipPitfall": "Thiếu khách hàng hoặc dòng trống sẽ chặn việc gửi."
         },
         "sales.quote.send": {
-          "name": "Send quote",
-          "tipWhat": "Mark the quote sent so the customer can respond.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Editing after send can confuse acceptance state."
+          "name": "Gửi báo giá",
+          "tipWhat": "Đánh dấu báo giá đã gửi để khách phản hồi.",
+          "tipWho": "Bán hàng / văn phòng",
+          "tipWhere": "Bàn bán hàng",
+          "tipPitfall": "Sửa sau khi gửi có thể làm rối trạng thái chấp nhận."
         },
         "sales.quote.accept": {
-          "name": "Accept quote",
-          "tipWhat": "Record customer acceptance of the quote.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Accepting the wrong quote version."
+          "name": "Chấp nhận báo giá",
+          "tipWhat": "Ghi nhận khách đã chấp nhận báo giá.",
+          "tipWho": "Bán hàng / văn phòng",
+          "tipWhere": "Bàn bán hàng",
+          "tipPitfall": "Chấp nhận nhầm phiên bản báo giá."
         },
         "sales.order.confirm": {
-          "name": "Confirm sales order",
-          "tipWhat": "Confirm the sales order from the accepted quote.",
-          "tipWho": "Sales / ops",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Confirming before acceptance skips the commercial handshake."
+          "name": "Xác nhận đơn bán",
+          "tipWhat": "Xác nhận đơn bán từ báo giá đã chấp nhận.",
+          "tipWho": "Bán hàng / vận hành",
+          "tipWhere": "Bàn bán hàng",
+          "tipPitfall": "Xác nhận trước khi chấp nhận là bỏ qua cái bắt tay thương mại."
         },
         "sales.order.invoice": {
-          "name": "Optional draft invoice",
-          "tipWhat": "Optionally open a draft invoice for Finance to issue.",
-          "tipWho": "System / Finance",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Draft is not payment — still issue and settle in Finance."
+          "name": "Hóa đơn nháp tùy chọn",
+          "tipWhat": "Có thể mở hóa đơn nháp để Tài chính phát hành.",
+          "tipWho": "Hệ thống / Tài chính",
+          "tipWhere": "Tài chính → Hóa đơn",
+          "tipPitfall": "Nháp chưa phải thanh toán — vẫn phải phát hành và tất toán ở Tài chính."
         }
       }
     },
     "FIN_INVOICE_SETTLE": {
-      "name": "Customer invoice settle",
-      "description": "Create invoice → issue → settle via payment rails. Finance revenue desk.",
+      "name": "Tất toán hóa đơn khách",
+      "description": "Tạo hóa đơn → phát hành → tất toán qua kênh thanh toán. Bàn doanh thu Tài chính.",
       "steps": {
         "fin.inv.create": {
-          "name": "Create invoice (draft)",
-          "tipWhat": "Create a draft invoice for the customer amount.",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Settling a draft before issue leaves rails inconsistent."
+          "name": "Tạo hóa đơn (nháp)",
+          "tipWhat": "Tạo hóa đơn nháp theo số tiền của khách.",
+          "tipWho": "Tài chính / chủ doanh thu",
+          "tipWhere": "Tài chính → Hóa đơn",
+          "tipPitfall": "Tất toán bản nháp trước khi phát hành làm kênh không khớp."
         },
         "fin.inv.issue": {
-          "name": "Issue invoice",
-          "tipWhat": "Issue the draft so the customer can pay (rails / PDF).",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Issuing without checking amount or customer name."
+          "name": "Phát hành hóa đơn",
+          "tipWhat": "Phát hành bản nháp để khách thanh toán (kênh / PDF).",
+          "tipWho": "Tài chính / chủ doanh thu",
+          "tipWhere": "Tài chính → Hóa đơn",
+          "tipPitfall": "Phát hành mà không kiểm số tiền hoặc tên khách."
         },
         "fin.inv.settle": {
-          "name": "Settle / record payment",
-          "tipWhat": "Record payment (fiat settle, wallet address, or live BTCPay on LIVE company).",
-          "tipWho": "Finance (human — agents need HITL)",
-          "tipWhere": "Finance → Invoices / Payments",
-          "tipPitfall": "DEMO companies force mock settle; live BTCPay is LIVE-only."
+          "name": "Tất toán / ghi nhận thanh toán",
+          "tipWhat": "Ghi nhận thanh toán (tất toán tiền pháp định, địa chỉ ví, hoặc BTCPay thật trên công ty LIVE).",
+          "tipWho": "Tài chính (người — tác nhân cần HITL)",
+          "tipWhere": "Tài chính → Hóa đơn / Thanh toán",
+          "tipPitfall": "Công ty DEMO buộc tất toán giả; BTCPay thật chỉ dành cho LIVE."
         }
       }
     },
     "DEL_SERVICE_ORDER": {
-      "name": "Service order fulfillment",
-      "description": "Create service order → schedule/assign → start → complete. Delivery desk.",
+      "name": "Thực hiện đơn dịch vụ",
+      "description": "Tạo đơn dịch vụ → lên lịch/giao → bắt đầu → hoàn thành. Bàn giao hàng.",
       "steps": {
         "del.so.create": {
-          "name": "Create service order"
+          "name": "Tạo đơn dịch vụ"
         },
         "del.so.assign": {
-          "name": "Schedule / assign resource"
+          "name": "Lên lịch / giao nguồn lực"
         },
         "del.so.start": {
-          "name": "Start service"
+          "name": "Bắt đầu dịch vụ"
         },
         "del.so.complete": {
-          "name": "Complete service order"
+          "name": "Hoàn thành đơn dịch vụ"
         }
       }
     },
     "AS_INQUIRY": {
-      "name": "Customer inquiry",
-      "description": "Create inquiry → start work → resolve → close. After-sales desk.",
+      "name": "Yêu cầu của khách",
+      "description": "Tạo yêu cầu → bắt đầu việc → giải quyết → đóng. Bàn hậu mãi.",
       "steps": {
         "as.inq.create": {
-          "name": "Create inquiry"
+          "name": "Tạo yêu cầu"
         },
         "as.inq.start": {
-          "name": "Start work"
+          "name": "Bắt đầu việc"
         },
         "as.inq.resolve": {
-          "name": "Resolve inquiry"
+          "name": "Giải quyết yêu cầu"
         },
         "as.inq.close": {
-          "name": "Close inquiry"
+          "name": "Đóng yêu cầu"
         }
       }
     },
     "HR_CANDIDATE_HIRE": {
-      "name": "Hire candidate",
-      "description": "Create candidate → advance stages → hire → HR file. HR desk.",
+      "name": "Tuyển ứng viên",
+      "description": "Tạo ứng viên → chuyển giai đoạn → tuyển → hồ sơ nhân sự. Bàn nhân sự.",
       "steps": {
         "hr.cand.create": {
-          "name": "Create candidate"
+          "name": "Tạo ứng viên"
         },
         "hr.cand.advance": {
-          "name": "Advance hiring stage"
+          "name": "Chuyển giai đoạn tuyển"
         },
         "hr.cand.hire": {
-          "name": "Hire candidate"
+          "name": "Tuyển ứng viên"
         },
         "hr.file.open": {
-          "name": "Open HR file"
+          "name": "Mở hồ sơ nhân sự"
         }
       }
     },
     "CAP_PROJECT": {
-      "name": "Project lifecycle",
-      "description": "Create project → start → complete or cancel. Capability hub.",
+      "name": "Vòng đời dự án",
+      "description": "Tạo dự án → bắt đầu → hoàn thành hoặc hủy. Trung tâm năng lực.",
       "steps": {
         "cap.proj.create": {
-          "name": "Create project (draft)"
+          "name": "Tạo dự án (nháp)"
         },
         "cap.proj.start": {
-          "name": "Start project"
+          "name": "Bắt đầu dự án"
         },
         "cap.proj.complete": {
-          "name": "Complete project"
+          "name": "Hoàn thành dự án"
         },
         "cap.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "Hoặc hủy dự án"
         }
       }
     },
     "AR_HITL_APPROVAL": {
-      "name": "HITL approval",
-      "description": "Submit agent proposal → human approve or reject. Agents hub.",
+      "name": "Phê duyệt HITL",
+      "description": "Gửi đề xuất của tác nhân → người duyệt hoặc từ chối. Trung tâm tác nhân.",
       "steps": {
         "ar.hitl.submit": {
-          "name": "Submit proposal"
+          "name": "Gửi đề xuất"
         },
         "ar.hitl.approve": {
-          "name": "Approve proposal"
+          "name": "Duyệt đề xuất"
         },
         "ar.hitl.reject": {
-          "name": "Or reject proposal"
+          "name": "Hoặc từ chối đề xuất"
         }
       }
     },
     "FIN_LEDGER": {
-      "name": "Chart of accounts & ledger",
-      "description": "Seed chart of accounts → post journal entries → trial balance → reverse / soft-close. Finance transactions desk.",
+      "name": "Sơ đồ tài khoản và sổ cái",
+      "description": "Nạp sơ đồ tài khoản → hạch toán bút toán → bảng cân đối thử → đảo / đóng mềm. Bàn giao dịch Tài chính.",
       "steps": {
         "fin.coa.seed": {
-          "name": "Seed / maintain chart of accounts"
+          "name": "Nạp / duy trì sơ đồ tài khoản"
         },
         "fin.journal.post": {
-          "name": "Post journal entry"
+          "name": "Hạch toán bút toán"
         },
         "fin.tb.review": {
-          "name": "Review trial balance"
+          "name": "Xem bảng cân đối thử"
         },
         "fin.period.close": {
-          "name": "Reverse or soft-close period"
+          "name": "Đảo hoặc đóng kỳ mềm"
         }
       }
     },
     "AS_RMA": {
-      "name": "Return merchandise (RMA)",
-      "description": "Request RMA → confirm (stock receipt) → close. After-sales desk.",
+      "name": "Trả hàng (RMA)",
+      "description": "Yêu cầu RMA → xác nhận (nhận kho) → đóng. Bàn hậu mãi.",
       "steps": {
         "as.rma.create": {
-          "name": "Create RMA request"
+          "name": "Tạo yêu cầu RMA"
         },
         "as.rma.confirm": {
-          "name": "Confirm RMA (receipt)"
+          "name": "Xác nhận RMA (nhận hàng)"
         },
         "as.rma.close": {
-          "name": "Close RMA"
+          "name": "Đóng RMA"
         }
       }
     },
     "DIG_IT_TICKET": {
-      "name": "IT support ticket",
-      "description": "Open ticket → start work → resolve → close. Digital desk.",
+      "name": "Phiếu hỗ trợ CNTT",
+      "description": "Mở phiếu → bắt đầu việc → giải quyết → đóng. Bàn số.",
       "steps": {
         "dig.ticket.open": {
-          "name": "Open ticket"
+          "name": "Mở phiếu"
         },
         "dig.ticket.start": {
-          "name": "Start work"
+          "name": "Bắt đầu việc"
         },
         "dig.ticket.resolve": {
-          "name": "Resolve ticket"
+          "name": "Giải quyết phiếu"
         },
         "dig.ticket.close": {
-          "name": "Close ticket"
+          "name": "Đóng phiếu"
         }
       }
     },
     "DIG_IT_CHANGE": {
-      "name": "IT change",
-      "description": "Plan change → start → complete (or cancel). Digital desk — tech change, not org change.",
+      "name": "Thay đổi CNTT",
+      "description": "Lên kế hoạch thay đổi → bắt đầu → hoàn thành (hoặc hủy). Bàn số — thay đổi kỹ thuật, không phải thay đổi tổ chức.",
       "steps": {
         "dig.change.plan": {
-          "name": "Plan IT change"
+          "name": "Lên kế hoạch thay đổi CNTT"
         },
         "dig.change.start": {
-          "name": "Start change"
+          "name": "Bắt đầu thay đổi"
         },
         "dig.change.complete": {
-          "name": "Complete change"
+          "name": "Hoàn thành thay đổi"
         },
         "dig.change.cancel": {
-          "name": "Or cancel change"
+          "name": "Hoặc hủy thay đổi"
         }
       }
     },
     "AST_ASSET_LIFECYCLE": {
-      "name": "Asset lifecycle",
-      "description": "Register asset → put in service → maintain → retire. Asset desk.",
+      "name": "Vòng đời tài sản",
+      "description": "Đăng ký tài sản → đưa vào sử dụng → bảo trì → ngừng. Bàn tài sản.",
       "steps": {
         "ast.asset.register": {
-          "name": "Register asset (draft)"
+          "name": "Đăng ký tài sản (nháp)"
         },
         "ast.asset.inService": {
-          "name": "Put in service"
+          "name": "Đưa vào sử dụng"
         },
         "ast.asset.maintain": {
-          "name": "Maintenance"
+          "name": "Bảo trì"
         },
         "ast.asset.retire": {
-          "name": "Retire asset"
+          "name": "Ngừng tài sản"
         }
       }
     },
     "DEV_PROJECT_DELIVER": {
-      "name": "Development project",
-      "description": "Create NPD/revision project → activate → complete or cancel. Development desk.",
+      "name": "Dự án phát triển",
+      "description": "Tạo dự án NPD/sửa đổi → kích hoạt → hoàn thành hoặc hủy. Bàn phát triển.",
       "steps": {
         "dev.proj.create": {
-          "name": "Create project (draft)"
+          "name": "Tạo dự án (nháp)"
         },
         "dev.proj.activate": {
-          "name": "Activate project"
+          "name": "Kích hoạt dự án"
         },
         "dev.proj.complete": {
-          "name": "Complete project"
+          "name": "Hoàn thành dự án"
         },
         "dev.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "Hoặc hủy dự án"
         }
       }
     },
     "STR_STRATEGY_ITEM": {
-      "name": "Strategy item",
-      "description": "Capture vision/mission/strategy/need → activate → archive. Strategy desk topics.",
+      "name": "Hạng mục chiến lược",
+      "description": "Ghi tầm nhìn/sứ mệnh/chiến lược/nhu cầu → kích hoạt → lưu trữ. Chủ đề bàn chiến lược.",
       "steps": {
         "str.item.draft": {
-          "name": "Draft strategy item"
+          "name": "Soạn hạng mục chiến lược"
         },
         "str.item.activate": {
-          "name": "Activate item"
+          "name": "Kích hoạt hạng mục"
         },
         "str.item.archive": {
-          "name": "Archive item"
+          "name": "Lưu trữ hạng mục"
         }
       }
     },
     "STR_COMPETITOR_WATCH": {
-      "name": "Competitor watch",
-      "description": "Track competitor as active → watchlist → inactive. Strategy desk competitors.",
+      "name": "Theo dõi đối thủ",
+      "description": "Theo dõi đối thủ đang hoạt động → danh sách theo dõi → không hoạt động. Đối thủ trên bàn chiến lược.",
       "steps": {
         "str.comp.active": {
-          "name": "Track competitor (active)"
+          "name": "Theo dõi đối thủ (đang hoạt động)"
         },
         "str.comp.watch": {
-          "name": "Move to watchlist"
+          "name": "Chuyển sang danh sách theo dõi"
         },
         "str.comp.inactive": {
-          "name": "Mark inactive"
+          "name": "Đánh dấu không hoạt động"
         }
       }
     },
     "GRC_RISK_TREAT": {
-      "name": "Risk treatment",
-      "description": "Open risk → mitigate → close or accept. Governance desk.",
+      "name": "Xử lý rủi ro",
+      "description": "Mở rủi ro → giảm thiểu → đóng hoặc chấp nhận. Bàn quản trị.",
       "steps": {
         "grc.risk.open": {
-          "name": "Open risk"
+          "name": "Mở rủi ro"
         },
         "grc.risk.mitigate": {
-          "name": "Mitigate"
+          "name": "Giảm thiểu"
         },
         "grc.risk.close": {
-          "name": "Close risk"
+          "name": "Đóng rủi ro"
         },
         "grc.risk.accept": {
-          "name": "Or accept risk"
+          "name": "Hoặc chấp nhận rủi ro"
         }
       }
     },
     "GRC_COMPLIANCE_ITEM": {
-      "name": "Compliance item",
-      "description": "Draft policy/obligation/control → activate → retire. Governance desk.",
+      "name": "Hạng mục tuân thủ",
+      "description": "Soạn chính sách/nghĩa vụ/kiểm soát → kích hoạt → ngừng. Bàn quản trị.",
       "steps": {
         "grc.comp.draft": {
-          "name": "Draft compliance item"
+          "name": "Soạn hạng mục tuân thủ"
         },
         "grc.comp.activate": {
-          "name": "Activate item"
+          "name": "Kích hoạt hạng mục"
         },
         "grc.comp.retire": {
-          "name": "Retire item"
+          "name": "Ngừng hạng mục"
         }
       }
     },
     "STK_PARTY_ENGAGE": {
-      "name": "Stakeholder party",
-      "description": "Register party as active → watch → inactive. Stakeholder desk.",
+      "name": "Bên liên quan",
+      "description": "Đăng ký bên đang hoạt động → theo dõi → không hoạt động. Bàn các bên liên quan.",
       "steps": {
         "stk.party.active": {
-          "name": "Register party (active)"
+          "name": "Đăng ký bên (đang hoạt động)"
         },
         "stk.party.watch": {
-          "name": "Watch party"
+          "name": "Theo dõi bên"
         },
         "stk.party.inactive": {
-          "name": "Mark inactive"
+          "name": "Đánh dấu không hoạt động"
         }
       }
     },
     "FIN_PAYABLE": {
-      "name": "Vendor payable",
-      "description": "Create payable → open → pay or void. Finance hub payables.",
+      "name": "Phải trả nhà cung cấp",
+      "description": "Tạo khoản phải trả → mở → trả hoặc hủy chứng từ. Phải trả trên trung tâm Tài chính.",
       "steps": {
         "fin.pay.create": {
-          "name": "Create payable (draft)"
+          "name": "Tạo khoản phải trả (nháp)"
         },
         "fin.pay.open": {
-          "name": "Open payable"
+          "name": "Mở khoản phải trả"
         },
         "fin.pay.paid": {
-          "name": "Mark paid"
+          "name": "Đánh dấu đã trả"
         },
         "fin.pay.void": {
-          "name": "Or void payable"
+          "name": "Hoặc hủy khoản phải trả"
         }
       }
     },
     "SALES_OPPORTUNITY": {
-      "name": "Opportunity pipeline",
-      "description": "Lead → qualify → proposal → negotiate → won or lost. Sales CRM.",
+      "name": "Phễu cơ hội",
+      "description": "Tiềm năng → đánh giá đủ → đề xuất → đàm phán → thắng hoặc thua. CRM bán hàng.",
       "steps": {
         "sales.opp.lead": {
-          "name": "Capture lead"
+          "name": "Ghi nhận tiềm năng"
         },
         "sales.opp.qualify": {
-          "name": "Qualify"
+          "name": "Đánh giá đủ"
         },
         "sales.opp.proposal": {
-          "name": "Proposal"
+          "name": "Đề xuất"
         },
         "sales.opp.negotiate": {
-          "name": "Negotiate"
+          "name": "Đàm phán"
         },
         "sales.opp.won": {
-          "name": "Won"
+          "name": "Thắng"
         },
         "sales.opp.lost": {
-          "name": "Or lost"
+          "name": "Hoặc thua"
         }
       }
     },
     "SALES_PRICE_LIST": {
-      "name": "Price list",
-      "description": "Create price list → keep active → deactivate. Sales pricing.",
+      "name": "Bảng giá",
+      "description": "Tạo bảng giá → giữ đang dùng → ngừng. Định giá bán hàng.",
       "steps": {
         "sales.price.create": {
-          "name": "Create price list"
+          "name": "Tạo bảng giá"
         },
         "sales.price.active": {
-          "name": "Maintain active list"
+          "name": "Duy trì danh sách đang dùng"
         },
         "sales.price.inactive": {
-          "name": "Deactivate list"
+          "name": "Ngừng danh sách"
         }
       }
     }
   },
   "strip": {
     "SALES_QUOTE_TO_ORDER": {
-      "quote": "Quote",
-      "accept": "Accept",
-      "order": "Order",
-      "invoice": "Invoice"
+      "quote": "Báo giá",
+      "accept": "Chấp nhận",
+      "order": "Đơn hàng",
+      "invoice": "Hóa đơn"
     },
     "SCM_PO_FULFILL": {
-      "draft": "Draft",
-      "sent": "Sent",
-      "received": "Received",
-      "payable": "Payable",
-      "paid": "Paid"
+      "draft": "Nháp",
+      "sent": "Đã gửi",
+      "received": "Đã nhận",
+      "payable": "Khoản phải trả",
+      "paid": "Đã trả"
     },
     "FIN_INVOICE_SETTLE": {
-      "draft": "Draft",
-      "issued": "Issued",
-      "settled": "Settled"
+      "draft": "Nháp",
+      "issued": "Đã phát hành",
+      "settled": "Đã tất toán"
     },
     "DEL_SERVICE_ORDER": {
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "in_progress": "In progress",
-      "completed": "Completed"
+      "draft": "Nháp",
+      "scheduled": "Đã lên lịch",
+      "in_progress": "Đang thực hiện",
+      "completed": "Đã hoàn thành"
     },
     "AS_INQUIRY": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "Mở",
+      "in_progress": "Đang thực hiện",
+      "resolved": "Đã giải quyết",
+      "closed": "Đã đóng"
     },
     "HR_CANDIDATE_HIRE": {
-      "applied": "Applied",
-      "interview": "Interview",
-      "hired": "Hired",
-      "active": "Active"
+      "applied": "Đã nộp",
+      "interview": "Phỏng vấn",
+      "hired": "Đã tuyển",
+      "active": "Đang hoạt động"
     },
     "SCM_MAKE_TO_STOCK": {
-      "draft": "Draft",
-      "released": "Released",
-      "in_progress": "In progress",
-      "completed": "Completed",
+      "draft": "Nháp",
+      "released": "Đã ban hành",
+      "in_progress": "Đang thực hiện",
+      "completed": "Đã hoàn thành",
       "qa": "QA"
     },
     "FIN_LEDGER": {
-      "ready": "Ready",
-      "posted": "Posted",
-      "balanced": "Balanced",
-      "closed": "Closed"
+      "ready": "Sẵn sàng",
+      "posted": "Đã hạch toán",
+      "balanced": "Cân đối",
+      "closed": "Đã đóng"
     },
     "AS_RMA": {
-      "requested": "Requested",
-      "confirmed": "Confirmed",
-      "closed": "Closed"
+      "requested": "Đã yêu cầu",
+      "confirmed": "Đã xác nhận",
+      "closed": "Đã đóng"
     },
     "DIG_IT_TICKET": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "Mở",
+      "in_progress": "Đang thực hiện",
+      "resolved": "Đã giải quyết",
+      "closed": "Đã đóng"
     },
     "DIG_IT_CHANGE": {
-      "planned": "Planned",
-      "in_progress": "In progress",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "planned": "Dự kiến",
+      "in_progress": "Đang thực hiện",
+      "done": "Xong",
+      "cancelled": "Đã hủy"
     },
     "CAP_PROJECT": {
-      "draft": "Draft",
-      "active": "Active",
-      "completed": "Completed",
-      "cancelled": "Cancelled"
+      "draft": "Nháp",
+      "active": "Đang hoạt động",
+      "completed": "Đã hoàn thành",
+      "cancelled": "Đã hủy"
     },
     "AR_HITL_APPROVAL": {
-      "pending": "Pending",
-      "approved": "Approved",
-      "rejected": "Rejected"
+      "pending": "Đang chờ",
+      "approved": "Đã duyệt",
+      "rejected": "Đã từ chối"
     },
     "AST_ASSET_LIFECYCLE": {
-      "draft": "Draft",
-      "in_service": "In service",
-      "maintenance": "Maintenance",
-      "retired": "Retired"
+      "draft": "Nháp",
+      "in_service": "Đang sử dụng",
+      "maintenance": "Bảo trì",
+      "retired": "Đã ngừng"
     },
     "DEV_PROJECT_DELIVER": {
-      "draft": "Draft",
-      "active": "Active",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "draft": "Nháp",
+      "active": "Đang hoạt động",
+      "done": "Xong",
+      "cancelled": "Đã hủy"
     },
     "STR_STRATEGY_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "archived": "Archived"
+      "draft": "Nháp",
+      "active": "Đang hoạt động",
+      "archived": "Đã lưu trữ"
     },
     "STR_COMPETITOR_WATCH": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "Đang hoạt động",
+      "watch": "Theo dõi",
+      "inactive": "Không hoạt động"
     },
     "GRC_RISK_TREAT": {
-      "open": "Open",
-      "mitigating": "Mitigating",
-      "closed": "Closed",
-      "accepted": "Accepted"
+      "open": "Mở",
+      "mitigating": "Đang giảm thiểu",
+      "closed": "Đã đóng",
+      "accepted": "Đã chấp nhận"
     },
     "GRC_COMPLIANCE_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "retired": "Retired"
+      "draft": "Nháp",
+      "active": "Đang hoạt động",
+      "retired": "Đã ngừng"
     },
     "STK_PARTY_ENGAGE": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "Đang hoạt động",
+      "watch": "Theo dõi",
+      "inactive": "Không hoạt động"
     },
     "FIN_PAYABLE": {
-      "draft": "Draft",
-      "open": "Open",
-      "paid": "Paid",
-      "void": "Void"
+      "draft": "Nháp",
+      "open": "Mở",
+      "paid": "Đã trả",
+      "void": "Hủy chứng từ"
     },
     "SALES_OPPORTUNITY": {
-      "lead": "Lead",
-      "qualified": "Qualified",
-      "proposal": "Proposal",
-      "negotiation": "Negotiation",
-      "won": "Won",
-      "lost": "Lost"
+      "lead": "Tiềm năng",
+      "qualified": "Đã đủ điều kiện",
+      "proposal": "Đề xuất",
+      "negotiation": "Đàm phán",
+      "won": "Thắng",
+      "lost": "Thua"
     },
     "SALES_PRICE_LIST": {
-      "active": "Active",
-      "inactive": "Inactive"
+      "active": "Đang hoạt động",
+      "inactive": "Không hoạt động"
     }
   }
 }

@@ -1,0 +1,46 @@
+{
+  "title": "Bitcoin no steakOS",
+  "pages": [
+    {
+      "title": "Bitcoin – um novo tipo de dinheiro para o negócio",
+      "icon": "₿",
+      "text": "O Bitcoin é muitas vezes descrito como “ouro digital”. É uma forma de dinheiro que nenhum governo nem banco consegue controlar ou inflar. No steakOS, você pode usar Bitcoin para receber de clientes, pagar fornecedores e até pagar a equipe.\n\nMuitos negócios gostam dele porque os pagamentos são rápidos, funcionam entre países e, em geral, têm taxas bem baixas em comparação com o banco tradicional ou com cartões de crédito.",
+      "examples": [
+        "Um autônomo na Europa recebe de um cliente na América do Sul em minutos e quase sem taxas",
+        "Um pequeno negócio guarda parte da reserva de caixa em Bitcoin para a inflação não corroer o valor com o tempo"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Pagar e receber em Bitcoin",
+      "icon": "💸",
+      "text": "O steakOS facilita enviar e receber pagamentos em Bitcoin junto com moedas tradicionais (chamamos de fiduciárias). Você pode criar faturas que o cliente paga direto com Bitcoin ou Lightning (uma tecnologia mais rápida e mais barata, construída sobre o Bitcoin).\n\nIsso é especialmente útil se você trabalha com clientes internacionais ou quer reduzir as taxas de receber dinheiro.",
+      "examples": [
+        "Um designer envia uma fatura e o cliente paga na hora, em Bitcoin",
+        "Uma loja online oferece Bitcoin e Lightning como formas de pagamento, junto com cartões de crédito"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Pagar a equipe em Bitcoin",
+      "icon": "👥",
+      "text": "Algumas empresas que usam o steakOS oferecem à equipe a opção de receber parte ou todo o salário em Bitcoin. Às vezes isso se chama acumular salário em Bitcoin.\n\nPode ser útil para quem trabalha remoto em países com moeda instável, ou para quem simplesmente quer guardar em Bitcoin. O steakOS torna simples oferecer isso como opção, ao lado dos pagamentos normais.",
+      "examples": [
+        "Uma pessoa remota da equipe escolhe receber 30% do salário em Bitcoin todo mês",
+        "Uma empresa em crescimento oferece pagamento em Bitcoin como benefício opcional para atrair talentos internacionais",
+        "Você decide oferecer um pacote privado de previdência em Bitcoin aos melhores talentos ou aos membros mais experientes da equipe."
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Você decide quanto Bitcoin usar",
+      "icon": "⚖️",
+      "text": "Você está sempre no controle total. O steakOS deixa você escolher até que ponto quer usar Bitcoin:\n\n• Usar só de vez em quando, para pagamentos internacionais\n• Aceitar como uma entre várias formas de pagamento\n• Usar de forma mais ativa (salários, reservas ou pagamentos a fornecedores)\n\nVocê pode começar pequeno e aumentar o uso com o tempo, se fizer sentido para o negócio. Não há pressão para usar com intensidade.\nComo diz quem tem estrada no Bitcoin: seja humilde, acumule sats.",
+      "examples": [
+        "Muitos negócios pequenos começam só aceitando Bitcoin de alguns clientes internacionais",
+        "Outros vão passando mais da operação financeira para o Bitcoin conforme se sentem à vontade"
+      ],
+      "canSkip": true
+    }
+  ]
+}

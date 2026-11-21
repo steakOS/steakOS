@@ -1,0 +1,110 @@
+{
+  "title": "Mẫu Vàng",
+  "description": "Kiểm thử phát triển — cùng các bàn với Bạc, thêm định mức đã sản xuất, đã lắp và đã bảo trì. Không phải tuyên bố 99%.",
+  "pages": [
+    {
+      "title": "Kiểm thử phát triển",
+      "icon": "🧪",
+      "text": "Vàng chọn được trong bản này để kiểm thử phát triển. Nó dùng cùng các bàn với Bạc. Bạn ghi được ba định mức vật tư: đã sản xuất (pBOM), đã lắp (iBOM) và đã bảo trì (sBOM). Mỗi định mức sâu tới 12 cấp.\n\nĐây không phải tuyên bố 99%. Một công ty, một bộ sổ. WhatsApp, WeChat và danh sách 100 chuyên gia không có trong bản này. Các trang sau mô tả hướng đi của Vàng. Chúng không phải danh sách màn hình đã làm xong.",
+      "examples": [
+        "Một xưởng ghi cách một sản phẩm được sản xuất, được lắp, và được bảo trì"
+      ]
+    },
+    {
+      "title": "Chiến lược, sáng kiến và quản lý danh mục",
+      "icon": "🎯",
+      "text": "Vàng hỗ trợ đầy đủ việc định hướng công ty (chiến lược), quản lý các dự án chiến lược (sáng kiến), và theo dõi nhiều dự án cùng khoản đầu tư trong một chỗ (quản lý danh mục). Nhờ đó tổ chức lớn hoặc phức tạp giữ được sự thẳng hàng và quyết định đầu tư tốt hơn.",
+      "examples": [
+        "Một công ty nhiều đơn vị kinh doanh thấy mọi dự án chiến lược lớn và cách chúng đóng góp vào mục tiêu chung"
+      ]
+    },
+    {
+      "title": "Phát triển, đổi mới và nghiên cứu",
+      "icon": "💡",
+      "text": "Vàng có công cụ đầy đủ để phát triển sản phẩm và dịch vụ mới, quản lý đổi mới, và chạy hoạt động nghiên cứu và phát triển. Điều này đặc biệt hữu ích với công ty cần cải thiện liên tục hoặc tạo thứ mới.",
+      "examples": [
+        "Một nhà sản xuất lớn quản lý trọn vòng đời phát triển sản phẩm mới, từ ý tưởng đến lúc ra thị trường"
+      ]
+    },
+    {
+      "title": "Bán hàng, kế hoạch bán hàng và thương mại toàn cầu",
+      "icon": "🌍",
+      "text": "Vàng hỗ trợ quy trình bán hàng nâng cao, kế hoạch bán hàng, và hoạt động thương mại quốc tế. Mảng này gồm quản lý chu kỳ bán hàng phức tạp, khách toàn cầu, và kinh doanh xuyên biên giới.",
+      "examples": [
+        "Một công ty đa quốc gia quản lý đội bán hàng ở nhiều nước và thấy kết quả đã hợp nhất"
+      ]
+    },
+    {
+      "title": "Chuỗi cung ứng, mua sắm và sản xuất",
+      "icon": "🏭",
+      "text": "Vàng hỗ trợ đầy đủ việc quản lý chuỗi cung ứng phức tạp, mua sắm, và quy trình sản xuất. Đây là phần then chốt với công ty sản xuất hàng, hoặc phụ thuộc nhiều vào nhà cung cấp và hậu cần.",
+      "examples": [
+        "Một công ty sản xuất nhiều nhà máy phối hợp nhà cung cấp, kế hoạch sản xuất và giao hàng giữa các vùng"
+      ]
+    },
+    {
+      "title": "Dịch vụ, chiến lược dịch vụ và trải nghiệm khách hàng",
+      "icon": "🤝",
+      "text": "Vàng có năng lực nâng cao để giao dịch vụ, quản lý chất lượng dịch vụ, và tạo trải nghiệm khách hàng tốt. Mảng này gồm quản trị dịch vụ, chiến lược, giao dịch vụ, và hậu mãi.",
+      "examples": [
+        "Một công ty dịch vụ lớn quản lý hợp đồng dịch vụ phức tạp và đo mức hài lòng của khách ở nhiều địa điểm"
+      ]
+    },
+    {
+      "title": "Nhân sự – quản lý con người đầy đủ",
+      "icon": "👥",
+      "text": "Vàng gồm năng lực nhân sự đầy đủ: tuyển dụng, đón người mới, phát triển nhân viên, hiệu suất, đãi ngộ, và trao đổi nội bộ. Nhờ đó tổ chức lớn quản lý con người hiệu quả và nhất quán.",
+      "examples": [
+        "Một công ty hàng trăm nhân viên quản lý tuyển dụng, phát triển nghề nghiệp và đánh giá hiệu suất trong một hệ thống liền mạch"
+      ]
+    },
+    {
+      "title": "Tài chính – quản lý tài chính đầy đủ",
+      "icon": "💰",
+      "text": "Vàng có năng lực tài chính đầy đủ, gồm kế toán, quản lý doanh thu, tài chính dự án, tiền lương, khoản phải trả, kho bạc, kiểm soát nội bộ, thuế, và hợp nhất quốc tế. Đây là phần thiết yếu với tổ chức phức tạp hoặc đa quốc gia.",
+      "examples": [
+        "Một nhóm các công ty hợp nhất kết quả tài chính từ nhiều nước và nhiều pháp nhân một cách tự động"
+      ]
+    },
+    {
+      "title": "Tài sản, xây dựng và bảo trì",
+      "icon": "🏗️",
+      "text": "Vàng có công cụ nâng cao để quản lý tài sản vật chất và tài chính, dự án xây dựng, và bảo trì thường xuyên. Điều này đặc biệt có giá trị với công ty có hạ tầng hoặc thiết bị lớn.",
+      "examples": [
+        "Một công ty tiện ích hoặc xây dựng quản lý danh mục tài sản lớn, lịch bảo trì, và các dự án vốn"
+      ]
+    },
+    {
+      "title": "Quản trị, rủi ro, tuân thủ và khả năng chống chịu",
+      "icon": "🛡️",
+      "text": "Vàng hỗ trợ mạnh cho quản trị công ty, quản lý rủi ro, tuân thủ, khắc phục, và khả năng chống chịu của doanh nghiệp. Nhờ đó tổ chức lớn đáp ứng yêu cầu pháp lý và chuẩn bị cho gián đoạn.",
+      "examples": [
+        "Một công ty niêm yết quản lý yêu cầu tuân thủ, sổ rủi ro, và kế hoạch duy trì hoạt động ở một chỗ"
+      ]
+    },
+    {
+      "title": "Chất lượng, thay đổi và quản lý tri thức",
+      "icon": "✅",
+      "text": "Vàng có năng lực vững để quản lý chất lượng, dẫn dắt thay đổi trong tổ chức, và ghi lại cùng chia sẻ tri thức trên toàn doanh nghiệp. Nhờ đó công ty lớn giữ chuẩn và cải thiện liên tục.",
+      "examples": [
+        "Một công ty toàn cầu chuẩn hóa quy trình chất lượng và chia sẻ cách làm hay ở mọi địa điểm"
+      ]
+    },
+    {
+      "title": "Năng lực, phân tích và đối chuẩn",
+      "icon": "📊",
+      "text": "Vàng có công cụ nâng cao để phát triển năng lực tổ chức, chạy phân tích sâu, và đối chuẩn kết quả với mục tiêu nội bộ hoặc chuẩn bên ngoài. Nhờ đó quyết định dựa trên dữ liệu được làm ở quy mô lớn.",
+      "examples": [
+        "Ban lãnh đạo thấy bảng điều khiển kết quả toàn công ty và so sánh giữa các vùng hoặc đơn vị kinh doanh"
+      ]
+    },
+    {
+      "title": "Tác nhân – hỗ trợ AI tầm doanh nghiệp",
+      "icon": "🤖",
+      "text": "Vàng gồm năng lực tác nhân AI nâng cao nhất. Các tác nhân này hỗ trợ quy trình phức tạp trên toàn tổ chức và làm việc cùng nhau dưới các quản lý tác nhân ở từng mảng kinh doanh.",
+      "examples": [
+        "Các tác nhân AI ở tài chính, vận hành và nhân sự cùng soạn báo cáo quản trị hằng tháng và tự đánh dấu vấn đề"
+      ]
+    }
+  ]
+}

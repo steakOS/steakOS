@@ -1,0 +1,56 @@
+{
+  "title": "Conceitos centrais do sistema",
+  "pages": [
+    {
+      "title": "Conceitos centrais: suporte a vários idiomas",
+      "icon": "🌍",
+      "text": "O steakOS pode funcionar em vários idiomas ao mesmo tempo. Assim, pessoas da equipe ou clientes usam o sistema no idioma de preferência.\n\nAté negócios pequenos se beneficiam disso ao trabalhar com clientes internacionais ou com pessoas da equipe que se sentem mais à vontade em outro idioma.",
+      "examples": [
+        "Uma loja online pequena atende clientes em inglês e em alemão sem precisar de dois sistemas separados",
+        "Uma empresa em crescimento tem pessoas em países diferentes, e cada uma usa o steakOS no próprio idioma"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Suporte a várias empresas e vários locais",
+      "icon": "🏢",
+      "text": "Você pode administrar mais de uma empresa ou mais de um local dentro do mesmo steakOS.\n\nIsso é útil se você tem várias pessoas jurídicas, filiais, lojas, depósitos ou pontos de atendimento. Tudo fica organizado num só lugar, com os dados bem separados quando for preciso.",
+      "examples": [
+        "Quem tem um pequeno negócio administra duas empresas separadas a partir de um único acesso",
+        "Uma empresa com três locais físicos vê níveis de estoque e vendas de todas as unidades numa única visão"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Suporte a várias moedas",
+      "icon": "💱",
+      "text": "Além do Bitcoin, o steakOS aceita várias moedas e pode fazer as conversões automaticamente. Isso ajuda sobretudo se você vende para clientes de outros países ou trabalha com fornecedores internacionais.\n\nVocê vê os relatórios na moeda principal e, mesmo assim, trabalha com outras moedas quando precisar.",
+      "examples": [
+        "Um autônomo fatura clientes em EUR, USD e CHF e vê tudo convertido para a moeda de casa",
+        "Uma pequena indústria compra materiais numa moeda e vende produtos em outra, sem contas manuais"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Suporte a legislações e impostos diferentes",
+      "icon": "⚖️",
+      "text": "Cada país e cada região tem as próprias regras de impostos, faturamento, relatórios, proteção de dados, privacidade e mais. O steakOS foi pensado para apoiar exigências legais diferentes, para você se manter em conformidade com mais facilidade.\n\nIsso pesa ainda mais quando o negócio cruza fronteiras ou quando as regras mudam.",
+      "examples": [
+        "Um pequeno negócio que atua em dois países lida com regras diferentes de IVA sem confusão",
+        "Uma empresa em crescimento se adapta com mais facilidade quando as regras de imposto mudam num dos países em que atua",
+        "Uma empresa em crescimento precisa provar que há uma estrutura de conformidade e um sistema de gestão de riscos em funcionamento"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Por que esses recursos importam mesmo para negócios pequenos",
+      "icon": "🚀",
+      "text": "Você pode achar que recursos como várias empresas ou várias moedas são só para empresas grandes. Na prática, eles preparam o negócio para o futuro.\n\nMesmo começando pequeno, ter essas capacidades desde o início significa que você não vai precisar trocar de sistema depois, quando o negócio crescer ou ficar mais internacional.",
+      "examples": [
+        "Um autônomo que começa a atender clientes internacionais não precisa trocar de ferramenta depois",
+        "Uma equipe pequena que abre um segundo local continua no mesmo sistema, sem mudanças grandes"
+      ],
+      "canSkip": true
+    }
+  ]
+}

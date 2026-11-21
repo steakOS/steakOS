@@ -1,655 +1,655 @@
 {
   "ui": {
-    "openBrowser": "Open process browser",
-    "seedHint": "If the catalogue is empty, use Seed common processes on Capability → Processes.",
-    "hoverHint": "Hover or focus a step for What / Who / Where. On touch, tap to pin the tip. Esc closes.",
-    "tipWhat": "What",
-    "tipWho": "Who",
-    "tipWhere": "Where",
-    "tipPitfall": "Pitfall",
-    "tipStub": "planned / stub",
-    "noTip": "No tip text yet — reseed SYSTEM processes after tips land.",
-    "helpKey": "Help key",
-    "helpCenter": "Help center",
-    "openDesk": "Open",
-    "flow": "Flow",
-    "stepsHeading": "Steps",
-    "systemReadonly": "SYSTEM process steps are read-only. Clone as a HUMAN process to customize.",
-    "diagramAria": "Process flowchart",
-    "stepAria": "Process step {{stepNo}}",
-    "stepTipAria": "Step {{stepNo}} tip",
-    "renderError": "Could not render diagram",
-    "noSteps": "No steps",
-    "closeTip": "Close tip",
-    "dependsOn": "Depends on",
-    "implemented": "Implemented",
-    "planned": "Planned",
-    "yours": "Yours",
-    "related": "Related",
-    "mapTitle": "Catalogue map",
-    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.",
-    "mapEmpty": "No catalogue processes to show."
+    "openBrowser": "Abrir navegador de processos",
+    "seedHint": "Se o catálogo estiver vazio, use Popular processos comuns em Capacidades → Processos.",
+    "hoverHint": "Passe o mouse ou foque uma etapa para O quê / Quem / Onde. No toque, toque para fixar a dica. Esc fecha.",
+    "tipWhat": "O quê",
+    "tipWho": "Quem",
+    "tipWhere": "Onde",
+    "tipPitfall": "Armadilha",
+    "tipStub": "planejado / esboço",
+    "noTip": "Ainda sem texto de dica — repopule os processos SYSTEM depois que as dicas chegarem.",
+    "helpKey": "Chave de ajuda",
+    "helpCenter": "Central de ajuda",
+    "openDesk": "Abrir",
+    "flow": "Fluxo",
+    "stepsHeading": "Etapas",
+    "systemReadonly": "As etapas de processos SYSTEM são somente leitura. Clone como processo HUMAN para personalizar.",
+    "diagramAria": "Fluxograma do processo",
+    "stepAria": "Etapa do processo {{stepNo}}",
+    "stepTipAria": "Dica da etapa {{stepNo}}",
+    "renderError": "Não foi possível renderizar o diagrama",
+    "noSteps": "Sem etapas",
+    "closeTip": "Fechar dica",
+    "dependsOn": "Depende de",
+    "implemented": "Implementado",
+    "planned": "Planejado",
+    "yours": "Seus",
+    "related": "Relacionados",
+    "mapTitle": "Mapa do catálogo",
+    "mapNote": "{{implemented}} de {{total}} processos do catálogo estão implementados. O restante está planejado. Isto não é uma alegação de 99%.",
+    "mapEmpty": "Nenhum processo do catálogo para exibir."
   },
   "labels": {
-    "AS_INQUIRY": "Inquiry",
+    "AS_INQUIRY": "Consulta",
     "AS_RMA": "RMA",
-    "SCM_PO_FULFILL": "PO",
-    "SCM_MAKE_TO_STOCK": "Make→stock",
-    "SALES_QUOTE_TO_ORDER": "Quote→Order",
-    "FIN_INVOICE_SETTLE": "Invoice",
-    "FIN_LEDGER": "Ledger",
-    "DEL_SERVICE_ORDER": "Service order",
-    "HR_CANDIDATE_HIRE": "Hire",
-    "CAP_PROJECT": "Project",
-    "DIG_IT_TICKET": "IT ticket",
-    "DIG_IT_CHANGE": "IT change",
+    "SCM_PO_FULFILL": "PC",
+    "SCM_MAKE_TO_STOCK": "Produzir→estoque",
+    "SALES_QUOTE_TO_ORDER": "Cotação→Pedido",
+    "FIN_INVOICE_SETTLE": "Fatura",
+    "FIN_LEDGER": "Razão",
+    "DEL_SERVICE_ORDER": "Ordem de serviço",
+    "HR_CANDIDATE_HIRE": "Contratação",
+    "CAP_PROJECT": "Projeto",
+    "DIG_IT_TICKET": "Chamado de TI",
+    "DIG_IT_CHANGE": "Alteração de TI",
     "AR_HITL_APPROVAL": "HITL",
-    "AST_ASSET_LIFECYCLE": "Asset",
-    "DEV_PROJECT_DELIVER": "Dev project",
-    "STR_STRATEGY_ITEM": "Strategy item",
-    "STR_COMPETITOR_WATCH": "Competitor watch",
-    "GRC_RISK_TREAT": "Risk",
-    "GRC_COMPLIANCE_ITEM": "Compliance",
-    "STK_PARTY_ENGAGE": "Stakeholder",
-    "FIN_PAYABLE": "Payable",
-    "SALES_OPPORTUNITY": "Opportunity",
-    "SALES_PRICE_LIST": "Price list"
+    "AST_ASSET_LIFECYCLE": "Ativo",
+    "DEV_PROJECT_DELIVER": "Projeto de dev",
+    "STR_STRATEGY_ITEM": "Item de estratégia",
+    "STR_COMPETITOR_WATCH": "Observar concorrentes",
+    "GRC_RISK_TREAT": "Risco",
+    "GRC_COMPLIANCE_ITEM": "Conformidade",
+    "STK_PARTY_ENGAGE": "Parte interessada",
+    "FIN_PAYABLE": "A pagar",
+    "SALES_OPPORTUNITY": "Oportunidade",
+    "SALES_PRICE_LIST": "Lista de preços"
   },
   "catalogue": {
     "SCM_PO_FULFILL": {
-      "name": "Purchase order",
-      "description": "Happy path: create PO → send → confirm receipt → payable → payment → vendor paid. Implemented on the SCM desk.",
+      "name": "Pedido de compra",
+      "description": "Caminho feliz: criar PC → enviar → confirmar recebimento → conta a pagar → pagamento → fornecedor pago. Implementado na mesa de SCM.",
       "steps": {
         "scm.po.create": {
-          "name": "Create purchase order (draft)"
+          "name": "Criar pedido de compra (rascunho)"
         },
         "scm.po.send": {
-          "name": "Send purchase order"
+          "name": "Enviar pedido de compra"
         },
         "scm.po.receive": {
-          "name": "Confirm receipt"
+          "name": "Confirmar recebimento"
         },
         "scm.po.payable": {
-          "name": "Payable item"
+          "name": "Item a pagar"
         },
         "scm.po.pay": {
-          "name": "Payment run / pay"
+          "name": "Execução de pagamento / pagar"
         },
         "scm.po.paid": {
-          "name": "Confirmed vendor payment"
+          "name": "Pagamento ao fornecedor confirmado"
         }
       }
     },
     "SCM_MAKE_TO_STOCK": {
-      "name": "Make to stock",
-      "description": "Release → start → complete (OPEN lot) → quality check → PASS posts stock. Shop floor.",
+      "name": "Produzir para estoque",
+      "description": "Liberar → iniciar → concluir (lote OPEN) → verificação de qualidade → PASS lança estoque. Chão de fábrica.",
       "steps": {
         "scm.prod.release": {
-          "name": "Release production order",
-          "tipWhat": "Release a draft production order so the floor can start it.",
-          "tipWho": "Shop floor / planner",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Completing without release skips the planned sequence but is still allowed from DRAFT."
+          "name": "Liberar ordem de produção",
+          "tipWhat": "Libere uma ordem de produção em rascunho para o chão poder iniciá-la.",
+          "tipWho": "Chão de fábrica / planejador",
+          "tipWhere": "Chão de fábrica → Produção",
+          "tipPitfall": "Concluir sem liberar pula a sequência planejada, mas ainda é permitido a partir de DRAFT."
         },
         "scm.prod.start": {
-          "name": "Start production",
-          "tipWhat": "Mark the order in progress on the floor.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Starting a cancelled order is blocked."
+          "name": "Iniciar produção",
+          "tipWhat": "Marque a ordem como em andamento no chão.",
+          "tipWho": "Chão de fábrica",
+          "tipWhere": "Chão de fábrica → Produção",
+          "tipPitfall": "Iniciar uma ordem cancelada é bloqueado."
         },
         "scm.prod.complete": {
-          "name": "Complete production (create lot)",
-          "tipWhat": "Finish the make order. For goods this creates an OPEN lot — stock is not posted yet.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Expecting on-hand to rise at complete — it rises only after QA PASS."
+          "name": "Concluir produção (criar lote)",
+          "tipWhat": "Finalize a ordem de fabricação. Para mercadorias, isso cria um lote OPEN — o estoque ainda não é lançado.",
+          "tipWho": "Chão de fábrica",
+          "tipWhere": "Chão de fábrica → Produção",
+          "tipPitfall": "Esperar que o saldo em mãos suba na conclusão — ele só sobe depois do PASS da qualidade."
         },
         "scm.qa.check": {
-          "name": "Quality check (PASS / FAIL / HOLD)",
-          "tipWhat": "Inspect the lot. PASS releases quantity into stock; FAIL rejects; HOLD quarantines.",
-          "tipWho": "Quality / shop floor",
-          "tipWhere": "Shop floor → Quality",
-          "tipPitfall": "Skipping QA leaves finished goods invisible in on-hand."
+          "name": "Verificação de qualidade (PASS / FAIL / HOLD)",
+          "tipWhat": "Inspecione o lote. PASS libera a quantidade no estoque; FAIL rejeita; HOLD coloca em quarentena.",
+          "tipWho": "Qualidade / chão de fábrica",
+          "tipWhere": "Chão de fábrica → Qualidade",
+          "tipPitfall": "Pular a qualidade deixa o produto acabado invisível no saldo em mãos."
         },
         "scm.inv.available": {
-          "name": "Stock available (on hand)",
-          "tipWhat": "After PASS, a PRODUCTION stock move posts and on-hand increases.",
-          "tipWho": "System",
-          "tipWhere": "Shop floor → Inventory",
-          "tipPitfall": "Manual lots for stock already on hand do not post a second receipt on PASS."
+          "name": "Estoque disponível (em mãos)",
+          "tipWhat": "Depois do PASS, um movimento de estoque PRODUCTION é lançado e o saldo em mãos aumenta.",
+          "tipWho": "Sistema",
+          "tipWhere": "Chão de fábrica → Estoque",
+          "tipPitfall": "Lotes manuais de estoque que já está em mãos não lançam um segundo recebimento no PASS."
         }
       }
     },
     "SALES_QUOTE_TO_ORDER": {
-      "name": "Quote to sales order",
-      "description": "Create quote → send → accept → confirm sales order (optional draft invoice). Sales desk.",
+      "name": "Cotação até pedido de venda",
+      "description": "Criar cotação → enviar → aceitar → confirmar pedido de venda (fatura em rascunho opcional). Mesa de vendas.",
       "steps": {
         "sales.quote.create": {
-          "name": "Create customer quote",
-          "tipWhat": "Start a quote for a customer with lines and amounts.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Missing customer or empty lines block sending."
+          "name": "Criar cotação do cliente",
+          "tipWhat": "Inicie uma cotação para um cliente com linhas e valores.",
+          "tipWho": "Vendas / escritório",
+          "tipWhere": "Mesa de vendas",
+          "tipPitfall": "Cliente ausente ou linhas vazias impedem o envio."
         },
         "sales.quote.send": {
-          "name": "Send quote",
-          "tipWhat": "Mark the quote sent so the customer can respond.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Editing after send can confuse acceptance state."
+          "name": "Enviar cotação",
+          "tipWhat": "Marque a cotação como enviada para o cliente poder responder.",
+          "tipWho": "Vendas / escritório",
+          "tipWhere": "Mesa de vendas",
+          "tipPitfall": "Editar depois do envio pode confundir o estado de aceitação."
         },
         "sales.quote.accept": {
-          "name": "Accept quote",
-          "tipWhat": "Record customer acceptance of the quote.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Accepting the wrong quote version."
+          "name": "Aceitar cotação",
+          "tipWhat": "Registre a aceitação da cotação pelo cliente.",
+          "tipWho": "Vendas / escritório",
+          "tipWhere": "Mesa de vendas",
+          "tipPitfall": "Aceitar a versão errada da cotação."
         },
         "sales.order.confirm": {
-          "name": "Confirm sales order",
-          "tipWhat": "Confirm the sales order from the accepted quote.",
-          "tipWho": "Sales / ops",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Confirming before acceptance skips the commercial handshake."
+          "name": "Confirmar pedido de venda",
+          "tipWhat": "Confirme o pedido de venda a partir da cotação aceita.",
+          "tipWho": "Vendas / operações",
+          "tipWhere": "Mesa de vendas",
+          "tipPitfall": "Confirmar antes da aceitação pula o acordo comercial."
         },
         "sales.order.invoice": {
-          "name": "Optional draft invoice",
-          "tipWhat": "Optionally open a draft invoice for Finance to issue.",
-          "tipWho": "System / Finance",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Draft is not payment — still issue and settle in Finance."
+          "name": "Fatura em rascunho opcional",
+          "tipWhat": "Opcionalmente abra uma fatura em rascunho para o Financeiro emitir.",
+          "tipWho": "Sistema / Financeiro",
+          "tipWhere": "Financeiro → Faturas",
+          "tipPitfall": "Rascunho não é pagamento — ainda é preciso emitir e liquidar no Financeiro."
         }
       }
     },
     "FIN_INVOICE_SETTLE": {
-      "name": "Customer invoice settle",
-      "description": "Create invoice → issue → settle via payment rails. Finance revenue desk.",
+      "name": "Liquidação da fatura do cliente",
+      "description": "Criar fatura → emitir → liquidar pelos meios de pagamento. Mesa de receita do Financeiro.",
       "steps": {
         "fin.inv.create": {
-          "name": "Create invoice (draft)",
-          "tipWhat": "Create a draft invoice for the customer amount.",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Settling a draft before issue leaves rails inconsistent."
+          "name": "Criar fatura (rascunho)",
+          "tipWhat": "Crie uma fatura em rascunho com o valor do cliente.",
+          "tipWho": "Financeiro / responsável pela receita",
+          "tipWhere": "Financeiro → Faturas",
+          "tipPitfall": "Liquidar um rascunho antes de emitir deixa os meios inconsistentes."
         },
         "fin.inv.issue": {
-          "name": "Issue invoice",
-          "tipWhat": "Issue the draft so the customer can pay (rails / PDF).",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Issuing without checking amount or customer name."
+          "name": "Emitir fatura",
+          "tipWhat": "Emita o rascunho para o cliente poder pagar (meios / PDF).",
+          "tipWho": "Financeiro / responsável pela receita",
+          "tipWhere": "Financeiro → Faturas",
+          "tipPitfall": "Emitir sem conferir o valor ou o nome do cliente."
         },
         "fin.inv.settle": {
-          "name": "Settle / record payment",
-          "tipWhat": "Record payment (fiat settle, wallet address, or live BTCPay on LIVE company).",
-          "tipWho": "Finance (human — agents need HITL)",
-          "tipWhere": "Finance → Invoices / Payments",
-          "tipPitfall": "DEMO companies force mock settle; live BTCPay is LIVE-only."
+          "name": "Liquidar / registrar pagamento",
+          "tipWhat": "Registre o pagamento (liquidação em moeda fiduciária, endereço de carteira ou BTCPay ao vivo na empresa LIVE).",
+          "tipWho": "Financeiro (humano — agentes precisam de HITL)",
+          "tipWhere": "Financeiro → Faturas / Pagamentos",
+          "tipPitfall": "Empresas DEMO forçam liquidação simulada; BTCPay ao vivo é só LIVE."
         }
       }
     },
     "DEL_SERVICE_ORDER": {
-      "name": "Service order fulfillment",
-      "description": "Create service order → schedule/assign → start → complete. Delivery desk.",
+      "name": "Cumprimento da ordem de serviço",
+      "description": "Criar ordem de serviço → agendar/atribuir → iniciar → concluir. Mesa de entrega.",
       "steps": {
         "del.so.create": {
-          "name": "Create service order"
+          "name": "Criar ordem de serviço"
         },
         "del.so.assign": {
-          "name": "Schedule / assign resource"
+          "name": "Agendar / atribuir recurso"
         },
         "del.so.start": {
-          "name": "Start service"
+          "name": "Iniciar serviço"
         },
         "del.so.complete": {
-          "name": "Complete service order"
+          "name": "Concluir ordem de serviço"
         }
       }
     },
     "AS_INQUIRY": {
-      "name": "Customer inquiry",
-      "description": "Create inquiry → start work → resolve → close. After-sales desk.",
+      "name": "Consulta do cliente",
+      "description": "Criar consulta → iniciar trabalho → resolver → fechar. Mesa de pós-venda.",
       "steps": {
         "as.inq.create": {
-          "name": "Create inquiry"
+          "name": "Criar consulta"
         },
         "as.inq.start": {
-          "name": "Start work"
+          "name": "Iniciar trabalho"
         },
         "as.inq.resolve": {
-          "name": "Resolve inquiry"
+          "name": "Resolver consulta"
         },
         "as.inq.close": {
-          "name": "Close inquiry"
+          "name": "Fechar consulta"
         }
       }
     },
     "HR_CANDIDATE_HIRE": {
-      "name": "Hire candidate",
-      "description": "Create candidate → advance stages → hire → HR file. HR desk.",
+      "name": "Contratar candidato",
+      "description": "Criar candidato → avançar etapas → contratar → arquivo de RH. Mesa de RH.",
       "steps": {
         "hr.cand.create": {
-          "name": "Create candidate"
+          "name": "Criar candidato"
         },
         "hr.cand.advance": {
-          "name": "Advance hiring stage"
+          "name": "Avançar etapa de contratação"
         },
         "hr.cand.hire": {
-          "name": "Hire candidate"
+          "name": "Contratar candidato"
         },
         "hr.file.open": {
-          "name": "Open HR file"
+          "name": "Abrir arquivo de RH"
         }
       }
     },
     "CAP_PROJECT": {
-      "name": "Project lifecycle",
-      "description": "Create project → start → complete or cancel. Capability hub.",
+      "name": "Ciclo de vida do projeto",
+      "description": "Criar projeto → iniciar → concluir ou cancelar. Hub de capacidades.",
       "steps": {
         "cap.proj.create": {
-          "name": "Create project (draft)"
+          "name": "Criar projeto (rascunho)"
         },
         "cap.proj.start": {
-          "name": "Start project"
+          "name": "Iniciar projeto"
         },
         "cap.proj.complete": {
-          "name": "Complete project"
+          "name": "Concluir projeto"
         },
         "cap.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "Ou cancelar projeto"
         }
       }
     },
     "AR_HITL_APPROVAL": {
-      "name": "HITL approval",
-      "description": "Submit agent proposal → human approve or reject. Agents hub.",
+      "name": "Aprovação HITL",
+      "description": "Enviar proposta do agente → humano aprova ou rejeita. Hub de agentes.",
       "steps": {
         "ar.hitl.submit": {
-          "name": "Submit proposal"
+          "name": "Enviar proposta"
         },
         "ar.hitl.approve": {
-          "name": "Approve proposal"
+          "name": "Aprovar proposta"
         },
         "ar.hitl.reject": {
-          "name": "Or reject proposal"
+          "name": "Ou rejeitar proposta"
         }
       }
     },
     "FIN_LEDGER": {
-      "name": "Chart of accounts & ledger",
-      "description": "Seed chart of accounts → post journal entries → trial balance → reverse / soft-close. Finance transactions desk.",
+      "name": "Plano de contas e razão",
+      "description": "Popular plano de contas → lançar no diário → balancete → estornar / fechar de leve. Mesa de transações do Financeiro.",
       "steps": {
         "fin.coa.seed": {
-          "name": "Seed / maintain chart of accounts"
+          "name": "Popular / manter plano de contas"
         },
         "fin.journal.post": {
-          "name": "Post journal entry"
+          "name": "Lançar no diário"
         },
         "fin.tb.review": {
-          "name": "Review trial balance"
+          "name": "Revisar balancete"
         },
         "fin.period.close": {
-          "name": "Reverse or soft-close period"
+          "name": "Estornar ou fechar o período de leve"
         }
       }
     },
     "AS_RMA": {
-      "name": "Return merchandise (RMA)",
-      "description": "Request RMA → confirm (stock receipt) → close. After-sales desk.",
+      "name": "Devolução de mercadoria (RMA)",
+      "description": "Solicitar RMA → confirmar (recebimento de estoque) → fechar. Mesa de pós-venda.",
       "steps": {
         "as.rma.create": {
-          "name": "Create RMA request"
+          "name": "Criar solicitação de RMA"
         },
         "as.rma.confirm": {
-          "name": "Confirm RMA (receipt)"
+          "name": "Confirmar RMA (recebimento)"
         },
         "as.rma.close": {
-          "name": "Close RMA"
+          "name": "Fechar RMA"
         }
       }
     },
     "DIG_IT_TICKET": {
-      "name": "IT support ticket",
-      "description": "Open ticket → start work → resolve → close. Digital desk.",
+      "name": "Chamado de suporte de TI",
+      "description": "Abrir chamado → iniciar trabalho → resolver → fechar. Mesa digital.",
       "steps": {
         "dig.ticket.open": {
-          "name": "Open ticket"
+          "name": "Abrir chamado"
         },
         "dig.ticket.start": {
-          "name": "Start work"
+          "name": "Iniciar trabalho"
         },
         "dig.ticket.resolve": {
-          "name": "Resolve ticket"
+          "name": "Resolver chamado"
         },
         "dig.ticket.close": {
-          "name": "Close ticket"
+          "name": "Fechar chamado"
         }
       }
     },
     "DIG_IT_CHANGE": {
-      "name": "IT change",
-      "description": "Plan change → start → complete (or cancel). Digital desk — tech change, not org change.",
+      "name": "Alteração de TI",
+      "description": "Planejar alteração → iniciar → concluir (ou cancelar). Mesa digital — alteração técnica, não mudança organizacional.",
       "steps": {
         "dig.change.plan": {
-          "name": "Plan IT change"
+          "name": "Planejar alteração de TI"
         },
         "dig.change.start": {
-          "name": "Start change"
+          "name": "Iniciar alteração"
         },
         "dig.change.complete": {
-          "name": "Complete change"
+          "name": "Concluir alteração"
         },
         "dig.change.cancel": {
-          "name": "Or cancel change"
+          "name": "Ou cancelar alteração"
         }
       }
     },
     "AST_ASSET_LIFECYCLE": {
-      "name": "Asset lifecycle",
-      "description": "Register asset → put in service → maintain → retire. Asset desk.",
+      "name": "Ciclo de vida do ativo",
+      "description": "Registrar ativo → colocar em serviço → manter → baixar. Mesa de ativos.",
       "steps": {
         "ast.asset.register": {
-          "name": "Register asset (draft)"
+          "name": "Registrar ativo (rascunho)"
         },
         "ast.asset.inService": {
-          "name": "Put in service"
+          "name": "Colocar em serviço"
         },
         "ast.asset.maintain": {
-          "name": "Maintenance"
+          "name": "Manutenção"
         },
         "ast.asset.retire": {
-          "name": "Retire asset"
+          "name": "Baixar ativo"
         }
       }
     },
     "DEV_PROJECT_DELIVER": {
-      "name": "Development project",
-      "description": "Create NPD/revision project → activate → complete or cancel. Development desk.",
+      "name": "Projeto de desenvolvimento",
+      "description": "Criar projeto de NPD/revisão → ativar → concluir ou cancelar. Mesa de desenvolvimento.",
       "steps": {
         "dev.proj.create": {
-          "name": "Create project (draft)"
+          "name": "Criar projeto (rascunho)"
         },
         "dev.proj.activate": {
-          "name": "Activate project"
+          "name": "Ativar projeto"
         },
         "dev.proj.complete": {
-          "name": "Complete project"
+          "name": "Concluir projeto"
         },
         "dev.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "Ou cancelar projeto"
         }
       }
     },
     "STR_STRATEGY_ITEM": {
-      "name": "Strategy item",
-      "description": "Capture vision/mission/strategy/need → activate → archive. Strategy desk topics.",
+      "name": "Item de estratégia",
+      "description": "Registrar visão/missão/estratégia/necessidade → ativar → arquivar. Temas da mesa de estratégia.",
       "steps": {
         "str.item.draft": {
-          "name": "Draft strategy item"
+          "name": "Rascunhar item de estratégia"
         },
         "str.item.activate": {
-          "name": "Activate item"
+          "name": "Ativar item"
         },
         "str.item.archive": {
-          "name": "Archive item"
+          "name": "Arquivar item"
         }
       }
     },
     "STR_COMPETITOR_WATCH": {
-      "name": "Competitor watch",
-      "description": "Track competitor as active → watchlist → inactive. Strategy desk competitors.",
+      "name": "Observação de concorrentes",
+      "description": "Acompanhar concorrente como ativo → lista de observação → inativo. Concorrentes da mesa de estratégia.",
       "steps": {
         "str.comp.active": {
-          "name": "Track competitor (active)"
+          "name": "Acompanhar concorrente (ativo)"
         },
         "str.comp.watch": {
-          "name": "Move to watchlist"
+          "name": "Mover para a lista de observação"
         },
         "str.comp.inactive": {
-          "name": "Mark inactive"
+          "name": "Marcar inativo"
         }
       }
     },
     "GRC_RISK_TREAT": {
-      "name": "Risk treatment",
-      "description": "Open risk → mitigate → close or accept. Governance desk.",
+      "name": "Tratamento de risco",
+      "description": "Abrir risco → mitigar → fechar ou aceitar. Mesa de governança.",
       "steps": {
         "grc.risk.open": {
-          "name": "Open risk"
+          "name": "Abrir risco"
         },
         "grc.risk.mitigate": {
-          "name": "Mitigate"
+          "name": "Mitigar"
         },
         "grc.risk.close": {
-          "name": "Close risk"
+          "name": "Fechar risco"
         },
         "grc.risk.accept": {
-          "name": "Or accept risk"
+          "name": "Ou aceitar o risco"
         }
       }
     },
     "GRC_COMPLIANCE_ITEM": {
-      "name": "Compliance item",
-      "description": "Draft policy/obligation/control → activate → retire. Governance desk.",
+      "name": "Item de conformidade",
+      "description": "Rascunhar política/obrigação/controle → ativar → aposentar. Mesa de governança.",
       "steps": {
         "grc.comp.draft": {
-          "name": "Draft compliance item"
+          "name": "Rascunhar item de conformidade"
         },
         "grc.comp.activate": {
-          "name": "Activate item"
+          "name": "Ativar item"
         },
         "grc.comp.retire": {
-          "name": "Retire item"
+          "name": "Aposentar item"
         }
       }
     },
     "STK_PARTY_ENGAGE": {
-      "name": "Stakeholder party",
-      "description": "Register party as active → watch → inactive. Stakeholder desk.",
+      "name": "Parte interessada",
+      "description": "Registrar parte como ativa → observar → inativa. Mesa de partes interessadas.",
       "steps": {
         "stk.party.active": {
-          "name": "Register party (active)"
+          "name": "Registrar parte (ativa)"
         },
         "stk.party.watch": {
-          "name": "Watch party"
+          "name": "Observar parte"
         },
         "stk.party.inactive": {
-          "name": "Mark inactive"
+          "name": "Marcar inativa"
         }
       }
     },
     "FIN_PAYABLE": {
-      "name": "Vendor payable",
-      "description": "Create payable → open → pay or void. Finance hub payables.",
+      "name": "Conta a pagar do fornecedor",
+      "description": "Criar conta a pagar → abrir → pagar ou anular. Contas a pagar do hub financeiro.",
       "steps": {
         "fin.pay.create": {
-          "name": "Create payable (draft)"
+          "name": "Criar conta a pagar (rascunho)"
         },
         "fin.pay.open": {
-          "name": "Open payable"
+          "name": "Abrir conta a pagar"
         },
         "fin.pay.paid": {
-          "name": "Mark paid"
+          "name": "Marcar como paga"
         },
         "fin.pay.void": {
-          "name": "Or void payable"
+          "name": "Ou anular conta a pagar"
         }
       }
     },
     "SALES_OPPORTUNITY": {
-      "name": "Opportunity pipeline",
-      "description": "Lead → qualify → proposal → negotiate → won or lost. Sales CRM.",
+      "name": "Funil de oportunidades",
+      "description": "Prospecto → qualificar → proposta → negociar → ganho ou perdido. CRM de vendas.",
       "steps": {
         "sales.opp.lead": {
-          "name": "Capture lead"
+          "name": "Capturar prospecto"
         },
         "sales.opp.qualify": {
-          "name": "Qualify"
+          "name": "Qualificar"
         },
         "sales.opp.proposal": {
-          "name": "Proposal"
+          "name": "Proposta"
         },
         "sales.opp.negotiate": {
-          "name": "Negotiate"
+          "name": "Negociar"
         },
         "sales.opp.won": {
-          "name": "Won"
+          "name": "Ganho"
         },
         "sales.opp.lost": {
-          "name": "Or lost"
+          "name": "Ou perdido"
         }
       }
     },
     "SALES_PRICE_LIST": {
-      "name": "Price list",
-      "description": "Create price list → keep active → deactivate. Sales pricing.",
+      "name": "Lista de preços",
+      "description": "Criar lista de preços → manter ativa → desativar. Precificação de vendas.",
       "steps": {
         "sales.price.create": {
-          "name": "Create price list"
+          "name": "Criar lista de preços"
         },
         "sales.price.active": {
-          "name": "Maintain active list"
+          "name": "Manter lista ativa"
         },
         "sales.price.inactive": {
-          "name": "Deactivate list"
+          "name": "Desativar lista"
         }
       }
     }
   },
   "strip": {
     "SALES_QUOTE_TO_ORDER": {
-      "quote": "Quote",
-      "accept": "Accept",
-      "order": "Order",
-      "invoice": "Invoice"
+      "quote": "Cotação",
+      "accept": "Aceitar",
+      "order": "Pedido",
+      "invoice": "Fatura"
     },
     "SCM_PO_FULFILL": {
-      "draft": "Draft",
-      "sent": "Sent",
-      "received": "Received",
-      "payable": "Payable",
-      "paid": "Paid"
+      "draft": "Rascunho",
+      "sent": "Enviado",
+      "received": "Recebido",
+      "payable": "A pagar",
+      "paid": "Pago"
     },
     "FIN_INVOICE_SETTLE": {
-      "draft": "Draft",
-      "issued": "Issued",
-      "settled": "Settled"
+      "draft": "Rascunho",
+      "issued": "Emitida",
+      "settled": "Liquidada"
     },
     "DEL_SERVICE_ORDER": {
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "in_progress": "In progress",
-      "completed": "Completed"
+      "draft": "Rascunho",
+      "scheduled": "Agendada",
+      "in_progress": "Em andamento",
+      "completed": "Concluída"
     },
     "AS_INQUIRY": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "Aberta",
+      "in_progress": "Em andamento",
+      "resolved": "Resolvida",
+      "closed": "Fechada"
     },
     "HR_CANDIDATE_HIRE": {
-      "applied": "Applied",
-      "interview": "Interview",
-      "hired": "Hired",
-      "active": "Active"
+      "applied": "Inscrito",
+      "interview": "Entrevista",
+      "hired": "Contratado",
+      "active": "Ativo"
     },
     "SCM_MAKE_TO_STOCK": {
-      "draft": "Draft",
-      "released": "Released",
-      "in_progress": "In progress",
-      "completed": "Completed",
+      "draft": "Rascunho",
+      "released": "Liberada",
+      "in_progress": "Em andamento",
+      "completed": "Concluída",
       "qa": "QA"
     },
     "FIN_LEDGER": {
-      "ready": "Ready",
-      "posted": "Posted",
-      "balanced": "Balanced",
-      "closed": "Closed"
+      "ready": "Pronto",
+      "posted": "Lançado",
+      "balanced": "Balanceado",
+      "closed": "Fechado"
     },
     "AS_RMA": {
-      "requested": "Requested",
-      "confirmed": "Confirmed",
-      "closed": "Closed"
+      "requested": "Solicitado",
+      "confirmed": "Confirmado",
+      "closed": "Fechado"
     },
     "DIG_IT_TICKET": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "Aberto",
+      "in_progress": "Em andamento",
+      "resolved": "Resolvido",
+      "closed": "Fechado"
     },
     "DIG_IT_CHANGE": {
-      "planned": "Planned",
-      "in_progress": "In progress",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "planned": "Planejado",
+      "in_progress": "Em andamento",
+      "done": "Concluído",
+      "cancelled": "Cancelado"
     },
     "CAP_PROJECT": {
-      "draft": "Draft",
-      "active": "Active",
-      "completed": "Completed",
-      "cancelled": "Cancelled"
+      "draft": "Rascunho",
+      "active": "Ativo",
+      "completed": "Concluído",
+      "cancelled": "Cancelado"
     },
     "AR_HITL_APPROVAL": {
-      "pending": "Pending",
-      "approved": "Approved",
-      "rejected": "Rejected"
+      "pending": "Pendente",
+      "approved": "Aprovado",
+      "rejected": "Rejeitado"
     },
     "AST_ASSET_LIFECYCLE": {
-      "draft": "Draft",
-      "in_service": "In service",
-      "maintenance": "Maintenance",
-      "retired": "Retired"
+      "draft": "Rascunho",
+      "in_service": "Em serviço",
+      "maintenance": "Manutenção",
+      "retired": "Baixado"
     },
     "DEV_PROJECT_DELIVER": {
-      "draft": "Draft",
-      "active": "Active",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "draft": "Rascunho",
+      "active": "Ativo",
+      "done": "Concluído",
+      "cancelled": "Cancelado"
     },
     "STR_STRATEGY_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "archived": "Archived"
+      "draft": "Rascunho",
+      "active": "Ativo",
+      "archived": "Arquivado"
     },
     "STR_COMPETITOR_WATCH": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "Ativo",
+      "watch": "Observar",
+      "inactive": "Inativo"
     },
     "GRC_RISK_TREAT": {
-      "open": "Open",
-      "mitigating": "Mitigating",
-      "closed": "Closed",
-      "accepted": "Accepted"
+      "open": "Aberto",
+      "mitigating": "Mitigando",
+      "closed": "Fechado",
+      "accepted": "Aceito"
     },
     "GRC_COMPLIANCE_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "retired": "Retired"
+      "draft": "Rascunho",
+      "active": "Ativo",
+      "retired": "Aposentado"
     },
     "STK_PARTY_ENGAGE": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "Ativa",
+      "watch": "Observar",
+      "inactive": "Inativa"
     },
     "FIN_PAYABLE": {
-      "draft": "Draft",
-      "open": "Open",
-      "paid": "Paid",
-      "void": "Void"
+      "draft": "Rascunho",
+      "open": "Aberta",
+      "paid": "Paga",
+      "void": "Anulada"
     },
     "SALES_OPPORTUNITY": {
-      "lead": "Lead",
-      "qualified": "Qualified",
-      "proposal": "Proposal",
-      "negotiation": "Negotiation",
-      "won": "Won",
-      "lost": "Lost"
+      "lead": "Prospecto",
+      "qualified": "Qualificada",
+      "proposal": "Proposta",
+      "negotiation": "Negociação",
+      "won": "Ganha",
+      "lost": "Perdida"
     },
     "SALES_PRICE_LIST": {
-      "active": "Active",
-      "inactive": "Inactive"
+      "active": "Ativa",
+      "inactive": "Inativa"
     }
   }
 }

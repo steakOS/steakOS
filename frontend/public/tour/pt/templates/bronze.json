@@ -1,0 +1,86 @@
+{
+  "title": "Modelo Bronze",
+  "description": "Para equipes pequenas (4–20 pessoas)",
+  "pages": [
+    {
+      "title": "Estratégia e iniciativas – planejar e executar metas",
+      "icon": "🎯",
+      "text": "Estratégia é decidir aonde você quer ir. Iniciativas são os projetos ou as ações concretas que você toma para seguir nessa direção. O Bronze ajuda equipes pequenas a acompanhar tanto as metas grandes quanto o trabalho real necessário para alcançá-las.",
+      "examples": [
+        "Uma agência de marketing de 12 pessoas define metas anuais e as desdobra em projetos trimestrais que todo mundo vê"
+      ]
+    },
+    {
+      "title": "Desenvolvimento e inovação – criar coisas novas",
+      "icon": "💡",
+      "text": "Desenvolvimento é melhorar ou criar produtos e serviços novos. Inovação é encontrar jeitos novos e melhores de fazer as coisas. O Bronze dá às equipes pequenas ferramentas simples para administrar ideias novas e o trabalho de desenvolvimento.",
+      "examples": [
+        "Uma pequena empresa de produtos acompanha ideias de funcionalidades novas e tarefas de desenvolvimento num lugar compartilhado"
+      ]
+    },
+    {
+      "title": "Vendas e planejamento de vendas – encontrar e conquistar clientes",
+      "icon": "💼",
+      "text": "Vendas é o processo de encontrar clientes e convencê-los a comprar. Planejamento de vendas é pensar à frente em como você vai bater as metas. O Bronze ajuda as equipes a coordenar melhor as atividades de vendas.",
+      "examples": [
+        "Uma pequena empresa B2B acompanha as conversas de vendas e planeja as metas mensais em conjunto"
+      ]
+    },
+    {
+      "title": "Suprimentos e cadeia de suprimentos – ter o que você precisa",
+      "icon": "📦",
+      "text": "Suprimentos e cadeia de suprimentos tratam de garantir que você tenha os materiais, produtos ou serviços necessários para entregar aos clientes. O Bronze ajuda equipes pequenas a administrar pedidos básicos e informações de fornecedores.",
+      "examples": [
+        "Uma padaria pequena acompanha pedidos de ingredientes e contatos de fornecedores para não ficar sem estoque"
+      ]
+    },
+    {
+      "title": "Compras – comprar o que o negócio precisa",
+      "icon": "🛒",
+      "text": "Compras é o processo de encontrar e comprar bens e serviços para o negócio. O Bronze dá às equipes pequenas ferramentas simples para administrar aquisições e o relacionamento com fornecedores.",
+      "examples": [
+        "Uma equipe pequena de escritório acompanha pedidos de material e compara preços de fornecedores diferentes"
+      ]
+    },
+    {
+      "title": "Serviços e atendimento – entregar e apoiar os clientes",
+      "icon": "🤝",
+      "text": "Isto cobre entregar o seu serviço aos clientes e ajudar quando eles têm perguntas ou problemas. O Bronze ajuda as equipes a coordenar a entrega do serviço e o atendimento com mais consistência.",
+      "examples": [
+        "Uma pequena empresa de suporte de TI acompanha os pedidos dos clientes e garante que nada se perca"
+      ]
+    },
+    {
+      "title": "Recursos humanos – encontrar e apoiar pessoas",
+      "icon": "👥",
+      "text": "Recursos humanos inclui recrutar pessoas novas, integrá-las e administrar informações básicas dos funcionários. O Bronze dá às equipes pequenas ferramentas simples para cuidar disso sem complexidade.",
+      "examples": [
+        "Uma empresa em crescimento, de 15 pessoas, guarda informações dos funcionários, contratos e listas de integração num só lugar"
+      ]
+    },
+    {
+      "title": "Finanças básicas – cuidar do dinheiro de forma simples",
+      "icon": "💰",
+      "text": "Finanças no Bronze cobre o básico: faturar, acompanhar o dinheiro que entra e o que sai, e relatórios simples. Ajuda equipes pequenas a manter a situação financeira em dia sem precisar de um contador para tudo.",
+      "examples": [
+        "Uma equipe pequena vê de relance quais faturas estão pagas e quais ainda estão em aberto"
+      ]
+    },
+    {
+      "title": "Análise – entender o que está acontecendo",
+      "icon": "📈",
+      "text": "A análise ajuda a olhar os números do negócio para tomar decisões melhores. O Bronze dá às equipes pequenas mais relatórios e visibilidade para a equipe toda.",
+      "examples": [
+        "Uma pequena empresa vê quais serviços dão mais lucro e quais clientes são mais valiosos"
+      ]
+    },
+    {
+      "title": "Agentes – IA que ajuda a equipe toda",
+      "icon": "🤖",
+      "text": "O Bronze traz mais agentes de IA, que podem ajudar em várias áreas do negócio. Esses agentes apoiam várias pessoas da equipe em tarefas de rotina.",
+      "examples": [
+        "Um agente de IA ajuda a equipe criando automaticamente tarefas de acompanhamento quando uma etapa do projeto é concluída"
+      ]
+    }
+  ]
+}

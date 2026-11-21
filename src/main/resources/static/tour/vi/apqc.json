@@ -1,0 +1,154 @@
+{
+  "title": "Khung APQC",
+  "pages": [
+    {
+      "title": "APQC là gì?",
+      "icon": "📋",
+      "text": "APQC là viết tắt của American Productivity & Quality Center (Trung tâm Năng suất và Chất lượng Hoa Kỳ). Tổ chức này lập một khung quốc tế được dùng rộng, xếp quy trình kinh doanh vào các nhóm rõ ràng.\n\nVì sao việc này quan trọng? Vì nó cho doanh nghiệp một ngôn ngữ và một cấu trúc chung. Thay vì ai cũng tự nghĩ một cách sắp xếp việc, APQC đưa một mô hình đã được kiểm chứng, dùng được cho mọi quy mô.",
+      "examples": [
+        "Hãy hình dung như có một bản đồ chuẩn cho hoạt động kinh doanh, thay vì ai cũng tự vẽ bản đồ của mình"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Vì sao steakOS dùng APQC",
+      "icon": "🗺️",
+      "text": "steakOS được dựng quanh khung APQC vì nó giúp mọi thứ ngăn nắp và nhất quán — kể cả khi doanh nghiệp lớn lên hoặc phức tạp hơn.\n\nBạn không cần thuộc lòng cả 13 mảng. Điều quan trọng là hiểu doanh nghiệp có những loại việc khác nhau, và xếp chúng cho rõ thì mọi thứ dễ hơn.",
+      "examples": [
+        "Chủ doanh nghiệp nhỏ có thể bắt đầu đơn giản mà vẫn hưởng cấu trúc rõ",
+        "Công ty đang lớn có thể mở rộng mà quy trình không thành hỗn loạn"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "1. Chiến lược",
+      "icon": "🎯",
+      "text": "Chiến lược là quyết định doanh nghiệp sẽ đi đâu và đi bằng cách nào.\n\nMảng này gồm đặt mục tiêu, hiểu thị trường, lập kế hoạch cho tương lai, và những quyết định lớn về hướng đi.",
+      "examples": [
+        "Người làm tự do quyết định chuyên một loại khách, hay cung cấp nhiều dịch vụ",
+        "Một công ty quyết định mở rộng sang nước mới, hay tập trung thị trường hiện tại"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "2. Tiếp thị và bán hàng",
+      "icon": "📣",
+      "text": "Mảng này gồm mọi việc liên quan đến thu hút khách và chốt đơn.\n\nNó bao gồm tiếp thị, tìm khách tiềm năng, quy trình bán hàng, định giá, và cách có thêm khách.",
+      "examples": [
+        "Một doanh nghiệp nhỏ chạy chiến dịch mạng xã hội để tìm khách mới",
+        "Một công ty lớn hơn có quy trình bán hàng có cấu trúc và phễu Cơ hội"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "3. Phát triển sản phẩm",
+      "icon": "💡",
+      "text": "Mảng này gồm việc tạo ra và cải thiện sản phẩm hoặc dịch vụ bạn bán.\n\nNó bao gồm nghiên cứu, thiết kế, phát triển, thử nghiệm, và ra mắt thứ mới.",
+      "examples": [
+        "Người làm tự do dựng một gói dịch vụ mới cho khách",
+        "Một công ty phần mềm xây và phát hành tính năng mới"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "4. Vận hành",
+      "icon": "🏭",
+      "text": "Vận hành là việc thực sự giao sản phẩm hoặc dịch vụ của bạn.\n\nMảng này gồm sản xuất, cung cấp dịch vụ, kiểm soát chất lượng, và việc làm hằng ngày.",
+      "examples": [
+        "Một tiệm bánh làm bánh mì và bánh ngọt mỗi ngày",
+        "Một công ty tư vấn giao dự án cho khách"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "5. Tài chính",
+      "icon": "💰",
+      "text": "Tài chính gồm mọi việc liên quan đến tiền trong doanh nghiệp.\n\nMảng này gồm lập hóa đơn, trả hóa đơn, ghi sổ, báo cáo tài chính, quản lý dòng tiền, và lập kế hoạch tài chính.",
+      "examples": [
+        "Người làm tự do theo dõi thu và chi để biết phải nộp bao nhiêu thuế",
+        "Một công ty lập báo cáo tài chính hằng tháng cho ban lãnh đạo và nhà đầu tư"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "6. Nhân sự",
+      "icon": "👥",
+      "text": "Nhân sự là tìm người, phát triển họ, và nâng đỡ những người trong doanh nghiệp.\n\nMảng này gồm tuyển dụng, đón người mới, đào tạo, quản lý hiệu suất, và sự an vui của nhân viên.",
+      "examples": [
+        "Chủ doanh nghiệp nhỏ tuyển nhân viên đầu tiên và dựng một quy trình đón người mới đơn giản",
+        "Một công ty lớn hơn có tuyển dụng có cấu trúc, chương trình đào tạo, và lộ trình nghề nghiệp"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "7. Công nghệ thông tin",
+      "icon": "💻",
+      "text": "Mảng này gồm mọi công nghệ và hệ thống doanh nghiệp đang dùng.\n\nNó bao gồm phần mềm, phần cứng, quản lý dữ liệu, an ninh mạng, và hỗ trợ kỹ thuật.",
+      "examples": [
+        "Người làm tự do chọn công cụ tốt để lập hóa đơn và trao đổi",
+        "Một công ty quản lý nhiều hệ thống, an toàn dữ liệu, và hỗ trợ CNTT cho nhân viên"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "8. Mua sắm",
+      "icon": "🛒",
+      "text": "Mua sắm là việc mua hàng hóa và dịch vụ từ nhà cung cấp.\n\nMảng này gồm tìm nhà cung cấp, thương lượng giá, đặt hàng, và giữ mối quan hệ với nhà cung cấp.",
+      "examples": [
+        "Chủ một cửa hàng nhỏ đặt hàng từ nhà bán sỉ",
+        "Một công ty sản xuất giữ mối quan hệ với hàng chục nhà cung cấp"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "9. Hậu cần và chuỗi cung ứng",
+      "icon": "🚚",
+      "text": "Mảng này gồm việc di chuyển hàng và điều phối dòng chảy từ nhà cung cấp tới khách.\n\nNó bao gồm kho bãi, vận chuyển, quản lý tồn kho, và phối hợp chuỗi cung ứng.",
+      "examples": [
+        "Một cửa hàng trực tuyến quản lý tồn kho và gửi hàng cho khách",
+        "Một công ty phối hợp chuỗi cung ứng quốc tế phức tạp"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "10. Chăm sóc khách hàng",
+      "icon": "🤝",
+      "text": "Chăm sóc khách hàng là hỗ trợ khách sau khi họ mua, và giữ cho họ hài lòng.\n\nMảng này gồm trả lời câu hỏi, xử lý khiếu nại, hỗ trợ, và xây mối quan hệ lâu dài.",
+      "examples": [
+        "Người làm tự do tự trả lời email và câu hỏi của khách",
+        "Một công ty có đội hỗ trợ riêng và quy trình rõ để xử lý sự cố"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "11. Quản lý chất lượng",
+      "icon": "✅",
+      "text": "Quản lý chất lượng là bảo đảm sản phẩm hoặc dịch vụ đạt chuẩn bạn đã hứa.\n\nMảng này gồm kiểm tra chất lượng, cải thiện quy trình, và ngăn sai sót.",
+      "examples": [
+        "Một thợ bánh kiểm tra từng ổ bánh đạt chuẩn của tiệm",
+        "Một công ty chạy kiểm tra chất lượng định kỳ và các chương trình cải tiến"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "12. Quản lý rủi ro",
+      "icon": "⚠️",
+      "text": "Quản lý rủi ro là nhận ra và xử lý vấn đề tiềm ẩn trước khi chúng trở nên nghiêm trọng.\n\nMảng này gồm rủi ro tài chính, rủi ro vận hành, rủi ro pháp lý, và kế hoạch cho việc bất ngờ.",
+      "examples": [
+        "Người làm tự do có phương án dự phòng khi một khách lớn trả chậm",
+        "Một công ty có bảo hiểm, hợp đồng, và kế hoạch ứng phó cho các rủi ro lớn"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "13. Quản trị và tuân thủ",
+      "icon": "⚖️",
+      "text": "Mảng này gồm cách doanh nghiệp được kiểm soát, và cách nó tuân theo luật cùng quy định.\n\nNó bao gồm tuân thủ pháp luật, nghĩa vụ thuế, bảo vệ dữ liệu, chuẩn mực đạo đức, và kiểm soát nội bộ.",
+      "examples": [
+        "Một doanh nghiệp nhỏ bảo đảm kê khai thuế đúng và bảo vệ dữ liệu khách",
+        "Một công ty lớn hơn có cấu trúc quản trị chính thức và quy trình tuân thủ"
+      ],
+      "canSkip": true
+    }
+  ]
+}

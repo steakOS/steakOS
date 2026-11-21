@@ -1,0 +1,154 @@
+{
+  "title": "O modelo APQC",
+  "pages": [
+    {
+      "title": "O que é o APQC?",
+      "icon": "📋",
+      "text": "APQC significa American Productivity & Quality Center. Essa organização criou um modelo internacional muito usado, que organiza os processos de negócio em categorias claras.\n\nPor que isso importa? Porque dá às empresas uma linguagem e uma estrutura em comum. Em vez de cada um inventar o próprio jeito de organizar o trabalho, o APQC oferece um modelo comprovado, que serve para empresas de todos os portes.",
+      "examples": [
+        "Pense nisso como um mapa padrão das atividades do negócio, em vez de cada um desenhar o próprio mapa"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Por que o steakOS usa o APQC",
+      "icon": "🗺️",
+      "text": "O steakOS é construído em torno do modelo APQC porque isso ajuda a manter tudo organizado e consistente — mesmo quando o negócio cresce ou fica mais complexo.\n\nVocê não precisa memorizar as 13 áreas. O importante é entender que o negócio tem tipos diferentes de atividades, e organizá-las com clareza deixa tudo mais fácil.",
+      "examples": [
+        "Quem tem um pequeno negócio pode começar simples e ainda assim se beneficiar de uma estrutura clara",
+        "Uma empresa que cresce pode fazer isso sem os processos virarem caos"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "1. Estratégia",
+      "icon": "🎯",
+      "text": "Estratégia é decidir aonde o negócio vai e como vai chegar lá.\n\nIsso inclui definir metas, entender o mercado, planejar o futuro e tomar as grandes decisões de direção.",
+      "examples": [
+        "Um autônomo decidindo se especializa num tipo de cliente ou oferece vários serviços",
+        "Uma empresa decidindo se expande para novos países ou foca no mercado atual"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "2. Marketing e vendas",
+      "icon": "📣",
+      "text": "Esta área cobre tudo o que atrai clientes e fecha vendas.\n\nInclui ações de marketing, captação de clientes em potencial, processos de venda, preços e conquista de clientes.",
+      "examples": [
+        "Um pequeno negócio fazendo campanhas em redes sociais para encontrar clientes novos",
+        "Uma empresa maior, com um processo de vendas estruturado e um funil de Oportunidades"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "3. Desenvolvimento de produtos",
+      "icon": "💡",
+      "text": "Isto cobre criar e melhorar os produtos ou serviços que você vende.\n\nInclui pesquisa, desenho, desenvolvimento, testes e o lançamento de ofertas novas.",
+      "examples": [
+        "Um autônomo desenvolvendo um pacote novo de serviços para clientes",
+        "Uma empresa de software construindo e lançando funcionalidades novas"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "4. Operações",
+      "icon": "🏭",
+      "text": "Operações é entregar de fato o seu produto ou serviço.\n\nInclui produção, entrega do serviço, controle de qualidade e a execução do trabalho no dia a dia.",
+      "examples": [
+        "Uma padaria produzindo pão e doces todos os dias",
+        "Uma consultoria entregando projetos para clientes"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "5. Finanças",
+      "icon": "💰",
+      "text": "Finanças cobre todas as atividades ligadas a dinheiro no negócio.\n\nInclui faturamento, pagamento de contas, escrituração, relatórios financeiros, gestão do fluxo de caixa e planejamento financeiro.",
+      "examples": [
+        "Um autônomo acompanhando receitas e despesas para saber quanto de imposto pagar",
+        "Uma empresa preparando relatórios financeiros mensais para a gestão e para investidores"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "6. Recursos humanos",
+      "icon": "👥",
+      "text": "Recursos humanos é encontrar, desenvolver e apoiar as pessoas do negócio.\n\nInclui recrutamento, integração, treinamento, gestão de desempenho e bem-estar.",
+      "examples": [
+        "Quem tem um pequeno negócio contratando a primeira pessoa e criando um processo simples de integração",
+        "Uma empresa maior, com recrutamento estruturado, programas de treinamento e desenvolvimento de carreira"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "7. Tecnologia da informação",
+      "icon": "💻",
+      "text": "Esta área cobre toda a tecnologia e os sistemas que o negócio usa.\n\nInclui software, hardware, gestão de dados, cibersegurança e suporte técnico.",
+      "examples": [
+        "Um autônomo escolhendo boas ferramentas de faturamento e comunicação",
+        "Uma empresa administrando vários sistemas, a segurança dos dados e o suporte de TI para as pessoas"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "8. Compras",
+      "icon": "🛒",
+      "text": "Compras é adquirir bens e serviços de fornecedores.\n\nInclui encontrar fornecedores, negociar preços, fazer pedidos e cuidar do relacionamento com eles.",
+      "examples": [
+        "Quem tem uma loja pequena pedindo estoque a atacadistas",
+        "Uma indústria administrando o relacionamento com dezenas de fornecedores"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "9. Logística e cadeia de suprimentos",
+      "icon": "🚚",
+      "text": "Esta área cobre a movimentação de mercadorias e o fluxo dos fornecedores até os clientes.\n\nInclui armazenagem, envio, gestão de estoque e coordenação da cadeia de suprimentos.",
+      "examples": [
+        "Uma loja online administrando estoque e enviando produtos aos clientes",
+        "Uma empresa coordenando cadeias de suprimentos internacionais complexas"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "10. Atendimento ao cliente",
+      "icon": "🤝",
+      "text": "Atendimento ao cliente é apoiar quem compra depois da venda e manter as pessoas satisfeitas.\n\nInclui responder perguntas, tratar reclamações, dar suporte e construir relacionamentos de longo prazo.",
+      "examples": [
+        "Um autônomo respondendo pessoalmente aos e-mails e às perguntas dos clientes",
+        "Uma empresa com uma equipe de suporte dedicada e processos estruturados para tratar problemas"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "11. Gestão da qualidade",
+      "icon": "✅",
+      "text": "Gestão da qualidade é garantir que produtos ou serviços atendam ao padrão que você promete.\n\nInclui checar a qualidade, melhorar processos e evitar erros.",
+      "examples": [
+        "Um padeiro conferindo se cada pão atende ao padrão de qualidade",
+        "Uma empresa fazendo checagens regulares de qualidade e programas de melhoria"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "12. Gestão de riscos",
+      "icon": "⚠️",
+      "text": "Gestão de riscos é identificar e tratar problemas possíveis antes que fiquem sérios.\n\nInclui riscos financeiros, operacionais e jurídicos, além de planejar eventos inesperados.",
+      "examples": [
+        "Um autônomo com planos de reserva quando um cliente grande atrasa o pagamento",
+        "Uma empresa com seguros, contratos e planos de contingência para riscos grandes"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "13. Governança e conformidade",
+      "icon": "⚖️",
+      "text": "Esta área cobre como o negócio é controlado e como segue leis e regulamentos.\n\nInclui conformidade legal, obrigações fiscais, proteção de dados, padrões éticos e controles internos.",
+      "examples": [
+        "Um pequeno negócio garantindo que declara os impostos corretamente e protege os dados dos clientes",
+        "Uma empresa maior, com estruturas formais de governança e processos de conformidade"
+      ],
+      "canSkip": true
+    }
+  ]
+}

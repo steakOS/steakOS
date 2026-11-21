@@ -241,12 +241,13 @@
 			<p>
 				<label for="ui_locale"><g:message code='steakos.login.language.label'/>:</label>
 				<select id="ui_locale" class="text_" name="ui_locale">
-					<option value="en_US">English (United States)</option>
-					<option value="en_SG">English (Singapore)</option>
-					<option value="de_DE">Deutsch (Deutschland)</option>
-					<option value="de_AT">Deutsch (Österreich)</option>
-					<option value="de_CH">Deutsch (Schweiz)</option>
-					<option value="es_ES">Español (España)</option>
+					<option value="en_US">English</option>
+					<option value="de_DE">Deutsch</option>
+					<option value="es_MX">Español</option>
+					<option value="pt_BR">Português</option>
+					<option value="hi_IN">हिंदी</option>
+					<option value="vi_VN">Tiếng Việt</option>
+					<option value="ja_JP">日本語</option>
 				</select>
 			</p>
 			<p>
@@ -345,7 +346,9 @@
 		function syncLocaleCookies(fullCode) {
 			var v = fullCode || 'en_US';
 			var shortLang = v.split(/[_-]/)[0];
+			var flagForLanguage = { en: 'US', de: 'DE', es: 'MX', pt: 'BR', hi: 'IN', vi: 'VN', ja: 'JP' };
 			try { localStorage.setItem(key, v); } catch (e) {}
+			try { localStorage.setItem('steakos.ui.country', flagForLanguage[shortLang] || 'US'); } catch (e) {}
 			// Shared with SPA (and survives logout). Never clear these on sign-out.
 			try {
 				document.cookie = 'STEAKOS_LANG=' + encodeURIComponent(shortLang) + '; path=/; SameSite=Lax; max-age=31536000';

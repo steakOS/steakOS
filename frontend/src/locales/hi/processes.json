@@ -1,655 +1,655 @@
 {
   "ui": {
-    "openBrowser": "Open process browser",
-    "seedHint": "If the catalogue is empty, use Seed common processes on Capability → Processes.",
-    "hoverHint": "Hover or focus a step for What / Who / Where. On touch, tap to pin the tip. Esc closes.",
-    "tipWhat": "What",
-    "tipWho": "Who",
-    "tipWhere": "Where",
-    "tipPitfall": "Pitfall",
-    "tipStub": "planned / stub",
-    "noTip": "No tip text yet — reseed SYSTEM processes after tips land.",
-    "helpKey": "Help key",
-    "helpCenter": "Help center",
-    "openDesk": "Open",
-    "flow": "Flow",
-    "stepsHeading": "Steps",
-    "systemReadonly": "SYSTEM process steps are read-only. Clone as a HUMAN process to customize.",
-    "diagramAria": "Process flowchart",
-    "stepAria": "Process step {{stepNo}}",
-    "stepTipAria": "Step {{stepNo}} tip",
-    "renderError": "Could not render diagram",
-    "noSteps": "No steps",
-    "closeTip": "Close tip",
-    "dependsOn": "Depends on",
-    "implemented": "Implemented",
-    "planned": "Planned",
-    "yours": "Yours",
-    "related": "Related",
-    "mapTitle": "Catalogue map",
-    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.",
-    "mapEmpty": "No catalogue processes to show."
+    "openBrowser": "प्रक्रिया ब्राउज़र खोलें",
+    "seedHint": "यदि कैटलॉग खाली है, तो क्षमता → प्रक्रियाएँ पर सामान्य प्रक्रियाएँ सीड करें का उपयोग करें।",
+    "hoverHint": "क्या / कौन / कहाँ के लिए चरण पर होवर या फ़ोकस करें। टच पर टिप पिन करने के लिए टैप करें। Esc बंद करता है।",
+    "tipWhat": "क्या",
+    "tipWho": "कौन",
+    "tipWhere": "कहाँ",
+    "tipPitfall": "सावधानी",
+    "tipStub": "नियोजित / स्टब",
+    "noTip": "अभी कोई टिप पाठ नहीं — टिप आने के बाद SYSTEM प्रक्रियाएँ फिर से सीड करें।",
+    "helpKey": "सहायता कुंजी",
+    "helpCenter": "सहायता केंद्र",
+    "openDesk": "खोलें",
+    "flow": "प्रवाह",
+    "stepsHeading": "चरण",
+    "systemReadonly": "SYSTEM प्रक्रिया चरण केवल पढ़ने योग्य हैं। अनुकूलित करने के लिए HUMAN प्रक्रिया के रूप में क्लोन करें।",
+    "diagramAria": "प्रक्रिया फ़्लोचार्ट",
+    "stepAria": "प्रक्रिया चरण {{stepNo}}",
+    "stepTipAria": "चरण {{stepNo}} टिप",
+    "renderError": "आरेख रेंडर नहीं हो सका",
+    "noSteps": "कोई चरण नहीं",
+    "closeTip": "टिप बंद करें",
+    "dependsOn": "इस पर निर्भर",
+    "implemented": "लागू",
+    "planned": "नियोजित",
+    "yours": "आपकी",
+    "related": "संबंधित",
+    "mapTitle": "कैटलॉग मानचित्र",
+    "mapNote": "{{total}} में से {{implemented}} कैटलॉग प्रक्रियाएँ लागू हैं। शेष नियोजित हैं। यह 99% का दावा नहीं है।",
+    "mapEmpty": "दिखाने के लिए कोई कैटलॉग प्रक्रिया नहीं।"
   },
   "labels": {
-    "AS_INQUIRY": "Inquiry",
+    "AS_INQUIRY": "पूछताछ",
     "AS_RMA": "RMA",
     "SCM_PO_FULFILL": "PO",
-    "SCM_MAKE_TO_STOCK": "Make→stock",
-    "SALES_QUOTE_TO_ORDER": "Quote→Order",
-    "FIN_INVOICE_SETTLE": "Invoice",
-    "FIN_LEDGER": "Ledger",
-    "DEL_SERVICE_ORDER": "Service order",
-    "HR_CANDIDATE_HIRE": "Hire",
-    "CAP_PROJECT": "Project",
-    "DIG_IT_TICKET": "IT ticket",
-    "DIG_IT_CHANGE": "IT change",
+    "SCM_MAKE_TO_STOCK": "निर्माण→स्टॉक",
+    "SALES_QUOTE_TO_ORDER": "कोटेशन→आदेश",
+    "FIN_INVOICE_SETTLE": "चालान",
+    "FIN_LEDGER": "खाता बही",
+    "DEL_SERVICE_ORDER": "सेवा आदेश",
+    "HR_CANDIDATE_HIRE": "भर्ती",
+    "CAP_PROJECT": "परियोजना",
+    "DIG_IT_TICKET": "आईटी टिकट",
+    "DIG_IT_CHANGE": "आईटी परिवर्तन",
     "AR_HITL_APPROVAL": "HITL",
-    "AST_ASSET_LIFECYCLE": "Asset",
-    "DEV_PROJECT_DELIVER": "Dev project",
-    "STR_STRATEGY_ITEM": "Strategy item",
-    "STR_COMPETITOR_WATCH": "Competitor watch",
-    "GRC_RISK_TREAT": "Risk",
-    "GRC_COMPLIANCE_ITEM": "Compliance",
-    "STK_PARTY_ENGAGE": "Stakeholder",
-    "FIN_PAYABLE": "Payable",
-    "SALES_OPPORTUNITY": "Opportunity",
-    "SALES_PRICE_LIST": "Price list"
+    "AST_ASSET_LIFECYCLE": "संपत्ति",
+    "DEV_PROJECT_DELIVER": "विकास परियोजना",
+    "STR_STRATEGY_ITEM": "रणनीति मद",
+    "STR_COMPETITOR_WATCH": "प्रतिस्पर्धी निगरानी",
+    "GRC_RISK_TREAT": "जोखिम",
+    "GRC_COMPLIANCE_ITEM": "अनुपालन",
+    "STK_PARTY_ENGAGE": "हितधारक",
+    "FIN_PAYABLE": "देय",
+    "SALES_OPPORTUNITY": "अवसर",
+    "SALES_PRICE_LIST": "मूल्य सूची"
   },
   "catalogue": {
     "SCM_PO_FULFILL": {
-      "name": "Purchase order",
-      "description": "Happy path: create PO → send → confirm receipt → payable → payment → vendor paid. Implemented on the SCM desk.",
+      "name": "क्रय आदेश",
+      "description": "सफल पथ: PO बनाएँ → भेजें → रसीद की पुष्टि करें → देय → भुगतान → विक्रेता को भुगतान। SCM डेस्क पर लागू।",
       "steps": {
         "scm.po.create": {
-          "name": "Create purchase order (draft)"
+          "name": "क्रय आदेश बनाएँ (मसौदा)"
         },
         "scm.po.send": {
-          "name": "Send purchase order"
+          "name": "क्रय आदेश भेजें"
         },
         "scm.po.receive": {
-          "name": "Confirm receipt"
+          "name": "रसीद की पुष्टि करें"
         },
         "scm.po.payable": {
-          "name": "Payable item"
+          "name": "देय आइटम"
         },
         "scm.po.pay": {
-          "name": "Payment run / pay"
+          "name": "भुगतान चक्र / भुगतान"
         },
         "scm.po.paid": {
-          "name": "Confirmed vendor payment"
+          "name": "विक्रेता भुगतान की पुष्टि"
         }
       }
     },
     "SCM_MAKE_TO_STOCK": {
-      "name": "Make to stock",
-      "description": "Release → start → complete (OPEN lot) → quality check → PASS posts stock. Shop floor.",
+      "name": "स्टॉक के लिए निर्माण",
+      "description": "जारी → शुरू → पूर्ण (OPEN लॉट) → गुणवत्ता जाँच → PASS स्टॉक पोस्ट करता है। शॉप फ़्लोर।",
       "steps": {
         "scm.prod.release": {
-          "name": "Release production order",
-          "tipWhat": "Release a draft production order so the floor can start it.",
-          "tipWho": "Shop floor / planner",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Completing without release skips the planned sequence but is still allowed from DRAFT."
+          "name": "उत्पादन आदेश जारी करें",
+          "tipWhat": "मसौदा उत्पादन आदेश जारी करें ताकि फ़्लोर उसे शुरू कर सके।",
+          "tipWho": "शॉप फ़्लोर / योजनाकार",
+          "tipWhere": "शॉप फ़्लोर → उत्पादन",
+          "tipPitfall": "जारी किए बिना पूर्ण करने से नियोजित क्रम छूट जाता है, लेकिन DRAFT से यह अभी भी अनुमत है।"
         },
         "scm.prod.start": {
-          "name": "Start production",
-          "tipWhat": "Mark the order in progress on the floor.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Starting a cancelled order is blocked."
+          "name": "उत्पादन शुरू करें",
+          "tipWhat": "फ़्लोर पर आदेश को प्रगति में चिह्नित करें।",
+          "tipWho": "शॉप फ़्लोर",
+          "tipWhere": "शॉप फ़्लोर → उत्पादन",
+          "tipPitfall": "रद्द आदेश शुरू करना अवरुद्ध है।"
         },
         "scm.prod.complete": {
-          "name": "Complete production (create lot)",
-          "tipWhat": "Finish the make order. For goods this creates an OPEN lot — stock is not posted yet.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Expecting on-hand to rise at complete — it rises only after QA PASS."
+          "name": "उत्पादन पूर्ण करें (लॉट बनाएँ)",
+          "tipWhat": "निर्माण आदेश समाप्त करें। माल के लिए यह OPEN लॉट बनाता है — स्टॉक अभी पोस्ट नहीं होता।",
+          "tipWho": "शॉप फ़्लोर",
+          "tipWhere": "शॉप फ़्लोर → उत्पादन",
+          "tipPitfall": "पूर्ण होने पर उपलब्ध स्टॉक बढ़ने की उम्मीद न करें — यह केवल QA PASS के बाद बढ़ता है।"
         },
         "scm.qa.check": {
-          "name": "Quality check (PASS / FAIL / HOLD)",
-          "tipWhat": "Inspect the lot. PASS releases quantity into stock; FAIL rejects; HOLD quarantines.",
-          "tipWho": "Quality / shop floor",
-          "tipWhere": "Shop floor → Quality",
-          "tipPitfall": "Skipping QA leaves finished goods invisible in on-hand."
+          "name": "गुणवत्ता जाँच (PASS / FAIL / HOLD)",
+          "tipWhat": "लॉट का निरीक्षण करें। PASS मात्रा स्टॉक में छोड़ता है; FAIL अस्वीकार करता है; HOLD अलग रखता है।",
+          "tipWho": "गुणवत्ता / शॉप फ़्लोर",
+          "tipWhere": "शॉप फ़्लोर → गुणवत्ता",
+          "tipPitfall": "QA छोड़ने से तैयार माल उपलब्ध स्टॉक में अदृश्य रहता है।"
         },
         "scm.inv.available": {
-          "name": "Stock available (on hand)",
-          "tipWhat": "After PASS, a PRODUCTION stock move posts and on-hand increases.",
-          "tipWho": "System",
-          "tipWhere": "Shop floor → Inventory",
-          "tipPitfall": "Manual lots for stock already on hand do not post a second receipt on PASS."
+          "name": "स्टॉक उपलब्ध (हाथ में)",
+          "tipWhat": "PASS के बाद PRODUCTION स्टॉक स्थानांतरण पोस्ट होता है और उपलब्ध मात्रा बढ़ती है।",
+          "tipWho": "सिस्टम",
+          "tipWhere": "शॉप फ़्लोर → इन्वेंटरी",
+          "tipPitfall": "पहले से हाथ में स्टॉक के मैन्युअल लॉट PASS पर दूसरी रसीद पोस्ट नहीं करते।"
         }
       }
     },
     "SALES_QUOTE_TO_ORDER": {
-      "name": "Quote to sales order",
-      "description": "Create quote → send → accept → confirm sales order (optional draft invoice). Sales desk.",
+      "name": "कोटेशन से बिक्री आदेश",
+      "description": "कोटेशन बनाएँ → भेजें → स्वीकार करें → बिक्री आदेश की पुष्टि करें (वैकल्पिक मसौदा चालान)। बिक्री डेस्क।",
       "steps": {
         "sales.quote.create": {
-          "name": "Create customer quote",
-          "tipWhat": "Start a quote for a customer with lines and amounts.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Missing customer or empty lines block sending."
+          "name": "ग्राहक कोटेशन बनाएँ",
+          "tipWhat": "पंक्तियों और राशियों के साथ ग्राहक के लिए कोटेशन शुरू करें।",
+          "tipWho": "बिक्री / कार्यालय",
+          "tipWhere": "बिक्री डेस्क",
+          "tipPitfall": "ग्राहक न होना या खाली पंक्तियाँ भेजने को रोकती हैं।"
         },
         "sales.quote.send": {
-          "name": "Send quote",
-          "tipWhat": "Mark the quote sent so the customer can respond.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Editing after send can confuse acceptance state."
+          "name": "कोटेशन भेजें",
+          "tipWhat": "कोटेशन को भेजा गया चिह्नित करें ताकि ग्राहक जवाब दे सके।",
+          "tipWho": "बिक्री / कार्यालय",
+          "tipWhere": "बिक्री डेस्क",
+          "tipPitfall": "भेजने के बाद संपादन स्वीकृति स्थिति को भ्रमित कर सकता है।"
         },
         "sales.quote.accept": {
-          "name": "Accept quote",
-          "tipWhat": "Record customer acceptance of the quote.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Accepting the wrong quote version."
+          "name": "कोटेशन स्वीकार करें",
+          "tipWhat": "कोटेशन की ग्राहक स्वीकृति दर्ज करें।",
+          "tipWho": "बिक्री / कार्यालय",
+          "tipWhere": "बिक्री डेस्क",
+          "tipPitfall": "गलत कोटेशन संस्करण स्वीकार करना।"
         },
         "sales.order.confirm": {
-          "name": "Confirm sales order",
-          "tipWhat": "Confirm the sales order from the accepted quote.",
-          "tipWho": "Sales / ops",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Confirming before acceptance skips the commercial handshake."
+          "name": "बिक्री आदेश की पुष्टि करें",
+          "tipWhat": "स्वीकृत कोटेशन से बिक्री आदेश की पुष्टि करें।",
+          "tipWho": "बिक्री / संचालन",
+          "tipWhere": "बिक्री डेस्क",
+          "tipPitfall": "स्वीकृति से पहले पुष्टि व्यावसायिक सहमति छोड़ देती है।"
         },
         "sales.order.invoice": {
-          "name": "Optional draft invoice",
-          "tipWhat": "Optionally open a draft invoice for Finance to issue.",
-          "tipWho": "System / Finance",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Draft is not payment — still issue and settle in Finance."
+          "name": "वैकल्पिक मसौदा चालान",
+          "tipWhat": "वैकल्पिक रूप से वित्त के जारी करने के लिए मसौदा चालान खोलें।",
+          "tipWho": "सिस्टम / वित्त",
+          "tipWhere": "वित्त → चालान",
+          "tipPitfall": "मसौदा भुगतान नहीं है — फिर भी वित्त में जारी करें और निपटाएँ।"
         }
       }
     },
     "FIN_INVOICE_SETTLE": {
-      "name": "Customer invoice settle",
-      "description": "Create invoice → issue → settle via payment rails. Finance revenue desk.",
+      "name": "ग्राहक चालान निपटान",
+      "description": "चालान बनाएँ → जारी करें → भुगतान रेल से निपटाएँ। वित्त राजस्व डेस्क।",
       "steps": {
         "fin.inv.create": {
-          "name": "Create invoice (draft)",
-          "tipWhat": "Create a draft invoice for the customer amount.",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Settling a draft before issue leaves rails inconsistent."
+          "name": "चालान बनाएँ (मसौदा)",
+          "tipWhat": "ग्राहक राशि के लिए मसौदा चालान बनाएँ।",
+          "tipWho": "वित्त / राजस्व स्वामी",
+          "tipWhere": "वित्त → चालान",
+          "tipPitfall": "जारी करने से पहले मसौदे का निपटान रेल को असंगत छोड़ देता है।"
         },
         "fin.inv.issue": {
-          "name": "Issue invoice",
-          "tipWhat": "Issue the draft so the customer can pay (rails / PDF).",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Issuing without checking amount or customer name."
+          "name": "चालान जारी करें",
+          "tipWhat": "मसौदा जारी करें ताकि ग्राहक भुगतान कर सके (रेल / PDF)।",
+          "tipWho": "वित्त / राजस्व स्वामी",
+          "tipWhere": "वित्त → चालान",
+          "tipPitfall": "राशि या ग्राहक नाम जाँचे बिना जारी करना।"
         },
         "fin.inv.settle": {
-          "name": "Settle / record payment",
-          "tipWhat": "Record payment (fiat settle, wallet address, or live BTCPay on LIVE company).",
-          "tipWho": "Finance (human — agents need HITL)",
-          "tipWhere": "Finance → Invoices / Payments",
-          "tipPitfall": "DEMO companies force mock settle; live BTCPay is LIVE-only."
+          "name": "निपटाएँ / भुगतान दर्ज करें",
+          "tipWhat": "भुगतान दर्ज करें (फ़िएट निपटान, वॉलेट पता, या LIVE कंपनी पर लाइव BTCPay)।",
+          "tipWho": "वित्त (मानव — एजेंटों को HITL चाहिए)",
+          "tipWhere": "वित्त → चालान / भुगतान",
+          "tipPitfall": "DEMO कंपनियाँ नकली निपटान लागू करती हैं; लाइव BTCPay केवल LIVE पर है।"
         }
       }
     },
     "DEL_SERVICE_ORDER": {
-      "name": "Service order fulfillment",
-      "description": "Create service order → schedule/assign → start → complete. Delivery desk.",
+      "name": "सेवा आदेश पूर्ति",
+      "description": "सेवा आदेश बनाएँ → निर्धारित/नियुक्त करें → शुरू करें → पूर्ण करें। वितरण डेस्क।",
       "steps": {
         "del.so.create": {
-          "name": "Create service order"
+          "name": "सेवा आदेश बनाएँ"
         },
         "del.so.assign": {
-          "name": "Schedule / assign resource"
+          "name": "संसाधन निर्धारित / नियुक्त करें"
         },
         "del.so.start": {
-          "name": "Start service"
+          "name": "सेवा शुरू करें"
         },
         "del.so.complete": {
-          "name": "Complete service order"
+          "name": "सेवा आदेश पूर्ण करें"
         }
       }
     },
     "AS_INQUIRY": {
-      "name": "Customer inquiry",
-      "description": "Create inquiry → start work → resolve → close. After-sales desk.",
+      "name": "ग्राहक पूछताछ",
+      "description": "पूछताछ बनाएँ → काम शुरू करें → हल करें → बंद करें। बिक्री-पश्चात डेस्क।",
       "steps": {
         "as.inq.create": {
-          "name": "Create inquiry"
+          "name": "पूछताछ बनाएँ"
         },
         "as.inq.start": {
-          "name": "Start work"
+          "name": "काम शुरू करें"
         },
         "as.inq.resolve": {
-          "name": "Resolve inquiry"
+          "name": "पूछताछ हल करें"
         },
         "as.inq.close": {
-          "name": "Close inquiry"
+          "name": "पूछताछ बंद करें"
         }
       }
     },
     "HR_CANDIDATE_HIRE": {
-      "name": "Hire candidate",
-      "description": "Create candidate → advance stages → hire → HR file. HR desk.",
+      "name": "उम्मीदवार की भर्ती",
+      "description": "उम्मीदवार बनाएँ → चरण आगे बढ़ाएँ → भर्ती करें → एचआर फ़ाइल। एचआर डेस्क।",
       "steps": {
         "hr.cand.create": {
-          "name": "Create candidate"
+          "name": "उम्मीदवार बनाएँ"
         },
         "hr.cand.advance": {
-          "name": "Advance hiring stage"
+          "name": "भर्ती चरण आगे बढ़ाएँ"
         },
         "hr.cand.hire": {
-          "name": "Hire candidate"
+          "name": "उम्मीदवार की भर्ती करें"
         },
         "hr.file.open": {
-          "name": "Open HR file"
+          "name": "एचआर फ़ाइल खोलें"
         }
       }
     },
     "CAP_PROJECT": {
-      "name": "Project lifecycle",
-      "description": "Create project → start → complete or cancel. Capability hub.",
+      "name": "परियोजना जीवनचक्र",
+      "description": "परियोजना बनाएँ → शुरू करें → पूर्ण या रद्द करें। क्षमता हब।",
       "steps": {
         "cap.proj.create": {
-          "name": "Create project (draft)"
+          "name": "परियोजना बनाएँ (मसौदा)"
         },
         "cap.proj.start": {
-          "name": "Start project"
+          "name": "परियोजना शुरू करें"
         },
         "cap.proj.complete": {
-          "name": "Complete project"
+          "name": "परियोजना पूर्ण करें"
         },
         "cap.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "या परियोजना रद्द करें"
         }
       }
     },
     "AR_HITL_APPROVAL": {
-      "name": "HITL approval",
-      "description": "Submit agent proposal → human approve or reject. Agents hub.",
+      "name": "HITL अनुमोदन",
+      "description": "एजेंट प्रस्ताव जमा करें → मानव स्वीकृत या अस्वीकार करे। एजेंट हब।",
       "steps": {
         "ar.hitl.submit": {
-          "name": "Submit proposal"
+          "name": "प्रस्ताव जमा करें"
         },
         "ar.hitl.approve": {
-          "name": "Approve proposal"
+          "name": "प्रस्ताव स्वीकृत करें"
         },
         "ar.hitl.reject": {
-          "name": "Or reject proposal"
+          "name": "या प्रस्ताव अस्वीकार करें"
         }
       }
     },
     "FIN_LEDGER": {
-      "name": "Chart of accounts & ledger",
-      "description": "Seed chart of accounts → post journal entries → trial balance → reverse / soft-close. Finance transactions desk.",
+      "name": "खाता चार्ट और खाता बही",
+      "description": "खाता चार्ट सीड करें → जर्नल प्रविष्टियाँ पोस्ट करें → परीक्षण शेष → उलटाएँ / नरम-बंद। वित्त लेनदेन डेस्क।",
       "steps": {
         "fin.coa.seed": {
-          "name": "Seed / maintain chart of accounts"
+          "name": "खाता चार्ट सीड / बनाए रखें"
         },
         "fin.journal.post": {
-          "name": "Post journal entry"
+          "name": "जर्नल प्रविष्टि पोस्ट करें"
         },
         "fin.tb.review": {
-          "name": "Review trial balance"
+          "name": "परीक्षण शेष की समीक्षा करें"
         },
         "fin.period.close": {
-          "name": "Reverse or soft-close period"
+          "name": "अवधि उलटें या नरम-बंद करें"
         }
       }
     },
     "AS_RMA": {
-      "name": "Return merchandise (RMA)",
-      "description": "Request RMA → confirm (stock receipt) → close. After-sales desk.",
+      "name": "माल वापसी (RMA)",
+      "description": "RMA अनुरोध → पुष्टि (स्टॉक रसीद) → बंद। बिक्री-पश्चात डेस्क।",
       "steps": {
         "as.rma.create": {
-          "name": "Create RMA request"
+          "name": "RMA अनुरोध बनाएँ"
         },
         "as.rma.confirm": {
-          "name": "Confirm RMA (receipt)"
+          "name": "RMA की पुष्टि करें (रसीद)"
         },
         "as.rma.close": {
-          "name": "Close RMA"
+          "name": "RMA बंद करें"
         }
       }
     },
     "DIG_IT_TICKET": {
-      "name": "IT support ticket",
-      "description": "Open ticket → start work → resolve → close. Digital desk.",
+      "name": "आईटी सहायता टिकट",
+      "description": "टिकट खोलें → काम शुरू करें → हल करें → बंद करें। डिजिटल डेस्क।",
       "steps": {
         "dig.ticket.open": {
-          "name": "Open ticket"
+          "name": "टिकट खोलें"
         },
         "dig.ticket.start": {
-          "name": "Start work"
+          "name": "काम शुरू करें"
         },
         "dig.ticket.resolve": {
-          "name": "Resolve ticket"
+          "name": "टिकट हल करें"
         },
         "dig.ticket.close": {
-          "name": "Close ticket"
+          "name": "टिकट बंद करें"
         }
       }
     },
     "DIG_IT_CHANGE": {
-      "name": "IT change",
-      "description": "Plan change → start → complete (or cancel). Digital desk — tech change, not org change.",
+      "name": "आईटी परिवर्तन",
+      "description": "परिवर्तन की योजना → शुरू → पूर्ण (या रद्द)। डिजिटल डेस्क — तकनीकी परिवर्तन, संगठनात्मक नहीं।",
       "steps": {
         "dig.change.plan": {
-          "name": "Plan IT change"
+          "name": "आईटी परिवर्तन की योजना बनाएँ"
         },
         "dig.change.start": {
-          "name": "Start change"
+          "name": "परिवर्तन शुरू करें"
         },
         "dig.change.complete": {
-          "name": "Complete change"
+          "name": "परिवर्तन पूर्ण करें"
         },
         "dig.change.cancel": {
-          "name": "Or cancel change"
+          "name": "या परिवर्तन रद्द करें"
         }
       }
     },
     "AST_ASSET_LIFECYCLE": {
-      "name": "Asset lifecycle",
-      "description": "Register asset → put in service → maintain → retire. Asset desk.",
+      "name": "संपत्ति जीवनचक्र",
+      "description": "संपत्ति पंजीकृत करें → सेवा में लगाएँ → रखरखाव → सेवानिवृत्त। संपत्ति डेस्क।",
       "steps": {
         "ast.asset.register": {
-          "name": "Register asset (draft)"
+          "name": "संपत्ति पंजीकृत करें (मसौदा)"
         },
         "ast.asset.inService": {
-          "name": "Put in service"
+          "name": "सेवा में लगाएँ"
         },
         "ast.asset.maintain": {
-          "name": "Maintenance"
+          "name": "रखरखाव"
         },
         "ast.asset.retire": {
-          "name": "Retire asset"
+          "name": "संपत्ति सेवानिवृत्त करें"
         }
       }
     },
     "DEV_PROJECT_DELIVER": {
-      "name": "Development project",
-      "description": "Create NPD/revision project → activate → complete or cancel. Development desk.",
+      "name": "विकास परियोजना",
+      "description": "NPD/संशोधन परियोजना बनाएँ → सक्रिय करें → पूर्ण या रद्द करें। विकास डेस्क।",
       "steps": {
         "dev.proj.create": {
-          "name": "Create project (draft)"
+          "name": "परियोजना बनाएँ (मसौदा)"
         },
         "dev.proj.activate": {
-          "name": "Activate project"
+          "name": "परियोजना सक्रिय करें"
         },
         "dev.proj.complete": {
-          "name": "Complete project"
+          "name": "परियोजना पूर्ण करें"
         },
         "dev.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "या परियोजना रद्द करें"
         }
       }
     },
     "STR_STRATEGY_ITEM": {
-      "name": "Strategy item",
-      "description": "Capture vision/mission/strategy/need → activate → archive. Strategy desk topics.",
+      "name": "रणनीति मद",
+      "description": "दृष्टि/मिशन/रणनीति/आवश्यकता दर्ज करें → सक्रिय करें → संग्रह। रणनीति डेस्क विषय।",
       "steps": {
         "str.item.draft": {
-          "name": "Draft strategy item"
+          "name": "रणनीति मद का मसौदा"
         },
         "str.item.activate": {
-          "name": "Activate item"
+          "name": "मद सक्रिय करें"
         },
         "str.item.archive": {
-          "name": "Archive item"
+          "name": "मद संग्रह करें"
         }
       }
     },
     "STR_COMPETITOR_WATCH": {
-      "name": "Competitor watch",
-      "description": "Track competitor as active → watchlist → inactive. Strategy desk competitors.",
+      "name": "प्रतिस्पर्धी निगरानी",
+      "description": "प्रतिस्पर्धी को सक्रिय → निगरानी सूची → निष्क्रिय के रूप में ट्रैक करें। रणनीति डेस्क प्रतिस्पर्धी।",
       "steps": {
         "str.comp.active": {
-          "name": "Track competitor (active)"
+          "name": "प्रतिस्पर्धी ट्रैक करें (सक्रिय)"
         },
         "str.comp.watch": {
-          "name": "Move to watchlist"
+          "name": "निगरानी सूची में ले जाएँ"
         },
         "str.comp.inactive": {
-          "name": "Mark inactive"
+          "name": "निष्क्रिय चिह्नित करें"
         }
       }
     },
     "GRC_RISK_TREAT": {
-      "name": "Risk treatment",
-      "description": "Open risk → mitigate → close or accept. Governance desk.",
+      "name": "जोखिम उपचार",
+      "description": "जोखिम खोलें → कम करें → बंद या स्वीकार करें। शासन डेस्क।",
       "steps": {
         "grc.risk.open": {
-          "name": "Open risk"
+          "name": "जोखिम खोलें"
         },
         "grc.risk.mitigate": {
-          "name": "Mitigate"
+          "name": "कम करें"
         },
         "grc.risk.close": {
-          "name": "Close risk"
+          "name": "जोखिम बंद करें"
         },
         "grc.risk.accept": {
-          "name": "Or accept risk"
+          "name": "या जोखिम स्वीकार करें"
         }
       }
     },
     "GRC_COMPLIANCE_ITEM": {
-      "name": "Compliance item",
-      "description": "Draft policy/obligation/control → activate → retire. Governance desk.",
+      "name": "अनुपालन मद",
+      "description": "नीति/दायित्व/नियंत्रण का मसौदा → सक्रिय करें → सेवानिवृत्त। शासन डेस्क।",
       "steps": {
         "grc.comp.draft": {
-          "name": "Draft compliance item"
+          "name": "अनुपालन मद का मसौदा"
         },
         "grc.comp.activate": {
-          "name": "Activate item"
+          "name": "मद सक्रिय करें"
         },
         "grc.comp.retire": {
-          "name": "Retire item"
+          "name": "मद सेवानिवृत्त करें"
         }
       }
     },
     "STK_PARTY_ENGAGE": {
-      "name": "Stakeholder party",
-      "description": "Register party as active → watch → inactive. Stakeholder desk.",
+      "name": "हितधारक पक्ष",
+      "description": "पक्ष को सक्रिय → निगरानी → निष्क्रिय के रूप में पंजीकृत करें। हितधारक डेस्क।",
       "steps": {
         "stk.party.active": {
-          "name": "Register party (active)"
+          "name": "पक्ष पंजीकृत करें (सक्रिय)"
         },
         "stk.party.watch": {
-          "name": "Watch party"
+          "name": "पक्ष की निगरानी करें"
         },
         "stk.party.inactive": {
-          "name": "Mark inactive"
+          "name": "निष्क्रिय चिह्नित करें"
         }
       }
     },
     "FIN_PAYABLE": {
-      "name": "Vendor payable",
-      "description": "Create payable → open → pay or void. Finance hub payables.",
+      "name": "विक्रेता देय",
+      "description": "देय बनाएँ → खोलें → भुगतान या निरस्त। वित्त हब देय।",
       "steps": {
         "fin.pay.create": {
-          "name": "Create payable (draft)"
+          "name": "देय बनाएँ (मसौदा)"
         },
         "fin.pay.open": {
-          "name": "Open payable"
+          "name": "देय खोलें"
         },
         "fin.pay.paid": {
-          "name": "Mark paid"
+          "name": "भुगतान हुआ चिह्नित करें"
         },
         "fin.pay.void": {
-          "name": "Or void payable"
+          "name": "या देय निरस्त करें"
         }
       }
     },
     "SALES_OPPORTUNITY": {
-      "name": "Opportunity pipeline",
-      "description": "Lead → qualify → proposal → negotiate → won or lost. Sales CRM.",
+      "name": "अवसर पाइपलाइन",
+      "description": "लीड → योग्य बनाएँ → प्रस्ताव → बातचीत → जीता या हारा। बिक्री CRM।",
       "steps": {
         "sales.opp.lead": {
-          "name": "Capture lead"
+          "name": "लीड दर्ज करें"
         },
         "sales.opp.qualify": {
-          "name": "Qualify"
+          "name": "योग्य बनाएँ"
         },
         "sales.opp.proposal": {
-          "name": "Proposal"
+          "name": "प्रस्ताव"
         },
         "sales.opp.negotiate": {
-          "name": "Negotiate"
+          "name": "बातचीत"
         },
         "sales.opp.won": {
-          "name": "Won"
+          "name": "जीता"
         },
         "sales.opp.lost": {
-          "name": "Or lost"
+          "name": "या हारा"
         }
       }
     },
     "SALES_PRICE_LIST": {
-      "name": "Price list",
-      "description": "Create price list → keep active → deactivate. Sales pricing.",
+      "name": "मूल्य सूची",
+      "description": "मूल्य सूची बनाएँ → सक्रिय रखें → निष्क्रिय करें। बिक्री मूल्य निर्धारण।",
       "steps": {
         "sales.price.create": {
-          "name": "Create price list"
+          "name": "मूल्य सूची बनाएँ"
         },
         "sales.price.active": {
-          "name": "Maintain active list"
+          "name": "सक्रिय सूची बनाए रखें"
         },
         "sales.price.inactive": {
-          "name": "Deactivate list"
+          "name": "सूची निष्क्रिय करें"
         }
       }
     }
   },
   "strip": {
     "SALES_QUOTE_TO_ORDER": {
-      "quote": "Quote",
-      "accept": "Accept",
-      "order": "Order",
-      "invoice": "Invoice"
+      "quote": "कोटेशन",
+      "accept": "स्वीकार",
+      "order": "आदेश",
+      "invoice": "चालान"
     },
     "SCM_PO_FULFILL": {
-      "draft": "Draft",
-      "sent": "Sent",
-      "received": "Received",
-      "payable": "Payable",
-      "paid": "Paid"
+      "draft": "मसौदा",
+      "sent": "भेजा गया",
+      "received": "प्राप्त",
+      "payable": "देय",
+      "paid": "भुगतान हुआ"
     },
     "FIN_INVOICE_SETTLE": {
-      "draft": "Draft",
-      "issued": "Issued",
-      "settled": "Settled"
+      "draft": "मसौदा",
+      "issued": "जारी",
+      "settled": "निपटाया गया"
     },
     "DEL_SERVICE_ORDER": {
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "in_progress": "In progress",
-      "completed": "Completed"
+      "draft": "मसौदा",
+      "scheduled": "निर्धारित",
+      "in_progress": "प्रगति में",
+      "completed": "पूर्ण"
     },
     "AS_INQUIRY": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "खुला",
+      "in_progress": "प्रगति में",
+      "resolved": "हल",
+      "closed": "बंद"
     },
     "HR_CANDIDATE_HIRE": {
-      "applied": "Applied",
-      "interview": "Interview",
-      "hired": "Hired",
-      "active": "Active"
+      "applied": "आवेदन",
+      "interview": "साक्षात्कार",
+      "hired": "नियुक्त",
+      "active": "सक्रिय"
     },
     "SCM_MAKE_TO_STOCK": {
-      "draft": "Draft",
-      "released": "Released",
-      "in_progress": "In progress",
-      "completed": "Completed",
+      "draft": "मसौदा",
+      "released": "जारी",
+      "in_progress": "प्रगति में",
+      "completed": "पूर्ण",
       "qa": "QA"
     },
     "FIN_LEDGER": {
-      "ready": "Ready",
-      "posted": "Posted",
-      "balanced": "Balanced",
-      "closed": "Closed"
+      "ready": "तैयार",
+      "posted": "पोस्ट किया गया",
+      "balanced": "संतुलित",
+      "closed": "बंद"
     },
     "AS_RMA": {
-      "requested": "Requested",
-      "confirmed": "Confirmed",
-      "closed": "Closed"
+      "requested": "अनुरोधित",
+      "confirmed": "पुष्टि हुई",
+      "closed": "बंद"
     },
     "DIG_IT_TICKET": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "खुला",
+      "in_progress": "प्रगति में",
+      "resolved": "हल",
+      "closed": "बंद"
     },
     "DIG_IT_CHANGE": {
-      "planned": "Planned",
-      "in_progress": "In progress",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "planned": "नियोजित",
+      "in_progress": "प्रगति में",
+      "done": "हो गया",
+      "cancelled": "रद्द"
     },
     "CAP_PROJECT": {
-      "draft": "Draft",
-      "active": "Active",
-      "completed": "Completed",
-      "cancelled": "Cancelled"
+      "draft": "मसौदा",
+      "active": "सक्रिय",
+      "completed": "पूर्ण",
+      "cancelled": "रद्द"
     },
     "AR_HITL_APPROVAL": {
-      "pending": "Pending",
-      "approved": "Approved",
-      "rejected": "Rejected"
+      "pending": "लंबित",
+      "approved": "स्वीकृत",
+      "rejected": "अस्वीकृत"
     },
     "AST_ASSET_LIFECYCLE": {
-      "draft": "Draft",
-      "in_service": "In service",
-      "maintenance": "Maintenance",
-      "retired": "Retired"
+      "draft": "मसौदा",
+      "in_service": "सेवा में",
+      "maintenance": "रखरखाव",
+      "retired": "सेवानिवृत्त"
     },
     "DEV_PROJECT_DELIVER": {
-      "draft": "Draft",
-      "active": "Active",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "draft": "मसौदा",
+      "active": "सक्रिय",
+      "done": "हो गया",
+      "cancelled": "रद्द"
     },
     "STR_STRATEGY_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "archived": "Archived"
+      "draft": "मसौदा",
+      "active": "सक्रिय",
+      "archived": "संग्रहित"
     },
     "STR_COMPETITOR_WATCH": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "सक्रिय",
+      "watch": "निगरानी",
+      "inactive": "निष्क्रिय"
     },
     "GRC_RISK_TREAT": {
-      "open": "Open",
-      "mitigating": "Mitigating",
-      "closed": "Closed",
-      "accepted": "Accepted"
+      "open": "खुला",
+      "mitigating": "कम हो रहा",
+      "closed": "बंद",
+      "accepted": "स्वीकृत"
     },
     "GRC_COMPLIANCE_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "retired": "Retired"
+      "draft": "मसौदा",
+      "active": "सक्रिय",
+      "retired": "सेवानिवृत्त"
     },
     "STK_PARTY_ENGAGE": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "सक्रिय",
+      "watch": "निगरानी",
+      "inactive": "निष्क्रिय"
     },
     "FIN_PAYABLE": {
-      "draft": "Draft",
-      "open": "Open",
-      "paid": "Paid",
-      "void": "Void"
+      "draft": "मसौदा",
+      "open": "खुला",
+      "paid": "भुगतान हुआ",
+      "void": "निरस्त"
     },
     "SALES_OPPORTUNITY": {
-      "lead": "Lead",
-      "qualified": "Qualified",
-      "proposal": "Proposal",
-      "negotiation": "Negotiation",
-      "won": "Won",
-      "lost": "Lost"
+      "lead": "लीड",
+      "qualified": "योग्य",
+      "proposal": "प्रस्ताव",
+      "negotiation": "बातचीत",
+      "won": "जीता",
+      "lost": "हारा"
     },
     "SALES_PRICE_LIST": {
-      "active": "Active",
-      "inactive": "Inactive"
+      "active": "सक्रिय",
+      "inactive": "निष्क्रिय"
     }
   }
 }

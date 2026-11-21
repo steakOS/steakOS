@@ -1,0 +1,86 @@
+{
+  "title": "Mẫu Đồng",
+  "description": "Dành cho nhóm nhỏ (4–20 người)",
+  "pages": [
+    {
+      "title": "Chiến lược và sáng kiến – lên kế hoạch và thực hiện mục tiêu",
+      "icon": "🎯",
+      "text": "Chiến lược là quyết định bạn muốn đi đâu. Sáng kiến là những dự án hoặc việc cụ thể bạn làm để tiến về hướng đó. Đồng giúp nhóm nhỏ theo dõi cả mục tiêu lớn lẫn việc thật cần làm để đạt chúng.",
+      "examples": [
+        "Một công ty tiếp thị 12 người đặt mục tiêu năm và chia thành các dự án theo quý để mọi người cùng thấy"
+      ]
+    },
+    {
+      "title": "Phát triển và đổi mới – tạo ra cái mới",
+      "icon": "💡",
+      "text": "Phát triển là cải thiện hoặc tạo sản phẩm và dịch vụ mới. Đổi mới là tìm cách làm mới và tốt hơn. Đồng cho nhóm nhỏ những công cụ đơn giản để quản lý ý tưởng mới và việc phát triển.",
+      "examples": [
+        "Một công ty sản phẩm nhỏ theo dõi ý tưởng tính năng mới và việc phát triển ở một chỗ chung"
+      ]
+    },
+    {
+      "title": "Bán hàng và kế hoạch bán hàng – tìm và chốt khách",
+      "icon": "💼",
+      "text": "Bán hàng là tìm khách và thuyết phục họ mua. Kế hoạch bán hàng là nghĩ trước cách bạn sẽ đạt chỉ tiêu. Đồng giúp nhóm phối hợp việc bán hàng tốt hơn.",
+      "examples": [
+        "Một công ty B2B nhỏ theo dõi các cuộc trao đổi bán hàng và cùng đặt chỉ tiêu tháng"
+      ]
+    },
+    {
+      "title": "Cung ứng và chuỗi cung ứng – có đủ thứ bạn cần",
+      "icon": "📦",
+      "text": "Cung ứng và chuỗi cung ứng là bảo đảm bạn có nguyên liệu, sản phẩm hoặc dịch vụ cần để giao cho khách. Đồng giúp nhóm nhỏ quản lý việc đặt hàng cơ bản và thông tin nhà cung cấp.",
+      "examples": [
+        "Một tiệm bánh nhỏ theo dõi đơn nguyên liệu và liên hệ nhà cung cấp để không hết hàng"
+      ]
+    },
+    {
+      "title": "Mua sắm – mua những gì doanh nghiệp cần",
+      "icon": "🛒",
+      "text": "Mua sắm là tìm và mua hàng hóa, dịch vụ cho doanh nghiệp. Đồng cho nhóm nhỏ những công cụ đơn giản để quản lý đơn mua và mối quan hệ với nhà cung cấp.",
+      "examples": [
+        "Một nhóm văn phòng nhỏ theo dõi đơn văn phòng phẩm và so sánh giá từ nhiều nhà cung cấp"
+      ]
+    },
+    {
+      "title": "Dịch vụ và chăm sóc khách hàng – giao việc và hỗ trợ khách",
+      "icon": "🤝",
+      "text": "Mảng này gồm việc giao dịch vụ cho khách và giúp họ khi có câu hỏi hoặc sự cố. Đồng giúp nhóm phối hợp giao dịch vụ và hỗ trợ khách nhất quán hơn.",
+      "examples": [
+        "Một công ty hỗ trợ CNTT nhỏ theo dõi yêu cầu của khách và bảo đảm không việc nào bị sót"
+      ]
+    },
+    {
+      "title": "Nhân sự – tìm người và nâng đỡ họ",
+      "icon": "👥",
+      "text": "Nhân sự gồm tuyển người mới, đón họ vào việc, và quản lý thông tin nhân viên cơ bản. Đồng cho nhóm nhỏ những công cụ đơn giản để làm các việc này, không rối.",
+      "examples": [
+        "Một công ty 15 người đang lớn giữ thông tin nhân viên, hợp đồng và danh sách đón người mới ở một chỗ"
+      ]
+    },
+    {
+      "title": "Tài chính cơ bản – quản lý tiền cho đơn giản",
+      "icon": "💰",
+      "text": "Tài chính trong Đồng gồm phần cơ bản: lập hóa đơn, theo dõi tiền vào và tiền ra, và báo cáo đơn giản. Nó giúp nhóm nhỏ nắm tình hình tài chính mà không cần kế toán cho mọi việc.",
+      "examples": [
+        "Một nhóm nhỏ nhìn một cái là thấy hóa đơn nào đã trả và hóa đơn nào còn treo"
+      ]
+    },
+    {
+      "title": "Phân tích – hiểu chuyện gì đang xảy ra",
+      "icon": "📈",
+      "text": "Phân tích giúp bạn nhìn các con số của doanh nghiệp để quyết định tốt hơn. Đồng cho nhóm nhỏ báo cáo rõ hơn và tầm nhìn trên cả nhóm.",
+      "examples": [
+        "Một công ty nhỏ thấy dịch vụ nào lãi nhất và khách nào giá trị nhất"
+      ]
+    },
+    {
+      "title": "Tác nhân – AI giúp cả nhóm",
+      "icon": "🤖",
+      "text": "Đồng cho bạn thêm tác nhân AI hỗ trợ ở nhiều mảng của doanh nghiệp. Các tác nhân này giúp nhiều người trong nhóm với những việc lặp lại.",
+      "examples": [
+        "Một tác nhân AI giúp nhóm bằng cách tự tạo việc theo dõi khi một giai đoạn dự án hoàn thành"
+      ]
+    }
+  ]
+}

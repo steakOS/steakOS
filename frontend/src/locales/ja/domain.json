@@ -1,171 +1,171 @@
 {
   "core": {
-    "Task": "Task"
+    "Task": "タスク"
   },
   "sales": {
-    "CatalogueItem": "Catalog Items",
-    "Customer": "Customer",
-    "CustomerQuote": "Customer quote",
-    "QuoteLine": "Quote line",
-    "SalesOrder": "Sales order",
-    "OrderLine": "Order line",
-    "GoToMarket": "Go-to-market",
-    "Market": "Market",
-    "SalesPlan": "Sales plan"
+    "CatalogueItem": "カタログ品目",
+    "Customer": "顧客",
+    "CustomerQuote": "顧客見積",
+    "QuoteLine": "見積明細",
+    "SalesOrder": "受注",
+    "OrderLine": "受注明細",
+    "GoToMarket": "市場展開",
+    "Market": "市場",
+    "SalesPlan": "販売計画"
   },
   "procurement": {
-    "CatalogueItem": "Catalog Items",
-    "Vendor": "Vendor",
-    "PurchaseOrder": "Purchase order",
-    "PurchaseOrderLine": "PO line",
-    "Receipt": "Receipt",
-    "ReceiptLine": "Receipt line",
-    "Contract": "Contract",
-    "SourcingCategory": "Sourcing category",
-    "SourcingPlan": "Sourcing plan"
+    "CatalogueItem": "カタログ品目",
+    "Vendor": "仕入先",
+    "PurchaseOrder": "発注",
+    "PurchaseOrderLine": "発注明細",
+    "Receipt": "入庫",
+    "ReceiptLine": "入庫明細",
+    "Contract": "契約",
+    "SourcingCategory": "調達カテゴリ",
+    "SourcingPlan": "調達計画"
   },
   "production": {
-    "Product": "Product",
-    "Component": "Component",
-    "CatalogueItem": "Catalog Items",
-    "BillOfMaterials": "Bill of materials",
-    "BomItem": "BOM item",
-    "ProductionOrder": "Production order",
-    "Lot": "Lot",
-    "Check": "Check",
-    "StockMove": "Stock move"
+    "Product": "製品",
+    "Component": "部品",
+    "CatalogueItem": "カタログ品目",
+    "BillOfMaterials": "部品表",
+    "BomItem": "BOM明細",
+    "ProductionOrder": "製造オーダー",
+    "Lot": "ロット",
+    "Check": "検査",
+    "StockMove": "在庫移動"
   },
   "delivery": {
-    "CatalogueItem": "Catalog Items",
-    "Service": "Service",
-    "Resource": "Resource",
-    "ServiceOrder": "Service order",
-    "ServiceOrderLine": "Service order line"
+    "CatalogueItem": "カタログ品目",
+    "Service": "サービス",
+    "Resource": "リソース",
+    "ServiceOrder": "サービスオーダー",
+    "ServiceOrderLine": "サービスオーダー明細"
   },
   "service": {
-    "Claims": "Claims",
-    "Inquiry": "Inquiry",
+    "Claims": "クレーム",
+    "Inquiry": "問い合わせ",
     "Rma": "RMA",
-    "Satisfaction": "Satisfaction",
-    "ServiceLevel": "Service level",
-    "Warranty": "Warranty"
+    "Satisfaction": "満足度",
+    "ServiceLevel": "サービスレベル",
+    "Warranty": "保証"
   },
   "human": {
-    "Candidate": "Candidate",
-    "Goal": "Goal",
-    "HRFile": "HR file",
-    "HeadcountPlan": "Headcount plan",
-    "PartyAccess": "Party access",
-    "Payroll": "Payroll",
-    "Policy": "Policy",
-    "TimeTrack": "Time track"
+    "Candidate": "候補者",
+    "Goal": "目標",
+    "HRFile": "人事ファイル",
+    "HeadcountPlan": "人員計画",
+    "PartyAccess": "関係者アクセス",
+    "Payroll": "給与",
+    "Policy": "方針",
+    "TimeTrack": "勤務時間"
   },
   "digital": {
-    "ConfigItem": "Config item",
-    "Data": "Data",
-    "ITChange": "IT change",
-    "ItTicket": "IT ticket",
-    "Solution": "Solution",
-    "System": "System"
+    "ConfigItem": "構成項目",
+    "Data": "データ",
+    "ITChange": "IT変更",
+    "ItTicket": "ITチケット",
+    "Solution": "ソリューション",
+    "System": "システム"
   },
   "finance": {
-    "Account": "Account",
-    "Budget": "Budget",
-    "Invoice": "Invoice",
-    "JournalEntry": "Journal entry",
-    "JournalLine": "Journal line",
-    "Payable": "Payable",
-    "Payment": "Payment",
-    "PaymentOption": "Payment option",
-    "PayrollItem": "Payroll item",
-    "Tax": "Tax",
-    "Treasury": "Treasury",
-    "TaxCode": "Tax Code"
+    "Account": "勘定",
+    "Budget": "予算",
+    "Invoice": "請求書",
+    "JournalEntry": "仕訳",
+    "JournalLine": "仕訳明細",
+    "Payable": "買掛",
+    "Payment": "支払",
+    "PaymentOption": "支払方法",
+    "PayrollItem": "給与項目",
+    "Tax": "税",
+    "Treasury": "資金",
+    "TaxCode": "税コード"
   },
   "capability": {
-    "Change": "Change",
-    "ChangeItem": "Change item",
-    "KnowledgeArea": "Knowledge area",
-    "Portfolio": "Portfolio",
-    "Procedure": "Procedure",
-    "Process": "Process",
-    "ProcessStep": "Process step",
-    "Program": "Program",
-    "Project": "Project",
-    "ProjectItem": "Project item",
-    "Quality": "Quality",
-    "QualityItem": "Quality item",
-    "Standard": "Standard"
+    "Change": "変更",
+    "ChangeItem": "変更項目",
+    "KnowledgeArea": "ナレッジ領域",
+    "Portfolio": "ポートフォリオ",
+    "Procedure": "手順",
+    "Process": "プロセス",
+    "ProcessStep": "プロセスステップ",
+    "Program": "プログラム",
+    "Project": "プロジェクト",
+    "ProjectItem": "プロジェクト項目",
+    "Quality": "品質",
+    "QualityItem": "品質項目",
+    "Standard": "標準"
   },
   "agents": {
-    "Agent": "Agent",
-    "AgentHumanLink": "Agent–human link",
-    "Approval": "Approval",
-    "Hive": "Hive",
-    "Memory": "Memory"
+    "Agent": "エージェント",
+    "AgentHumanLink": "エージェントと人の紐付け",
+    "Approval": "承認",
+    "Hive": "ハイブ",
+    "Memory": "メモリ"
   },
   "generic": {
-    "Content": "Content",
-    "ContentType": "Content type",
-    "ContentTypeConfig": "Content type config",
-    "ContentBlob": "Content Blob",
-    "ObjectContent": "Object Content",
-    "ObjectContentProfile": "Object Content Profile"
+    "Content": "コンテンツ",
+    "ContentType": "コンテンツ種別",
+    "ContentTypeConfig": "コンテンツ種別の構成",
+    "ContentBlob": "コンテンツ実体",
+    "ObjectContent": "オブジェクトコンテンツ",
+    "ObjectContentProfile": "オブジェクトコンテンツプロファイル"
   },
   "configuration": {
-    "GlobalConfig": "Global configuration",
-    "UserConfig": "User configuration",
-    "BankAccount": "Bank Account",
-    "CompanyCurrency": "Company Currency",
-    "CompanySetting": "Company Setting",
-    "CompanyTaxCode": "Company Tax Code",
-    "HelpTopic": "Help Topic",
-    "ImportJob": "Import Job",
-    "LegalEntity": "Legal Entity",
-    "SetupState": "Setup State",
-    "Site": "Site",
-    "UserCompanyMembership": "User Company Membership",
-    "UserPreference": "User Preference"
+    "GlobalConfig": "全体構成",
+    "UserConfig": "ユーザー構成",
+    "BankAccount": "銀行口座",
+    "CompanyCurrency": "会社通貨",
+    "CompanySetting": "会社設定",
+    "CompanyTaxCode": "会社税コード",
+    "HelpTopic": "ヘルプトピック",
+    "ImportJob": "インポートジョブ",
+    "LegalEntity": "法人",
+    "SetupState": "セットアップ状態",
+    "Site": "拠点",
+    "UserCompanyMembership": "ユーザーの会社所属",
+    "UserPreference": "ユーザー設定"
   },
   "helper": {
-    "Address": "Address",
-    "Classification": "Classification",
-    "Countries": "Countries",
-    "Currencies": "Currencies",
-    "SimpleClass": "Class codes",
-    "SimpleStatus": "Status codes",
-    "SimpleType": "Type codes",
-    "SimpleUnit": "Units",
-    "SupportedLocale": "Supported locales",
-    "Tag": "Tags"
+    "Address": "住所",
+    "Classification": "分類",
+    "Countries": "国",
+    "Currencies": "通貨",
+    "SimpleClass": "分類コード",
+    "SimpleStatus": "ステータスコード",
+    "SimpleType": "種別コード",
+    "SimpleUnit": "単位",
+    "SupportedLocale": "対応ロケール",
+    "Tag": "タグ"
   },
   "listTitle": "{{resource}}",
-  "newTitle": "New {{resource}}",
-  "editTitle": "Edit {{resource}}",
+  "newTitle": "新規 {{resource}}",
+  "editTitle": "{{resource}} を編集",
   "strategy": {
-    "Competitor": "Competitor",
-    "StrategyItem": "Strategy topic"
+    "Competitor": "競合",
+    "StrategyItem": "戦略トピック"
   },
   "development": {
-    "CatalogueItem": "Catalog Items",
-    "DevelopmentProject": "Development project"
+    "CatalogueItem": "カタログ品目",
+    "DevelopmentProject": "開発プロジェクト"
   },
   "asset": {
-    "PhysicalAsset": "Physical asset"
+    "PhysicalAsset": "有形資産"
   },
   "catalogue": {
-    "CatalogueItem": "Catalog Items"
+    "CatalogueItem": "カタログ品目"
   },
   "money": {
-    "amountPrimary": "Amount (primary)"
+    "amountPrimary": "金額（主通貨）"
   },
   "agent": {
-    "AgentApiToken": "Agent API Token"
+    "AgentApiToken": "エージェントAPIトークン"
   },
   "security": {
-    "RoleProfile": "Role Profile"
+    "RoleProfile": "ロールプロファイル"
   },
   "supplychain": {
-    "StockMove": "Stock move"
+    "StockMove": "在庫移動"
   }
 }

@@ -1,0 +1,45 @@
+{
+  "title": "Nostr trong steakOS",
+  "pages": [
+    {
+      "title": "Nostr – rốt cuộc là gì?",
+      "icon": "🔓",
+      "text": "Nostr là viết tắt của “Notes and Other Stuff Transmitted by Relays” (ghi chú và những thứ khác được chuyển qua relay). Đây là một hệ thống phi tập trung, đơn giản nhưng mạnh, để người và doanh nghiệp trao đổi, chia sẻ thông tin mà không bị một công ty hay một nền tảng nào kiểm soát.\n\nHãy nghĩ tới những công cụ quen như **Twitter** (nay là X): hữu ích để trao đổi, nhưng do một công ty vận hành, với thuật toán không công khai quyết định bạn thấy gì, và có thể đổi luật chỉ sau một đêm. Nostr là ý ngược lại — relay mở, không một chủ duy nhất, và không có thuật toán bảng tin giấu ở giữa.\n\nNói gọn: Nostr cho bạn một danh tính số do chính bạn sở hữu, và cho phép gửi tin nhắn cùng bản ghi mà một bên trung tâm không kiểm duyệt hay xóa được.",
+      "examples": [
+        "Danh tính doanh nghiệp của bạn ở với bạn, không nằm trong hệ thống đóng của một công ty",
+        "Bản ghi quan trọng gửi qua Nostr không bị sửa hoặc gỡ mà bạn không biết"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Năm câu hỏi về Nostr",
+      "icon": "❓",
+      "text": "Ai dùng được? Bất kỳ ai — người làm tự do, doanh nghiệp nhỏ và công ty lớn.\n\nDùng để làm gì? Danh tính, nhắn tin, chia sẻ tài liệu, và tạo bản ghi kiểm chứng được.\n\nKhi nào hữu ích? Mỗi khi bạn muốn độc lập khỏi các nền tảng lớn, hoặc cần bản ghi không bị sửa.\n\nChạy ở đâu? Toàn cầu — không có máy chủ trung tâm để bị chặn hoặc đánh sập.\n\nVì sao dùng? Nó cho bạn tự do, quyền riêng tư, quyền sở hữu dữ liệu, và được bảo vệ khỏi kiểm duyệt.",
+      "examples": [
+        "Người làm tự do có thể chứng minh đã giao việc vào một ngày cụ thể nhờ bản ghi Nostr",
+        "Công ty có thể chia sẻ hợp đồng hoặc hóa đơn đã xác minh, không bị sửa trộm"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Lợi ích khi dùng Nostr trong kinh doanh",
+      "icon": "✅",
+      "text": "Dùng Nostr trong steakOS mang lại vài lợi ích thực tế:\n\n• Bạn không bị khóa vào nền tảng của một công ty\n• Bản ghi quan trọng (hóa đơn, hợp đồng, trao đổi) trở nên kiểm chứng được và không bị sửa trái phép\n• Bạn vẫn làm việc được kể cả khi nền tảng truyền thống gặp sự cố\n• Nó hỗ trợ quyền riêng tư chặt và quyền sở hữu thật sự với hiện diện số của bạn",
+      "examples": [
+        "Chủ doanh nghiệp biết tài liệu quan trọng không thể bị sửa lén",
+        "Nhóm vẫn làm việc được ngay cả khi email hoặc nền tảng bị gián đoạn"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Bạn chọn dùng Nostr đến mức nào",
+      "icon": "⚖️",
+      "text": "Giống như với Bitcoin, bạn quyết định muốn gắn Nostr sâu đến đâu vào steakOS. Bạn có thể:\n\n• Dùng nhẹ (chủ yếu cho danh tính và xác minh cơ bản)\n• Dùng tích cực hơn (chia sẻ tài liệu và tạo bản ghi kiểm chứng được)\n• Tăng dần khi bạn đã quen\n\nKhông bắt buộc phải dùng nhiều. Nhiều doanh nghiệp bắt đầu nhẹ, rồi đi sâu hơn theo thời gian.",
+      "examples": [
+        "Một doanh nghiệp nhỏ bắt đầu chỉ dùng Nostr cho danh tính và xác minh hóa đơn",
+        "Một công ty đang lớn dần chuyển thêm bản ghi và trao đổi quan trọng sang Nostr"
+      ],
+      "canSkip": true
+    }
+  ]
+}

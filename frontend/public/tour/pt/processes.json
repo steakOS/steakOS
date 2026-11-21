@@ -1,0 +1,45 @@
+{
+  "title": "Processos de negócio e automação",
+  "pages": [
+    {
+      "title": "O que é um processo de negócio?",
+      "icon": "🔄",
+      "text": "Um processo de negócio é simplesmente uma série de passos que você segue para concluir algo no negócio.\n\nExemplos:\n• Criar e enviar uma fatura\n• Pedir estoque novo quando algo está acabando\n• Pagar a equipe no fim do mês\n• Cobrar um cliente que ainda não pagou",
+      "examples": [
+        "Até um negócio de uma pessoa só tem processos — muitas vezes eles existem só na cabeça de quem é dono",
+        "Quando o negócio cresce, esses processos precisam ficar claros para outras pessoas também conseguirem seguir"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Por que os processos importam",
+      "icon": "📋",
+      "text": "Quando os processos são pouco claros ou inconsistentes, você perde tempo, erra e fica estressado. Bons processos ajudam a:\n\n• Ganhar tempo\n• Reduzir erros\n• Facilitar contratar ou delegar\n• Entender o que de fato acontece no negócio",
+      "examples": [
+        "Um autônomo que esquece de enviar faturas com regularidade perde dinheiro todo mês",
+        "Uma equipe pequena em que cada um faz as coisas de um jeito gera confusão e erros"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "O que é automação de processos?",
+      "icon": "⚙️",
+      "text": "Automação significa, simplesmente, deixar o sistema fazer por você o trabalho repetitivo ou baseado em regras.\n\nEm vez de você lembrar de mandar um lembrete quando uma fatura atrasa, o sistema pode fazer isso sozinho. Em vez de copiar dados na mão entre ferramentas, o sistema pode fazer isso por você.",
+      "examples": [
+        "Antes: você confere na mão quais faturas estão vencidas toda sexta-feira\nDepois: o sistema envia lembretes educados automaticamente e mostra uma lista de faturas vencidas",
+        "Antes: você copia os números de vendas para uma planilha todo mês\nDepois: o sistema gera o relatório automaticamente"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Como os sistemas podem ajudar (ou atrapalhar)",
+      "icon": "🛠️",
+      "text": "Um bom sistema de gestão apoia os seus processos e os deixa mais fáceis. Um sistema ruim obriga você a contorná-lo ou cria trabalho a mais.\n\nO steakOS foi pensado para apoiar processos reais de negócio, em vez de brigar com eles. Ele dá flexibilidade para começar simples e acrescentar estrutura só quando você precisar.",
+      "examples": [
+        "Um sistema que obriga a preencher 15 campos só para criar uma fatura simples cria atrito",
+        "Um sistema que deixa você começar pelo básico e acrescentar campos depois reduz o estresse"
+      ],
+      "canSkip": true
+    }
+  ]
+}

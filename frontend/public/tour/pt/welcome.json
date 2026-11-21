@@ -1,0 +1,43 @@
+{
+  "title": "Bem-vindo ao steakOS",
+  "pages": [
+    {
+      "title": "Bem-vindo ao steakOS",
+      "icon": "🥩",
+      "text": "Olá!\n\n**steakOS** é a sigla de:\n\n{{S}}overeign {{T}}ransactional {{E}}nterprise {{A}}utomation {{K}}ernel {{O}}rchestration {{S}}ystem (também conhecido como steakOS)\n\nEsse é o significado oficial do nome, em inglês: software sob o seu controle para transações reais de negócio, automação e operações coordenadas — não um amontoado de ferramentas desconectadas.\n\nSe você está à frente de um negócio — como autônomo, numa equipe pequena ou liderando uma empresa maior — provavelmente sabe como software de gestão pode frustrar. Sistemas complicados, planilhas sem fim e ferramentas que parecem feitas para outra pessoa.\n\n**O steakOS é diferente.**\n\nFoi feito para ser simples o bastante para uma pessoa e poderoso o bastante para equipes em crescimento. Este tour mostra, em linguagem clara, como ele funciona e por que pode ser exatamente o que você precisa.\n\nClique em Próximo para começar!",
+      "canSkip": false
+    },
+    {
+      "title": "Por que este tour importa",
+      "icon": "💡",
+      "text": "A maior parte dos softwares de gestão obriga você a se adaptar à ferramenta. O steakOS foi pensado ao contrário — a ferramenta se adapta ao jeito como os negócios de verdade funcionam.\n\nNa próxima hora, mais ou menos, você aprende as ideias centrais do steakOS para tomar boas decisões na hora de configurar. Você não precisa virar especialista técnico. Só precisa entender o panorama geral.",
+      "examples": [
+        "Você vai entender por que algumas ferramentas criam mais trabalho, em vez de menos",
+        "Você vai ver como tecnologias modernas (IA, Bitcoin e sistemas descentralizados) podem dar liberdade de escolha e facilitar bastante a vida",
+        "Você vai aprender a distinguir os dois casos acima e a fazer escolhas bem mais inteligentes."
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "O que você vai aprender neste tour",
+      "icon": "📚",
+      "text": "Ao final deste tour, você vai entender:\n\n• Como os processos de negócio realmente funcionam\n• O que “automação de processos” significa na prática\n• O modelo internacional APQC, que mantém tudo organizado\n• Como a IA pode ajudar sem tomar o controle\n• Como Bitcoin e Nostr podem entrar no negócio (e o quanto você quer usar)\n• Os conceitos centrais que tornam o steakOS flexível para negócios de qualquer porte",
+      "examples": [
+        "Um pequeno empresário que finalmente entende por que as ferramentas atuais parecem tão penosas",
+        "Um CEO que quer modernizar a empresa sem deixá-la complicada demais"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Sua jornada com o steakOS",
+      "icon": "🛤️",
+      "text": "Este é o caminho simples que vamos seguir juntos:\n\n1. Aprender as ideias principais (este tour)\n2. Rodar o assistente de configuração (você responde a perguntas simples)\n3. Lançar a primeira transação real\n4. Usar o steakOS todo dia, com ajuda inteligente de IA\n5. Crescer e acrescentar recursos novos sempre que precisar",
+      "mermaid": "graph TD\n    A[Aprender os conceitos] --> B[Rodar o assistente de configuração]\n    B --> C[Lançar a primeira transação]\n    C --> D[Uso diário com ajuda de IA]\n    D --> E[Crescer e acrescentar recursos]\n    style A fill:#1f2937,stroke:#fbbf24,stroke-width:3px,color:#ffffff\n    style E fill:#1f2937,stroke:#fbbf24,stroke-width:3px,color:#ffffff",
+      "examples": [
+        "Muita gente termina este tour e se sente pronta para começar no mesmo dia",
+        "Outras pessoas vão no próprio ritmo, pulam algumas seções e voltam depois"
+      ],
+      "canSkip": true
+    }
+  ]
+}

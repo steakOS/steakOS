@@ -1,0 +1,66 @@
+{
+  "title": "Visão técnica e de arquitetura",
+  "pages": [
+    {
+      "title": "Arquitetura e tecnologia",
+      "icon": "⚙️",
+      "text": "Esta seção explica as principais decisões técnicas do steakOS em linguagem simples, sem jargão.\n\nVocê pode pular esta seção inteira sem problema. Ela está aqui só para quem quer entender *por que* certas escolhas foram feitas.\n\nNada aqui é obrigatório para usar o steakOS com sucesso.",
+      "canSkip": true
+    },
+    {
+      "title": "O banco de dados – a memória confiável do seu negócio",
+      "icon": "🗄️",
+      "text": "O steakOS guarda todas as informações importantes do negócio num banco de dados confiável (como na maioria das ferramentas profissionais de gestão).\n\nEsse banco funciona como a memória central do negócio. Ele acompanha clientes, faturas, estoque, transações e configurações de forma estruturada e segura. Usar um banco de dados de verdade deixa os dados consistentes, pesquisáveis e protegidos contra perda.",
+      "examples": [
+        "Quando você cria uma fatura, ela fica salva em segurança para você sempre encontrar depois",
+        "Os relatórios saem rápido porque os dados estão bem organizados"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Eventos – o diário de tudo o que acontece",
+      "icon": "📜",
+      "text": "Além do banco de dados, o steakOS usa um sistema de eventos. Cada ação importante do negócio é registrada como um evento (por exemplo: “A fatura nº 123 foi enviada”, “Pagamento recebido”, “O nível de estoque mudou”).\n\nIsso cria um diário claro e cronológico do que aconteceu no negócio. Ajuda as partes do sistema a trabalharem juntas e deixa mais fácil entender o que ocorreu e quando.",
+      "mermaid": "graph TD\n    Action[Algo acontece<br/>ex.: fatura paga] --> Event[O evento é registrado]\n    Event --> Database[Salvo no banco de dados]\n    Event --> Notifications[Notificações enviadas]\n    Event --> Reports[Relatórios atualizados]",
+      "examples": [
+        "Quando um pagamento entra, um evento é criado para o sistema atualizar sozinho a posição de caixa e marcar a fatura como paga",
+        "Se algo inesperado acontece, você pode rever os eventos e ver exatamente o que ocorreu, passo a passo"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Trilha de auditoria Nostr – segurança extra e independência",
+      "icon": "🔐",
+      "text": "Eventos importantes também podem ser registrados no Nostr (uma rede descentralizada). Isso cria um registro independente e verificável do que aconteceu no negócio, que não pode ser alterado depois.\n\nTambém significa que a identidade do negócio e os registros principais não ficam presos dentro do sistema de uma única empresa. Você ganha proteção extra e a propriedade dos seus dados.",
+      "examples": [
+        "Você consegue provar que uma fatura foi enviada ou paga numa data específica, mesmo anos depois",
+        "O histórico importante do negócio não fica nas mãos de um único fornecedor de software"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Colmeias de IA – ajuda inteligente com controle humano",
+      "icon": "🐝",
+      "text": "O steakOS organiza a IA em “colmeias”. Uma colmeia é um grupo de agentes de IA especializados que trabalham juntos numa área do negócio (por exemplo, Finanças ou Operações), coordenados por um gerente agêntico.\n\nA regra mais importante é que essas colmeias podem sugerir ações e preparar o trabalho, mas sempre pedem a sua aprovação antes de fazer qualquer coisa importante. Você permanece no controle total.",
+      "mermaid": "graph TD\n    You[Você] -->|Pede ajuda| Hive[Colmeia de IA + gerente]\n    Hive -->|Aciona especialistas| Agents[Agentes especialistas]\n    Agents -->|Preparam sugestões| Hive\n    Hive -->|Apresenta opções| You\n    You -->|Aprova ou recusa| Action[Ação executada]",
+      "examples": [
+        "A colmeia de Finanças pode sugerir o envio de lembretes de pagamento, mas você decide se eles saem",
+        "A colmeia de Operações pode destacar atrasos, mas você decide o que fazer"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Como tudo funciona junto",
+      "icon": "🔗",
+      "text": "Aqui vai uma visão simples de como as partes principais do steakOS se conectam:\n\nVocê e a sua equipe usam o steakOS → as colmeias de IA ajudam onde faz sentido → as ações importantes são salvas no banco de dados e registradas como eventos → alguns eventos também podem ser gravados no Nostr, para mais segurança e independência.",
+      "mermaid": "graph TD\n    User[Você / equipe] --> SteakOS[steakOS]\n    SteakOS --> Hives[Colmeias de IA]\n    SteakOS --> Database[(Banco de dados)]\n    SteakOS --> Events[Sistema de eventos]\n    Events -->|Opcional| Nostr[Trilha de auditoria Nostr]\n    Hives --> Suggestions[Sugestões úteis]",
+      "canSkip": true
+    },
+    {
+      "title": "Por que essas escolhas foram feitas",
+      "icon": "🧭",
+      "text": "A arquitetura do steakOS foi pensada com alguns objetivos importantes:\n\n• Manter os seus dados seguros e consistentes\n• Facilitar que as partes do sistema trabalhem juntas\n• Dar a você a propriedade e o controle dos registros do negócio\n• Permitir que a IA ajude sem tirar o seu controle\n• Deixar o sistema flexível o bastante para crescer com o negócio\n\nEssas decisões ajudam o steakOS a continuar confiável, privado e preparado para o futuro, sem deixar de ser simples de usar.",
+      "canSkip": true
+    }
+  ]
+}

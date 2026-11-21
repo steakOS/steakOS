@@ -180,19 +180,19 @@
   "hr": {
     "title": "Dashboard HR",
     "tabs": {
-      "files": "People",
+      "files": "Personal",
       "candidates": "Recruiting",
       "time": "Zeit",
-      "payroll": "Payroll",
+      "payroll": "Lohnabrechnung",
       "plans": "Pläne",
       "goals": "Ziele",
-      "policies": "Policies",
-      "parties": "Parties"
+      "policies": "Richtlinien",
+      "parties": "Parteien"
     },
     "financePayroll": "Finance Payroll →",
     "newFile": "Neue Personalakte",
     "createFile": "Personalakte anlegen",
-    "filesList": "People",
+    "filesList": "Personal",
     "emptyFiles": "Noch keine Personalakten.",
     "newCandidate": "Neue:r Kandidat:in",
     "createCandidate": "Kandidat:in anlegen",
@@ -223,26 +223,26 @@
   "digital": {
     "title": "Dashboard IT",
     "tabs": {
-      "systems": "Systems",
+      "systems": "Systeme",
       "data": "Daten",
-      "solutions": "Solutions",
-      "changes": "Changes",
+      "solutions": "Lösungen",
+      "changes": "Änderungen",
       "cmdb": "CMDB",
-      "support": "IT Support"
+      "support": "IT-Support"
     },
     "newSystem": "Neues System (Platform)",
     "createSystem": "System anlegen",
-    "systemsList": "Systems",
-    "key": "Key",
-    "env": "Env",
+    "systemsList": "Systeme",
+    "key": "Schlüssel",
+    "env": "Umgebung",
     "newData": "Neuer Daten-Datensatz",
     "createData": "Daten anlegen",
     "dataList": "Daten-Datensätze",
     "class": "Klasse",
-    "retention": "Retention",
+    "retention": "Aufbewahrung",
     "newSolution": "Neue Solution / Integration",
     "createSolution": "Solution anlegen",
-    "solutionsList": "Solutions",
+    "solutionsList": "Lösungen",
     "newChange": "Neuer IT-Change",
     "createChange": "Change anlegen",
     "selectChange": "Change wählen",
@@ -583,7 +583,7 @@
     "activateStepHitl": "optional vorschlagen → Mensch genehmigt",
     "activateStepPaste": "Token in Agent-Host einfügen (Hermes / kompatibel)",
     "activateStepSmoke": "Smoke-Read: /api/agent/me",
-    "hitlPanelTitle": "Human-in-the-loop (HITL)",
+    "hitlPanelTitle": "Mensch in der Schleife (HITL)",
     "hitlPanelHint": "Ausstehende Vorschläge von Hermes-Agenten und Desk-Eingaben. Unten genehmigen oder ablehnen."
   },
   "strategy": {
@@ -593,6 +593,14 @@
     "competitorsHint": "Wettbewerber erfassen, die Sie beobachten.",
     "items": "Strategiethemen",
     "itemsHint": "Vision, Mission, Strategien, Bedarfe und Faktoren (leichte Notizen).",
+    "tabs": {
+      "competitors": "Wettbewerber",
+      "topics": "Strategiethemen"
+    },
+    "newCompetitor": "Neuer Wettbewerber",
+    "createCompetitor": "Wettbewerber anlegen",
+    "newTopic": "Neues Thema",
+    "createTopic": "Thema anlegen",
     "startSample": "Beispiel starten",
     "sampleAlreadyStarted": "Beispiel bereits gestartet",
     "sampleCompetitor": "Wettbewerber",
@@ -604,14 +612,24 @@
     "title": "Entwicklung",
     "subtitle": "Einstiegsstufe / leichter Prozess — Produktentwicklungsprojekte. Getrennt von Capability-Projekten.",
     "projects": "Entwicklungsprojekte",
-    "projectsHint": "NPD, Revision und andere Entwicklungsinitiativen (leicht)."
+    "projectsHint": "NPD, Revision und andere Entwicklungsinitiativen (leicht).",
+    "newProject": "Neues Projekt",
+    "createProject": "Projekt anlegen",
+    "tabs": {
+      "projects": "Projekte"
+    }
   },
   "asset": {
     "title": "Anlagen",
     "subtitle": "Einstiegsstufe — physisches Asset-Register. Flags für finanzielle Abschreibung (Finanz-Agenten) und erforderliche Wartung (Plan anhängen; später Shopfloor-/Wartungsaktivitäten).",
     "register": "Physische Anlagen",
     "registerHint": "Name, Kennzeichen, Ort, Verantwortlicher, Status. Optional IT-Link, finanzielle Abschreibung und Wartungs-Flags.",
-    "digitalLink": "Digital- / IT-Desk öffnen →"
+    "digitalLink": "Digital- / IT-Desk öffnen →",
+    "newAsset": "Neue Anlage",
+    "createAsset": "Anlage anlegen",
+    "tabs": {
+      "assets": "Anlagen"
+    }
   },
   "banking": {
     "label": "Banking"

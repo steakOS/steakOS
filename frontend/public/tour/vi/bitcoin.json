@@ -1,0 +1,46 @@
+{
+  "title": "Bitcoin trong steakOS",
+  "pages": [
+    {
+      "title": "Bitcoin – một loại tiền mới cho kinh doanh",
+      "icon": "₿",
+      "text": "Bitcoin thường được mô tả là “vàng số”. Đó là một dạng tiền mà không chính phủ hay ngân hàng nào kiểm soát, hoặc làm mất giá bằng cách phát hành thêm. Trong steakOS, bạn dùng Bitcoin để nhận tiền từ khách, trả nhà cung cấp, và cả trả cho người trong nhóm.\n\nNhiều doanh nghiệp thích vì thanh toán nhanh, đi xuyên biên giới, và phí thường rất thấp so với ngân hàng truyền thống hay thẻ tín dụng.",
+      "examples": [
+        "Một người làm tự do ở châu Âu được khách ở Nam Mỹ trả trong vài phút, gần như không mất phí",
+        "Một doanh nghiệp nhỏ giữ một phần dự trữ bằng Bitcoin để lạm phát không bào mòn giá trị theo thời gian"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Trả và được trả bằng Bitcoin",
+      "icon": "💸",
+      "text": "steakOS giúp gửi và nhận thanh toán Bitcoin song song với tiền truyền thống (tiền pháp định). Bạn lập hóa đơn để khách trả thẳng bằng Bitcoin hoặc Lightning (công nghệ nhanh hơn và rẻ hơn, xây trên Bitcoin).\n\nĐiều này đặc biệt hữu ích nếu bạn làm việc với khách quốc tế, hoặc muốn giảm phí khi nhận tiền.",
+      "examples": [
+        "Một nhà thiết kế gửi hóa đơn và khách trả ngay bằng Bitcoin",
+        "Một cửa hàng trực tuyến nhận Bitcoin và Lightning, cạnh thẻ tín dụng"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Trả cho nhóm bằng Bitcoin",
+      "icon": "👥",
+      "text": "Một số công ty dùng steakOS cho người trong nhóm chọn nhận một phần hoặc toàn bộ lương bằng Bitcoin. Đôi khi việc này được gọi là tích lũy lương bằng Bitcoin.\n\nNó hữu ích với người làm từ xa sống ở nước có đồng tiền không ổn định, hoặc với người chỉ muốn để dành bằng Bitcoin. steakOS giúp đưa đây thành một lựa chọn, song song với cách trả thông thường.",
+      "examples": [
+        "Một người làm từ xa chọn nhận 30% lương bằng Bitcoin mỗi tháng",
+        "Một công ty đang lớn đưa thanh toán Bitcoin thành phúc lợi tùy chọn để thu hút người giỏi quốc tế",
+        "Bạn quyết định đưa một gói hưu trí riêng bằng Bitcoin cho người giỏi nhất hoặc những người lâu năm nhất."
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Bạn quyết định dùng Bitcoin đến mức nào",
+      "icon": "⚖️",
+      "text": "Bạn luôn nắm toàn quyền. steakOS để bạn chọn muốn dùng Bitcoin sâu đến đâu:\n\n• Chỉ thỉnh thoảng, cho thanh toán quốc tế\n• Nhận như một trong vài cách thanh toán\n• Dùng tích cực hơn (lương, dự trữ, hoặc trả nhà cung cấp)\n\nBạn có thể bắt đầu nhỏ và tăng dần nếu hợp với doanh nghiệp. Không ai ép phải dùng nhiều.\nNhư những người dùng Bitcoin lâu năm hay nói: hãy khiêm tốn, cứ tích sats.",
+      "examples": [
+        "Nhiều doanh nghiệp nhỏ bắt đầu chỉ bằng cách nhận Bitcoin từ vài khách quốc tế",
+        "Người khác dần chuyển thêm phần tài chính sang Bitcoin khi đã quen"
+      ],
+      "canSkip": true
+    }
+  ]
+}

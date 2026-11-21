@@ -1,0 +1,36 @@
+{
+  "title": "Hỗ trợ AI – Các tổ",
+  "pages": [
+    {
+      "title": "steakOS dùng AI thế nào: Tổ và tác nhân AI",
+      "icon": "🐝",
+      "text": "Trong steakOS có hai khái niệm gần nhau nhưng khác nhau:\n\n• Một **Tổ** là một nhóm tác nhân AI cùng làm trong một mảng của doanh nghiệp (ví dụ Tài chính hoặc Vận hành). Mỗi Tổ có một **quản lý tác nhân** điều phối cả nhóm.\n\n• **Tác nhân AI** là các chuyên gia riêng lẻ trong một Tổ. Mỗi tác nhân giỏi một việc hẹp (như ghi sổ, gửi nhắc, hoặc kiểm tra chất lượng).\n\nHình dung thế này: một Tổ là một đội nhỏ chuyên biệt. Từng tác nhân AI là thành viên với một kỹ năng rõ.",
+      "examples": [
+        "Tổ Tài chính gồm các tác nhân lo hóa đơn, thanh toán và báo cáo — do một tác nhân quản lý Tài chính điều phối",
+        "Tổ Vận hành gồm các tác nhân tập trung vào giao hàng, nhà cung cấp và kế hoạch sản xuất"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Một Tổ chạy thế nào",
+      "icon": "👥",
+      "text": "Mỗi Tổ được dựng như một đội chuyên nghiệp nhỏ:\n\n• **Quản lý tác nhân**: Đầu mối điều phối của Tổ. Đầu mối này giao việc, xem lại kết quả, và trao đổi với bạn.\n• **Tác nhân chuyên môn**: Từng tác nhân AI rất giỏi một việc cụ thể (ví dụ lập hóa đơn, kiểm tra thanh toán, hoặc phân tích chậm trễ).\n\nKhi bạn xin giúp ở một mảng, quản lý của Tổ gọi đúng tác nhân chuyên môn và gom việc của họ lại trước khi đưa cho bạn.",
+      "mermaid": "graph TD\n    User[Bạn] -->|Yêu cầu| HiveManager[Quản lý tác nhân]\n    HiveManager -->|Giao việc| Specialist1[Tác nhân chuyên môn 1]\n    HiveManager -->|Giao việc| Specialist2[Tác nhân chuyên môn 2]\n    Specialist1 -->|Kết quả| HiveManager\n    Specialist2 -->|Kết quả| HiveManager\n    HiveManager -->|Tóm tắt và trình bày| User",
+      "examples": [
+        "Bạn nhờ Tổ Tài chính “kiểm tra hóa đơn quá hạn”. Quản lý gọi đúng tác nhân và trả về một bản tóm tắt rõ, kèm việc nên làm",
+        "Bạn hỏi Tổ Vận hành về chậm giao hàng. Quản lý phối hợp vài tác nhân chuyên môn và cho bạn một bức tranh rõ"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Người trong vòng lặp – bạn vẫn nắm quyền",
+      "icon": "🛡️",
+      "text": "Một quy tắc quan trọng nhất trong steakOS là AI không tự quyết việc quan trọng nếu chưa có bạn.\n\nCác Tổ và tác nhân của chúng có thể soạn gợi ý, nháp tin nhắn, phân tích số liệu và đề xuất việc nên làm — nhưng lời cuối luôn là của bạn. Đây gọi là người trong vòng lặp (HITL): bạn vẫn nắm toàn quyền, đồng thời vẫn được trợ giúp thông minh.",
+      "examples": [
+        "Một Tổ có thể nháp lời nhắc thanh toán lịch sự, nhưng bạn quyết định có gửi không và gửi lúc nào",
+        "Một Tổ có thể gợi ý chuyển sang nhà cung cấp rẻ hơn, nhưng bạn mới là người quyết"
+      ],
+      "canSkip": true
+    }
+  ]
+}

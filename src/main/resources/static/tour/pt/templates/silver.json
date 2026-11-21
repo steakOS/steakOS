@@ -1,0 +1,118 @@
+{
+  "title": "Modelo Silver",
+  "description": "Para empresas em crescimento (até cerca de 100 pessoas)",
+  "pages": [
+    {
+      "title": "Estratégia e iniciativas – definir a direção e agir",
+      "icon": "🎯",
+      "text": "Estratégia é decidir aonde a empresa quer ir no longo prazo. Iniciativas são os projetos e as ações concretas que você toma para seguir nessa direção. O Silver ajuda empresas em crescimento a manter as metas grandes e os projetos do dia a dia conectados e visíveis para as pessoas certas.",
+      "examples": [
+        "Uma empresa de 60 pessoas define metas anuais e as desdobra em projetos claros, com responsáveis e prazos"
+      ]
+    },
+    {
+      "title": "Desenvolvimento e inovação – criar produtos e serviços melhores",
+      "icon": "💡",
+      "text": "Desenvolvimento é melhorar o que já existe ou criar coisas novas. Inovação é encontrar jeitos mais inteligentes, ou novos, de fazer as coisas. O Silver dá às empresas em crescimento ferramentas melhores para administrar ideias, o trabalho de desenvolvimento e os lançamentos de produtos ou serviços.",
+      "examples": [
+        "Uma indústria acompanha ideias de produtos novos, do conceito ao lançamento, com etapas claras"
+      ]
+    },
+    {
+      "title": "Vendas avançadas – listas de preços e Oportunidades",
+      "icon": "💼",
+      "text": "Vendas é encontrar clientes e transformá-los em quem paga. No Silver, Vendas roda em profundidade Avançada: listas de preços para negócios de médio porte, mais uma mesa de Oportunidades para o funil e os acompanhamentos — assim a equipe em crescimento enxerga o funil sem uma ferramenta à parte.",
+      "examples": [
+        "Uma empresa B2B de 40 pessoas acompanha cada oportunidade e qual lista de preços vale neste trimestre"
+      ]
+    },
+    {
+      "title": "Cadeia de suprimentos e compras – ter o que você precisa na hora",
+      "icon": "📦",
+      "text": "Cadeia de suprimentos e compras cobrem tudo o que envolve comprar materiais, bens ou serviços e garantir que cheguem na hora certa. O Silver ajuda empresas em crescimento a administrar fornecedores, pedidos e entregas com mais confiança.",
+      "examples": [
+        "Uma empresa com vários locais vê níveis de estoque e entregas previstas de todas as unidades numa única visão"
+      ]
+    },
+    {
+      "title": "Serviços e atendimento – entregar e apoiar bem",
+      "icon": "🤝",
+      "text": "Esta área cobre entregar o serviço aos clientes e ajudar quando surgem perguntas ou problemas. O Silver dá às empresas em crescimento ferramentas melhores para administrar solicitações de serviço, acompanhar a satisfação do cliente e tratar o pós-venda de forma consistente.",
+      "examples": [
+        "Uma empresa de serviços com 50 funcionários vê todos os pedidos de clientes em aberto e quem é responsável por cada um"
+      ]
+    },
+    {
+      "title": "Recursos humanos – formar e apoiar a sua equipe",
+      "icon": "👥",
+      "text": "Recursos humanos inclui encontrar as pessoas certas, trazê-las para a empresa, ajudá-las a crescer e mantê-las engajadas. O Silver oferece às empresas em crescimento ferramentas melhores para recrutamento, integração, desenvolvimento e processos básicos de RH.",
+      "examples": [
+        "Uma empresa de 70 pessoas administra candidaturas, listas de integração e metas de desenvolvimento num único sistema"
+      ]
+    },
+    {
+      "title": "Finanças avançadas – cobranças e conferência de três vias",
+      "icon": "💰",
+      "text": "Finanças cobre faturas, pagamentos e relatórios. No Silver, Finanças roda em profundidade Avançada: uma fila de cobranças do que está vencido, para promessas de pagamento, e a conferência de três vias (fatura ↔ pedido de compra ↔ recebimento), para o dinheiro e as mercadorias continuarem alinhados conforme você cresce.",
+      "examples": [
+        "A equipe de finanças vê as faturas vencidas numa fila só e confere faturas de fornecedores com pedidos e recebimentos antes de pagar"
+      ]
+    },
+    {
+      "title": "Ativos e construção – administrar o que a empresa possui",
+      "icon": "🏗️",
+      "text": "Ativos são as coisas que a empresa possui ou usa (prédios, equipamentos, veículos etc.). Construção e manutenção tratam de erguer ou manter os ativos físicos em bom estado. O Silver ajuda empresas em crescimento a acompanhar e administrar melhor os ativos importantes.",
+      "examples": [
+        "Uma empresa com vários locais acompanha equipamentos, cronogramas de manutenção e valores dos ativos num só lugar"
+      ]
+    },
+    {
+      "title": "Governança – risco, resiliência e conformidade",
+      "icon": "⚖️",
+      "text": "Governança é a mesa do Silver para Risco, Resiliência e Conformidade — em apoio à prestação de contas, à transparência, à equidade e à independência. Mantenha um registro leve de riscos e itens de conformidade para a empresa em crescimento ver o que ainda precisa de atenção — sem prometer pacotes completos de governança, risco e conformidade para grandes empresas.",
+      "examples": [
+        "Acompanhe exigências legais importantes e riscos em aberto num único registro do nível Básico, na mesa de Governança"
+      ]
+    },
+    {
+      "title": "Partes interessadas – partes externas e comunicações",
+      "icon": "🗣️",
+      "text": "A mesa de Partes interessadas guarda partes externas, um registro leve de ética e comunicações e um registro simples de contratos. Ela vem no pacote Silver e permanece ligada — não dá para desligar uma a uma na configuração.",
+      "examples": [
+        "Cadastre parceiros importantes e registre abordagens sensíveis para a equipe compartilhar um único histórico honesto"
+      ]
+    },
+    {
+      "title": "Mensagens opcionais – e-mail e Telegram",
+      "icon": "✉️",
+      "text": "O Silver pode enviar e-mail de saída e avisos no Telegram, ambos opcionais. Os dois ficam desligados por padrão até você incluir credenciais em Sistema → Integrações. Mensagens não são obrigatórias para abrir o pacote Silver.",
+      "examples": [
+        "Ligue o e-mail depois, quando o SMTP estiver pronto; deixe o Telegram desligado até configurar um token do bot"
+      ]
+    },
+    {
+      "title": "Qualidade, mudança e gestão do conhecimento",
+      "icon": "✅",
+      "text": "A gestão da qualidade ajuda a garantir que produtos e serviços atendam ao padrão esperado. A gestão de mudanças ajuda a empresa a se adaptar quando as coisas precisam ser feitas de outro jeito. A gestão do conhecimento ajuda a registrar e compartilhar informação útil dentro da empresa. O Silver apoia empresas em crescimento nessas áreas, com mais estrutura.",
+      "examples": [
+        "Uma indústria acompanha problemas de qualidade e garante que as lições aprendidas sejam compartilhadas entre as equipes"
+      ]
+    },
+    {
+      "title": "Análise e comparação – aprender com os seus números",
+      "icon": "📊",
+      "text": "A análise ajuda a entender o que acontece no negócio por meio dos dados. Comparar o desempenho é olhar os seus resultados contra os de outros ou contra as suas próprias metas. O Silver dá às empresas em crescimento ferramentas mais fortes de relatório e análise.",
+      "examples": [
+        "A gestão vê quais departamentos ou produtos vão bem e onde é preciso melhorar"
+      ]
+    },
+    {
+      "title": "Agentes – apoio de IA mais inteligente em toda a empresa",
+      "icon": "🤖",
+      "text": "O Silver inclui agentes de IA mais avançados, que podem ajudar em vários departamentos. Esses agentes assumem tarefas de rotina mais complexas e dão mais apoio às equipes.",
+      "examples": [
+        "Um agente de IA ajuda a equipe de finanças preparando relatórios mensais automaticamente e destacando números fora do comum"
+      ]
+    }
+  ]
+}

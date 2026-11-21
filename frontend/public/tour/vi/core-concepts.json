@@ -1,0 +1,56 @@
+{
+  "title": "Khái niệm cốt lõi của hệ thống",
+  "pages": [
+    {
+      "title": "Khái niệm cốt lõi: hỗ trợ đa ngôn ngữ",
+      "icon": "🌍",
+      "text": "steakOS có thể chạy nhiều ngôn ngữ cùng lúc. Nghĩa là người trong nhóm hoặc khách hàng dùng hệ thống bằng ngôn ngữ họ thích.\n\nNgay cả doanh nghiệp nhỏ cũng hưởng lợi khi làm việc với khách quốc tế, hoặc khi có người trong nhóm thoải mái hơn với ngôn ngữ khác.",
+      "examples": [
+        "Một cửa hàng trực tuyến nhỏ phục vụ khách cả tiếng Anh và tiếng Đức mà không cần hai hệ thống",
+        "Một công ty đang lớn có người ở nhiều nước, mỗi người dùng steakOS bằng tiếng mẹ đẻ"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Đa công ty và đa địa điểm",
+      "icon": "🏢",
+      "text": "Bạn quản lý nhiều hơn một công ty, hoặc nhiều hơn một địa điểm, trong cùng một hệ thống steakOS.\n\nĐiều này hữu ích nếu bạn có nhiều pháp nhân, nhiều chi nhánh, cửa hàng, kho, hoặc điểm dịch vụ. Mọi thứ nằm gọn một chỗ, nhưng dữ liệu vẫn tách rõ khi cần.",
+      "examples": [
+        "Chủ một doanh nghiệp nhỏ điều hành hai công ty riêng và quản lý cả hai từ một lần đăng nhập",
+        "Công ty có ba địa điểm thực xem được tồn kho và doanh số của mọi nơi trên một màn hình"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Hỗ trợ đa tiền tệ",
+      "icon": "💱",
+      "text": "Bên cạnh Bitcoin, steakOS hỗ trợ nhiều loại tiền và tự xử lý quy đổi. Điều này đặc biệt hữu ích nếu bạn bán cho khách ở nhiều nước, hoặc làm việc với nhà cung cấp quốc tế.\n\nBạn xem báo cáo theo tiền chính, đồng thời vẫn làm việc với loại tiền khác khi cần.",
+      "examples": [
+        "Người làm tự do xuất hóa đơn cho khách bằng EUR, USD và CHF, rồi thấy mọi thứ quy về tiền chính của mình",
+        "Một nhà sản xuất nhỏ mua nguyên liệu bằng một loại tiền và bán sản phẩm bằng loại khác, không phải tính tay"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Hỗ trợ quy định và thuế khác nhau",
+      "icon": "⚖️",
+      "text": "Mỗi nước và mỗi vùng có quy tắc riêng về thuế, hóa đơn, báo cáo, bảo vệ dữ liệu, quyền riêng tư và nhiều thứ khác. steakOS được thiết kế để hỗ trợ các yêu cầu pháp lý khác nhau, để bạn tuân thủ dễ hơn.\n\nĐiều này càng quan trọng khi doanh nghiệp vượt biên giới, hoặc khi quy định thay đổi.",
+      "examples": [
+        "Một doanh nghiệp nhỏ hoạt động ở hai nước xử lý các quy tắc thuế GTGT khác nhau mà không rối",
+        "Một công ty đang lớn thích nghi dễ hơn khi luật thuế đổi ở một trong các nước họ đang hoạt động",
+        "Một công ty đang lớn phải chứng minh đã có khung tuân thủ và hệ thống quản lý rủi ro"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Vì sao những tính năng này vẫn quan trọng với doanh nghiệp nhỏ",
+      "icon": "🚀",
+      "text": "Bạn có thể nghĩ đa công ty hay đa tiền tệ chỉ dành cho công ty lớn. Thực ra chúng giúp doanh nghiệp sẵn sàng cho phía trước.\n\nDù bắt đầu nhỏ, có sẵn các khả năng này ngay từ đầu nghĩa là bạn không phải đổi hệ thống sau, khi doanh nghiệp lớn lên hoặc đi ra quốc tế.",
+      "examples": [
+        "Người làm tự do bắt đầu có khách quốc tế thì không cần đổi công cụ sau này",
+        "Nhóm nhỏ mở địa điểm thứ hai vẫn dùng cùng hệ thống, không phải thay lớn"
+      ],
+      "canSkip": true
+    }
+  ]
+}

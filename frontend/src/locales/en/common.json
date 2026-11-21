@@ -606,6 +606,12 @@
       "goldenFinance": "FinanceBasics first golden cut (F-S0–F-S7)",
       "goldenTrunkNote": "{{version}} — golden trunk. Observability L1–L2: public /api/health + ready, Prometheus /api/ops/metrics, Uptime Kuma + Grafana on Umbrel.",
       "productLine": "Product line",
+      "productLineNames": {
+        "SBM": "Small Business Model (SBM)",
+        "SMB": "Small & Mid-Size Business (SMB)",
+        "LSB": "Large-Size Business Model (LSB)",
+        "MNC": "Multi-National Corporation (MNC)"
+      },
       "releaseTrain": "Release train (R)",
       "softwareV": "Software (V)",
       "semver": "SemVer",

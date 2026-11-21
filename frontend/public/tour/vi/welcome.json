@@ -1,0 +1,43 @@
+{
+  "title": "Chào mừng đến với steakOS",
+  "pages": [
+    {
+      "title": "Chào mừng đến với steakOS",
+      "icon": "🥩",
+      "text": "Chào bạn!\n\n**steakOS** là viết tắt của:\n\n{{S}}overeign {{T}}ransactional {{E}}nterprise {{A}}utomation {{K}}ernel {{O}}rchestration {{S}}ystem (còn gọi là steakOS)\n\nĐó là tên chính thức bằng tiếng Anh — các chữ cái đầu ghép thành steakOS. Nghĩa là: phần mềm bạn làm chủ, dùng cho giao dịch kinh doanh thật, tự động hóa và điều phối vận hành — không phải một đống công cụ rời nhau.\n\nNếu bạn đang kinh doanh — làm tự do một mình, dẫn một nhóm nhỏ, hay đứng đầu một công ty lớn hơn — chắc bạn biết phần mềm doanh nghiệp hay khó chịu thế nào. Hệ thống rối, bảng tính không dứt, và những công cụ như được làm cho người khác.\n\n**steakOS thì khác.**\n\nNó đủ đơn giản cho một người, và đủ mạnh cho nhóm đang lớn. Tour này cho bạn thấy, bằng lời dễ hiểu, cách nó chạy và vì sao nó có thể đúng thứ bạn cần.\n\nBấm Tiếp để bắt đầu!",
+      "canSkip": false
+    },
+    {
+      "title": "Vì sao tour này quan trọng",
+      "icon": "💡",
+      "text": "Phần lớn phần mềm doanh nghiệp bắt bạn phải uốn mình theo công cụ. steakOS được thiết kế ngược lại — công cụ uốn theo cách doanh nghiệp thật vẫn làm việc.\n\nTrong khoảng một giờ tới, bạn sẽ học các ý cốt lõi của steakOS để quyết định cho đúng khi thiết lập. Bạn không cần thành chuyên gia kỹ thuật. Chỉ cần thấy bức tranh lớn.",
+      "examples": [
+        "Bạn sẽ hiểu vì sao một số công cụ tạo thêm việc, thay vì bớt việc",
+        "Bạn sẽ thấy công nghệ hiện nay (AI, Bitcoin và hệ thống phi tập trung) có thể cho bạn quyền tự chọn, và làm cuộc sống dễ hơn đáng kể",
+        "Bạn sẽ phân biệt được hai ví dụ trên và chọn khôn hơn nhiều."
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Bạn sẽ học được gì trong tour này",
+      "icon": "📚",
+      "text": "Cuối tour này, bạn sẽ hiểu:\n\n• Quy trình kinh doanh thực sự chạy thế nào\n• “Tự động hóa quy trình” nghĩa là gì khi làm thật\n• Khung APQC quốc tế giúp mọi thứ có chỗ\n• AI giúp bạn mà không lấy mất quyền\n• Bitcoin và Nostr dùng trong kinh doanh ra sao (và bạn muốn dùng đến mức nào)\n• Các khái niệm cốt lõi khiến steakOS linh hoạt với mọi quy mô",
+      "examples": [
+        "Chủ một doanh nghiệp nhỏ cuối cùng hiểu vì sao công cụ hiện tại lại mệt đến thế",
+        "Một CEO muốn hiện đại hóa công ty mà không làm mọi thứ rối thêm"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Hành trình của bạn với steakOS",
+      "icon": "🛤️",
+      "text": "Đây là lối đi đơn giản chúng ta sẽ đi cùng nhau:\n\n1. Học các ý lớn (tour này)\n2. Chạy trình hướng dẫn cấu hình (bạn trả lời vài câu đơn giản)\n3. Hạch toán giao dịch thực đầu tiên\n4. Dùng steakOS mỗi ngày với trợ giúp AI\n5. Lớn lên và thêm tính năng khi bạn cần",
+      "mermaid": "graph TD\n    A[Học các khái niệm] --> B[Chạy trình hướng dẫn cấu hình]\n    B --> C[Hạch toán giao dịch đầu tiên]\n    C --> D[Dùng hằng ngày với trợ giúp AI]\n    D --> E[Lớn lên và thêm tính năng]\n    style A fill:#1f2937,stroke:#fbbf24,stroke-width:3px,color:#ffffff\n    style E fill:#1f2937,stroke:#fbbf24,stroke-width:3px,color:#ffffff",
+      "examples": [
+        "Nhiều người xong tour và thấy sẵn sàng bắt đầu ngay trong ngày",
+        "Người khác đi chậm, bỏ một vài phần, rồi quay lại sau"
+      ],
+      "canSkip": true
+    }
+  ]
+}

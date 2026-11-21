@@ -1,171 +1,171 @@
 {
   "core": {
-    "Task": "Task"
+    "Task": "Tarefa"
   },
   "sales": {
-    "CatalogueItem": "Catalog Items",
-    "Customer": "Customer",
-    "CustomerQuote": "Customer quote",
-    "QuoteLine": "Quote line",
-    "SalesOrder": "Sales order",
-    "OrderLine": "Order line",
-    "GoToMarket": "Go-to-market",
-    "Market": "Market",
-    "SalesPlan": "Sales plan"
+    "CatalogueItem": "Itens de catálogo",
+    "Customer": "Cliente",
+    "CustomerQuote": "Cotação do cliente",
+    "QuoteLine": "Linha da cotação",
+    "SalesOrder": "Pedido de venda",
+    "OrderLine": "Linha do pedido",
+    "GoToMarket": "Entrada no mercado",
+    "Market": "Mercado",
+    "SalesPlan": "Plano de vendas"
   },
   "procurement": {
-    "CatalogueItem": "Catalog Items",
-    "Vendor": "Vendor",
-    "PurchaseOrder": "Purchase order",
-    "PurchaseOrderLine": "PO line",
-    "Receipt": "Receipt",
-    "ReceiptLine": "Receipt line",
-    "Contract": "Contract",
-    "SourcingCategory": "Sourcing category",
-    "SourcingPlan": "Sourcing plan"
+    "CatalogueItem": "Itens de catálogo",
+    "Vendor": "Fornecedor",
+    "PurchaseOrder": "Pedido de compra",
+    "PurchaseOrderLine": "Linha do pedido de compra",
+    "Receipt": "Recebimento",
+    "ReceiptLine": "Linha de recebimento",
+    "Contract": "Contrato",
+    "SourcingCategory": "Categoria de suprimentos",
+    "SourcingPlan": "Plano de suprimentos"
   },
   "production": {
-    "Product": "Product",
-    "Component": "Component",
-    "CatalogueItem": "Catalog Items",
-    "BillOfMaterials": "Bill of materials",
-    "BomItem": "BOM item",
-    "ProductionOrder": "Production order",
-    "Lot": "Lot",
-    "Check": "Check",
-    "StockMove": "Stock move"
+    "Product": "Produto",
+    "Component": "Componente",
+    "CatalogueItem": "Itens de catálogo",
+    "BillOfMaterials": "Lista de materiais",
+    "BomItem": "Item da lista de materiais",
+    "ProductionOrder": "Ordem de produção",
+    "Lot": "Lote",
+    "Check": "Verificação",
+    "StockMove": "Movimento de estoque"
   },
   "delivery": {
-    "CatalogueItem": "Catalog Items",
-    "Service": "Service",
-    "Resource": "Resource",
-    "ServiceOrder": "Service order",
-    "ServiceOrderLine": "Service order line"
+    "CatalogueItem": "Itens de catálogo",
+    "Service": "Serviço",
+    "Resource": "Recurso",
+    "ServiceOrder": "Ordem de serviço",
+    "ServiceOrderLine": "Linha da ordem de serviço"
   },
   "service": {
-    "Claims": "Claims",
-    "Inquiry": "Inquiry",
+    "Claims": "Reclamações",
+    "Inquiry": "Consulta",
     "Rma": "RMA",
-    "Satisfaction": "Satisfaction",
-    "ServiceLevel": "Service level",
-    "Warranty": "Warranty"
+    "Satisfaction": "Satisfação",
+    "ServiceLevel": "Nível de serviço",
+    "Warranty": "Garantia"
   },
   "human": {
-    "Candidate": "Candidate",
-    "Goal": "Goal",
-    "HRFile": "HR file",
-    "HeadcountPlan": "Headcount plan",
-    "PartyAccess": "Party access",
-    "Payroll": "Payroll",
-    "Policy": "Policy",
-    "TimeTrack": "Time track"
+    "Candidate": "Candidato",
+    "Goal": "Meta",
+    "HRFile": "Arquivo de RH",
+    "HeadcountPlan": "Plano de quadro",
+    "PartyAccess": "Acesso da parte",
+    "Payroll": "Folha de pagamento",
+    "Policy": "Política",
+    "TimeTrack": "Apontamento de horas"
   },
   "digital": {
-    "ConfigItem": "Config item",
-    "Data": "Data",
-    "ITChange": "IT change",
-    "ItTicket": "IT ticket",
-    "Solution": "Solution",
-    "System": "System"
+    "ConfigItem": "Item de configuração",
+    "Data": "Dados",
+    "ITChange": "Alteração de TI",
+    "ItTicket": "Chamado de TI",
+    "Solution": "Solução",
+    "System": "Sistema"
   },
   "finance": {
-    "Account": "Account",
-    "Budget": "Budget",
-    "Invoice": "Invoice",
-    "JournalEntry": "Journal entry",
-    "JournalLine": "Journal line",
-    "Payable": "Payable",
-    "Payment": "Payment",
-    "PaymentOption": "Payment option",
-    "PayrollItem": "Payroll item",
-    "Tax": "Tax",
-    "Treasury": "Treasury",
-    "TaxCode": "Tax Code"
+    "Account": "Conta",
+    "Budget": "Orçamento",
+    "Invoice": "Fatura",
+    "JournalEntry": "Lançamento",
+    "JournalLine": "Linha de lançamento",
+    "Payable": "Conta a pagar",
+    "Payment": "Pagamento",
+    "PaymentOption": "Opção de pagamento",
+    "PayrollItem": "Item da folha",
+    "Tax": "Imposto",
+    "Treasury": "Tesouraria",
+    "TaxCode": "Código fiscal"
   },
   "capability": {
-    "Change": "Change",
-    "ChangeItem": "Change item",
-    "KnowledgeArea": "Knowledge area",
-    "Portfolio": "Portfolio",
-    "Procedure": "Procedure",
-    "Process": "Process",
-    "ProcessStep": "Process step",
-    "Program": "Program",
-    "Project": "Project",
-    "ProjectItem": "Project item",
-    "Quality": "Quality",
-    "QualityItem": "Quality item",
-    "Standard": "Standard"
+    "Change": "Alteração",
+    "ChangeItem": "Item de alteração",
+    "KnowledgeArea": "Área de conhecimento",
+    "Portfolio": "Portfólio",
+    "Procedure": "Procedimento",
+    "Process": "Processo",
+    "ProcessStep": "Etapa do processo",
+    "Program": "Programa",
+    "Project": "Projeto",
+    "ProjectItem": "Item do projeto",
+    "Quality": "Qualidade",
+    "QualityItem": "Item de qualidade",
+    "Standard": "Padrão"
   },
   "agents": {
-    "Agent": "Agent",
-    "AgentHumanLink": "Agent–human link",
-    "Approval": "Approval",
-    "Hive": "Hive",
-    "Memory": "Memory"
+    "Agent": "Agente",
+    "AgentHumanLink": "Vínculo agente–humano",
+    "Approval": "Aprovação",
+    "Hive": "Colmeia",
+    "Memory": "Memória"
   },
   "generic": {
-    "Content": "Content",
-    "ContentType": "Content type",
-    "ContentTypeConfig": "Content type config",
-    "ContentBlob": "Content Blob",
-    "ObjectContent": "Object Content",
-    "ObjectContentProfile": "Object Content Profile"
+    "Content": "Conteúdo",
+    "ContentType": "Tipo de conteúdo",
+    "ContentTypeConfig": "Configuração do tipo de conteúdo",
+    "ContentBlob": "Blob de conteúdo",
+    "ObjectContent": "Conteúdo do objeto",
+    "ObjectContentProfile": "Perfil de conteúdo do objeto"
   },
   "configuration": {
-    "GlobalConfig": "Global configuration",
-    "UserConfig": "User configuration",
-    "BankAccount": "Bank Account",
-    "CompanyCurrency": "Company Currency",
-    "CompanySetting": "Company Setting",
-    "CompanyTaxCode": "Company Tax Code",
-    "HelpTopic": "Help Topic",
-    "ImportJob": "Import Job",
-    "LegalEntity": "Legal Entity",
-    "SetupState": "Setup State",
-    "Site": "Site",
-    "UserCompanyMembership": "User Company Membership",
-    "UserPreference": "User Preference"
+    "GlobalConfig": "Configuração global",
+    "UserConfig": "Configuração do usuário",
+    "BankAccount": "Conta bancária",
+    "CompanyCurrency": "Moeda da empresa",
+    "CompanySetting": "Configuração da empresa",
+    "CompanyTaxCode": "Código fiscal da empresa",
+    "HelpTopic": "Tópico de ajuda",
+    "ImportJob": "Trabalho de importação",
+    "LegalEntity": "Pessoa jurídica",
+    "SetupState": "Estado da configuração",
+    "Site": "Unidade",
+    "UserCompanyMembership": "Vínculo usuário–empresa",
+    "UserPreference": "Preferência do usuário"
   },
   "helper": {
-    "Address": "Address",
-    "Classification": "Classification",
-    "Countries": "Countries",
-    "Currencies": "Currencies",
-    "SimpleClass": "Class codes",
-    "SimpleStatus": "Status codes",
-    "SimpleType": "Type codes",
-    "SimpleUnit": "Units",
-    "SupportedLocale": "Supported locales",
-    "Tag": "Tags"
+    "Address": "Endereço",
+    "Classification": "Classificação",
+    "Countries": "Países",
+    "Currencies": "Moedas",
+    "SimpleClass": "Códigos de classe",
+    "SimpleStatus": "Códigos de status",
+    "SimpleType": "Códigos de tipo",
+    "SimpleUnit": "Unidades",
+    "SupportedLocale": "Idiomas suportados",
+    "Tag": "Etiquetas"
   },
   "listTitle": "{{resource}}",
-  "newTitle": "New {{resource}}",
-  "editTitle": "Edit {{resource}}",
+  "newTitle": "Novo {{resource}}",
+  "editTitle": "Editar {{resource}}",
   "strategy": {
-    "Competitor": "Competitor",
-    "StrategyItem": "Strategy topic"
+    "Competitor": "Concorrente",
+    "StrategyItem": "Tema de estratégia"
   },
   "development": {
-    "CatalogueItem": "Catalog Items",
-    "DevelopmentProject": "Development project"
+    "CatalogueItem": "Itens de catálogo",
+    "DevelopmentProject": "Projeto de desenvolvimento"
   },
   "asset": {
-    "PhysicalAsset": "Physical asset"
+    "PhysicalAsset": "Ativo físico"
   },
   "catalogue": {
-    "CatalogueItem": "Catalog Items"
+    "CatalogueItem": "Itens de catálogo"
   },
   "money": {
-    "amountPrimary": "Amount (primary)"
+    "amountPrimary": "Valor (principal)"
   },
   "agent": {
-    "AgentApiToken": "Agent API Token"
+    "AgentApiToken": "Token de API do agente"
   },
   "security": {
-    "RoleProfile": "Role Profile"
+    "RoleProfile": "Perfil de função"
   },
   "supplychain": {
-    "StockMove": "Stock move"
+    "StockMove": "Movimento de estoque"
   }
 }

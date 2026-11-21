@@ -1,0 +1,26 @@
+{
+  "title": "Sua jornada no steakOS",
+  "pages": [
+    {
+      "title": "Sua jornada no steakOS",
+      "icon": "🛤️",
+      "text": "O caminho é claro e vale a pena:\n1. Aprender as ideias principais (este tour)\n2. Configurar o sistema com um assistente simples\n3. Fazer a primeira transação de verdade\n4. Usar no dia a dia, com ajuda inteligente\n5. Crescer junto com o negócio",
+      "examples": [
+        "Dia 1: envie a primeira fatura e sinta que conseguiu",
+        "Semana 2: o sistema começa a dar sugestões úteis, sozinho",
+        "Mês 3: acrescente recursos novos quando o negócio precisar"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "O que esperar depois do tour",
+      "icon": "🚀",
+      "text": "Depois deste tour, você roda o assistente de configuração. Ele faz perguntas simples e monta o sistema com base nas suas respostas. Aí você está pronto para lançar a primeira transação real.",
+      "examples": [
+        "O dono de uma loja pequena lançou a primeira venda no mesmo dia",
+        "Um consultor deixou a primeira fatura de cliente pronta em menos de 10 minutos"
+      ],
+      "canSkip": true
+    }
+  ]
+}

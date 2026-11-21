@@ -1,655 +1,655 @@
 {
   "ui": {
-    "openBrowser": "Open process browser",
-    "seedHint": "If the catalogue is empty, use Seed common processes on Capability → Processes.",
-    "hoverHint": "Hover or focus a step for What / Who / Where. On touch, tap to pin the tip. Esc closes.",
-    "tipWhat": "What",
-    "tipWho": "Who",
-    "tipWhere": "Where",
-    "tipPitfall": "Pitfall",
-    "tipStub": "planned / stub",
-    "noTip": "No tip text yet — reseed SYSTEM processes after tips land.",
-    "helpKey": "Help key",
-    "helpCenter": "Help center",
-    "openDesk": "Open",
-    "flow": "Flow",
-    "stepsHeading": "Steps",
-    "systemReadonly": "SYSTEM process steps are read-only. Clone as a HUMAN process to customize.",
-    "diagramAria": "Process flowchart",
-    "stepAria": "Process step {{stepNo}}",
-    "stepTipAria": "Step {{stepNo}} tip",
-    "renderError": "Could not render diagram",
-    "noSteps": "No steps",
-    "closeTip": "Close tip",
-    "dependsOn": "Depends on",
-    "implemented": "Implemented",
-    "planned": "Planned",
-    "yours": "Yours",
-    "related": "Related",
-    "mapTitle": "Catalogue map",
-    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.",
-    "mapEmpty": "No catalogue processes to show."
+    "openBrowser": "プロセスブラウザを開く",
+    "seedHint": "カタログが空なら、能力 → プロセスの「共通プロセスを投入」を使ってください。",
+    "hoverHint": "ステップに合わせると、何を・誰が・どこでが分かります。タッチではタップでヒントを固定します。Esc で閉じます。",
+    "tipWhat": "何を",
+    "tipWho": "誰が",
+    "tipWhere": "どこで",
+    "tipPitfall": "落とし穴",
+    "tipStub": "計画 / スタブ",
+    "noTip": "ヒント文はまだありません — ヒントが入ったら SYSTEM プロセスを再投入してください。",
+    "helpKey": "ヘルプキー",
+    "helpCenter": "ヘルプセンター",
+    "openDesk": "開く",
+    "flow": "流れ",
+    "stepsHeading": "ステップ",
+    "systemReadonly": "SYSTEM プロセスのステップは読み取り専用です。カスタムするなら HUMAN プロセスとして複製してください。",
+    "diagramAria": "プロセスフロー図",
+    "stepAria": "プロセスステップ {{stepNo}}",
+    "stepTipAria": "ステップ {{stepNo}} のヒント",
+    "renderError": "図を描画できませんでした",
+    "noSteps": "ステップなし",
+    "closeTip": "ヒントを閉じる",
+    "dependsOn": "依存先",
+    "implemented": "実装済み",
+    "planned": "計画",
+    "yours": "自分用",
+    "related": "関連",
+    "mapTitle": "カタログマップ",
+    "mapNote": "カタログプロセス {{total}} 件のうち {{implemented}} 件を実装しています。残りは計画です。99%という主張ではありません。",
+    "mapEmpty": "表示するカタログプロセスはありません。"
   },
   "labels": {
-    "AS_INQUIRY": "Inquiry",
+    "AS_INQUIRY": "問い合わせ",
     "AS_RMA": "RMA",
-    "SCM_PO_FULFILL": "PO",
-    "SCM_MAKE_TO_STOCK": "Make→stock",
-    "SALES_QUOTE_TO_ORDER": "Quote→Order",
-    "FIN_INVOICE_SETTLE": "Invoice",
-    "FIN_LEDGER": "Ledger",
-    "DEL_SERVICE_ORDER": "Service order",
-    "HR_CANDIDATE_HIRE": "Hire",
-    "CAP_PROJECT": "Project",
-    "DIG_IT_TICKET": "IT ticket",
-    "DIG_IT_CHANGE": "IT change",
+    "SCM_PO_FULFILL": "発注",
+    "SCM_MAKE_TO_STOCK": "製造→在庫",
+    "SALES_QUOTE_TO_ORDER": "見積→受注",
+    "FIN_INVOICE_SETTLE": "請求書",
+    "FIN_LEDGER": "元帳",
+    "DEL_SERVICE_ORDER": "サービスオーダー",
+    "HR_CANDIDATE_HIRE": "採用",
+    "CAP_PROJECT": "プロジェクト",
+    "DIG_IT_TICKET": "ITチケット",
+    "DIG_IT_CHANGE": "IT変更",
     "AR_HITL_APPROVAL": "HITL",
-    "AST_ASSET_LIFECYCLE": "Asset",
-    "DEV_PROJECT_DELIVER": "Dev project",
-    "STR_STRATEGY_ITEM": "Strategy item",
-    "STR_COMPETITOR_WATCH": "Competitor watch",
-    "GRC_RISK_TREAT": "Risk",
-    "GRC_COMPLIANCE_ITEM": "Compliance",
-    "STK_PARTY_ENGAGE": "Stakeholder",
-    "FIN_PAYABLE": "Payable",
-    "SALES_OPPORTUNITY": "Opportunity",
-    "SALES_PRICE_LIST": "Price list"
+    "AST_ASSET_LIFECYCLE": "資産",
+    "DEV_PROJECT_DELIVER": "開発プロジェクト",
+    "STR_STRATEGY_ITEM": "戦略項目",
+    "STR_COMPETITOR_WATCH": "競合ウォッチ",
+    "GRC_RISK_TREAT": "リスク",
+    "GRC_COMPLIANCE_ITEM": "コンプライアンス",
+    "STK_PARTY_ENGAGE": "ステークホルダー",
+    "FIN_PAYABLE": "買掛",
+    "SALES_OPPORTUNITY": "案件",
+    "SALES_PRICE_LIST": "価格表"
   },
   "catalogue": {
     "SCM_PO_FULFILL": {
-      "name": "Purchase order",
-      "description": "Happy path: create PO → send → confirm receipt → payable → payment → vendor paid. Implemented on the SCM desk.",
+      "name": "発注",
+      "description": "基本の流れ: 発注を作成 → 送付 → 入庫確認 → 買掛 → 支払 → 仕入先支払済み。SCMデスクで実装。",
       "steps": {
         "scm.po.create": {
-          "name": "Create purchase order (draft)"
+          "name": "発注を作成（下書き）"
         },
         "scm.po.send": {
-          "name": "Send purchase order"
+          "name": "発注を送付"
         },
         "scm.po.receive": {
-          "name": "Confirm receipt"
+          "name": "入庫を確認"
         },
         "scm.po.payable": {
-          "name": "Payable item"
+          "name": "買掛項目"
         },
         "scm.po.pay": {
-          "name": "Payment run / pay"
+          "name": "支払実行 / 支払"
         },
         "scm.po.paid": {
-          "name": "Confirmed vendor payment"
+          "name": "仕入先支払を確認"
         }
       }
     },
     "SCM_MAKE_TO_STOCK": {
-      "name": "Make to stock",
-      "description": "Release → start → complete (OPEN lot) → quality check → PASS posts stock. Shop floor.",
+      "name": "見込生産",
+      "description": "リリース → 開始 → 完了（OPEN ロット）→ 品質検査 → PASS で在庫計上。現場。",
       "steps": {
         "scm.prod.release": {
-          "name": "Release production order",
-          "tipWhat": "Release a draft production order so the floor can start it.",
-          "tipWho": "Shop floor / planner",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Completing without release skips the planned sequence but is still allowed from DRAFT."
+          "name": "製造オーダーをリリース",
+          "tipWhat": "下書きの製造オーダーをリリースし、現場が開始できるようにします。",
+          "tipWho": "現場 / 計画",
+          "tipWhere": "現場 → 製造",
+          "tipPitfall": "リリースなしの完了は予定の順序を飛ばしますが、DRAFT からでも認められます。"
         },
         "scm.prod.start": {
-          "name": "Start production",
-          "tipWhat": "Mark the order in progress on the floor.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Starting a cancelled order is blocked."
+          "name": "製造を開始",
+          "tipWhat": "現場でオーダーを進行中にします。",
+          "tipWho": "現場",
+          "tipWhere": "現場 → 製造",
+          "tipPitfall": "キャンセル済みオーダーの開始はできません。"
         },
         "scm.prod.complete": {
-          "name": "Complete production (create lot)",
-          "tipWhat": "Finish the make order. For goods this creates an OPEN lot — stock is not posted yet.",
-          "tipWho": "Shop floor",
-          "tipWhere": "Shop floor → Production",
-          "tipPitfall": "Expecting on-hand to rise at complete — it rises only after QA PASS."
+          "name": "製造を完了（ロットを作成）",
+          "tipWhat": "製造オーダーを終えます。物品なら OPEN のロットができます — 在庫はまだ計上されません。",
+          "tipWho": "現場",
+          "tipWhere": "現場 → 製造",
+          "tipPitfall": "完了時に手持が増えると思い込む — 増えるのは QA の PASS のあとだけです。"
         },
         "scm.qa.check": {
-          "name": "Quality check (PASS / FAIL / HOLD)",
-          "tipWhat": "Inspect the lot. PASS releases quantity into stock; FAIL rejects; HOLD quarantines.",
-          "tipWho": "Quality / shop floor",
-          "tipWhere": "Shop floor → Quality",
-          "tipPitfall": "Skipping QA leaves finished goods invisible in on-hand."
+          "name": "品質検査（PASS / FAIL / HOLD）",
+          "tipWhat": "ロットを検査します。PASS は数量を在庫へ出し、FAIL は却下、HOLD は隔離します。",
+          "tipWho": "品質 / 現場",
+          "tipWhere": "現場 → 品質",
+          "tipPitfall": "QAを飛ばすと、完成品が手持に見えません。"
         },
         "scm.inv.available": {
-          "name": "Stock available (on hand)",
-          "tipWhat": "After PASS, a PRODUCTION stock move posts and on-hand increases.",
-          "tipWho": "System",
-          "tipWhere": "Shop floor → Inventory",
-          "tipPitfall": "Manual lots for stock already on hand do not post a second receipt on PASS."
+          "name": "利用可能な在庫（手持）",
+          "tipWhat": "PASS のあと、PRODUCTION の在庫移動が計上され、手持在庫が増えます。",
+          "tipWho": "システム",
+          "tipWhere": "現場 → 在庫",
+          "tipPitfall": "すでに手持の在庫向けの手動ロットは、PASS で入庫を二重計上しません。"
         }
       }
     },
     "SALES_QUOTE_TO_ORDER": {
-      "name": "Quote to sales order",
-      "description": "Create quote → send → accept → confirm sales order (optional draft invoice). Sales desk.",
+      "name": "見積から受注",
+      "description": "見積を作成 → 送付 → 承認 → 受注を確定（任意で下書き請求書）。営業デスク。",
       "steps": {
         "sales.quote.create": {
-          "name": "Create customer quote",
-          "tipWhat": "Start a quote for a customer with lines and amounts.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Missing customer or empty lines block sending."
+          "name": "顧客見積を作成",
+          "tipWhat": "顧客の見積を、明細と金額つきで始めます。",
+          "tipWho": "営業 / 事務",
+          "tipWhere": "営業デスク",
+          "tipPitfall": "顧客がない、または明細が空だと送付できません。"
         },
         "sales.quote.send": {
-          "name": "Send quote",
-          "tipWhat": "Mark the quote sent so the customer can respond.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Editing after send can confuse acceptance state."
+          "name": "見積を送付",
+          "tipWhat": "見積を送付済みにし、顧客が返答できるようにします。",
+          "tipWho": "営業 / 事務",
+          "tipWhere": "営業デスク",
+          "tipPitfall": "送付後の編集は、承認状態を混乱させます。"
         },
         "sales.quote.accept": {
-          "name": "Accept quote",
-          "tipWhat": "Record customer acceptance of the quote.",
-          "tipWho": "Sales / office",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Accepting the wrong quote version."
+          "name": "見積を承認",
+          "tipWhat": "顧客の見積承認を記録します。",
+          "tipWho": "営業 / 事務",
+          "tipWhere": "営業デスク",
+          "tipPitfall": "違う版の見積を承認してしまう。"
         },
         "sales.order.confirm": {
-          "name": "Confirm sales order",
-          "tipWhat": "Confirm the sales order from the accepted quote.",
-          "tipWho": "Sales / ops",
-          "tipWhere": "Sales desk",
-          "tipPitfall": "Confirming before acceptance skips the commercial handshake."
+          "name": "受注を確定",
+          "tipWhat": "承認された見積から受注を確定します。",
+          "tipWho": "営業 / 業務",
+          "tipWhere": "営業デスク",
+          "tipPitfall": "承認前の確定は、商談の握手を飛ばします。"
         },
         "sales.order.invoice": {
-          "name": "Optional draft invoice",
-          "tipWhat": "Optionally open a draft invoice for Finance to issue.",
-          "tipWho": "System / Finance",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Draft is not payment — still issue and settle in Finance."
+          "name": "任意の下書き請求書",
+          "tipWhat": "任意で、財務が発行する下書き請求書を開きます。",
+          "tipWho": "システム / 財務",
+          "tipWhere": "財務 → 請求書",
+          "tipPitfall": "下書きは支払ではありません — 財務で発行し、決済してください。"
         }
       }
     },
     "FIN_INVOICE_SETTLE": {
-      "name": "Customer invoice settle",
-      "description": "Create invoice → issue → settle via payment rails. Finance revenue desk.",
+      "name": "顧客請求の決済",
+      "description": "請求書を作成 → 発行 → 支払経路で決済。財務の収益デスク。",
       "steps": {
         "fin.inv.create": {
-          "name": "Create invoice (draft)",
-          "tipWhat": "Create a draft invoice for the customer amount.",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Settling a draft before issue leaves rails inconsistent."
+          "name": "請求書を作成（下書き）",
+          "tipWhat": "顧客の金額で下書き請求書を作成します。",
+          "tipWho": "財務 / 収益の担当",
+          "tipWhere": "財務 → 請求書",
+          "tipPitfall": "発行前の下書きを決済すると、経路が不整合になります。"
         },
         "fin.inv.issue": {
-          "name": "Issue invoice",
-          "tipWhat": "Issue the draft so the customer can pay (rails / PDF).",
-          "tipWho": "Finance / revenue owner",
-          "tipWhere": "Finance → Invoices",
-          "tipPitfall": "Issuing without checking amount or customer name."
+          "name": "請求書を発行",
+          "tipWhat": "下書きを発行し、顧客が支払えるようにします（経路 / PDF）。",
+          "tipWho": "財務 / 収益の担当",
+          "tipWhere": "財務 → 請求書",
+          "tipPitfall": "金額や顧客名を確認せずに発行する。"
         },
         "fin.inv.settle": {
-          "name": "Settle / record payment",
-          "tipWhat": "Record payment (fiat settle, wallet address, or live BTCPay on LIVE company).",
-          "tipWho": "Finance (human — agents need HITL)",
-          "tipWhere": "Finance → Invoices / Payments",
-          "tipPitfall": "DEMO companies force mock settle; live BTCPay is LIVE-only."
+          "name": "決済 / 支払を記録",
+          "tipWhat": "支払を記録します（法定通貨の決済、ウォレットアドレス、または LIVE 会社の本番 BTCPay）。",
+          "tipWho": "財務（人 — エージェントには HITL が必要）",
+          "tipWhere": "財務 → 請求書 / 支払",
+          "tipPitfall": "DEMO の会社は模擬決済になります。本番の BTCPay は LIVE のみです。"
         }
       }
     },
     "DEL_SERVICE_ORDER": {
-      "name": "Service order fulfillment",
-      "description": "Create service order → schedule/assign → start → complete. Delivery desk.",
+      "name": "サービスオーダーの履行",
+      "description": "サービスオーダーを作成 → 予定/割当 → 開始 → 完了。配送デスク。",
       "steps": {
         "del.so.create": {
-          "name": "Create service order"
+          "name": "サービスオーダーを作成"
         },
         "del.so.assign": {
-          "name": "Schedule / assign resource"
+          "name": "リソースを予定 / 割当"
         },
         "del.so.start": {
-          "name": "Start service"
+          "name": "サービスを開始"
         },
         "del.so.complete": {
-          "name": "Complete service order"
+          "name": "サービスオーダーを完了"
         }
       }
     },
     "AS_INQUIRY": {
-      "name": "Customer inquiry",
-      "description": "Create inquiry → start work → resolve → close. After-sales desk.",
+      "name": "顧客の問い合わせ",
+      "description": "問い合わせを作成 → 着手 → 解決 → クローズ。アフターサービスデスク。",
       "steps": {
         "as.inq.create": {
-          "name": "Create inquiry"
+          "name": "問い合わせを作成"
         },
         "as.inq.start": {
-          "name": "Start work"
+          "name": "作業を開始"
         },
         "as.inq.resolve": {
-          "name": "Resolve inquiry"
+          "name": "問い合わせを解決"
         },
         "as.inq.close": {
-          "name": "Close inquiry"
+          "name": "問い合わせをクローズ"
         }
       }
     },
     "HR_CANDIDATE_HIRE": {
-      "name": "Hire candidate",
-      "description": "Create candidate → advance stages → hire → HR file. HR desk.",
+      "name": "候補者を採用",
+      "description": "候補者を作成 → 段階を進める → 採用 → 人事ファイル。人事デスク。",
       "steps": {
         "hr.cand.create": {
-          "name": "Create candidate"
+          "name": "候補者を作成"
         },
         "hr.cand.advance": {
-          "name": "Advance hiring stage"
+          "name": "採用段階を進める"
         },
         "hr.cand.hire": {
-          "name": "Hire candidate"
+          "name": "候補者を採用"
         },
         "hr.file.open": {
-          "name": "Open HR file"
+          "name": "人事ファイルを開く"
         }
       }
     },
     "CAP_PROJECT": {
-      "name": "Project lifecycle",
-      "description": "Create project → start → complete or cancel. Capability hub.",
+      "name": "プロジェクトのライフサイクル",
+      "description": "プロジェクトを作成 → 開始 → 完了またはキャンセル。能力ハブ。",
       "steps": {
         "cap.proj.create": {
-          "name": "Create project (draft)"
+          "name": "プロジェクトを作成（下書き）"
         },
         "cap.proj.start": {
-          "name": "Start project"
+          "name": "プロジェクトを開始"
         },
         "cap.proj.complete": {
-          "name": "Complete project"
+          "name": "プロジェクトを完了"
         },
         "cap.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "またはプロジェクトをキャンセル"
         }
       }
     },
     "AR_HITL_APPROVAL": {
-      "name": "HITL approval",
-      "description": "Submit agent proposal → human approve or reject. Agents hub.",
+      "name": "HITL承認",
+      "description": "エージェントの提案を送信 → 人が承認または却下。エージェントハブ。",
       "steps": {
         "ar.hitl.submit": {
-          "name": "Submit proposal"
+          "name": "提案を送信"
         },
         "ar.hitl.approve": {
-          "name": "Approve proposal"
+          "name": "提案を承認"
         },
         "ar.hitl.reject": {
-          "name": "Or reject proposal"
+          "name": "または提案を却下"
         }
       }
     },
     "FIN_LEDGER": {
-      "name": "Chart of accounts & ledger",
-      "description": "Seed chart of accounts → post journal entries → trial balance → reverse / soft-close. Finance transactions desk.",
+      "name": "勘定科目表と元帳",
+      "description": "勘定科目表を投入 → 仕訳を計上 → 試算表 → 逆仕訳 / 仮締め。財務の取引デスク。",
       "steps": {
         "fin.coa.seed": {
-          "name": "Seed / maintain chart of accounts"
+          "name": "勘定科目表を投入 / 維持"
         },
         "fin.journal.post": {
-          "name": "Post journal entry"
+          "name": "仕訳を計上"
         },
         "fin.tb.review": {
-          "name": "Review trial balance"
+          "name": "試算表を確認"
         },
         "fin.period.close": {
-          "name": "Reverse or soft-close period"
+          "name": "逆仕訳または期間を仮締め"
         }
       }
     },
     "AS_RMA": {
-      "name": "Return merchandise (RMA)",
-      "description": "Request RMA → confirm (stock receipt) → close. After-sales desk.",
+      "name": "返品（RMA）",
+      "description": "RMAを依頼 → 確認（在庫入庫）→ クローズ。アフターサービスデスク。",
       "steps": {
         "as.rma.create": {
-          "name": "Create RMA request"
+          "name": "RMA依頼を作成"
         },
         "as.rma.confirm": {
-          "name": "Confirm RMA (receipt)"
+          "name": "RMAを確認（入庫）"
         },
         "as.rma.close": {
-          "name": "Close RMA"
+          "name": "RMAをクローズ"
         }
       }
     },
     "DIG_IT_TICKET": {
-      "name": "IT support ticket",
-      "description": "Open ticket → start work → resolve → close. Digital desk.",
+      "name": "ITサポートチケット",
+      "description": "チケットを開く → 着手 → 解決 → クローズ。デジタルデスク。",
       "steps": {
         "dig.ticket.open": {
-          "name": "Open ticket"
+          "name": "チケットを開く"
         },
         "dig.ticket.start": {
-          "name": "Start work"
+          "name": "作業を開始"
         },
         "dig.ticket.resolve": {
-          "name": "Resolve ticket"
+          "name": "チケットを解決"
         },
         "dig.ticket.close": {
-          "name": "Close ticket"
+          "name": "チケットをクローズ"
         }
       }
     },
     "DIG_IT_CHANGE": {
-      "name": "IT change",
-      "description": "Plan change → start → complete (or cancel). Digital desk — tech change, not org change.",
+      "name": "IT変更",
+      "description": "変更を計画 → 開始 → 完了（またはキャンセル）。デジタルデスク — 技術変更であり、組織変更ではありません。",
       "steps": {
         "dig.change.plan": {
-          "name": "Plan IT change"
+          "name": "IT変更を計画"
         },
         "dig.change.start": {
-          "name": "Start change"
+          "name": "変更を開始"
         },
         "dig.change.complete": {
-          "name": "Complete change"
+          "name": "変更を完了"
         },
         "dig.change.cancel": {
-          "name": "Or cancel change"
+          "name": "または変更をキャンセル"
         }
       }
     },
     "AST_ASSET_LIFECYCLE": {
-      "name": "Asset lifecycle",
-      "description": "Register asset → put in service → maintain → retire. Asset desk.",
+      "name": "資産のライフサイクル",
+      "description": "資産を登録 → 稼働 → 保守 → 廃止。資産デスク。",
       "steps": {
         "ast.asset.register": {
-          "name": "Register asset (draft)"
+          "name": "資産を登録（下書き）"
         },
         "ast.asset.inService": {
-          "name": "Put in service"
+          "name": "稼働開始"
         },
         "ast.asset.maintain": {
-          "name": "Maintenance"
+          "name": "保守"
         },
         "ast.asset.retire": {
-          "name": "Retire asset"
+          "name": "資産を廃止"
         }
       }
     },
     "DEV_PROJECT_DELIVER": {
-      "name": "Development project",
-      "description": "Create NPD/revision project → activate → complete or cancel. Development desk.",
+      "name": "開発プロジェクト",
+      "description": "新規開発/改訂プロジェクトを作成 → 有効化 → 完了またはキャンセル。開発デスク。",
       "steps": {
         "dev.proj.create": {
-          "name": "Create project (draft)"
+          "name": "プロジェクトを作成（下書き）"
         },
         "dev.proj.activate": {
-          "name": "Activate project"
+          "name": "プロジェクトを有効化"
         },
         "dev.proj.complete": {
-          "name": "Complete project"
+          "name": "プロジェクトを完了"
         },
         "dev.proj.cancel": {
-          "name": "Or cancel project"
+          "name": "またはプロジェクトをキャンセル"
         }
       }
     },
     "STR_STRATEGY_ITEM": {
-      "name": "Strategy item",
-      "description": "Capture vision/mission/strategy/need → activate → archive. Strategy desk topics.",
+      "name": "戦略項目",
+      "description": "ビジョン/使命/戦略/ニーズを記録 → 有効化 → 保管。戦略デスクのトピック。",
       "steps": {
         "str.item.draft": {
-          "name": "Draft strategy item"
+          "name": "戦略項目の下書き"
         },
         "str.item.activate": {
-          "name": "Activate item"
+          "name": "項目を有効化"
         },
         "str.item.archive": {
-          "name": "Archive item"
+          "name": "項目を保管"
         }
       }
     },
     "STR_COMPETITOR_WATCH": {
-      "name": "Competitor watch",
-      "description": "Track competitor as active → watchlist → inactive. Strategy desk competitors.",
+      "name": "競合ウォッチ",
+      "description": "競合を有効として追跡 → ウォッチリスト → 無効。戦略デスクの競合。",
       "steps": {
         "str.comp.active": {
-          "name": "Track competitor (active)"
+          "name": "競合を追跡（有効）"
         },
         "str.comp.watch": {
-          "name": "Move to watchlist"
+          "name": "ウォッチリストへ移す"
         },
         "str.comp.inactive": {
-          "name": "Mark inactive"
+          "name": "無効にする"
         }
       }
     },
     "GRC_RISK_TREAT": {
-      "name": "Risk treatment",
-      "description": "Open risk → mitigate → close or accept. Governance desk.",
+      "name": "リスク対応",
+      "description": "リスクを開く → 低減 → クローズまたは受容。ガバナンスデスク。",
       "steps": {
         "grc.risk.open": {
-          "name": "Open risk"
+          "name": "リスクを開く"
         },
         "grc.risk.mitigate": {
-          "name": "Mitigate"
+          "name": "低減"
         },
         "grc.risk.close": {
-          "name": "Close risk"
+          "name": "リスクをクローズ"
         },
         "grc.risk.accept": {
-          "name": "Or accept risk"
+          "name": "またはリスクを受容"
         }
       }
     },
     "GRC_COMPLIANCE_ITEM": {
-      "name": "Compliance item",
-      "description": "Draft policy/obligation/control → activate → retire. Governance desk.",
+      "name": "コンプライアンス項目",
+      "description": "方針/義務/統制の下書き → 有効化 → 廃止。ガバナンスデスク。",
       "steps": {
         "grc.comp.draft": {
-          "name": "Draft compliance item"
+          "name": "コンプライアンス項目の下書き"
         },
         "grc.comp.activate": {
-          "name": "Activate item"
+          "name": "項目を有効化"
         },
         "grc.comp.retire": {
-          "name": "Retire item"
+          "name": "項目を廃止"
         }
       }
     },
     "STK_PARTY_ENGAGE": {
-      "name": "Stakeholder party",
-      "description": "Register party as active → watch → inactive. Stakeholder desk.",
+      "name": "ステークホルダー関係者",
+      "description": "関係者を有効として登録 → ウォッチ → 無効。ステークホルダーデスク。",
       "steps": {
         "stk.party.active": {
-          "name": "Register party (active)"
+          "name": "関係者を登録（有効）"
         },
         "stk.party.watch": {
-          "name": "Watch party"
+          "name": "関係者をウォッチ"
         },
         "stk.party.inactive": {
-          "name": "Mark inactive"
+          "name": "無効にする"
         }
       }
     },
     "FIN_PAYABLE": {
-      "name": "Vendor payable",
-      "description": "Create payable → open → pay or void. Finance hub payables.",
+      "name": "仕入先買掛",
+      "description": "買掛を作成 → オープン → 支払または無効化。財務ハブの買掛。",
       "steps": {
         "fin.pay.create": {
-          "name": "Create payable (draft)"
+          "name": "買掛を作成（下書き）"
         },
         "fin.pay.open": {
-          "name": "Open payable"
+          "name": "買掛をオープン"
         },
         "fin.pay.paid": {
-          "name": "Mark paid"
+          "name": "支払済みにする"
         },
         "fin.pay.void": {
-          "name": "Or void payable"
+          "name": "または買掛を無効化"
         }
       }
     },
     "SALES_OPPORTUNITY": {
-      "name": "Opportunity pipeline",
-      "description": "Lead → qualify → proposal → negotiate → won or lost. Sales CRM.",
+      "name": "案件のパイプライン",
+      "description": "リード → 見極め → 提案 → 交渉 → 受注または失注。営業CRM。",
       "steps": {
         "sales.opp.lead": {
-          "name": "Capture lead"
+          "name": "リードを記録"
         },
         "sales.opp.qualify": {
-          "name": "Qualify"
+          "name": "見極める"
         },
         "sales.opp.proposal": {
-          "name": "Proposal"
+          "name": "提案"
         },
         "sales.opp.negotiate": {
-          "name": "Negotiate"
+          "name": "交渉"
         },
         "sales.opp.won": {
-          "name": "Won"
+          "name": "受注"
         },
         "sales.opp.lost": {
-          "name": "Or lost"
+          "name": "または失注"
         }
       }
     },
     "SALES_PRICE_LIST": {
-      "name": "Price list",
-      "description": "Create price list → keep active → deactivate. Sales pricing.",
+      "name": "価格表",
+      "description": "価格表を作成 → 有効を維持 → 無効化。営業の価格設定。",
       "steps": {
         "sales.price.create": {
-          "name": "Create price list"
+          "name": "価格表を作成"
         },
         "sales.price.active": {
-          "name": "Maintain active list"
+          "name": "有効なリストを維持"
         },
         "sales.price.inactive": {
-          "name": "Deactivate list"
+          "name": "リストを無効化"
         }
       }
     }
   },
   "strip": {
     "SALES_QUOTE_TO_ORDER": {
-      "quote": "Quote",
-      "accept": "Accept",
-      "order": "Order",
-      "invoice": "Invoice"
+      "quote": "見積",
+      "accept": "承認",
+      "order": "受注",
+      "invoice": "請求書"
     },
     "SCM_PO_FULFILL": {
-      "draft": "Draft",
-      "sent": "Sent",
-      "received": "Received",
-      "payable": "Payable",
-      "paid": "Paid"
+      "draft": "下書き",
+      "sent": "送付済み",
+      "received": "入庫済み",
+      "payable": "買掛",
+      "paid": "支払済み"
     },
     "FIN_INVOICE_SETTLE": {
-      "draft": "Draft",
-      "issued": "Issued",
-      "settled": "Settled"
+      "draft": "下書き",
+      "issued": "発行済み",
+      "settled": "決済済み"
     },
     "DEL_SERVICE_ORDER": {
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "in_progress": "In progress",
-      "completed": "Completed"
+      "draft": "下書き",
+      "scheduled": "予定済み",
+      "in_progress": "進行中",
+      "completed": "完了"
     },
     "AS_INQUIRY": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "オープン",
+      "in_progress": "進行中",
+      "resolved": "解決済み",
+      "closed": "クローズ"
     },
     "HR_CANDIDATE_HIRE": {
-      "applied": "Applied",
-      "interview": "Interview",
-      "hired": "Hired",
-      "active": "Active"
+      "applied": "応募済み",
+      "interview": "面接",
+      "hired": "採用済み",
+      "active": "有効"
     },
     "SCM_MAKE_TO_STOCK": {
-      "draft": "Draft",
-      "released": "Released",
-      "in_progress": "In progress",
-      "completed": "Completed",
+      "draft": "下書き",
+      "released": "リリース済み",
+      "in_progress": "進行中",
+      "completed": "完了",
       "qa": "QA"
     },
     "FIN_LEDGER": {
-      "ready": "Ready",
-      "posted": "Posted",
-      "balanced": "Balanced",
-      "closed": "Closed"
+      "ready": "準備完了",
+      "posted": "計上済み",
+      "balanced": "均衡",
+      "closed": "クローズ"
     },
     "AS_RMA": {
-      "requested": "Requested",
-      "confirmed": "Confirmed",
-      "closed": "Closed"
+      "requested": "依頼済み",
+      "confirmed": "確定",
+      "closed": "クローズ"
     },
     "DIG_IT_TICKET": {
-      "open": "Open",
-      "in_progress": "In progress",
-      "resolved": "Resolved",
-      "closed": "Closed"
+      "open": "オープン",
+      "in_progress": "進行中",
+      "resolved": "解決済み",
+      "closed": "クローズ"
     },
     "DIG_IT_CHANGE": {
-      "planned": "Planned",
-      "in_progress": "In progress",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "planned": "計画",
+      "in_progress": "進行中",
+      "done": "完了",
+      "cancelled": "キャンセル"
     },
     "CAP_PROJECT": {
-      "draft": "Draft",
-      "active": "Active",
-      "completed": "Completed",
-      "cancelled": "Cancelled"
+      "draft": "下書き",
+      "active": "有効",
+      "completed": "完了",
+      "cancelled": "キャンセル"
     },
     "AR_HITL_APPROVAL": {
-      "pending": "Pending",
-      "approved": "Approved",
-      "rejected": "Rejected"
+      "pending": "保留",
+      "approved": "承認済み",
+      "rejected": "却下"
     },
     "AST_ASSET_LIFECYCLE": {
-      "draft": "Draft",
-      "in_service": "In service",
-      "maintenance": "Maintenance",
-      "retired": "Retired"
+      "draft": "下書き",
+      "in_service": "稼働中",
+      "maintenance": "保守",
+      "retired": "廃止"
     },
     "DEV_PROJECT_DELIVER": {
-      "draft": "Draft",
-      "active": "Active",
-      "done": "Done",
-      "cancelled": "Cancelled"
+      "draft": "下書き",
+      "active": "有効",
+      "done": "完了",
+      "cancelled": "キャンセル"
     },
     "STR_STRATEGY_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "archived": "Archived"
+      "draft": "下書き",
+      "active": "有効",
+      "archived": "保管済み"
     },
     "STR_COMPETITOR_WATCH": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "有効",
+      "watch": "ウォッチ",
+      "inactive": "無効"
     },
     "GRC_RISK_TREAT": {
-      "open": "Open",
-      "mitigating": "Mitigating",
-      "closed": "Closed",
-      "accepted": "Accepted"
+      "open": "オープン",
+      "mitigating": "低減中",
+      "closed": "クローズ",
+      "accepted": "承認済み"
     },
     "GRC_COMPLIANCE_ITEM": {
-      "draft": "Draft",
-      "active": "Active",
-      "retired": "Retired"
+      "draft": "下書き",
+      "active": "有効",
+      "retired": "廃止"
     },
     "STK_PARTY_ENGAGE": {
-      "active": "Active",
-      "watch": "Watch",
-      "inactive": "Inactive"
+      "active": "有効",
+      "watch": "ウォッチ",
+      "inactive": "無効"
     },
     "FIN_PAYABLE": {
-      "draft": "Draft",
-      "open": "Open",
-      "paid": "Paid",
-      "void": "Void"
+      "draft": "下書き",
+      "open": "オープン",
+      "paid": "支払済み",
+      "void": "無効化"
     },
     "SALES_OPPORTUNITY": {
-      "lead": "Lead",
-      "qualified": "Qualified",
-      "proposal": "Proposal",
-      "negotiation": "Negotiation",
-      "won": "Won",
-      "lost": "Lost"
+      "lead": "リード",
+      "qualified": "見極め済み",
+      "proposal": "提案",
+      "negotiation": "交渉",
+      "won": "受注",
+      "lost": "失注"
     },
     "SALES_PRICE_LIST": {
-      "active": "Active",
-      "inactive": "Inactive"
+      "active": "有効",
+      "inactive": "無効"
     }
   }
 }

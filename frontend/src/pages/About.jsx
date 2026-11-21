@@ -168,7 +168,17 @@ export default function About() {
             <dl className="about-grid">
               <div>
                 <dt>{t('pages.about.productLine')}</dt>
-                <dd>{data.productLine}</dd>
+                <dd>
+                  {t(`pages.about.productLineNames.${data.productLine}`, {
+                    defaultValue:
+                      {
+                        SBM: 'Small Business Model (SBM)',
+                        SMB: 'Small & Mid-Size Business (SMB)',
+                        LSB: 'Large-Size Business Model (LSB)',
+                        MNC: 'Multi-National Corporation (MNC)',
+                      }[data.productLine] || data.productLine,
+                  })}
+                </dd>
               </div>
               <div>
                 <dt>{t('pages.about.releaseTrain')}</dt>

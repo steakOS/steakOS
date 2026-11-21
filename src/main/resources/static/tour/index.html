@@ -155,12 +155,13 @@
 
         const LOCALE_KEY = 'steakos.ui.locale';
         const LOCALE_OPTIONS = [
-            { code: 'en_US', label: 'English (United States)' },
-            { code: 'en_SG', label: 'English (Singapore)' },
-            { code: 'de_DE', label: 'Deutsch (Deutschland)' },
-            { code: 'de_AT', label: 'Deutsch (Österreich)' },
-            { code: 'de_CH', label: 'Deutsch (Schweiz)' },
-            { code: 'es_ES', label: 'Español (España)' },
+            { code: 'en_US', label: 'English' },
+            { code: 'de_DE', label: 'Deutsch' },
+            { code: 'es_MX', label: 'Español' },
+            { code: 'pt_BR', label: 'Português' },
+            { code: 'hi_IN', label: 'हिंदी' },
+            { code: 'vi_VN', label: 'Tiếng Việt' },
+            { code: 'ja_JP', label: '日本語' },
         ];
 
         function langFromLocale(code) {
@@ -168,18 +169,51 @@
             const c = String(code).toLowerCase();
             if (c.startsWith('de')) return 'de';
             if (c.startsWith('es')) return 'es';
+            if (c.startsWith('hi')) return 'hi';
+            if (c.startsWith('pt')) return 'pt';
+            if (c.startsWith('vi')) return 'vi';
+            if (c.startsWith('ja')) return 'ja';
             return 'en';
         }
+
+        // Japanese, Hindi, Portuguese, and Vietnamese chrome. Keyed by the English
+        // string so a missing translation falls back to English. de/es stay at the call site.
+        const TOUR_CHROME_EXTRA = {
+            'Next →': { ja: '次へ →', hi: 'आगे →', pt: 'Próximo →', vi: 'Tiếp →' },
+            '← Previous': { ja: '← 前へ', hi: '← पिछला', pt: '← Anterior', vi: '← Trước' },
+            'Skip this section': { ja: 'このセクションを飛ばす', hi: 'यह अनुभाग छोड़ें', pt: 'Pular esta seção', vi: 'Bỏ phần này' },
+            'Section': { ja: 'セクション', hi: 'अनुभाग', pt: 'Seção', vi: 'Phần' },
+            'Page': { ja: 'ページ', hi: 'पृष्ठ', pt: 'Página', vi: 'Trang' },
+            'of': { ja: '/', hi: 'में से', pt: 'de', vi: 'trên' },
+            'Template': { ja: 'テンプレート', hi: 'टेम्पलेट', pt: 'Modelo', vi: 'Mẫu' },
+            '💡 EXAMPLES': { ja: '💡 例', hi: '💡 उदाहरण', pt: '💡 EXEMPLOS', vi: '💡 VÍ DỤ' },
+            'Choose locale': { ja: 'ロケールを選択', hi: 'लोकेल चुनें', pt: 'Escolher localidade', vi: 'Chọn ngôn ngữ' },
+            'Stored in the browser and applied after login.': {
+                ja: 'ブラウザに保存され、ログイン後に適用されます。',
+                hi: 'ब्राउज़र में सहेजा जाता है और लॉगिन के बाद लागू होता है।',
+                pt: 'Guardado no navegador e aplicado após o login.',
+                vi: 'Được lưu trong trình duyệt và áp dụng sau khi đăng nhập.'
+            },
+            'Make your choice': { ja: '選択してください', hi: 'अपना विकल्प चुनें', pt: 'Faça a sua escolha', vi: 'Hãy chọn' },
+            '📊 VISUAL OVERVIEW': { ja: '📊 概要', hi: '📊 दृश्य अवलोकन', pt: '📊 VISÃO GERAL', vi: '📊 TỔNG QUAN' },
+            'Failed to load ': { ja: '読み込めませんでした: ', hi: 'लोड नहीं हो सका: ', pt: 'Falha ao carregar: ', vi: 'Không tải được: ' }
+        };
 
         function tourChrome(en, de, es) {
             if (tourLang === 'de') return de;
             if (tourLang === 'es') return es;
+            const extra = TOUR_CHROME_EXTRA[en];
+            if (extra && extra[tourLang]) return extra[tourLang];
             return en;
         }
 
         function sectionDisplayName(section) {
             if (tourLang === 'de') return section.nameDe || section.name;
             if (tourLang === 'es') return section.nameEs || section.name;
+            if (tourLang === 'ja') return section.nameJa || section.name;
+            if (tourLang === 'hi') return section.nameHi || section.name;
+            if (tourLang === 'pt') return section.namePt || section.name;
+            if (tourLang === 'vi') return section.nameVi || section.name;
             return section.name;
         }
 
@@ -192,18 +226,18 @@
         initTourLang();
 
         const sections = [
-            { file: "locale.json", name: "Language", nameDe: "Sprache", nameEs: "Idioma" },
-            { file: "welcome.json", name: "Welcome", nameDe: "Willkommen", nameEs: "Bienvenida" },
-            { file: "journey.json", name: "Your Journey", nameDe: "Ihre Reise", nameEs: "Su recorrido" },
-            { file: "processes.json", name: "Business Processes", nameDe: "Prozesse", nameEs: "Procesos" },
-            { file: "apqc.json", name: "APQC Framework", nameDe: "APQC", nameEs: "APQC" },
-            { file: "ai.json", name: "AI Support", nameDe: "KI", nameEs: "IA" },
-            { file: "bitcoin.json", name: "Bitcoin", nameDe: "Bitcoin", nameEs: "Bitcoin" },
-            { file: "nostr.json", name: "Nostr", nameDe: "Nostr", nameEs: "Nostr" },
-            { file: "core-concepts.json", name: "Core Concepts", nameDe: "Kernkonzepte", nameEs: "Conceptos clave" },
-            { file: "templates.json", name: "Choose Template", nameDe: "Vorlage", nameEs: "Plantilla" },
-            { file: "architecture.json", name: "Architecture", nameDe: "Architektur", nameEs: "Arquitectura" },
-            { file: "finish.json", name: "Finish", nameDe: "Abschluss", nameEs: "Final" }
+            { file: "locale.json", name: "Language", nameDe: "Sprache", nameEs: "Idioma", nameJa: "言語", nameHi: "भाषा", namePt: "Idioma", nameVi: "Ngôn ngữ" },
+            { file: "welcome.json", name: "Welcome", nameDe: "Willkommen", nameEs: "Bienvenida", nameJa: "ようこそ", nameHi: "स्वागत", namePt: "Boas-vindas", nameVi: "Chào mừng" },
+            { file: "journey.json", name: "Your Journey", nameDe: "Ihre Reise", nameEs: "Su recorrido", nameJa: "あなたの旅", nameHi: "आपकी यात्रा", namePt: "Sua jornada", nameVi: "Hành trình của bạn" },
+            { file: "processes.json", name: "Business Processes", nameDe: "Prozesse", nameEs: "Procesos", nameJa: "業務プロセス", nameHi: "व्यावसायिक प्रक्रियाएँ", namePt: "Processos", nameVi: "Quy trình" },
+            { file: "apqc.json", name: "APQC Framework", nameDe: "APQC", nameEs: "APQC", nameJa: "APQC", nameHi: "APQC", namePt: "APQC", nameVi: "APQC" },
+            { file: "ai.json", name: "AI Support", nameDe: "KI", nameEs: "IA", nameJa: "AI", nameHi: "एआई", namePt: "IA", nameVi: "AI" },
+            { file: "bitcoin.json", name: "Bitcoin", nameDe: "Bitcoin", nameEs: "Bitcoin", nameJa: "Bitcoin", nameHi: "Bitcoin", namePt: "Bitcoin", nameVi: "Bitcoin" },
+            { file: "nostr.json", name: "Nostr", nameDe: "Nostr", nameEs: "Nostr", nameJa: "Nostr", nameHi: "Nostr", namePt: "Nostr", nameVi: "Nostr" },
+            { file: "core-concepts.json", name: "Core Concepts", nameDe: "Kernkonzepte", nameEs: "Conceptos clave", nameJa: "基本概念", nameHi: "मूल अवधारणाएँ", namePt: "Conceitos", nameVi: "Khái niệm cốt lõi" },
+            { file: "templates.json", name: "Choose Template", nameDe: "Vorlage", nameEs: "Plantilla", nameJa: "テンプレート", nameHi: "टेम्पलेट", namePt: "Modelo", nameVi: "Mẫu" },
+            { file: "architecture.json", name: "Architecture", nameDe: "Architektur", nameEs: "Arquitectura", nameJa: "アーキテクチャ", nameHi: "वास्तुकला", namePt: "Arquitetura", nameVi: "Kiến trúc" },
+            { file: "finish.json", name: "Finish", nameDe: "Abschluss", nameEs: "Final", nameJa: "完了", nameHi: "समाप्त", namePt: "Concluir", nameVi: "Kết thúc" }
         ];
 
         function sectionFile(file) {
@@ -355,7 +389,10 @@
         }
 
         async function onTourLocaleChange(code) {
+            var flagForLanguage = { en: 'US', de: 'DE', es: 'MX', pt: 'BR', hi: 'IN', vi: 'VN', ja: 'JP' };
+            var shortLang = String(code || 'en').split(/[_-]/)[0];
             try { localStorage.setItem(LOCALE_KEY, code); } catch (e) {}
+            try { localStorage.setItem('steakos.ui.country', flagForLanguage[shortLang] || 'US'); } catch (e) {}
             const nextLang = langFromLocale(code);
             if (nextLang !== tourLang) {
                 tourLang = nextLang;

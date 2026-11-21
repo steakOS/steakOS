@@ -1,0 +1,110 @@
+{
+  "title": "Modelo Gold",
+  "description": "Testes de desenvolvimento — as mesmas mesas do Silver, mais listas de materiais produzidas, instaladas e de serviço. Não é uma alegação de 99%.",
+  "pages": [
+    {
+      "title": "Testes de desenvolvimento",
+      "icon": "🧪",
+      "text": "O Gold pode ser escolhido nesta versão para testes de desenvolvimento. Ele usa as mesmas mesas do Silver. Você pode registrar três listas de materiais: produzida (pBOM), instalada (iBOM) e de serviço (sBOM). Cada uma pode ter até 12 níveis.\n\nIsto não é uma alegação de 99%. Uma empresa e uma contabilidade só. WhatsApp, WeChat e uma lista de 100 especialistas não estão nesta versão. As páginas seguintes descrevem a direção do Gold. Elas não são uma lista de telas prontas.",
+      "examples": [
+        "Uma oficina registra como um produto é produzido, como é instalado e como é atendido em serviço"
+      ]
+    },
+    {
+      "title": "Estratégia, iniciativas e gestão de portfólio",
+      "icon": "🎯",
+      "text": "O Gold dá suporte completo para definir a direção da empresa (estratégia), administrar projetos estratégicos (iniciativas) e acompanhar vários projetos e investimentos juntos (gestão de portfólio). Isso ajuda organizações grandes ou complexas a permanecer alinhadas e a tomar melhores decisões de investimento.",
+      "examples": [
+        "Uma empresa com várias unidades de negócio vê todos os grandes projetos estratégicos e como eles contribuem para as metas gerais"
+      ]
+    },
+    {
+      "title": "Desenvolvimento, inovação e P&D",
+      "icon": "💡",
+      "text": "O Gold oferece ferramentas amplas para desenvolver produtos e serviços novos, administrar a inovação e conduzir atividades de pesquisa e desenvolvimento. Isso é especialmente útil para empresas que precisam melhorar o tempo todo ou criar ofertas novas.",
+      "examples": [
+        "Uma grande indústria administra o ciclo de vida completo do desenvolvimento de um produto novo, da ideia ao lançamento no mercado"
+      ]
+    },
+    {
+      "title": "Vendas, planejamento de vendas e comércio global",
+      "icon": "🌍",
+      "text": "O Gold apoia processos avançados de vendas, planejamento de vendas e atividades de comércio internacional. Isso inclui administrar ciclos de venda complexos, clientes globais e negócios entre países.",
+      "examples": [
+        "Uma multinacional administra equipes de vendas em vários países e vê o desempenho consolidado"
+      ]
+    },
+    {
+      "title": "Cadeia de suprimentos, compras e produção",
+      "icon": "🏭",
+      "text": "O Gold oferece suporte completo para administrar cadeias de suprimentos complexas, compras e processos de produção. Isso é essencial para empresas que fabricam produtos ou dependem muito de fornecedores e logística.",
+      "examples": [
+        "Uma indústria com várias fábricas coordena fornecedores, planejamento de produção e entregas entre regiões"
+      ]
+    },
+    {
+      "title": "Serviços, estratégia de serviço e experiência do cliente",
+      "icon": "🤝",
+      "text": "O Gold traz capacidades avançadas para entregar serviços, administrar a qualidade do serviço e criar experiências excelentes para o cliente. Isso inclui governança do serviço, estratégia, entrega e suporte pós-venda.",
+      "examples": [
+        "Uma grande empresa de serviços administra contratos complexos e mede a satisfação do cliente em muitos locais"
+      ]
+    },
+    {
+      "title": "Recursos humanos – gestão completa de pessoas",
+      "icon": "👥",
+      "text": "O Gold inclui capacidades amplas de recursos humanos: recrutamento, integração, desenvolvimento, desempenho, remuneração e comunicação interna. Isso ajuda organizações grandes a administrar as pessoas com eficácia e consistência.",
+      "examples": [
+        "Uma empresa com centenas de funcionários administra recrutamento, desenvolvimento de carreira e avaliações de desempenho num único sistema integrado"
+      ]
+    },
+    {
+      "title": "Finanças – gestão financeira completa",
+      "icon": "💰",
+      "text": "O Gold oferece capacidades financeiras completas, incluindo contabilidade, gestão de receita, finanças de projetos, folha de pagamento, contas a pagar, tesouraria, controles internos, impostos e consolidação internacional. Isso é essencial para organizações complexas ou multinacionais.",
+      "examples": [
+        "Um grupo de empresas consegue consolidar resultados financeiros de vários países e pessoas jurídicas automaticamente"
+      ]
+    },
+    {
+      "title": "Ativos, construção e manutenção",
+      "icon": "🏗️",
+      "text": "O Gold traz ferramentas avançadas para administrar ativos físicos e financeiros, obras e a manutenção contínua. Isso é especialmente valioso para empresas com infraestrutura ou equipamentos relevantes.",
+      "examples": [
+        "Uma empresa de serviços públicos ou de construção administra grandes carteiras de ativos, cronogramas de manutenção e projetos de capital"
+      ]
+    },
+    {
+      "title": "Governança, risco, conformidade e resiliência",
+      "icon": "🛡️",
+      "text": "O Gold inclui suporte forte para governança corporativa, gestão de riscos, conformidade, remediação e resiliência do negócio. Isso ajuda organizações grandes a atender exigências regulatórias e a se preparar para interrupções.",
+      "examples": [
+        "Uma empresa de capital aberto administra exigências de conformidade, registros de riscos e o planejamento de continuidade dos negócios num só lugar"
+      ]
+    },
+    {
+      "title": "Qualidade, mudança e gestão do conhecimento",
+      "icon": "✅",
+      "text": "O Gold oferece capacidades maduras para administrar a qualidade, conduzir a mudança organizacional e registrar e compartilhar conhecimento em toda a empresa. Isso ajuda empresas grandes a manter padrões e a melhorar o tempo todo.",
+      "examples": [
+        "Uma empresa global padroniza processos de qualidade e compartilha boas práticas em todos os locais"
+      ]
+    },
+    {
+      "title": "Capacidades, análise e comparação de desempenho",
+      "icon": "📊",
+      "text": "O Gold oferece ferramentas avançadas para desenvolver capacidades organizacionais, rodar análises sofisticadas e comparar o desempenho com metas internas ou padrões externos. Isso sustenta decisões baseadas em dados em grande escala.",
+      "examples": [
+        "A liderança executiva vê painéis de desempenho de toda a empresa e compara resultados entre regiões ou unidades de negócio"
+      ]
+    },
+    {
+      "title": "Agentes – suporte de IA para toda a organização",
+      "icon": "🤖",
+      "text": "O Gold inclui as capacidades mais avançadas de agentes de IA. Esses agentes podem apoiar processos complexos em toda a organização e trabalhar juntos sob gerentes agênticos em diferentes áreas do negócio.",
+      "examples": [
+        "Agentes de IA de finanças, operações e RH trabalham juntos para preparar relatórios mensais de gestão e sinalizar problemas automaticamente"
+      ]
+    }
+  ]
+}

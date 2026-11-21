@@ -1,0 +1,26 @@
+{
+  "title": "Hành trình steakOS của bạn",
+  "pages": [
+    {
+      "title": "Hành trình steakOS của bạn",
+      "icon": "🛤️",
+      "text": "Lối đi rõ và đáng công:\n1. Học các ý lớn (tour này)\n2. Thiết lập hệ thống bằng một trình hướng dẫn đơn giản\n3. Thử giao dịch thực đầu tiên\n4. Dùng mỗi ngày với trợ giúp thông minh\n5. Lớn lên cùng doanh nghiệp",
+      "examples": [
+        "Ngày 1: Gửi hóa đơn đầu tiên và thấy đã làm được việc",
+        "Tuần 2: Hệ thống bắt đầu tự đưa gợi ý hữu ích",
+        "Tháng 3: Thêm tính năng mới khi doanh nghiệp cần"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Sau tour thì sao",
+      "icon": "🚀",
+      "text": "Sau tour này bạn sẽ chạy trình hướng dẫn cấu hình. Nó hỏi vài câu đơn giản và thiết lập hệ thống theo câu trả lời của bạn. Rồi bạn sẵn sàng hạch toán giao dịch thực đầu tiên.",
+      "examples": [
+        "Chủ một cửa hàng nhỏ ghi nhận lần bán đầu tiên ngay trong ngày",
+        "Một người tư vấn có hóa đơn khách đầu tiên trong chưa đầy 10 phút"
+      ],
+      "canSkip": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Quy trình kinh doanh và tự động hóa",
+  "pages": [
+    {
+      "title": "Quy trình kinh doanh là gì?",
+      "icon": "🔄",
+      "text": "Quy trình kinh doanh đơn giản là một chuỗi bước bạn làm để xong một việc trong doanh nghiệp.\n\nVí dụ:\n• Lập và gửi hóa đơn\n• Đặt thêm hàng khi thứ gì đó sắp hết\n• Trả lương cho nhóm cuối tháng\n• Nhắc khách chưa thanh toán",
+      "examples": [
+        "Ngay cả doanh nghiệp một người cũng có quy trình — chỉ thường nằm trong đầu chủ",
+        "Khi doanh nghiệp lớn lên, các quy trình này cần rõ để người khác cũng làm theo được"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Vì sao quy trình quan trọng",
+      "icon": "📋",
+      "text": "Khi quy trình mơ hồ hoặc mỗi lần một kiểu, bạn mất thời gian, dễ sai, và căng thẳng. Quy trình tốt giúp bạn:\n\n• Tiết kiệm thời gian\n• Giảm lỗi\n• Dễ thuê người hoặc giao việc hơn\n• Hiểu việc gì đang thật sự xảy ra trong doanh nghiệp",
+      "examples": [
+        "Người làm tự do quên gửi hóa đơn đều đặn thì mất tiền mỗi tháng",
+        "Nhóm nhỏ mà ai cũng làm một kiểu thì rối và dễ sai"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Tự động hóa quy trình là gì?",
+      "icon": "⚙️",
+      "text": "Tự động hóa đơn giản là để hệ thống làm những việc lặp lại hoặc theo quy tắc hộ bạn.\n\nThay vì bạn phải nhớ gửi nhắc khi hóa đơn trễ, hệ thống có thể tự làm. Thay vì chép tay số liệu giữa các công cụ, hệ thống làm hộ.",
+      "examples": [
+        "Trước: Mỗi thứ Sáu bạn tự kiểm tra hóa đơn nào quá hạn\nSau: Hệ thống tự gửi lời nhắc lịch sự và cho bạn danh sách hóa đơn quá hạn",
+        "Trước: Mỗi tháng bạn chép số bán hàng vào bảng tính\nSau: Hệ thống tự lập báo cáo"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Hệ thống có thể giúp bạn, hoặc cản bạn",
+      "icon": "🛠️",
+      "text": "Hệ thống tốt nâng quy trình của bạn và làm chúng dễ hơn. Hệ thống kém buộc bạn phải lách, hoặc tạo thêm việc.\n\nsteakOS được thiết kế để nâng quy trình kinh doanh thật, không phải để chống lại chúng. Bạn bắt đầu đơn giản, và chỉ thêm cấu trúc khi cần.",
+      "examples": [
+        "Hệ thống bắt điền 15 ô chỉ để lập một hóa đơn đơn giản thì gây vướng",
+        "Hệ thống cho bắt đầu với phần cơ bản rồi thêm ô sau thì đỡ căng"
+      ],
+      "canSkip": true
+    }
+  ]
+}

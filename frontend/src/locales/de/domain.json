@@ -56,8 +56,8 @@
     "HRFile": "Personalakte",
     "HeadcountPlan": "Headcount-Plan",
     "PartyAccess": "Party-Zugriff",
-    "Payroll": "Payroll",
-    "Policy": "Policy",
+    "Payroll": "Lohnabrechnung",
+    "Policy": "Richtlinie",
     "TimeTrack": "Zeiterfassung"
   },
   "digital": {

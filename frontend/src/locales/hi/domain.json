@@ -1,171 +1,171 @@
 {
   "core": {
-    "Task": "Task"
+    "Task": "कार्य"
   },
   "sales": {
-    "CatalogueItem": "Catalog Items",
-    "Customer": "Customer",
-    "CustomerQuote": "Customer quote",
-    "QuoteLine": "Quote line",
-    "SalesOrder": "Sales order",
-    "OrderLine": "Order line",
-    "GoToMarket": "Go-to-market",
-    "Market": "Market",
-    "SalesPlan": "Sales plan"
+    "CatalogueItem": "कैटलॉग आइटम",
+    "Customer": "ग्राहक",
+    "CustomerQuote": "ग्राहक कोटेशन",
+    "QuoteLine": "कोटेशन पंक्ति",
+    "SalesOrder": "बिक्री आदेश",
+    "OrderLine": "आदेश पंक्ति",
+    "GoToMarket": "बाज़ार में प्रवेश",
+    "Market": "बाज़ार",
+    "SalesPlan": "बिक्री योजना"
   },
   "procurement": {
-    "CatalogueItem": "Catalog Items",
-    "Vendor": "Vendor",
-    "PurchaseOrder": "Purchase order",
-    "PurchaseOrderLine": "PO line",
-    "Receipt": "Receipt",
-    "ReceiptLine": "Receipt line",
-    "Contract": "Contract",
-    "SourcingCategory": "Sourcing category",
-    "SourcingPlan": "Sourcing plan"
+    "CatalogueItem": "कैटलॉग आइटम",
+    "Vendor": "विक्रेता",
+    "PurchaseOrder": "क्रय आदेश",
+    "PurchaseOrderLine": "PO पंक्ति",
+    "Receipt": "रसीद",
+    "ReceiptLine": "रसीद पंक्ति",
+    "Contract": "अनुबंध",
+    "SourcingCategory": "सोर्सिंग श्रेणी",
+    "SourcingPlan": "सोर्सिंग योजना"
   },
   "production": {
-    "Product": "Product",
-    "Component": "Component",
-    "CatalogueItem": "Catalog Items",
-    "BillOfMaterials": "Bill of materials",
-    "BomItem": "BOM item",
-    "ProductionOrder": "Production order",
-    "Lot": "Lot",
-    "Check": "Check",
-    "StockMove": "Stock move"
+    "Product": "उत्पाद",
+    "Component": "घटक",
+    "CatalogueItem": "कैटलॉग आइटम",
+    "BillOfMaterials": "सामग्री बिल",
+    "BomItem": "BOM आइटम",
+    "ProductionOrder": "उत्पादन आदेश",
+    "Lot": "लॉट",
+    "Check": "जाँच",
+    "StockMove": "स्टॉक स्थानांतरण"
   },
   "delivery": {
-    "CatalogueItem": "Catalog Items",
-    "Service": "Service",
-    "Resource": "Resource",
-    "ServiceOrder": "Service order",
-    "ServiceOrderLine": "Service order line"
+    "CatalogueItem": "कैटलॉग आइटम",
+    "Service": "सेवा",
+    "Resource": "संसाधन",
+    "ServiceOrder": "सेवा आदेश",
+    "ServiceOrderLine": "सेवा आदेश पंक्ति"
   },
   "service": {
-    "Claims": "Claims",
-    "Inquiry": "Inquiry",
+    "Claims": "दावे",
+    "Inquiry": "पूछताछ",
     "Rma": "RMA",
-    "Satisfaction": "Satisfaction",
-    "ServiceLevel": "Service level",
-    "Warranty": "Warranty"
+    "Satisfaction": "संतुष्टि",
+    "ServiceLevel": "सेवा स्तर",
+    "Warranty": "वारंटी"
   },
   "human": {
-    "Candidate": "Candidate",
-    "Goal": "Goal",
-    "HRFile": "HR file",
-    "HeadcountPlan": "Headcount plan",
-    "PartyAccess": "Party access",
-    "Payroll": "Payroll",
-    "Policy": "Policy",
-    "TimeTrack": "Time track"
+    "Candidate": "उम्मीदवार",
+    "Goal": "लक्ष्य",
+    "HRFile": "एचआर फ़ाइल",
+    "HeadcountPlan": "कर्मचारी संख्या योजना",
+    "PartyAccess": "पक्ष पहुँच",
+    "Payroll": "पेरोल",
+    "Policy": "नीति",
+    "TimeTrack": "समय ट्रैक"
   },
   "digital": {
-    "ConfigItem": "Config item",
-    "Data": "Data",
-    "ITChange": "IT change",
-    "ItTicket": "IT ticket",
-    "Solution": "Solution",
-    "System": "System"
+    "ConfigItem": "कॉन्फ़िग आइटम",
+    "Data": "डेटा",
+    "ITChange": "आईटी परिवर्तन",
+    "ItTicket": "आईटी टिकट",
+    "Solution": "समाधान",
+    "System": "सिस्टम"
   },
   "finance": {
-    "Account": "Account",
-    "Budget": "Budget",
-    "Invoice": "Invoice",
-    "JournalEntry": "Journal entry",
-    "JournalLine": "Journal line",
-    "Payable": "Payable",
-    "Payment": "Payment",
-    "PaymentOption": "Payment option",
-    "PayrollItem": "Payroll item",
-    "Tax": "Tax",
-    "Treasury": "Treasury",
-    "TaxCode": "Tax Code"
+    "Account": "खाता",
+    "Budget": "बजट",
+    "Invoice": "चालान",
+    "JournalEntry": "जर्नल प्रविष्टि",
+    "JournalLine": "जर्नल पंक्ति",
+    "Payable": "देय",
+    "Payment": "भुगतान",
+    "PaymentOption": "भुगतान विकल्प",
+    "PayrollItem": "पेरोल आइटम",
+    "Tax": "कर",
+    "Treasury": "कोष",
+    "TaxCode": "कर कोड"
   },
   "capability": {
-    "Change": "Change",
-    "ChangeItem": "Change item",
-    "KnowledgeArea": "Knowledge area",
-    "Portfolio": "Portfolio",
-    "Procedure": "Procedure",
-    "Process": "Process",
-    "ProcessStep": "Process step",
-    "Program": "Program",
-    "Project": "Project",
-    "ProjectItem": "Project item",
-    "Quality": "Quality",
-    "QualityItem": "Quality item",
-    "Standard": "Standard"
+    "Change": "परिवर्तन",
+    "ChangeItem": "परिवर्तन आइटम",
+    "KnowledgeArea": "ज्ञान क्षेत्र",
+    "Portfolio": "पोर्टफ़ोलियो",
+    "Procedure": "कार्यविधि",
+    "Process": "प्रक्रिया",
+    "ProcessStep": "प्रक्रिया चरण",
+    "Program": "कार्यक्रम",
+    "Project": "परियोजना",
+    "ProjectItem": "परियोजना आइटम",
+    "Quality": "गुणवत्ता",
+    "QualityItem": "गुणवत्ता आइटम",
+    "Standard": "मानक"
   },
   "agents": {
-    "Agent": "Agent",
-    "AgentHumanLink": "Agent–human link",
-    "Approval": "Approval",
-    "Hive": "Hive",
-    "Memory": "Memory"
+    "Agent": "एजेंट",
+    "AgentHumanLink": "एजेंट–मानव लिंक",
+    "Approval": "अनुमोदन",
+    "Hive": "हाइव",
+    "Memory": "मेमोरी"
   },
   "generic": {
-    "Content": "Content",
-    "ContentType": "Content type",
-    "ContentTypeConfig": "Content type config",
-    "ContentBlob": "Content Blob",
-    "ObjectContent": "Object Content",
-    "ObjectContentProfile": "Object Content Profile"
+    "Content": "सामग्री",
+    "ContentType": "सामग्री प्रकार",
+    "ContentTypeConfig": "सामग्री प्रकार कॉन्फ़िग",
+    "ContentBlob": "सामग्री ब्लॉब",
+    "ObjectContent": "ऑब्जेक्ट सामग्री",
+    "ObjectContentProfile": "ऑब्जेक्ट सामग्री प्रोफ़ाइल"
   },
   "configuration": {
-    "GlobalConfig": "Global configuration",
-    "UserConfig": "User configuration",
-    "BankAccount": "Bank Account",
-    "CompanyCurrency": "Company Currency",
-    "CompanySetting": "Company Setting",
-    "CompanyTaxCode": "Company Tax Code",
-    "HelpTopic": "Help Topic",
-    "ImportJob": "Import Job",
-    "LegalEntity": "Legal Entity",
-    "SetupState": "Setup State",
-    "Site": "Site",
-    "UserCompanyMembership": "User Company Membership",
-    "UserPreference": "User Preference"
+    "GlobalConfig": "वैश्विक कॉन्फ़िगरेशन",
+    "UserConfig": "उपयोगकर्ता कॉन्फ़िगरेशन",
+    "BankAccount": "बैंक खाता",
+    "CompanyCurrency": "कंपनी मुद्रा",
+    "CompanySetting": "कंपनी सेटिंग",
+    "CompanyTaxCode": "कंपनी कर कोड",
+    "HelpTopic": "सहायता विषय",
+    "ImportJob": "आयात कार्य",
+    "LegalEntity": "कानूनी इकाई",
+    "SetupState": "सेटअप स्थिति",
+    "Site": "साइट",
+    "UserCompanyMembership": "उपयोगकर्ता कंपनी सदस्यता",
+    "UserPreference": "उपयोगकर्ता वरीयता"
   },
   "helper": {
-    "Address": "Address",
-    "Classification": "Classification",
-    "Countries": "Countries",
-    "Currencies": "Currencies",
-    "SimpleClass": "Class codes",
-    "SimpleStatus": "Status codes",
-    "SimpleType": "Type codes",
-    "SimpleUnit": "Units",
-    "SupportedLocale": "Supported locales",
-    "Tag": "Tags"
+    "Address": "पता",
+    "Classification": "वर्गीकरण",
+    "Countries": "देश",
+    "Currencies": "मुद्राएँ",
+    "SimpleClass": "वर्ग कोड",
+    "SimpleStatus": "स्थिति कोड",
+    "SimpleType": "प्रकार कोड",
+    "SimpleUnit": "इकाइयाँ",
+    "SupportedLocale": "समर्थित लोकेल",
+    "Tag": "टैग"
   },
   "listTitle": "{{resource}}",
-  "newTitle": "New {{resource}}",
-  "editTitle": "Edit {{resource}}",
+  "newTitle": "नया {{resource}}",
+  "editTitle": "{{resource}} संपादित करें",
   "strategy": {
-    "Competitor": "Competitor",
-    "StrategyItem": "Strategy topic"
+    "Competitor": "प्रतिस्पर्धी",
+    "StrategyItem": "रणनीति विषय"
   },
   "development": {
-    "CatalogueItem": "Catalog Items",
-    "DevelopmentProject": "Development project"
+    "CatalogueItem": "कैटलॉग आइटम",
+    "DevelopmentProject": "विकास परियोजना"
   },
   "asset": {
-    "PhysicalAsset": "Physical asset"
+    "PhysicalAsset": "भौतिक संपत्ति"
   },
   "catalogue": {
-    "CatalogueItem": "Catalog Items"
+    "CatalogueItem": "कैटलॉग आइटम"
   },
   "money": {
-    "amountPrimary": "Amount (primary)"
+    "amountPrimary": "राशि (प्राथमिक)"
   },
   "agent": {
-    "AgentApiToken": "Agent API Token"
+    "AgentApiToken": "एजेंट API टोकन"
   },
   "security": {
-    "RoleProfile": "Role Profile"
+    "RoleProfile": "भूमिका प्रोफ़ाइल"
   },
   "supplychain": {
-    "StockMove": "Stock move"
+    "StockMove": "स्टॉक स्थानांतरण"
   }
 }

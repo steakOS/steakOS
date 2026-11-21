@@ -213,7 +213,7 @@ export default function SettingsPage() {
           <select value={locale || 'en_US'} onChange={onLocaleChange}>
             {(locales.length
               ? locales
-              : ['en_US', 'en_SG', 'de_DE', 'de_AT', 'de_CH', 'es_ES'].map((code) => ({
+              : ['en_US', 'en_GB', 'en_CA', 'en_AU', 'en_NZ', 'en_IE', 'en_NG', 'en_SG', 'de_DE', 'de_AT', 'de_CH', 'es_ES', 'es_MX', 'es_AR', 'es_CO', 'es_CL', 'es_SV', 'pt_BR', 'pt_PT', 'hi_IN', 'vi_VN', 'ja_JP'].map((code) => ({
                   code,
                   name: code,
                 }))

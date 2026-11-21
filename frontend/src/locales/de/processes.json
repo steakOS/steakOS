@@ -281,16 +281,16 @@
       "description": "Kontenplan pflegen → Journal buchen → Saldenliste → stornieren / Soft-Close. Finance-Transaktionen.",
       "steps": {
         "fin.coa.seed": {
-          "name": "Seed / maintain chart of accounts"
+          "name": "Kontenplan anlegen / pflegen"
         },
         "fin.journal.post": {
-          "name": "Post journal entry"
+          "name": "Journalbuchung buchen"
         },
         "fin.tb.review": {
-          "name": "Review trial balance"
+          "name": "Rohbilanz prüfen"
         },
         "fin.period.close": {
-          "name": "Reverse or soft-close period"
+          "name": "Periode stornieren oder soft-schließen"
         }
       }
     },
@@ -299,13 +299,13 @@
       "description": "RMA anlegen → bestätigen (Wareneingang) → schließen. After-Sales.",
       "steps": {
         "as.rma.create": {
-          "name": "Create RMA request"
+          "name": "RMA-Anfrage anlegen"
         },
         "as.rma.confirm": {
-          "name": "Confirm RMA (receipt)"
+          "name": "RMA bestätigen (Wareneingang)"
         },
         "as.rma.close": {
-          "name": "Close RMA"
+          "name": "RMA schließen"
         }
       }
     },
@@ -314,16 +314,16 @@
       "description": "Ticket öffnen → Arbeit starten → lösen → schließen. Digital Desk.",
       "steps": {
         "dig.ticket.open": {
-          "name": "Open ticket"
+          "name": "Ticket öffnen"
         },
         "dig.ticket.start": {
-          "name": "Start work"
+          "name": "Arbeit starten"
         },
         "dig.ticket.resolve": {
-          "name": "Resolve ticket"
+          "name": "Ticket lösen"
         },
         "dig.ticket.close": {
-          "name": "Close ticket"
+          "name": "Ticket schließen"
         }
       }
     },
@@ -332,16 +332,187 @@
       "description": "Change planen → starten → abschließen (oder abbrechen). Digital Desk — Technik, nicht Org-Change.",
       "steps": {
         "dig.change.plan": {
-          "name": "Plan IT change"
+          "name": "IT-Change planen"
         },
         "dig.change.start": {
-          "name": "Start change"
+          "name": "Change starten"
         },
         "dig.change.complete": {
-          "name": "Complete change"
+          "name": "Change abschließen"
         },
         "dig.change.cancel": {
-          "name": "Or cancel change"
+          "name": "Oder Change abbrechen"
+        }
+      }
+    },
+    "AST_ASSET_LIFECYCLE": {
+      "name": "Anlagenlebenszyklus",
+      "description": "Anlage erfassen → in Betrieb nehmen → warten → stilllegen. Anlagen-Desk.",
+      "steps": {
+        "ast.asset.register": {
+          "name": "Anlage erfassen (Entwurf)"
+        },
+        "ast.asset.inService": {
+          "name": "In Betrieb nehmen"
+        },
+        "ast.asset.maintain": {
+          "name": "Wartung"
+        },
+        "ast.asset.retire": {
+          "name": "Anlage stilllegen"
+        }
+      }
+    },
+    "DEV_PROJECT_DELIVER": {
+      "name": "Entwicklungsprojekt",
+      "description": "NPD-/Revisionsprojekt anlegen → aktivieren → abschließen oder abbrechen. Entwicklungs-Desk.",
+      "steps": {
+        "dev.proj.create": {
+          "name": "Projekt anlegen (Entwurf)"
+        },
+        "dev.proj.activate": {
+          "name": "Projekt aktivieren"
+        },
+        "dev.proj.complete": {
+          "name": "Projekt abschließen"
+        },
+        "dev.proj.cancel": {
+          "name": "Oder Projekt abbrechen"
+        }
+      }
+    },
+    "STR_STRATEGY_ITEM": {
+      "name": "Strategieelement",
+      "description": "Vision/Mission/Strategie/Bedarf erfassen → aktivieren → archivieren. Strategiethemen.",
+      "steps": {
+        "str.item.draft": {
+          "name": "Strategieelement entwerfen"
+        },
+        "str.item.activate": {
+          "name": "Element aktivieren"
+        },
+        "str.item.archive": {
+          "name": "Element archivieren"
+        }
+      }
+    },
+    "STR_COMPETITOR_WATCH": {
+      "name": "Wettbewerber-Watch",
+      "description": "Wettbewerber als aktiv → Watchlist → inaktiv führen. Wettbewerber im Strategie-Desk.",
+      "steps": {
+        "str.comp.active": {
+          "name": "Wettbewerber führen (aktiv)"
+        },
+        "str.comp.watch": {
+          "name": "Auf die Watchlist setzen"
+        },
+        "str.comp.inactive": {
+          "name": "Als inaktiv markieren"
+        }
+      }
+    },
+    "GRC_RISK_TREAT": {
+      "name": "Risikobehandlung",
+      "description": "Risiko öffnen → mindern → schließen oder akzeptieren. Governance-Desk.",
+      "steps": {
+        "grc.risk.open": {
+          "name": "Risiko öffnen"
+        },
+        "grc.risk.mitigate": {
+          "name": "Mindern"
+        },
+        "grc.risk.close": {
+          "name": "Risiko schließen"
+        },
+        "grc.risk.accept": {
+          "name": "Oder Risiko akzeptieren"
+        }
+      }
+    },
+    "GRC_COMPLIANCE_ITEM": {
+      "name": "Compliance-Element",
+      "description": "Richtlinie/Pflicht/Kontrolle entwerfen → aktivieren → stilllegen. Governance-Desk.",
+      "steps": {
+        "grc.comp.draft": {
+          "name": "Compliance-Element entwerfen"
+        },
+        "grc.comp.activate": {
+          "name": "Element aktivieren"
+        },
+        "grc.comp.retire": {
+          "name": "Element stilllegen"
+        }
+      }
+    },
+    "STK_PARTY_ENGAGE": {
+      "name": "Stakeholder-Partei",
+      "description": "Partei als aktiv → beobachten → inaktiv führen. Stakeholder-Desk.",
+      "steps": {
+        "stk.party.active": {
+          "name": "Partei erfassen (aktiv)"
+        },
+        "stk.party.watch": {
+          "name": "Partei beobachten"
+        },
+        "stk.party.inactive": {
+          "name": "Als inaktiv markieren"
+        }
+      }
+    },
+    "FIN_PAYABLE": {
+      "name": "Lieferantenverbindlichkeit",
+      "description": "Verbindlichkeit anlegen → öffnen → zahlen oder stornieren. Verbindlichkeiten im Finance-Hub.",
+      "steps": {
+        "fin.pay.create": {
+          "name": "Verbindlichkeit anlegen (Entwurf)"
+        },
+        "fin.pay.open": {
+          "name": "Verbindlichkeit öffnen"
+        },
+        "fin.pay.paid": {
+          "name": "Als bezahlt markieren"
+        },
+        "fin.pay.void": {
+          "name": "Oder Verbindlichkeit stornieren"
+        }
+      }
+    },
+    "SALES_OPPORTUNITY": {
+      "name": "Opportunity-Pipeline",
+      "description": "Lead → qualifizieren → Angebot → verhandeln → gewonnen oder verloren. Vertriebs-CRM.",
+      "steps": {
+        "sales.opp.lead": {
+          "name": "Lead erfassen"
+        },
+        "sales.opp.qualify": {
+          "name": "Qualifizieren"
+        },
+        "sales.opp.proposal": {
+          "name": "Angebot"
+        },
+        "sales.opp.negotiate": {
+          "name": "Verhandeln"
+        },
+        "sales.opp.won": {
+          "name": "Gewonnen"
+        },
+        "sales.opp.lost": {
+          "name": "Oder verloren"
+        }
+      }
+    },
+    "SALES_PRICE_LIST": {
+      "name": "Preisliste",
+      "description": "Preisliste anlegen → aktiv halten → deaktivieren. Vertriebspreise.",
+      "steps": {
+        "sales.price.create": {
+          "name": "Preisliste anlegen"
+        },
+        "sales.price.active": {
+          "name": "Aktive Liste pflegen"
+        },
+        "sales.price.inactive": {
+          "name": "Liste deaktivieren"
         }
       }
     }
@@ -389,6 +560,96 @@
       "in_progress": "In Arbeit",
       "completed": "Abgeschlossen",
       "qa": "QS"
+    },
+    "FIN_LEDGER": {
+      "ready": "Bereit",
+      "posted": "Gebucht",
+      "balanced": "Ausgeglichen",
+      "closed": "Geschlossen"
+    },
+    "AS_RMA": {
+      "requested": "Angefragt",
+      "confirmed": "Bestätigt",
+      "closed": "Geschlossen"
+    },
+    "DIG_IT_TICKET": {
+      "open": "Offen",
+      "in_progress": "In Arbeit",
+      "resolved": "Gelöst",
+      "closed": "Geschlossen"
+    },
+    "DIG_IT_CHANGE": {
+      "planned": "Geplant",
+      "in_progress": "In Arbeit",
+      "done": "Erledigt",
+      "cancelled": "Abgebrochen"
+    },
+    "CAP_PROJECT": {
+      "draft": "Entwurf",
+      "active": "Aktiv",
+      "completed": "Abgeschlossen",
+      "cancelled": "Abgebrochen"
+    },
+    "AR_HITL_APPROVAL": {
+      "pending": "Ausstehend",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt"
+    },
+    "AST_ASSET_LIFECYCLE": {
+      "draft": "Entwurf",
+      "in_service": "Im Einsatz",
+      "maintenance": "Wartung",
+      "retired": "Stillgelegt"
+    },
+    "DEV_PROJECT_DELIVER": {
+      "draft": "Entwurf",
+      "active": "Aktiv",
+      "done": "Erledigt",
+      "cancelled": "Abgebrochen"
+    },
+    "STR_STRATEGY_ITEM": {
+      "draft": "Entwurf",
+      "active": "Aktiv",
+      "archived": "Archiviert"
+    },
+    "STR_COMPETITOR_WATCH": {
+      "active": "Aktiv",
+      "watch": "Beobachten",
+      "inactive": "Inaktiv"
+    },
+    "GRC_RISK_TREAT": {
+      "open": "Offen",
+      "mitigating": "In Minderung",
+      "closed": "Geschlossen",
+      "accepted": "Akzeptiert"
+    },
+    "GRC_COMPLIANCE_ITEM": {
+      "draft": "Entwurf",
+      "active": "Aktiv",
+      "retired": "Stillgelegt"
+    },
+    "STK_PARTY_ENGAGE": {
+      "active": "Aktiv",
+      "watch": "Beobachten",
+      "inactive": "Inaktiv"
+    },
+    "FIN_PAYABLE": {
+      "draft": "Entwurf",
+      "open": "Offen",
+      "paid": "Bezahlt",
+      "void": "Storniert"
+    },
+    "SALES_OPPORTUNITY": {
+      "lead": "Lead",
+      "qualified": "Qualifiziert",
+      "proposal": "Angebot",
+      "negotiation": "Verhandlung",
+      "won": "Gewonnen",
+      "lost": "Verloren"
+    },
+    "SALES_PRICE_LIST": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
     }
   }
 }

@@ -1,0 +1,66 @@
+{
+  "title": "Tổng quan kỹ thuật và kiến trúc",
+  "pages": [
+    {
+      "title": "Kiến trúc và công nghệ",
+      "icon": "⚙️",
+      "text": "Phần này giải thích các quyết định kỹ thuật chính phía sau steakOS, bằng lời thường, không kỹ thuật.\n\nBạn có thể bỏ qua cả phần này. Nó chỉ dành cho người muốn hiểu *vì sao* một số lựa chọn được đưa ra.\n\nKhông gì ở đây là bắt buộc để dùng steakOS cho tốt.",
+      "canSkip": true
+    },
+    {
+      "title": "Cơ sở dữ liệu – trí nhớ đáng tin của doanh nghiệp",
+      "icon": "🗄️",
+      "text": "steakOS lưu mọi thông tin kinh doanh quan trọng trong một cơ sở dữ liệu đáng tin (giống cách hầu hết công cụ doanh nghiệp chuyên nghiệp vẫn làm).\n\nCơ sở dữ liệu này như trí nhớ trung tâm của doanh nghiệp. Nó theo dõi khách hàng, hóa đơn, tồn kho, giao dịch và cài đặt theo cách có cấu trúc và an toàn. Dùng cơ sở dữ liệu đúng nghĩa giúp dữ liệu nhất quán, tìm được, và được bảo vệ khỏi mất mát.",
+      "examples": [
+        "Khi bạn lập một hóa đơn, nó được lưu an toàn để lúc nào cũng tìm lại được",
+        "Báo cáo ra nhanh vì dữ liệu được sắp xếp tốt"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Sự kiện – nhật ký của mọi việc xảy ra",
+      "icon": "📜",
+      "text": "Trên cơ sở dữ liệu, steakOS dùng một hệ thống sự kiện. Mọi hành động quan trọng trong doanh nghiệp được ghi thành một sự kiện (ví dụ: “Hóa đơn số 123 đã gửi”, “Đã nhận thanh toán”, “Mức tồn kho đã đổi”).\n\nNhờ đó có một nhật ký theo thời gian, rõ ràng, về những gì đã xảy ra. Nó giúp các phần của hệ thống làm việc cùng nhau, và dễ hiểu chuyện gì xảy ra, vào lúc nào.",
+      "mermaid": "graph TD\n    Action[Có việc xảy ra<br/>vd. hóa đơn đã trả] --> Event[Sự kiện được ghi]\n    Event --> Database[Lưu vào cơ sở dữ liệu]\n    Event --> Notifications[Gửi thông báo]\n    Event --> Reports[Báo cáo được cập nhật]",
+      "examples": [
+        "Khi một khoản thanh toán về, một sự kiện được tạo để hệ thống tự cập nhật số dư tiền và đánh dấu hóa đơn đã trả",
+        "Nếu có chuyện bất ngờ, bạn xem lại các sự kiện để thấy chính xác từng bước đã xảy ra"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Dấu vết kiểm toán Nostr – thêm an toàn và độc lập",
+      "icon": "🔐",
+      "text": "Các sự kiện quan trọng cũng có thể được ghi lên Nostr (một mạng phi tập trung). Việc này tạo một bản ghi độc lập, kiểm chứng được, về những gì đã xảy ra trong doanh nghiệp, và sau này không sửa được.\n\nNó cũng có nghĩa danh tính doanh nghiệp và các bản ghi then chốt không bị khóa trong hệ thống của một công ty. Bạn có thêm một lớp bảo vệ, và quyền sở hữu dữ liệu của mình.",
+      "examples": [
+        "Bạn chứng minh được một hóa đơn đã được gửi hoặc đã trả vào một ngày cụ thể, kể cả nhiều năm sau",
+        "Lịch sử kinh doanh quan trọng của bạn không nằm trong tay một nhà cung cấp phần mềm duy nhất"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Các tổ AI – trợ giúp thông minh, người vẫn nắm quyền",
+      "icon": "🐝",
+      "text": "steakOS dùng AI được tổ chức thành “Tổ”. Một Tổ là một nhóm tác nhân AI chuyên biệt cùng làm trong một mảng của doanh nghiệp (ví dụ Tài chính hoặc Vận hành), do một quản lý tác nhân điều phối.\n\nQuy tắc quan trọng nhất: các Tổ này có thể gợi ý việc và soạn sẵn công việc, nhưng luôn xin bạn duyệt trước khi làm việc quan trọng. Bạn vẫn nắm toàn quyền.",
+      "mermaid": "graph TD\n    You[Bạn] -->|Xin trợ giúp| Hive[Tổ AI + quản lý]\n    Hive -->|Kích hoạt chuyên môn| Agents[Tác nhân chuyên môn]\n    Agents -->|Soạn gợi ý| Hive\n    Hive -->|Đưa ra lựa chọn| You\n    You -->|Duyệt hoặc từ chối| Action[Việc được thực hiện]",
+      "examples": [
+        "Tổ Tài chính có thể gợi ý gửi nhắc thanh toán, nhưng bạn quyết định có gửi không",
+        "Tổ Vận hành có thể chỉ ra chỗ chậm, nhưng bạn quyết định xử lý thế nào"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Mọi thứ ăn khớp thế nào",
+      "icon": "🔗",
+      "text": "Đây là bức tranh đơn giản về cách các phần chính của steakOS nối với nhau:\n\nBạn và nhóm tương tác với steakOS → các Tổ AI giúp ở chỗ hữu ích → việc quan trọng được lưu vào cơ sở dữ liệu và ghi thành sự kiện → một số sự kiện cũng có thể ghi lên Nostr để thêm an toàn và độc lập.",
+      "mermaid": "graph TD\n    User[Bạn / nhóm] --> SteakOS[steakOS]\n    SteakOS --> Hives[Các tổ AI]\n    SteakOS --> Database[(Cơ sở dữ liệu)]\n    SteakOS --> Events[Hệ thống sự kiện]\n    Events -->|Tùy chọn| Nostr[Dấu vết kiểm toán Nostr]\n    Hives --> Suggestions[Gợi ý hữu ích]",
+      "canSkip": true
+    },
+    {
+      "title": "Vì sao những lựa chọn này được đưa ra",
+      "icon": "🧭",
+      "text": "Kiến trúc của steakOS được thiết kế với vài mục tiêu quan trọng:\n\n• Giữ dữ liệu an toàn và nhất quán\n• Để các phần của hệ thống dễ làm việc cùng nhau\n• Cho bạn quyền sở hữu và quyền kiểm soát bản ghi kinh doanh\n• Để AI giúp mà không lấy mất quyền của bạn\n• Làm hệ thống đủ linh hoạt để lớn cùng doanh nghiệp\n\nNhững quyết định này giúp steakOS đáng tin, riêng tư và bền với tương lai, đồng thời vẫn đơn giản khi dùng.",
+      "canSkip": true
+    }
+  ]
+}

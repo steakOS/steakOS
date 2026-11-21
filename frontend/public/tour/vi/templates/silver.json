@@ -1,0 +1,118 @@
+{
+  "title": "Mẫu Bạc",
+  "description": "Dành cho công ty đang lớn (tới khoảng 100 người)",
+  "pages": [
+    {
+      "title": "Chiến lược và sáng kiến – đặt hướng và hành động",
+      "icon": "🎯",
+      "text": "Chiến lược là quyết định công ty muốn đi đâu trong dài hạn. Sáng kiến là những dự án và việc cụ thể bạn làm để tiến về hướng đó. Bạc giúp công ty đang lớn giữ mục tiêu lớn và dự án hằng ngày nối với nhau, và cho đúng người thấy.",
+      "examples": [
+        "Một công ty 60 người đặt mục tiêu năm và chia thành các dự án rõ, có người phụ trách và hạn chót"
+      ]
+    },
+    {
+      "title": "Phát triển và đổi mới – tạo sản phẩm và dịch vụ tốt hơn",
+      "icon": "💡",
+      "text": "Phát triển là cải thiện thứ đang có hoặc tạo thứ mới. Đổi mới là tìm cách làm thông minh hơn hoặc mới hơn. Bạc cho công ty đang lớn những công cụ tốt hơn để quản lý ý tưởng, việc phát triển, và việc ra mắt sản phẩm hoặc dịch vụ mới.",
+      "examples": [
+        "Một công ty sản xuất theo dõi ý tưởng sản phẩm mới từ khái niệm đến lúc ra mắt, với các giai đoạn rõ"
+      ]
+    },
+    {
+      "title": "Bán hàng nâng cao – bảng giá và Cơ hội",
+      "icon": "💼",
+      "text": "Bán hàng là tìm khách và biến họ thành khách trả tiền. Trên Bạc, Bán hàng chạy ở độ sâu Nâng cao: bảng giá cho thương vụ tầm trung, cộng bàn Cơ hội cho phễu và việc theo dõi — để nhóm đang lớn thấy phễu mà không cần công cụ riêng.",
+      "examples": [
+        "Một công ty B2B 40 người theo dõi từng cơ hội và bảng giá nào đang áp dụng trong quý này"
+      ]
+    },
+    {
+      "title": "Chuỗi cung ứng và mua sắm – có đúng thứ, đúng lúc",
+      "icon": "📦",
+      "text": "Chuỗi cung ứng và mua sắm gồm mọi việc liên quan đến mua nguyên liệu, hàng hóa hoặc dịch vụ, và bảo đảm chúng về đúng lúc. Bạc giúp công ty đang lớn quản lý nhà cung cấp, đơn hàng và giao nhận đáng tin hơn.",
+      "examples": [
+        "Một công ty nhiều địa điểm xem được mức tồn và các chuyến giao sắp tới của mọi nơi trên một màn hình"
+      ]
+    },
+    {
+      "title": "Dịch vụ và chăm sóc khách hàng – giao tốt và hỗ trợ tốt",
+      "icon": "🤝",
+      "text": "Mảng này gồm việc giao dịch vụ cho khách và giúp họ khi có câu hỏi hoặc sự cố. Bạc cho công ty đang lớn những công cụ tốt hơn để quản lý yêu cầu dịch vụ, theo dõi mức hài lòng, và xử lý hậu mãi nhất quán.",
+      "examples": [
+        "Một công ty dịch vụ 50 người thấy mọi yêu cầu khách đang mở và ai phụ trách từng việc"
+      ]
+    },
+    {
+      "title": "Nhân sự – xây nhóm và nâng đỡ họ",
+      "icon": "👥",
+      "text": "Nhân sự gồm tìm đúng người, đưa họ vào công ty, giúp họ lớn lên, và giữ họ gắn bó. Bạc cho công ty đang lớn những công cụ tốt hơn cho tuyển dụng, đón người mới, phát triển nhân viên, và các quy trình nhân sự cơ bản.",
+      "examples": [
+        "Một công ty 70 người quản lý hồ sơ ứng tuyển, danh sách đón người mới và mục tiêu phát triển nhân viên trong một hệ thống"
+      ]
+    },
+    {
+      "title": "Tài chính nâng cao – thu hồi công nợ và đối chiếu ba chiều",
+      "icon": "💰",
+      "text": "Tài chính gồm lập hóa đơn, thanh toán và báo cáo. Trên Bạc, Tài chính chạy ở độ sâu Nâng cao: một hàng đợi thu hồi công nợ quá hạn cho các lời hứa thanh toán, và đối chiếu ba chiều (hóa đơn ↔ đơn mua ↔ phiếu nhận) để tiền và hàng khớp nhau khi bạn lớn lên.",
+      "examples": [
+        "Tài chính thấy hóa đơn quá hạn trong một hàng đợi, và khớp hóa đơn nhà cung cấp với đơn mua cùng phiếu nhận trước khi trả"
+      ]
+    },
+    {
+      "title": "Tài sản và xây dựng – quản lý những gì công ty đang có",
+      "icon": "🏗️",
+      "text": "Tài sản là những thứ công ty sở hữu hoặc đang dùng (nhà xưởng, thiết bị, xe, v.v.). Xây dựng và bảo trì là việc dựng hoặc giữ tài sản vật chất trong tình trạng tốt. Bạc giúp công ty đang lớn theo dõi và quản lý các tài sản quan trọng tốt hơn.",
+      "examples": [
+        "Một công ty nhiều địa điểm theo dõi thiết bị, lịch bảo trì và giá trị tài sản ở một chỗ"
+      ]
+    },
+    {
+      "title": "Quản trị – rủi ro, khả năng chống chịu, tuân thủ",
+      "icon": "⚖️",
+      "text": "Quản trị là bàn của Bạc cho Rủi ro, Khả năng chống chịu và Tuân thủ — hỗ trợ Trách nhiệm giải trình, Minh bạch, Công bằng và Độc lập. Giữ một sổ nhẹ các rủi ro và hạng mục tuân thủ để công ty đang lớn thấy việc gì còn cần chú ý — không khẳng định đây là bộ quản trị, rủi ro và tuân thủ doanh nghiệp đầy đủ.",
+      "examples": [
+        "Theo dõi yêu cầu pháp lý quan trọng và rủi ro đang mở trong một sổ Cơ bản trên bàn Quản trị"
+      ]
+    },
+    {
+      "title": "Các bên liên quan – các bên và trao đổi",
+      "icon": "🗣️",
+      "text": "Bàn Các bên liên quan giữ các đối tác bên ngoài, một nhật ký đạo đức và trao đổi nhẹ, cùng một sổ hợp đồng đơn giản. Nó đi cùng gói Bạc và luôn bật — không tắt riêng từng cái trong lúc thiết lập.",
+      "examples": [
+        "Đăng ký các đối tác chính và ghi lại những trao đổi nhạy cảm để cả nhóm dùng chung một dấu vết trung thực"
+      ]
+    },
+    {
+      "title": "Nhắn tin tùy chọn – email và Telegram",
+      "icon": "✉️",
+      "text": "Bạc có thể gửi email đi tùy chọn và thông báo Telegram. Cả hai tắt mặc định cho đến khi bạn thêm thông tin xác thực tại Hệ thống → Tích hợp. Nhắn tin không bắt buộc để mở gói Bạc.",
+      "examples": [
+        "Bật email sau khi SMTP đã sẵn sàng; để Telegram tắt cho đến khi token bot được cấu hình"
+      ]
+    },
+    {
+      "title": "Chất lượng, thay đổi và quản lý tri thức",
+      "icon": "✅",
+      "text": "Quản lý chất lượng giúp bảo đảm sản phẩm và dịch vụ đạt chuẩn mong đợi. Quản lý thay đổi giúp công ty thích nghi khi việc cần làm khác đi. Quản lý tri thức giúp ghi lại và chia sẻ thông tin hữu ích trong công ty. Bạc hỗ trợ công ty đang lớn ở các mảng này với cấu trúc tốt hơn.",
+      "examples": [
+        "Một công ty sản xuất theo dõi sự cố chất lượng và bảo đảm bài học được chia cho các nhóm"
+      ]
+    },
+    {
+      "title": "Phân tích và đối chuẩn – học từ con số của bạn",
+      "icon": "📊",
+      "text": "Phân tích giúp bạn hiểu chuyện gì đang xảy ra trong doanh nghiệp qua dữ liệu. Đối chuẩn là so kết quả của bạn với người khác hoặc với chính mục tiêu của bạn. Bạc cho công ty đang lớn những công cụ báo cáo và phân tích mạnh hơn.",
+      "examples": [
+        "Ban lãnh đạo thấy bộ phận hoặc sản phẩm nào đang tốt, và chỗ nào cần cải thiện"
+      ]
+    },
+    {
+      "title": "Tác nhân – hỗ trợ AI thông minh hơn trên cả công ty",
+      "icon": "🤖",
+      "text": "Bạc gồm các tác nhân AI nâng cao hơn, hỗ trợ ở nhiều bộ phận. Các tác nhân này nhận những việc lặp lại phức tạp hơn và hỗ trợ nhóm tốt hơn.",
+      "examples": [
+        "Một tác nhân AI giúp nhóm tài chính bằng cách tự soạn báo cáo tháng và đánh dấu những con số bất thường"
+      ]
+    }
+  ]
+}

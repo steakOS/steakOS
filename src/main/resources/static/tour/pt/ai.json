@@ -1,0 +1,36 @@
+{
+  "title": "Suporte de IA – As colmeias",
+  "pages": [
+    {
+      "title": "Como o steakOS usa IA: colmeias e agentes de IA",
+      "icon": "🐝",
+      "text": "No steakOS, usamos dois conceitos próximos, mas diferentes:\n\n• Uma **colmeia** é um grupo de agentes de IA que trabalham juntos numa área específica do negócio (por exemplo, Finanças ou Operações). Cada colmeia tem um **gerente agêntico**, que coordena a equipe.\n\n• **Agentes de IA** são os especialistas individuais dentro de uma colmeia. São peritos em tarefas bem específicas (como escrituração, envio de lembretes ou checagem de qualidade).\n\nPense assim: uma colmeia é uma equipe pequena e especializada. Os agentes de IA são os membros da equipe, cada um com uma habilidade clara.",
+      "examples": [
+        "A colmeia de Finanças reúne agentes que cuidam de faturas, pagamentos e relatórios — coordenados por um agente gerente de Finanças",
+        "A colmeia de Operações reúne agentes focados em envio, fornecedores e planejamento de produção"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Como uma colmeia funciona",
+      "icon": "👥",
+      "text": "Cada colmeia é montada como uma equipe profissional pequena:\n\n• **Gerente agêntico**: o coordenador da colmeia. Atribui tarefas, revisa resultados e fala com você.\n• **Agentes especialistas**: agentes de IA que são muito bons numa tarefa específica (por exemplo, criar faturas, conferir pagamentos ou analisar atrasos).\n\nQuando você pede ajuda numa área, o gerente da colmeia aciona os especialistas certos e junta o trabalho deles antes de apresentar a você.",
+      "mermaid": "graph TD\n    User[Você] -->|Pedido| HiveManager[Gerente agêntico]\n    HiveManager -->|Atribui tarefa| Specialist1[Agente especialista 1]\n    HiveManager -->|Atribui tarefa| Specialist2[Agente especialista 2]\n    Specialist1 -->|Resultado| HiveManager\n    Specialist2 -->|Resultado| HiveManager\n    HiveManager -->|Resume e apresenta| User",
+      "examples": [
+        "Você pede à colmeia de Finanças para “conferir as faturas vencidas”. O gerente aciona os agentes certos e devolve um resumo claro, com ações sugeridas",
+        "Você pergunta à colmeia de Operações sobre atrasos de entrega. O gerente coordena vários agentes especialistas e entrega uma visão clara"
+      ],
+      "canSkip": true
+    },
+    {
+      "title": "Humano no circuito – você no controle",
+      "icon": "🛡️",
+      "text": "Uma das regras mais importantes do steakOS é que a IA nunca toma a decisão final em assuntos importantes sem você.\n\nAs colmeias e os agentes podem preparar sugestões, rascunhar mensagens, analisar dados e recomendar ações — mas a palavra final é sempre sua. Isso se chama “humano no circuito” (HITL) e mantém você no controle total, ao mesmo tempo em que você se beneficia de uma ajuda inteligente.",
+      "examples": [
+        "Uma colmeia pode rascunhar um lembrete de pagamento educado, mas você decide se envia e quando",
+        "Uma colmeia pode sugerir trocar para um fornecedor mais barato, mas a decisão final é sua"
+      ],
+      "canSkip": true
+    }
+  ]
+}
