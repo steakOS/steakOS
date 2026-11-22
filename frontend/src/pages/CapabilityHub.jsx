@@ -38,6 +38,8 @@ import ContentChannelIcons from '../components/ContentChannelIcons'
 import ListPager from '../components/ListPager'
 import ListSortHeader from '../components/ListSortHeader'
 import ProcessDiagram from '../components/ProcessDiagram'
+import ProcessLaneBoard from '../components/ProcessLaneBoard'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import ProcessMap from '../components/ProcessMap'
 import TaskAssigneeSelect from '../components/TaskAssigneeSelect'
 import { hasMasterFormSpec } from '../forms/masterFormSpecs'
@@ -2700,6 +2702,17 @@ export default function CapabilityHub() {
     <>
       {tab === 'processes' ? (
         <div id="capability-process-map">
+          <PlannedDepthNote deskKey="capability" itemKeys={['body']} />
+          <ProcessLaneBoard
+            processes={processOptions}
+            ready={!loading || processOptions.length > 0}
+            selectedCode={selectedProcess?.processCode || ''}
+            selectedId={selectedProcess?.id}
+            onSelect={(p) => {
+              if (p?.processCode) selectProcessByCode(p.processCode)
+              else selectProcess(p)
+            }}
+          />
           <ProcessMap
             onSelectCode={selectProcessByCode}
             selectedCode={selectedProcess?.processCode || ''}

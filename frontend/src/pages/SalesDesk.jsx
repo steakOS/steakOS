@@ -64,6 +64,7 @@ import ListSortHeader from '../components/ListSortHeader'
 
 import CustomerSelect from '../components/CustomerSelect'
 import DeskShell from '../components/desk/DeskShell'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import RowActionSlots from '../components/RowActionSlots'
@@ -2569,6 +2570,11 @@ export default function SalesDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
+
+      <PlannedDepthNote
+        deskKey="sales"
+        itemKeys={['accountHierarchy', 'modes', 'showroom', 'cpq', 'partnerNetworks']}
+      />
 
       <div className="toolbar" style={{ marginBottom: '1.5rem' }}>
         <button type="button" className="btn" onClick={refresh} disabled={loading || !!busy}>

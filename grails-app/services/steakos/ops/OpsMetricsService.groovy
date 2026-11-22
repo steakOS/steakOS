@@ -53,8 +53,7 @@ class OpsMetricsService {
         type(sb, 'process_uptime_seconds', 'gauge')
         sb.append("process_uptime_seconds ${(rt.uptime / 1000.0d)}\n")
 
-        emitMemory(sb, 'heap', mem.heapMemoryUsage)
-        emitMemory(sb, 'nonheap', mem.nonHeapMemoryUsage)
+        emitMemory(sb, mem.heapMemoryUsage, mem.nonHeapMemoryUsage)
 
         help(sb, 'jvm_threads_live', 'Live threads')
         type(sb, 'jvm_threads_live', 'gauge')
@@ -67,27 +66,38 @@ class OpsMetricsService {
         sb.append("jvm_threads_peak ${threads.peakThreadCount}\n")
 
         Runtime runtime = Runtime.runtime
-        help(sb, 'process_files_open_hint', 'Available processors (not FD count)')
-        type(sb, 'process_files_open_hint', 'gauge')
-        // Avoid OS-specific FD APIs; expose CPUs as a coarse capacity signal
+        help(sb, 'steakos_available_processors', 'Available processors')
+        type(sb, 'steakos_available_processors', 'gauge')
         sb.append("steakos_available_processors ${runtime.availableProcessors()}\n")
 
         return sb.toString()
     }
 
-    private static void emitMemory(StringBuilder sb, String area, MemoryUsage u) {
-        if (!u) return
-        String a = sanitizeLabel(area)
-        help(sb, "jvm_memory_used_bytes", 'JVM memory used')
-        type(sb, "jvm_memory_used_bytes", 'gauge')
-        sb.append("jvm_memory_used_bytes{area=\"${a}\"} ${u.used}\n")
-        help(sb, "jvm_memory_committed_bytes", 'JVM memory committed')
-        type(sb, "jvm_memory_committed_bytes", 'gauge')
-        sb.append("jvm_memory_committed_bytes{area=\"${a}\"} ${u.committed}\n")
-        if (u.max >= 0) {
-            help(sb, "jvm_memory_max_bytes", 'JVM memory max')
-            type(sb, "jvm_memory_max_bytes", 'gauge')
-            sb.append("jvm_memory_max_bytes{area=\"${a}\"} ${u.max}\n")
+    /**
+     * One HELP and one TYPE per metric. Heap and non-heap samples follow that pair.
+     * Max is omitted for an area whose JVM reports no maximum.
+     */
+    private static void emitMemory(StringBuilder sb, MemoryUsage heap, MemoryUsage nonheap) {
+        List<Map> areas = []
+        if (heap) areas << [area: 'heap', usage: heap]
+        if (nonheap) areas << [area: 'nonheap', usage: nonheap]
+        if (!areas) return
+
+        emitSeries(sb, 'jvm_memory_used_bytes', 'JVM memory used', areas) { MemoryUsage u -> u.used }
+        emitSeries(sb, 'jvm_memory_committed_bytes', 'JVM memory committed', areas) { MemoryUsage u -> u.committed }
+        List<Map> withMax = areas.findAll { ((MemoryUsage) it.usage).max >= 0 }
+        if (withMax) {
+            emitSeries(sb, 'jvm_memory_max_bytes', 'JVM memory max', withMax) { MemoryUsage u -> u.max }
+        }
+    }
+
+    private static void emitSeries(StringBuilder sb, String name, String desc, List<Map> areas, Closure<Long> valueOf) {
+        help(sb, name, desc)
+        type(sb, name, 'gauge')
+        areas.each { Map row ->
+            String area = sanitizeLabel(row.area as String)
+            long value = valueOf.call(row.usage as MemoryUsage)
+            sb.append("${name}{area=\"${area}\"} ${value}\n")
         }
     }
 

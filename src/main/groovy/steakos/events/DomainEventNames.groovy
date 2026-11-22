@@ -37,6 +37,9 @@ final class DomainEventNames {
     // SCM
     static final String SCM_RECEIPT_POSTED = 'scm.receipt.posted'
 
+    // Production (Gold BOM chain)
+    static final String PRODUCTION_BOM_STAGED = 'production.bom.staged'
+
     // GRRC / Stakeholder (Silver families)
     static final String GRRC_RISK_OPENED = 'grrc.risk.opened'
     static final String STAKEHOLDER_COMMUNICATION_LOGGED = 'stakeholder.communication.logged'
@@ -58,6 +61,7 @@ final class DomainEventNames {
             FINANCE_INVOICE_OVERDUE,
             FINANCE_MATCH_COMPLETED,
             SCM_RECEIPT_POSTED,
+            PRODUCTION_BOM_STAGED,
             GRRC_RISK_OPENED,
             STAKEHOLDER_COMMUNICATION_LOGGED,
             AGENT_PROPOSAL_SUBMITTED,
@@ -78,6 +82,7 @@ final class DomainEventNames {
             (FINANCE_INVOICE_OVERDUE)           : ['sales', 'messaging', 'collections'].asImmutable(),
             (FINANCE_MATCH_COMPLETED)           : ['finance'].asImmutable(),
             (SCM_RECEIPT_POSTED)                : ['finance'].asImmutable(),
+            (PRODUCTION_BOM_STAGED)             : ['audit'].asImmutable(),
             (GRRC_RISK_OPENED)                  : ['capability', 'agents'].asImmutable(),
             (STAKEHOLDER_COMMUNICATION_LOGGED)  : ['messaging'].asImmutable(),
             (AGENT_PROPOSAL_SUBMITTED)          : ['messaging', 'audit'].asImmutable(),

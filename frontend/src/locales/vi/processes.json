@@ -28,7 +28,12 @@
     "related": "Liên quan",
     "mapTitle": "Bản đồ danh mục",
     "mapNote": "{{implemented}} trong {{total}} quy trình danh mục đã được làm. Phần còn lại là dự kiến. Đây không phải tuyên bố 99%.",
-    "mapEmpty": "Không có quy trình danh mục để hiện."
+    "mapEmpty": "Không có quy trình danh mục để hiện.",
+    "laneOperational": "Vận hành",
+    "laneTactical": "Chiến thuật",
+    "laneStrategic": "Chiến lược",
+    "laneEmpty": "Làn này đang trống.",
+    "laneHelp": "Bảng này gom các quy trình công ty đang có. Nó không thay biểu đồ của một quy trình."
   },
   "labels": {
     "AS_INQUIRY": "Yêu cầu",

@@ -41,6 +41,7 @@ import { fetchContentMap } from '../utils/contentSummary'
 import ResponsiveDataList from '../components/ResponsiveDataList'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import useDeskSelection, { scrollSelectedIntoView } from '../hooks/useDeskSelection'
@@ -2215,6 +2216,12 @@ export default function DigitalDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
+
+      <PlannedDepthNote
+        deskKey="digital"
+        itemKeys={['enterpriseArchitecture', 'changeBoards']}
+      />
+
       {loading && !error && (
         <p className="muted" style={{ marginBottom: '0.75rem' }}>
           {t('actions.loading', { ns: 'common' })}

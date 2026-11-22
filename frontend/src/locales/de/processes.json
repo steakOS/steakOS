@@ -28,7 +28,12 @@
     "related": "Verwandt",
     "mapTitle": "Katalogübersicht",
     "mapNote": "{{implemented}} von {{total}} Katalogprozessen sind umgesetzt. Der Rest ist geplant. Das ist keine 99%-Behauptung.",
-    "mapEmpty": "Keine Katalogprozesse zum Anzeigen."
+    "mapEmpty": "Keine Katalogprozesse zum Anzeigen.",
+    "laneOperational": "Operativ",
+    "laneTactical": "Taktisch",
+    "laneStrategic": "Strategisch",
+    "laneEmpty": "Diese Spur ist leer.",
+    "laneHelp": "Dieses Board gruppiert die Prozesse, die das Unternehmen hat. Es ersetzt nicht das Diagramm eines Prozesses."
   },
   "labels": {
     "AS_INQUIRY": "Anfrage",

@@ -28,7 +28,12 @@
     "related": "関連",
     "mapTitle": "カタログマップ",
     "mapNote": "カタログプロセス {{total}} 件のうち {{implemented}} 件を実装しています。残りは計画です。99%という主張ではありません。",
-    "mapEmpty": "表示するカタログプロセスはありません。"
+    "mapEmpty": "表示するカタログプロセスはありません。",
+    "laneOperational": "実務",
+    "laneTactical": "戦術",
+    "laneStrategic": "戦略",
+    "laneEmpty": "このレーンは空です。",
+    "laneHelp": "このボードは、会社が持っているプロセスをまとめます。一つのプロセスの図の代わりにはなりません。"
   },
   "labels": {
     "AS_INQUIRY": "問い合わせ",

@@ -47,6 +47,7 @@ import ListPager from '../components/ListPager'
 import ListSortHeader from '../components/ListSortHeader'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import ConfirmDialog from '../components/ConfirmDialog'
 import useDeskSelection, { scrollSelectedIntoView } from '../hooks/useDeskSelection'
 import useDeskMemory from '../hooks/useDeskMemory'
@@ -2439,6 +2440,11 @@ export default function HrDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
+
+      <PlannedDepthNote
+        deskKey="hr"
+        itemKeys={['training', 'benefits', 'workforceAnalytics']}
+      />
 
       <div className="toolbar" style={{ marginBottom: '0.75rem' }}>
         <button type="button" className="btn" onClick={refresh} disabled={loading || !!busy}>

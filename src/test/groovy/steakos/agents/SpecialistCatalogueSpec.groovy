@@ -34,6 +34,14 @@ class SpecialistCatalogueSpec extends Specification {
         rows.every { it.description?.toString()?.trim() }
         rows.every { it.taskContext?.toString()?.trim() }
         rows.every { it.soul?.toString()?.trim() }
+        rows.findAll { it.family == 'generalists' }*.code as Set == [
+                'generalists-general-manager',
+                'generalists-assistant',
+                'generalists-lead-analyst',
+                'generalists-principal',
+                'generalists-special-agent',
+                'generalists-head-of-department',
+        ] as Set
     }
 
     def "draft field copy keeps the template text and stays a draft"() {

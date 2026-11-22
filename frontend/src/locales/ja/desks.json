@@ -75,7 +75,16 @@
     "productsCount": "製品（{{count}}）",
     "servicesCount": "サービス（{{count}}）",
     "sku": "SKU",
-    "viewReferenceHint": "発注を選択 — 関連項目は 名前（一意ID）と表示"
+    "viewReferenceHint": "発注を選択 — 関連項目は 名前（一意ID）と表示",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "demandPlans": "需要計画と資材計画は予定であり、利用できません。",
+      "masterSchedule": "基準生産計画は予定であり、利用できません。",
+      "distribution": "流通計画は予定であり、利用できません。",
+      "multiWarehouse": "複数倉庫は予定であり、利用できません。",
+      "lastMile": "最終区間は予定であり、利用できません。",
+      "routing": "工順は予定であり、利用できません。"
+    }
   },
   "delivery": {
     "title": "配送デスク",
@@ -112,7 +121,14 @@
     "selectAssignee": "— 従業員を検索 —",
     "assignEmployee": "従業員を割り当て",
     "noAssignee": "— なし —",
-    "emptyAssignees": "在籍の従業員がいません — 先に人事で人を追加してください。"
+    "emptyAssignees": "在籍の従業員がいません — 先に人事で人を追加してください。",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "running": "配送システムの運用は予定であり、利用できません。",
+      "dispatch": "複数リソースの配車は予定であり、利用できません。",
+      "sla": "SLAエンジンとクレジットは予定であり、利用できません。",
+      "installed": "このデスク上の設置構成の深さは予定であり、利用できません。"
+    }
   },
   "aftersales": {
     "title": "アフターサービス",
@@ -175,7 +191,13 @@
     "productIdReceipt": "入庫用のSCM製品ID",
     "coverLabel": "任意の補償ラベル",
     "productIdOptional": "任意のSCM製品ID",
-    "rmaNoStock": "RMAを確定しました（在庫なし — 製品IDを設定）"
+    "rmaNoStock": "RMAを確定しました（在庫なし — 製品IDを設定）",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "fieldJobs": "現場作業は予定であり、利用できません。",
+      "recalls": "リコールは予定であり、利用できません。",
+      "contactQueues": "連絡キューは予定であり、利用できません。"
+    }
   },
   "hr": {
     "title": "人事デスク",
@@ -218,7 +240,13 @@
     "newPolicy": "新規方針",
     "createPolicy": "方針を作成",
     "newParty": "関係者アクセス",
-    "createParty": "関係者アクセスを作成"
+    "createParty": "関係者アクセスを作成",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "training": "研修は予定であり、利用できません。",
+      "benefits": "福利厚生は予定であり、利用できません。",
+      "workforceAnalytics": "要員分析は予定であり、利用できません。"
+    }
   },
   "digital": {
     "title": "デジタルデスク",
@@ -257,7 +285,12 @@
     "selectTicket": "チケットを選択",
     "start": "開始",
     "resolve": "解決",
-    "changeHint": "連携（DIG1）。任意のシステムリンク（DIG4）。金額項目なし（DIG7）。"
+    "changeHint": "連携（DIG1）。任意のシステムリンク（DIG4）。金額項目なし（DIG7）。",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "enterpriseArchitecture": "エンタープライズアーキテクチャは予定であり、利用できません。",
+      "changeBoards": "正式な変更委員会は予定であり、利用できません。"
+    }
   },
   "finance": {
     "hubTitle": "財務の基本",
@@ -450,7 +483,13 @@
     "settleLedgerHint": "FinanceLedgerService 経由で借方ウォレット（1000/1010/1020）· 貸方 収益 4000 を計上します。Copper: SEPA/模擬の経路を使うか、BTCウォレットアドレスへの決済を記録します。",
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "請求書PDFをダウンロード",
-    "paidTotal": "支払合計: {{amount}} EUR"
+    "paidTotal": "支払合計: {{amount}} EUR",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "fixedAssets": "固定資産は予定であり、利用できません。",
+      "taxFilings": "税務申告は予定であり、利用できません。",
+      "hedgeTreasury": "ヘッジ資金管理は予定であり、利用できません。"
+    }
   },
   "capability": {
     "title": "能力",
@@ -520,7 +559,11 @@
     "emptyPrograms": "プログラムはまだありません",
     "seedCommonProcesses": "共通プロセスを投入",
     "seedCommonProcessesTitle": "プロセスはまだありません",
-    "seedCommonProcessesHint": "組み込みの SYSTEM カタログ（購買、営業、財務、配送、人事、デジタルなど）を、ステップと依存関係つきで読み込みます。後から新規で再投入して更新できます。または新規で HUMAN プロセスを作ります。"
+    "seedCommonProcessesHint": "組み込みの SYSTEM カタログ（購買、営業、財務、配送、人事、デジタルなど）を、ステップと依存関係つきで読み込みます。後から新規で再投入して更新できます。または新規で HUMAN プロセスを作ります。",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "body": "プロセスの測定と改善の全体、KPIの基盤、分析プロジェクト、ナレッジ管理、企業タクソノミ、変革プログラム全体、企業品質システム、ならびに環境・安全衛生のプログラムは予定であり、利用できません。"
+    }
   },
   "agents": {
     "title": "エージェント資源",
@@ -535,6 +578,7 @@
     "promote": "昇格",
     "promoted": "昇格済み",
     "families": {
+      "generalists": "ジェネラリスト",
       "sales": "営業",
       "supply": "供給",
       "delivery": "配送",
@@ -584,7 +628,11 @@
     "activateStepPaste": "トークンをエージェントホストに貼り付け（Hermes / 互換）",
     "activateStepSmoke": "動作確認の読み取り: /api/agent/me",
     "hitlPanelTitle": "人が介在（HITL）",
-    "hitlPanelHint": "Hermes エージェントとデスクからの保留中の提案です。下で承認または却下します。"
+    "hitlPanelHint": "Hermes エージェントとデスクからの保留中の提案です。下で承認または却下します。",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "body": "技能、規則、高度な記憶、および後段の市場は予定であり、利用できません。"
+    }
   },
   "strategy": {
     "title": "戦略",
@@ -606,7 +654,11 @@
     "sampleCompetitor": "競合",
     "sampleFactor": "戦略要因",
     "sampleStrategy": "事業戦略",
-    "sampleProject": "戦略プロジェクト"
+    "sampleProject": "戦略プロジェクト",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "body": "完全に型付けされた要因、内部評価、再編プロジェクト、施策の全ライフサイクル、複数事業単位と顧客体験の戦略、およびビジネスモデルは予定であり、利用できません。"
+    }
   },
   "development": {
     "title": "開発",
@@ -617,6 +669,10 @@
     "createProject": "プロジェクトを作成",
     "tabs": {
       "projects": "プロジェクト"
+    },
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "body": "段階関門、知的財産と規制の記録、試験市場、保証と回収の方針（定義のみ）、規制プロジェクト種別、および段階項目を超える設計権限は予定であり、利用できません。"
     }
   },
   "asset": {
@@ -629,6 +685,10 @@
     "createAsset": "資産を作成",
     "tabs": {
       "assets": "資産"
+    },
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "body": "施設戦略、ワークスペースと施設の運営、資本建設プログラム、複数拠点の予防保全、完全な耐用期限、および廃止プロジェクト種別は予定であり、利用できません。"
     }
   },
   "banking": {
@@ -687,7 +747,11 @@
     "fieldKind": "種別",
     "fieldStatus": "ステータス",
     "fieldEffectiveFrom": "発効日",
-    "deleted": "{{name}} を削除しました"
+    "deleted": "{{name}} を削除しました",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "body": "企業のリスク選好、コンプライアンス評価、完全な是正、レジリエンス試験、証拠パック、および企業のエージェント方針監査は予定であり、利用できません。"
+    }
   },
   "stakeholder": {
     "title": "ステークホルダー",
@@ -732,7 +796,11 @@
     "fieldDirection": "方向",
     "fieldOccurredAt": "発生日時",
     "fieldSummary": "要約",
-    "deleted": "{{name}} を削除しました"
+    "deleted": "{{name}} を削除しました",
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "body": "投資家・貸手との関係、政府・業界との関係、取締役会資料、法務一式、紛争、条項パック、および広報プログラム全体は予定であり、利用できません。"
+    }
   },
   "pricing": {
     "title": "価格表",
@@ -917,5 +985,15 @@
     "proposed": "発注 {{po}} の照合を提案しました。",
     "gapsTip": "正直な注記: {{notes}}",
     "silverRequired": "3点照合にはシルバーパック（または Iron 評価）が必要です。設定で会社テンプレートを上げ、財務上級を使ってください。"
+  },
+  "sales": {
+    "plannedDepth": {
+      "title": "今後のロードマップメモ:",
+      "accountHierarchy": "アカウント階層は予定であり、利用できません。",
+      "modes": "フィールド、デジタル、店舗の各モードは予定であり、利用できません。",
+      "showroom": "ショールームは予定であり、利用できません。",
+      "cpq": "構成・価格・見積は予定であり、利用できません。",
+      "partnerNetworks": "パートナー網は予定であり、利用できません。"
+    }
   }
 }

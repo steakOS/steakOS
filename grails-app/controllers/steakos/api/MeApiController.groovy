@@ -24,6 +24,7 @@ import steakos.configuration.LocaleService
 import steakos.configuration.CompanyConfigService
 import steakos.configuration.DevelopmentModeService
 import steakos.configuration.LegalEntity
+import steakos.configuration.RoadmapNotesPolicy
 import steakos.configuration.TemplateTiers
 import steakos.security.RoleProfileService
 
@@ -137,7 +138,8 @@ class MeApiController {
                 needCompanyPick : !!companyCtx.needCompanyPick,
                 companyCurrency : (companyCtx.activeCompany as Map)?.companyCurrency,
                 developmentMode : developmentMode,
-                coderAgentKey   : DevelopmentModeService.CODER_AGENT_KEY
+                coderAgentKey   : DevelopmentModeService.CODER_AGENT_KEY,
+                showRoadmapNotes: RoadmapNotesPolicy.show(grails.util.Environment.current?.name)
         ] as JSON)
     }
 

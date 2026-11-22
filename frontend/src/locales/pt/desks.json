@@ -75,7 +75,16 @@
     "productsCount": "Produtos ({{count}})",
     "servicesCount": "Serviços ({{count}})",
     "sku": "SKU",
-    "viewReferenceHint": "Selecione um PC — campos relacionados aparecem como Nome (ID único)"
+    "viewReferenceHint": "Selecione um PC — campos relacionados aparecem como Nome (ID único)",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "demandPlans": "Os planos de demanda e de materiais estão planejados, não disponíveis.",
+      "masterSchedule": "O programa mestre de produção está planejado, não disponível.",
+      "distribution": "O planejamento de distribuição está planejado, não disponível.",
+      "multiWarehouse": "O multi-armazém está planejado, não disponível.",
+      "lastMile": "A última milha está planejada, não disponível.",
+      "routing": "O roteiro de produção está planejado, não disponível."
+    }
   },
   "delivery": {
     "title": "Mesa de entrega",
@@ -112,7 +121,14 @@
     "selectAssignee": "— buscar colaborador —",
     "assignEmployee": "Atribuir colaborador",
     "noAssignee": "— nenhum —",
-    "emptyAssignees": "Nenhum colaborador ativo — cadastre pessoas no RH primeiro."
+    "emptyAssignees": "Nenhum colaborador ativo — cadastre pessoas no RH primeiro.",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "running": "Operar o sistema de entrega está planejado, não disponível.",
+      "dispatch": "O despacho de vários recursos está planejado, não disponível.",
+      "sla": "O motor de SLA e os créditos estão planejados, não disponíveis.",
+      "installed": "A profundidade da configuração instalada nesta mesa está planejada, não disponível."
+    }
   },
   "aftersales": {
     "title": "Mesa de pós-venda",
@@ -175,7 +191,13 @@
     "productIdReceipt": "ID do produto SCM para RECEIPT",
     "coverLabel": "rótulo de cobertura opcional",
     "productIdOptional": "ID opcional do produto SCM",
-    "rmaNoStock": "RMA confirmado (sem estoque — informe o ID do produto)"
+    "rmaNoStock": "RMA confirmado (sem estoque — informe o ID do produto)",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "fieldJobs": "Trabalhos de campo estão planejados, não disponíveis.",
+      "recalls": "As recolhas estão planejadas, não disponíveis.",
+      "contactQueues": "Filas de contato estão planejadas, não disponíveis."
+    }
   },
   "hr": {
     "title": "Mesa de RH",
@@ -218,7 +240,13 @@
     "newPolicy": "Nova política",
     "createPolicy": "Criar política",
     "newParty": "Acesso da parte",
-    "createParty": "Criar acesso da parte"
+    "createParty": "Criar acesso da parte",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "training": "Treinamento está planejado, não disponível.",
+      "benefits": "Benefícios estão planejados, não disponíveis.",
+      "workforceAnalytics": "A análise da força de trabalho está planejada, não disponível."
+    }
   },
   "digital": {
     "title": "Mesa digital",
@@ -257,7 +285,12 @@
     "selectTicket": "Selecione um chamado",
     "start": "Iniciar",
     "resolve": "Resolver",
-    "changeHint": "integração (DIG1). Vínculo opcional de sistema (DIG4). Sem campos de dinheiro (DIG7)."
+    "changeHint": "integração (DIG1). Vínculo opcional de sistema (DIG4). Sem campos de dinheiro (DIG7).",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "enterpriseArchitecture": "A arquitetura empresarial está planejada, não disponível.",
+      "changeBoards": "Comitês formais de mudança estão planejados, não disponíveis."
+    }
   },
   "finance": {
     "hubTitle": "Básico do financeiro",
@@ -450,7 +483,13 @@
     "settleLedgerHint": "Lança D carteira (1000/1010/1020) · C receita 4000 via FinanceLedgerService. Copper: use trilhos SEPA/simulado ou registre a liquidação contra um endereço de carteira BTC.",
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "Baixar PDF da fatura",
-    "paidTotal": "Total pago: {{amount}} EUR"
+    "paidTotal": "Total pago: {{amount}} EUR",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "fixedAssets": "Ativos imobilizados estão planejados, não disponíveis.",
+      "taxFilings": "Declarações fiscais estão planejadas, não disponíveis.",
+      "hedgeTreasury": "A tesouraria de proteção está planejada, não disponível."
+    }
   },
   "capability": {
     "title": "Capacidade",
@@ -520,7 +559,11 @@
     "emptyPrograms": "Nenhum programa ainda",
     "seedCommonProcesses": "Popular processos comuns",
     "seedCommonProcessesTitle": "Nenhum processo ainda",
-    "seedCommonProcessesHint": "Carregue o catálogo SYSTEM integrado (compras, vendas, financeiro, entrega, RH, digital e mais) com etapas e dependências. Você pode repopular depois em Novo para atualizar. Ou crie um processo HUMAN com Novo."
+    "seedCommonProcessesHint": "Carregue o catálogo SYSTEM integrado (compras, vendas, financeiro, entrega, RH, digital e mais) com etapas e dependências. Você pode repopular depois em Novo para atualizar. Ou crie um processo HUMAN com Novo.",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "body": "A medição e melhoria completa de processos, o tecido de KPI, projetos de análise, a gestão do conhecimento, a taxonomia empresarial, programas de mudança completos, o sistema de qualidade empresarial e os programas de meio ambiente, saúde e segurança estão planejados, não disponíveis."
+    }
   },
   "agents": {
     "title": "Recursos agênticos",
@@ -535,6 +578,7 @@
     "promote": "Promover",
     "promoted": "Promovido",
     "families": {
+      "generalists": "Generalistas",
       "sales": "Vendas",
       "supply": "Suprimentos",
       "delivery": "Entrega",
@@ -584,7 +628,11 @@
     "activateStepPaste": "Cole o token no servidor do agente (Hermes / compatível)",
     "activateStepSmoke": "Leitura de prova: /api/agent/me",
     "hitlPanelTitle": "Humano no circuito (HITL)",
-    "hitlPanelHint": "Propostas pendentes de agentes Hermes e envios das mesas. Aprove ou rejeite abaixo."
+    "hitlPanelHint": "Propostas pendentes de agentes Hermes e envios das mesas. Aprove ou rejeite abaixo.",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "body": "As habilidades, as regras, a memória avançada e o mercado posterior estão planejados, não disponíveis."
+    }
   },
   "strategy": {
     "title": "Estratégia",
@@ -606,7 +654,11 @@
     "sampleCompetitor": "Concorrente",
     "sampleFactor": "Fator estratégico",
     "sampleStrategy": "Estratégia de negócio",
-    "sampleProject": "Projeto estratégico"
+    "sampleProject": "Projeto estratégico",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "body": "Fatores totalmente tipados, a avaliação interna, projetos de reestruturação, o ciclo de vida completo das iniciativas, estratégias multiunidade e de experiência do cliente, e modelos de negócio estão planejados, não disponíveis."
+    }
   },
   "development": {
     "title": "Desenvolvimento",
@@ -617,6 +669,10 @@
     "createProject": "Criar projeto",
     "tabs": {
       "projects": "Projetos"
+    },
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "body": "Os portões de etapa, os registros de propriedade intelectual e regulatórios, o mercado de teste, a política de garantia e recolha (somente a definição), o tipo de projeto regulatório e a autoridade de projeto além do campo de etapa estão planejados, não disponíveis."
     }
   },
   "asset": {
@@ -629,6 +685,10 @@
     "createAsset": "Criar ativo",
     "tabs": {
       "assets": "Ativos"
+    },
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "body": "A estratégia de instalações, as operações de espaço de trabalho e de instalações, os programas de construção de capital, a manutenção preventiva em vários locais, o fim de vida completo e o tipo de projeto de descomissionamento estão planejados, não disponíveis."
     }
   },
   "banking": {
@@ -687,7 +747,11 @@
     "fieldKind": "Tipo",
     "fieldStatus": "Status",
     "fieldEffectiveFrom": "Vigente a partir de",
-    "deleted": "{{name}} excluído"
+    "deleted": "{{name}} excluído",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "body": "O apetite de risco empresarial, as avaliações de conformidade, a remediação completa, os testes de resiliência, os pacotes de evidência e a auditoria da política de agentes da empresa estão planejados, não disponíveis."
+    }
   },
   "stakeholder": {
     "title": "Partes interessadas",
@@ -732,7 +796,11 @@
     "fieldDirection": "Direção",
     "fieldOccurredAt": "Ocorreu em",
     "fieldSummary": "Resumo",
-    "deleted": "{{name}} excluído"
+    "deleted": "{{name}} excluído",
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "body": "Relações com investidores e credores, relações com governo e setor, pacotes para o conselho, a suíte jurídica, disputas, pacotes de cláusulas e o programa completo de relações públicas estão planejados, não disponíveis."
+    }
   },
   "pricing": {
     "title": "Listas de preços",
@@ -917,5 +985,15 @@
     "proposed": "Conferência proposta para o PC {{po}}.",
     "gapsTip": "Notas de honestidade: {{notes}}",
     "silverRequired": "A conferência de três vias exige o pacote Silver (ou avaliação Iron). Atualize o modelo da empresa em Configurações para usar o Financeiro Avançado."
+  },
+  "sales": {
+    "plannedDepth": {
+      "title": "Notas do roteiro futuro:",
+      "accountHierarchy": "A hierarquia de contas está planejada, não disponível.",
+      "modes": "Os modos de campo, digital e ponto de venda estão planejados, não disponíveis.",
+      "showroom": "A sala de exposição está planejada, não disponível.",
+      "cpq": "Configurar, precificar e cotar está planejado, não disponível.",
+      "partnerNetworks": "As redes de parceiros estão planejadas, não disponíveis."
+    }
   }
 }

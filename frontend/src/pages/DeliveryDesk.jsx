@@ -54,6 +54,7 @@ import CustomerSelect from '../components/CustomerSelect'
 import ResourceSelect from '../components/ResourceSelect'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import RowActionSlots from '../components/RowActionSlots'
@@ -1573,6 +1574,11 @@ export default function DeliveryDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
+
+      <PlannedDepthNote
+        deskKey="delivery"
+        itemKeys={['running', 'dispatch', 'sla', 'installed']}
+      />
 
       <div className="toolbar" style={{ marginBottom: '1.5rem' }}>
         <button type="button" className="btn" onClick={refresh} disabled={loading || !!busy}>

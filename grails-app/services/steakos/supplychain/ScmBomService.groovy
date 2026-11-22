@@ -19,6 +19,8 @@ import grails.gorm.transactions.Transactional
 import groovy.util.logging.Slf4j
 import steakos.catalogue.CatalogueItem
 import steakos.catalogue.CatalogueService
+import steakos.events.DomainEventBusService
+import steakos.events.DomainEventNames
 import steakos.production.BillOfMaterials
 import steakos.production.BomItem
 import steakos.production.GoldBomRules
@@ -27,6 +29,7 @@ import steakos.production.GoldBomRules
 class ScmBomService {
 
     CatalogueService catalogueService
+    DomainEventBusService domainEventBusService
 
     @Transactional
     BillOfMaterials createBom(String npubOwner, Map fields) {
@@ -59,7 +62,37 @@ class ScmBomService {
 
         List items = (fields.items instanceof List) ? (List) fields.items : []
         if (items) replaceItems(bom, items)
+        publishStaged(bom)
         return bom
+    }
+
+    /**
+     * Audit stage and level after the bill is saved.
+     * A missing or failing bus must not undo that save.
+     */
+    void publishStaged(BillOfMaterials bom) {
+        if (bom == null || domainEventBusService == null) {
+            return
+        }
+        try {
+            Map payload = [
+                    productId     : bom.catalogueItem?.id,
+                    bomStage      : bom.bomStage,
+                    structureLevel: bom.structureLevel,
+                    parentBomId   : bom.parentBom?.id
+            ]
+            if (bom.id != null) {
+                payload.bomId = bom.id
+            }
+            domainEventBusService.publish(
+                    DomainEventNames.PRODUCTION_BOM_STAGED,
+                    'production.bom',
+                    bom.npubOwner,
+                    payload
+            )
+        } catch (Exception e) {
+            log.warn('production.bom.staged publish failed: {}', e.message)
+        }
     }
 
     @Transactional

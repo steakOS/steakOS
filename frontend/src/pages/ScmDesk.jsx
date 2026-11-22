@@ -63,6 +63,7 @@ import ListSortHeader from '../components/ListSortHeader'
 import VendorSelect from '../components/VendorSelect'
 import CatalogueItemSelect from '../components/CatalogueItemSelect'
 import DeskShell from '../components/desk/DeskShell'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import ConfirmDialog from '../components/ConfirmDialog'
 import RowActionSlots from '../components/RowActionSlots'
 import useDeskSelection, { scrollSelectedIntoView } from '../hooks/useDeskSelection'
@@ -2486,6 +2487,15 @@ export default function ScmDesk({ desk = 'buyers' }) {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
+
+      {isBuyers ? (
+        <PlannedDepthNote
+          deskKey="scm"
+          itemKeys={['demandPlans', 'masterSchedule', 'distribution', 'multiWarehouse', 'lastMile']}
+        />
+      ) : (
+        <PlannedDepthNote deskKey="scm" itemKeys={['routing']} />
+      )}
 
       <div
         className="toolbar"

@@ -75,7 +75,16 @@
     "productsCount": "Products ({{count}})",
     "servicesCount": "Services ({{count}})",
     "sku": "SKU",
-    "viewReferenceHint": "Select a PO — related fields show as Name (Unique ID)"
+    "viewReferenceHint": "Select a PO — related fields show as Name (Unique ID)",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "demandPlans": "Demand and materials plans are planned, not available.",
+      "masterSchedule": "The master production schedule is planned, not available.",
+      "distribution": "Distribution planning is planned, not available.",
+      "multiWarehouse": "Multi-warehouse is planned, not available.",
+      "lastMile": "Last mile is planned, not available.",
+      "routing": "Routing is planned, not available."
+    }
   },
   "delivery": {
     "title": "Delivery desk",
@@ -112,7 +121,14 @@
     "selectAssignee": "— search employee —",
     "assignEmployee": "Assign employee",
     "noAssignee": "— none —",
-    "emptyAssignees": "No active employees — add people in HR first."
+    "emptyAssignees": "No active employees — add people in HR first.",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "running": "Running the delivery system is planned, not available.",
+      "dispatch": "Multi-resource dispatch is planned, not available.",
+      "sla": "The SLA engine and credits are planned, not available.",
+      "installed": "Installed-configuration depth on this desk is planned, not available."
+    }
   },
   "aftersales": {
     "title": "AfterSales desk",
@@ -175,7 +191,13 @@
     "productIdReceipt": "SCM product id for RECEIPT",
     "coverLabel": "optional cover label",
     "productIdOptional": "optional SCM product id",
-    "rmaNoStock": "RMA confirmed (no stock — set product id)"
+    "rmaNoStock": "RMA confirmed (no stock — set product id)",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "fieldJobs": "Field jobs are planned, not available.",
+      "recalls": "Recalls are planned, not available.",
+      "contactQueues": "Contact queues are planned, not available."
+    }
   },
   "hr": {
     "title": "HR desk",
@@ -218,7 +240,13 @@
     "newPolicy": "New policy",
     "createPolicy": "Create policy",
     "newParty": "Party access",
-    "createParty": "Create party access"
+    "createParty": "Create party access",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "training": "Training is planned, not available.",
+      "benefits": "Benefits are planned, not available.",
+      "workforceAnalytics": "Workforce analytics are planned, not available."
+    }
   },
   "digital": {
     "title": "Digital desk",
@@ -257,7 +285,12 @@
     "selectTicket": "Select a ticket",
     "start": "Start",
     "resolve": "Resolve",
-    "changeHint": "integration (DIG1). Optional system link (DIG4). No money fields (DIG7)."
+    "changeHint": "integration (DIG1). Optional system link (DIG4). No money fields (DIG7).",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "enterpriseArchitecture": "Enterprise architecture is planned, not available.",
+      "changeBoards": "Formal change boards are planned, not available."
+    }
   },
   "finance": {
     "hubTitle": "Finance Basics",
@@ -450,7 +483,13 @@
     "settleLedgerHint": "Posts Dr wallet (1000/1010/1020) · Cr Revenue 4000 via FinanceLedgerService. Copper: use SEPA/Mock rails or record settle against a BTC wallet address.",
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "Download invoice PDF",
-    "paidTotal": "Paid total: {{amount}} EUR"
+    "paidTotal": "Paid total: {{amount}} EUR",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "fixedAssets": "Fixed assets are planned, not available.",
+      "taxFilings": "Tax filings are planned, not available.",
+      "hedgeTreasury": "Hedge treasury is planned, not available."
+    }
   },
   "capability": {
     "title": "Capability",
@@ -520,7 +559,11 @@
     "emptyPrograms": "No programs yet",
     "seedCommonProcesses": "Seed common processes",
     "seedCommonProcessesTitle": "No processes yet",
-    "seedCommonProcessesHint": "Load the built-in SYSTEM catalogue (purchase, sales, finance, delivery, HR, digital, and more) with steps and dependencies. You can reseed later from New to refresh. Or create a HUMAN process with New."
+    "seedCommonProcessesHint": "Load the built-in SYSTEM catalogue (purchase, sales, finance, delivery, HR, digital, and more) with steps and dependencies. You can reseed later from New to refresh. Or create a HUMAN process with New.",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "body": "Full process measurement and improvement, the KPI fabric, analytics projects, knowledge management, enterprise taxonomy, full change programs, the enterprise quality system, and environment, health, and safety programs are planned, not available."
+    }
   },
   "agents": {
     "title": "Agentic Resources",
@@ -535,6 +578,7 @@
     "promote": "Promote",
     "promoted": "Promoted",
     "families": {
+      "generalists": "Generalists",
       "sales": "Sales",
       "supply": "Supply",
       "delivery": "Delivery",
@@ -584,7 +628,11 @@
     "activateStepPaste": "Paste token into agent host (Hermes / compatible)",
     "activateStepSmoke": "Smoke read: /api/agent/me",
     "hitlPanelTitle": "Human-in-the-loop (HITL)",
-    "hitlPanelHint": "Pending proposals from Hermes agents and desk submissions. Approve or reject below."
+    "hitlPanelHint": "Pending proposals from Hermes agents and desk submissions. Approve or reject below.",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "body": "Skills, rules, advanced memory, and the late marketplace are planned, not available."
+    }
   },
   "strategy": {
     "title": "Strategy",
@@ -606,7 +654,11 @@
     "sampleCompetitor": "Competitor",
     "sampleFactor": "Strategic factor",
     "sampleStrategy": "Business strategy",
-    "sampleProject": "Strategic project"
+    "sampleProject": "Strategic project",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "body": "Full typed factors, internal assessment, restructuring projects, the full initiative lifecycle, multi-unit and customer-experience strategies, and business models are planned, not available."
+    }
   },
   "development": {
     "title": "Development",
@@ -617,6 +669,10 @@
     "createProject": "Create project",
     "tabs": {
       "projects": "Projects"
+    },
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "body": "Stage gates, IP and regulatory records, test market, warranty and recall policy (definition only), the regulatory project type, and design authority beyond the stage field are planned, not available."
     }
   },
   "asset": {
@@ -629,6 +685,10 @@
     "createAsset": "Create asset",
     "tabs": {
       "assets": "Assets"
+    },
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "body": "Facility strategy, workspace and facilities operations, capital construction programs, multi-site preventive maintenance, full end of life, and the decommission project type are planned, not available."
     }
   },
   "banking": {
@@ -687,7 +747,11 @@
     "fieldKind": "Kind",
     "fieldStatus": "Status",
     "fieldEffectiveFrom": "Effective from",
-    "deleted": "Deleted {{name}}"
+    "deleted": "Deleted {{name}}",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "body": "Enterprise risk appetite, compliance assessments, full remediation, resilience tests, evidence packs, and enterprise agent-policy audit are planned, not available."
+    }
   },
   "stakeholder": {
     "title": "Stakeholders",
@@ -732,7 +796,11 @@
     "fieldDirection": "Direction",
     "fieldOccurredAt": "Occurred at",
     "fieldSummary": "Summary",
-    "deleted": "Deleted {{name}}"
+    "deleted": "Deleted {{name}}",
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "body": "Investor and lender relations, government and industry relations, board packs, the legal suite, disputes, clause packs, and the full public-relations program are planned, not available."
+    }
   },
   "pricing": {
     "title": "Price lists",
@@ -917,5 +985,15 @@
     "proposed": "Match proposed for PO {{po}}.",
     "gapsTip": "Honesty notes: {{notes}}",
     "silverRequired": "Three-way match needs the Silver pack (or Iron eval). Upgrade the company template in Settings to use Finance Advanced."
+  },
+  "sales": {
+    "plannedDepth": {
+      "title": "Future roadmap notes:",
+      "accountHierarchy": "Account hierarchy is planned, not available.",
+      "modes": "Field, digital, and outlet modes are planned, not available.",
+      "showroom": "Showroom is planned, not available.",
+      "cpq": "Configure-price-quote is planned, not available.",
+      "partnerNetworks": "Partner networks are planned, not available."
+    }
   }
 }

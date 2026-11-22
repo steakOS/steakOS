@@ -20,6 +20,7 @@ import { agentsApi, deliveryApi, grrcApi, meApi } from '../api/client'
 import useRecordView from '../hooks/useRecordView'
 import RowActionSlots from '../components/RowActionSlots'
 import DeskShell from '../components/desk/DeskShell'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import DeskNewFab from '../components/DeskNewFab'
 import ConfirmDialog from '../components/ConfirmDialog'
@@ -1170,6 +1171,8 @@ export default function GrrcDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
+
+      <PlannedDepthNote deskKey="grrc" itemKeys={['body']} />
 
       {silverGate && (
         <section className="card" style={{ marginBottom: '1rem' }}>

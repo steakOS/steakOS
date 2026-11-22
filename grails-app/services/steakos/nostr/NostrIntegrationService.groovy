@@ -171,7 +171,8 @@ class NostrIntegrationService {
      */
     Map applyFromWizard(String npubOwner, Map draft, String actorUsername) {
         String npub = requireNpub(npubOwner)
-        rejectNsecInBody(draft)
+        // Wizard and public setup drafts never carry the bot secret. Admin API only.
+        rejectNsecOnWizard(draft)
 
         String raw = (draft.nostrIntegrationLevel ?: draft.integrationLevel)?.toString()
         String level = raw ? normalizeLevel(raw) : LEVEL_DEFERRED
@@ -316,6 +317,18 @@ class NostrIntegrationService {
         }
     }
 
+    /** Setup wizard: no nsec field at all, including the admin-only companyBotNsec key. */
+    static void rejectNsecOnWizard(Map draft) {
+        if (!draft) return
+        draft.each { k, v ->
+            String key = k?.toString()?.toLowerCase() ?: ''
+            if (key.contains('nsec') || key.contains('privatekey') || key.contains('secretkey')) {
+                throw new IllegalArgumentException("${ERR_NSEC_REJECTED}: never submit nsec in forms (D8)")
+            }
+        }
+        rejectNsecInBody(draft)
+    }
+
     static void rejectNsecInBody(Map body) {
         if (!body) return
         body.each { k, v ->
@@ -328,7 +341,7 @@ class NostrIntegrationService {
             }
             if (v instanceof CharSequence) {
                 String s = v.toString().trim().toLowerCase()
-                if (s.startsWith('nsec1') && key != 'companybotnsec') {
+                if (key != 'companybotnsec' && (s.startsWith('nsec') || s.contains('nsec1'))) {
                     throw new IllegalArgumentException("${ERR_NSEC_REJECTED}: never paste nsec (D8)")
                 }
             }

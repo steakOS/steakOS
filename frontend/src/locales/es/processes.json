@@ -28,7 +28,12 @@
     "related": "Relacionado",
     "mapTitle": "Mapa del catálogo",
     "mapNote": "{{implemented}} de {{total}} procesos del catálogo están implementados. El resto está planificado. Esto no es una afirmación del 99%.",
-    "mapEmpty": "No hay procesos del catálogo que mostrar."
+    "mapEmpty": "No hay procesos del catálogo que mostrar.",
+    "laneOperational": "Operativo",
+    "laneTactical": "Táctico",
+    "laneStrategic": "Estratégico",
+    "laneEmpty": "Este carril está vacío.",
+    "laneHelp": "Este tablero agrupa los procesos que tiene la empresa. No sustituye el diagrama de un proceso."
   },
   "labels": {
     "AS_INQUIRY": "Consulta",

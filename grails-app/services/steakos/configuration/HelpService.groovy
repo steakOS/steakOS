@@ -635,6 +635,8 @@ Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle
 ## Process overview
 Gold in 0.3.0 is open so a company can try it. It is not the finished Gold pack. Desks stay the Silver set. One company, one set of books.
 
+GS-14 was checked and the development-testing label stays because WeChat is missing, the process map is not a 99% claim, and the security checklist still has gaps.
+
 ## Actions
 - Choose **Gold** in the setup wizard, or **Select Gold for development testing** under Settings
 - Open a bill of materials and set the stage: Produced (pBOM), Installed (iBOM), or Serviced (sBOM)
@@ -645,7 +647,7 @@ Gold in 0.3.0 is open so a company can try it. It is not the finished Gold pack.
 Stage, parent bill of materials, and level. A root is level 1. A child uses the same stage as its parent.
 
 ## Special situations
-WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane process board is not part of Gold.
+WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane board is on Capability, Processes, above the process map. It groups the catalogue. It is not a 99% claim.
 
 ## Related
 - Configuration wizard
@@ -2762,6 +2764,8 @@ Emitido/confirmado solo Ver.
 ## Prozessüberblick
 Gold in 0.3.0 ist offen, damit eine Firma es ausprobieren kann. Es ist nicht das fertige Gold-Paket. Die Desks bleiben die Silver-Desks. Eine Firma, ein Satz Bücher.
 
+GS-14 wurde geprüft, und die Entwicklungstest-Kennzeichnung bleibt, weil WeChat fehlt, die Prozesslandkarte kein 99-%-Anspruch ist und die Sicherheitscheckliste noch Lücken hat.
+
 ## Aktionen
 - **Gold** im Einrichtungsassistenten wählen, oder unter Einstellungen **Gold für den Entwicklungstest wählen**
 - Eine Stückliste öffnen und die Stufe setzen: Produziert (pBOM), Installiert (iBOM) oder Service (sBOM)
@@ -2772,7 +2776,7 @@ Gold in 0.3.0 ist offen, damit eine Firma es ausprobieren kann. Es ist nicht das
 Stufe, übergeordnete Stückliste und Ebene. Eine Wurzel ist Ebene 1. Ein Kind nutzt dieselbe Stufe wie die übergeordnete Liste.
 
 ## Besondere Situationen
-WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Prozesssicht gehört nicht zu Gold.
+WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Sicht liegt unter Capability, Prozesse, über der Prozesslandkarte. Sie gruppiert den Katalog. Sie ist kein 99-%-Anspruch.
 
 ## Verwandt
 - Konfigurationsassistent
@@ -3798,6 +3802,8 @@ Kein E-Invoice-XML, keine digitale Signatur. Sprache friert nach Senden/Bestäti
 ## Resumen del proceso
 Gold en 0.3.0 está abierto para que una empresa lo pruebe. No es el paquete Gold terminado. Los escritorios siguen siendo los de Plata. Una empresa, un juego de libros.
 
+GS-14 se revisó y la etiqueta de pruebas de desarrollo se mantiene porque falta WeChat, el mapa de procesos no es una afirmación del 99% y la lista de comprobación de seguridad todavía tiene huecos.
+
 ## Acciones
 - Elegir **Gold** en el asistente, o **Seleccionar Gold para pruebas de desarrollo** en Configuración
 - Abrir una lista de materiales y fijar la etapa: Producida (pBOM), Instalada (iBOM) o Servicio (sBOM)
@@ -3808,7 +3814,7 @@ Gold en 0.3.0 está abierto para que una empresa lo pruebe. No es el paquete Gol
 Etapa, lista padre y nivel. Una raíz es el nivel 1. Un hijo usa la misma etapa que su padre.
 
 ## Situaciones especiales
-WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles no forma parte de Gold.
+WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles está en Capability, Procesos, encima del mapa de procesos. Agrupa el catálogo. No es una afirmación del 99%.
 
 ## Relacionado
 - Asistente de configuración

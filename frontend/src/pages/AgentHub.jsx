@@ -35,6 +35,7 @@ import {
 import { agentsApi, agentTokenApi, meApi } from '../api/client'
 import { isGoldMetal } from '../utils/silverSurfaces'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import ContentRail from '../components/ContentRail'
 import ContentChannelIcons from '../components/ContentChannelIcons'
 import { hasMasterFormSpec } from '../forms/masterFormSpecs'
@@ -64,6 +65,7 @@ const SECTION_DEFS = [
 ]
 
 const SPECIALIST_FAMILIES = [
+  'generalists',
   'sales',
   'supply',
   'delivery',
@@ -2262,6 +2264,7 @@ export default function AgentHub() {
     <div className="page delivery-desk-page">
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
+      <PlannedDepthNote deskKey="agents" itemKeys={['body']} />
       {moneySettleCta && (
         <div className="banner-info" role="status" style={{ marginBottom: '0.75rem' }}>
           <strong>

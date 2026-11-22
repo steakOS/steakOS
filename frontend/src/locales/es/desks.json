@@ -75,7 +75,16 @@
     "productsCount": "Productos ({{count}})",
     "servicesCount": "Servicios ({{count}})",
     "sku": "SKU",
-    "viewReferenceHint": "Seleccione un PO — relacionados como Nombre (ID único)"
+    "viewReferenceHint": "Seleccione un PO — relacionados como Nombre (ID único)",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "demandPlans": "Los planes de demanda y de materiales están planificados, no disponibles.",
+      "masterSchedule": "El programa maestro de producción está planificado, no disponible.",
+      "distribution": "La planificación de la distribución está planificada, no disponible.",
+      "multiWarehouse": "El multi-almacén está planificado, no disponible.",
+      "lastMile": "La última milla está planificada, no disponible.",
+      "routing": "El enrutado de producción está planificado, no disponible."
+    }
   },
   "delivery": {
     "title": "mostrador de entrega",
@@ -112,7 +121,14 @@
     "selectAssignee": "- buscar empleado -",
     "assignEmployee": "Asignar empleado",
     "noAssignee": "- ninguno -",
-    "emptyAssignees": "No hay empleados activos: primero agregue personas de RR.HH."
+    "emptyAssignees": "No hay empleados activos: primero agregue personas de RR.HH.",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "running": "Operar el sistema de entrega está planificado, no disponible.",
+      "dispatch": "El despacho de varios recursos está planificado, no disponible.",
+      "sla": "El motor de SLA y los créditos están planificados, no disponibles.",
+      "installed": "La profundidad de la configuración instalada en este escritorio está planificada, no disponible."
+    }
   },
   "aftersales": {
     "title": "Mostrador de posventa",
@@ -175,7 +191,13 @@
     "productIdReceipt": "ID de producto SCM para RECIBO",
     "coverLabel": "etiqueta de cubierta opcional",
     "productIdOptional": "ID de producto SCM opcional",
-    "rmaNoStock": "RMA confirmada (sin existencias: establezca la identificación del producto)"
+    "rmaNoStock": "RMA confirmada (sin existencias: establezca la identificación del producto)",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "fieldJobs": "Los trabajos de campo están planificados, no disponibles.",
+      "recalls": "Las retiradas están planificadas, no disponibles.",
+      "contactQueues": "Las colas de contacto están planificadas, no disponibles."
+    }
   },
   "hr": {
     "title": "escritorio de recursos humanos",
@@ -218,7 +240,13 @@
     "newPolicy": "Nueva politica",
     "createPolicy": "Crear política",
     "newParty": "Acceso a la fiesta",
-    "createParty": "Crear acceso al grupo"
+    "createParty": "Crear acceso al grupo",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "training": "La formación está planificada, no disponible.",
+      "benefits": "Los beneficios están planificados, no disponibles.",
+      "workforceAnalytics": "El análisis de la plantilla está planificado, no disponible."
+    }
   },
   "digital": {
     "title": "escritorio digital",
@@ -257,7 +285,12 @@
     "selectTicket": "Seleccione un billete",
     "start": "Comenzar",
     "resolve": "Resolver",
-    "changeHint": "integración (DIG1). Enlace de sistema opcional (DIG4). Sin campos de dinero (DIG7)."
+    "changeHint": "integración (DIG1). Enlace de sistema opcional (DIG4). Sin campos de dinero (DIG7).",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "enterpriseArchitecture": "La arquitectura empresarial está planificada, no disponible.",
+      "changeBoards": "Los comités formales de cambios están planificados, no disponibles."
+    }
   },
   "finance": {
     "hubTitle": "Bases de Finanzas",
@@ -450,6 +483,12 @@
       "noChanges": "Aún no hay cambios",
       "showJson": "Mostrar JSON",
       "hideJson": "Ocultar JSON"
+    },
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "fixedAssets": "Los activos fijos están planificados, no disponibles.",
+      "taxFilings": "Las declaraciones fiscales están planificadas, no disponibles.",
+      "hedgeTreasury": "La tesorería de cobertura está planificada, no disponible."
     }
   },
   "capability": {
@@ -520,7 +559,11 @@
     "emptyPrograms": "Aún no hay programas",
     "seedCommonProcesses": "Sembrar procesos comunes",
     "seedCommonProcessesTitle": "Aún no hay procesos",
-    "seedCommonProcessesHint": "Cargar el catálogo SYSTEM integrado (compras, ventas, finanzas, entrega, RR. HH., digital y más) con pasos y dependencias. Puede volver a sembrar desde Nuevo. O crear un proceso HUMAN con Nuevo."
+    "seedCommonProcessesHint": "Cargar el catálogo SYSTEM integrado (compras, ventas, finanzas, entrega, RR. HH., digital y más) con pasos y dependencias. Puede volver a sembrar desde Nuevo. O crear un proceso HUMAN con Nuevo.",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "body": "La medición y mejora completa de procesos, el tejido de KPI, los proyectos de analítica, la gestión del conocimiento, la taxonomía empresarial, los programas de cambio completos, el sistema de calidad empresarial y los programas de medio ambiente, salud y seguridad están planificados, no disponibles."
+    }
   },
   "agents": {
     "title": "Recursos agentes",
@@ -535,6 +578,7 @@
     "promote": "Promover",
     "promoted": "Promovido",
     "families": {
+      "generalists": "Generalistas",
       "sales": "Ventas",
       "supply": "Abastecimiento",
       "delivery": "Entrega",
@@ -584,7 +628,11 @@
     "activateStepPaste": "Pegue el token en el host del agente (Hermes/compatible)",
     "activateStepSmoke": "Humo leído: /api/agent/me",
     "hitlPanelTitle": "Humano en el circuito (HITL)",
-    "hitlPanelHint": "Propuestas pendientes de agentes de Hermes y presentaciones de escritorio. Aprobar o rechazar a continuación."
+    "hitlPanelHint": "Propuestas pendientes de agentes de Hermes y presentaciones de escritorio. Aprobar o rechazar a continuación.",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "body": "Las destrezas, las reglas, la memoria avanzada y el mercado posterior están planificados, no disponibles."
+    }
   },
   "strategy": {
     "title": "Estrategia",
@@ -606,7 +654,11 @@
     "sampleCompetitor": "Competidor",
     "sampleFactor": "Factor estratégico",
     "sampleStrategy": "Estrategia de negocio",
-    "sampleProject": "Proyecto estratégico"
+    "sampleProject": "Proyecto estratégico",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "body": "Los factores tipificados por completo, la evaluación interna, los proyectos de reestructuración, el ciclo de vida completo de las iniciativas, las estrategias multiunidad y de experiencia del cliente, y los modelos de negocio están planificados, no disponibles."
+    }
   },
   "development": {
     "title": "Desarrollo",
@@ -617,6 +669,10 @@
     "createProject": "Crear proyecto",
     "tabs": {
       "projects": "Proyectos"
+    },
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "body": "Las compuertas de etapa, los registros de propiedad intelectual y regulatorios, el mercado de prueba, la política de garantía y retirada (solo la definición), el tipo de proyecto regulatorio y la autoridad de diseño más allá del campo de etapa están planificados, no disponibles."
     }
   },
   "asset": {
@@ -629,6 +685,10 @@
     "createAsset": "Crear activo",
     "tabs": {
       "assets": "Activos"
+    },
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "body": "La estrategia de instalaciones, las operaciones de espacios y edificios, los programas de construcción de capital, el mantenimiento preventivo en varios sitios, el fin de vida completo y el tipo de proyecto de desmantelamiento están planificados, no disponibles."
     }
   },
   "banking": {
@@ -687,7 +747,11 @@
     "fieldKind": "Tipo",
     "fieldStatus": "Estado",
     "fieldEffectiveFrom": "Vigente desde",
-    "deleted": "Eliminado {{name}}"
+    "deleted": "Eliminado {{name}}",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "body": "El apetito de riesgo empresarial, las evaluaciones de cumplimiento, la remediación completa, las pruebas de resiliencia, los paquetes de evidencia y la auditoría de la política de agentes de la empresa están planificados, no disponibles."
+    }
   },
   "stakeholder": {
     "title": "Partes interesadas",
@@ -732,7 +796,11 @@
     "fieldDirection": "Dirección",
     "fieldOccurredAt": "Fecha",
     "fieldSummary": "Resumen",
-    "deleted": "Eliminado {{name}}"
+    "deleted": "Eliminado {{name}}",
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "body": "Las relaciones con inversores y prestamistas, las relaciones con el gobierno y el sector, los paquetes para el consejo, la suite jurídica, las disputas, los paquetes de cláusulas y el programa completo de relaciones públicas están planificados, no disponibles."
+    }
   },
   "pricing": {
     "title": "Listas de precios",
@@ -917,5 +985,15 @@
     "proposed": "Conciliación propuesta para el pedido {{po}}.",
     "gapsTip": "Notas de honestidad: {{notes}}",
     "silverRequired": "La conciliación triangular requiere el paquete Silver (o eval. Iron). Actualice la plantilla de la empresa en Ajustes para usar Finance Advanced."
+  },
+  "sales": {
+    "plannedDepth": {
+      "title": "Notas de la hoja de ruta futura:",
+      "accountHierarchy": "La jerarquía de cuentas está planificada, no disponible.",
+      "modes": "Los modos de campo, digital y punto de venta están planificados, no disponibles.",
+      "showroom": "El showroom está planificado, no disponible.",
+      "cpq": "La configuración, el precio y la cotización están planificados, no disponibles.",
+      "partnerNetworks": "Las redes de socios están planificadas, no disponibles."
+    }
   }
 }

@@ -75,7 +75,16 @@
     "productsCount": "Produkte ({{count}})",
     "servicesCount": "Services ({{count}})",
     "sku": "SKU",
-    "viewReferenceHint": "PO wählen — Verknüpfungen als Name (Eindeutige ID)"
+    "viewReferenceHint": "PO wählen — Verknüpfungen als Name (Eindeutige ID)",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "demandPlans": "Bedarfs- und Materialpläne sind geplant, nicht verfügbar.",
+      "masterSchedule": "Der Hauptproduktionsplan ist geplant, nicht verfügbar.",
+      "distribution": "Die Distributionsplanung ist geplant, nicht verfügbar.",
+      "multiWarehouse": "Mehrlagerführung ist geplant, nicht verfügbar.",
+      "lastMile": "Die letzte Meile ist geplant, nicht verfügbar.",
+      "routing": "Arbeitspläne sind geplant, nicht verfügbar."
+    }
   },
   "delivery": {
     "title": "Dashboard Auslieferung",
@@ -112,7 +121,14 @@
     "selectAssignee": "— Mitarbeiter suchen —",
     "assignEmployee": "Mitarbeiter zuweisen",
     "noAssignee": "— keine —",
-    "emptyAssignees": "Keine aktiven Mitarbeiter — zuerst in HR anlegen."
+    "emptyAssignees": "Keine aktiven Mitarbeiter — zuerst in HR anlegen.",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "running": "Der Betrieb des Liefersystems ist geplant, nicht verfügbar.",
+      "dispatch": "Die Disposition mehrerer Ressourcen ist geplant, nicht verfügbar.",
+      "sla": "Die SLA-Engine und Gutschriften sind geplant, nicht verfügbar.",
+      "installed": "Die Tiefe der installierten Konfiguration auf diesem Desk ist geplant, nicht verfügbar."
+    }
   },
   "aftersales": {
     "title": "Dashboard After Sales",
@@ -175,7 +191,13 @@
     "productIdReceipt": "SCM-Produkt-ID für Wareneingang",
     "coverLabel": "optionales Cover-Label",
     "productIdOptional": "optionale SCM-Produkt-ID",
-    "rmaNoStock": "RMA bestätigt (kein Bestand — Produkt-ID setzen)"
+    "rmaNoStock": "RMA bestätigt (kein Bestand — Produkt-ID setzen)",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "fieldJobs": "Außendienstaufträge sind geplant, nicht verfügbar.",
+      "recalls": "Rückrufe sind geplant, nicht verfügbar.",
+      "contactQueues": "Kontaktwarteschlangen sind geplant, nicht verfügbar."
+    }
   },
   "hr": {
     "title": "Dashboard HR",
@@ -218,7 +240,13 @@
     "newPolicy": "Neue Policy",
     "createPolicy": "Policy anlegen",
     "newParty": "Party-Zugriff",
-    "createParty": "Party-Zugriff anlegen"
+    "createParty": "Party-Zugriff anlegen",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "training": "Schulungen sind geplant, nicht verfügbar.",
+      "benefits": "Leistungen und Vergütungsextras sind geplant, nicht verfügbar.",
+      "workforceAnalytics": "Personalanalysen sind geplant, nicht verfügbar."
+    }
   },
   "digital": {
     "title": "Dashboard IT",
@@ -257,7 +285,12 @@
     "selectTicket": "Ticket wählen",
     "start": "Starten",
     "resolve": "Erledigen",
-    "changeHint": "Integration (DIG1). Optionaler System-Link (DIG4). Keine Geldfelder (DIG7)."
+    "changeHint": "Integration (DIG1). Optionaler System-Link (DIG4). Keine Geldfelder (DIG7).",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "enterpriseArchitecture": "Unternehmensarchitektur ist geplant, nicht verfügbar.",
+      "changeBoards": "Formelle Change-Boards sind geplant, nicht verfügbar."
+    }
   },
   "finance": {
     "hubTitle": "Finanzgrundlagen",
@@ -450,7 +483,13 @@
     "settleLedgerHint": "Bucht Soll Wallet (1000/1010/1020) · Haben Umsatz 4000 über FinanceLedgerService. Copper: SEPA/Mock-Schienen nutzen oder Settle gegen eine BTC-Wallet-Adresse erfassen.",
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "Rechnungs-PDF herunterladen",
-    "paidTotal": "Bezahlt gesamt: {{amount}} EUR"
+    "paidTotal": "Bezahlt gesamt: {{amount}} EUR",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "fixedAssets": "Anlagevermögen ist geplant, nicht verfügbar.",
+      "taxFilings": "Steuererklärungen sind geplant, nicht verfügbar.",
+      "hedgeTreasury": "Absicherung in der Treasury ist geplant, nicht verfügbar."
+    }
   },
   "capability": {
     "title": "Verbesserungswesen",
@@ -520,7 +559,11 @@
     "emptyPrograms": "Noch keine Programme",
     "seedCommonProcesses": "Übliche Prozesse seeden",
     "seedCommonProcessesTitle": "Noch keine Prozesse",
-    "seedCommonProcessesHint": "Den eingebauten SYSTEM-Katalog laden (Einkauf, Verkauf, Finanzen, Lieferung, HR, Digital u. a.) mit Schritten und Abhängigkeiten. Später über Neu erneut seeden möglich. Oder einen HUMAN-Prozess über Neu anlegen."
+    "seedCommonProcessesHint": "Den eingebauten SYSTEM-Katalog laden (Einkauf, Verkauf, Finanzen, Lieferung, HR, Digital u. a.) mit Schritten und Abhängigkeiten. Später über Neu erneut seeden möglich. Oder einen HUMAN-Prozess über Neu anlegen.",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "body": "Vollständige Prozessmessung und -verbesserung, das KPI-Geflecht, Analyseprojekte, Wissensmanagement, die Unternehmenstaxonomie, vollständige Veränderungsprogramme, das unternehmensweite Qualitätssystem sowie Programme für Umwelt, Gesundheit und Sicherheit sind geplant, nicht verfügbar."
+    }
   },
   "agents": {
     "title": "Agentische Ressourcen",
@@ -535,6 +578,7 @@
     "promote": "Übernehmen",
     "promoted": "Übernommen",
     "families": {
+      "generalists": "Generalisten",
       "sales": "Vertrieb",
       "supply": "Beschaffung",
       "delivery": "Auslieferung",
@@ -584,7 +628,11 @@
     "activateStepPaste": "Token in Agent-Host einfügen (Hermes / kompatibel)",
     "activateStepSmoke": "Smoke-Read: /api/agent/me",
     "hitlPanelTitle": "Mensch in der Schleife (HITL)",
-    "hitlPanelHint": "Ausstehende Vorschläge von Hermes-Agenten und Desk-Eingaben. Unten genehmigen oder ablehnen."
+    "hitlPanelHint": "Ausstehende Vorschläge von Hermes-Agenten und Desk-Eingaben. Unten genehmigen oder ablehnen.",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "body": "Fähigkeiten, Regeln, erweitertes Gedächtnis und der spätere Marktplatz sind geplant, nicht verfügbar."
+    }
   },
   "strategy": {
     "title": "Strategie",
@@ -606,7 +654,11 @@
     "sampleCompetitor": "Wettbewerber",
     "sampleFactor": "Strategischer Faktor",
     "sampleStrategy": "Geschäftsstrategie",
-    "sampleProject": "Strategieprojekt"
+    "sampleProject": "Strategieprojekt",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "body": "Voll typisierte Faktoren, die interne Bewertung, Restrukturierungsprojekte, der vollständige Initiativen-Lebenszyklus, Strategien für mehrere Einheiten und das Kundenerlebnis sowie Geschäftsmodelle sind geplant, nicht verfügbar."
+    }
   },
   "development": {
     "title": "Entwicklung",
@@ -617,6 +669,10 @@
     "createProject": "Projekt anlegen",
     "tabs": {
       "projects": "Projekte"
+    },
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "body": "Stufenfreigaben, Unterlagen zu Schutzrechten und Regulierung, der Testmarkt, die Garantie- und Rückrufrichtlinie (nur die Definition), der Projekttyp Regulierung und die Entwurfsbefugnis über das Stufenfeld hinaus sind geplant, nicht verfügbar."
     }
   },
   "asset": {
@@ -629,6 +685,10 @@
     "createAsset": "Anlage anlegen",
     "tabs": {
       "assets": "Anlagen"
+    },
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "body": "Anlagenstrategie, Arbeitsplatz- und Gebäudebetrieb, Investitionsbauprogramme, standortübergreifende vorbeugende Instandhaltung, das vollständige Lebensende und der Projekttyp Stilllegung sind geplant, nicht verfügbar."
     }
   },
   "banking": {
@@ -687,7 +747,11 @@
     "fieldKind": "Art",
     "fieldStatus": "Status",
     "fieldEffectiveFrom": "Gültig ab",
-    "deleted": "{{name}} gelöscht"
+    "deleted": "{{name}} gelöscht",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "body": "Unternehmensrisikoappetit, Compliance-Bewertungen, vollständige Abhilfe, Resilienztests, Nachweispakete und die Prüfung der unternehmensweiten Agentenrichtlinie sind geplant, nicht verfügbar."
+    }
   },
   "stakeholder": {
     "title": "Stakeholder",
@@ -732,7 +796,11 @@
     "fieldDirection": "Richtung",
     "fieldOccurredAt": "Zeitpunkt",
     "fieldSummary": "Zusammenfassung",
-    "deleted": "{{name}} gelöscht"
+    "deleted": "{{name}} gelöscht",
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "body": "Investoren- und Kreditgeberbeziehungen, Beziehungen zu Staat und Branche, Vorstandspakete, die Rechtssuite, Streitigkeiten, Klauselpakete und das vollständige Programm für Öffentlichkeitsarbeit sind geplant, nicht verfügbar."
+    }
   },
   "pricing": {
     "title": "Preislisten",
@@ -917,5 +985,15 @@
     "proposed": "Abgleich für Bestellung {{po}} vorgeschlagen.",
     "gapsTip": "Ehrlichkeitshinweise: {{notes}}",
     "silverRequired": "Drei-Wege-Abgleich braucht das Silver-Paket (oder Iron-Eval). Firmen-Vorlage in den Einstellungen hochstufen, um Finance Advanced zu nutzen."
+  },
+  "sales": {
+    "plannedDepth": {
+      "title": "Hinweise zur künftigen Roadmap:",
+      "accountHierarchy": "Die Kontenhierarchie ist geplant, nicht verfügbar.",
+      "modes": "Außendienst-, Digital- und Filialmodi sind geplant, nicht verfügbar.",
+      "showroom": "Der Showroom ist geplant, nicht verfügbar.",
+      "cpq": "Konfiguration, Preis und Angebot sind geplant, nicht verfügbar.",
+      "partnerNetworks": "Partnernetzwerke sind geplant, nicht verfügbar."
+    }
   }
 }

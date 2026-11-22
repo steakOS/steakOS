@@ -51,6 +51,7 @@ import ListSortHeader from '../components/ListSortHeader'
 import CustomerSelect from '../components/CustomerSelect'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
+import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import RowActionSlots from '../components/RowActionSlots'
@@ -2542,6 +2543,11 @@ export default function AfterSalesDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
+
+      <PlannedDepthNote
+        deskKey="aftersales"
+        itemKeys={['fieldJobs', 'recalls', 'contactQueues']}
+      />
 
       {showNewCustomer && (
         <section className="card" style={{ marginBottom: '1rem' }}>
