@@ -939,6 +939,7 @@ const developmentProjectSpec = {
       options: [
         { value: 'NPD', label: 'NPD' },
         { value: 'REVISION', label: 'Revision' },
+        { value: 'REGULATORY', label: 'Regulatory' },
         { value: 'OTHER', label: 'Other' },
       ],
     },
@@ -1514,6 +1515,47 @@ const opportunitySpec = {
   ],
 }
 
+const projectItemSpec = {
+  resource: 'ProjectItem',
+  packages: ['capability'],
+  empty: () => ({
+    name: '',
+    description: '',
+    itemStatus: 'OPEN',
+    assigneeHumanNpub: '',
+    assigneeAgentId: '',
+  }),
+  fields: [
+    { name: 'name', label: 'Name', type: 'text', required: true },
+    { name: 'description', label: 'Description', type: 'textarea' },
+    {
+      name: 'itemStatus',
+      label: 'Status',
+      type: 'select',
+      required: true,
+      options: [
+        { value: 'OPEN', label: 'Open' },
+        { value: 'DONE', label: 'Done' },
+        { value: 'CANCELLED', label: 'Cancelled' },
+      ],
+    },
+    ASSIGNEE_FIELD,
+  ],
+  toBody: (f) => ({
+    name: f.name,
+    description: f.description || null,
+    itemStatus: f.itemStatus || 'OPEN',
+    ...assigneePairForBody(f),
+  }),
+  fromRow: (row, empty) => ({
+    ...empty,
+    name: row.name || '',
+    description: row.description || '',
+    itemStatus: row.itemStatus || 'OPEN',
+    ...assigneePairFromRow(row),
+  }),
+}
+
 const SPECS = {
   Customer: customerSpec,
   Vendor: vendorSpec,
@@ -1532,6 +1574,7 @@ const SPECS = {
   Competitor: competitorSpec,
   StrategyItem: strategyItemSpec,
   DevelopmentProject: developmentProjectSpec,
+  ProjectItem: projectItemSpec,
   PhysicalAsset: physicalAssetSpec,
   ServiceOrder: serviceOrderSpec,
   Inquiry: inquirySpec,

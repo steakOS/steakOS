@@ -35,12 +35,14 @@ import {
   KeyRound,
   Plug,
   AlertTriangle,
+  Bot,
 } from 'lucide-react'
 import { domainGroups } from '../config/domainRegistry'
 import { deskAllowed, deskForPath, PACKAGE_DESK } from '../config/deskCatalog'
-import { setupApi, versionApi, meApi } from '../api/client'
+import { setupApi, versionApi, meApi, agentsApi } from '../api/client'
 import HelpDrawer from '../components/HelpDrawer'
 import CommandPalette from '../components/CommandPalette'
+import AicChatModal from '../components/AicChatModal'
 import GlobalSearch from '../components/GlobalSearch'
 import CountryFlagSwitch from '../components/CountryFlagSwitch'
 import { useLocaleBootstrap } from '../hooks/useLocaleBootstrap'
@@ -242,6 +244,9 @@ function NavGroup({ group, open, onToggle, showAdvanced = false, enabledDesks = 
   }
 
   let featureLinks = featureLinksForPackage(group.package, t, { showAdvanced })
+  if ((group.package === 'sales' || group.package === 'finance' || group.package === 'delivery') && Array.isArray(enabledDesks) && enabledDesks.length) {
+    featureLinks = featureLinks.filter((link) => deskAllowed(link.path, enabledDesks))
+  }
   if (group.package === 'capability' && Array.isArray(enabledDesks) && enabledDesks.length) {
     featureLinks = featureLinks.filter((link) => {
       const quality = String(link.path || '').startsWith('/capability/quality')
@@ -412,6 +417,27 @@ export default function AppShell() {
   // Help is for every role (Admin, CEO, desk, read-only) — default open so it is not missed
   const [helpNavOpen, setHelpNavOpen] = useState(true)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [aicOpen, setAicOpen] = useState(false)
+  const [aicBusy, setAicBusy] = useState(0)
+  useEffect(() => {
+    let stop = false
+    const tick = () => {
+      agentsApi
+        .aic()
+        .then((view) => {
+          if (!stop) setAicBusy(Array.isArray(view?.busy) ? view.busy.length : 0)
+        })
+        .catch(() => {
+          if (!stop) setAicBusy(0)
+        })
+    }
+    tick()
+    const id = setInterval(tick, 30000)
+    return () => {
+      stop = true
+      clearInterval(id)
+    }
+  }, [])
   const [helpTopic, setHelpTopic] = useState(null)
   // Snapshot DeskShell HelpContext when opening help (ADR-044); refresh on route change
   const deskHelpContext = useMemo(
@@ -934,6 +960,17 @@ export default function AppShell() {
               </span>
             </div>
           </div>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            title={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+            aria-label={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+            onClick={() => setAicOpen((open) => !open)}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+          >
+            <Bot size={16} aria-hidden="true" />
+            {aicBusy > 0 ? <span className="mono">{aicBusy}</span> : null}
+          </button>
           <GlobalSearch narrow={narrow} />
           <div className="topbar-actions">
             <button
@@ -1036,6 +1073,7 @@ export default function AppShell() {
           <Outlet />
         </main>
       </div>
+      <AicChatModal open={aicOpen} onMinimize={() => setAicOpen(false)} />
       <HelpDrawer
         open={helpOpen}
         initialTopic={helpTopic}

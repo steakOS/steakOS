@@ -37,8 +37,8 @@ import ResponsiveDataList from '../components/ResponsiveDataList'
 import RowActionSlots from '../components/RowActionSlots'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
-import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
+import { TreasuryHedgePanel } from './FinanceRoadmapDesks'
 import ConfirmDialog from '../components/ConfirmDialog'
 import ListPager from '../components/ListPager'
 import ListSortHeader from '../components/ListSortHeader'
@@ -1849,10 +1849,7 @@ export default function FinanceHub() {
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
 
-      <PlannedDepthNote
-        deskKey="finance"
-        itemKeys={['fixedAssets', 'taxFilings', 'hedgeTreasury']}
-      />
+      {tab === 'treasury' ? <TreasuryHedgePanel /> : null}
 
       <div className="toolbar" style={{ marginBottom: '0.75rem' }}>
         <button type="button" className="btn" onClick={loadTab} disabled={busy}>

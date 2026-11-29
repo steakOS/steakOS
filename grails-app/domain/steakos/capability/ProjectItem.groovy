@@ -23,14 +23,16 @@ import steakos.traits.AccessControl
 import steakos.traits.Classifiable
 import steakos.traits.Attachable
 import steakos.traits.DomainTraitConstraints
+import steakos.traits.Assignable
 
 /**
  * Work item under project. Optional taskId → core.Task (CAP4 A).
+ * Assignee is an active employee or an active agent, and may be empty.
  */
 @GrailsCompileStatic
 @EqualsAndHashCode(includes = 'id')
 @ToString(includes = 'id,name,itemNo', includeNames = true, includePackage = false)
-class ProjectItem implements NpubOwned, AccessControl, Classifiable, Attachable, Serializable {
+class ProjectItem implements NpubOwned, AccessControl, Classifiable, Attachable, Assignable, Serializable {
 
 	private static final long serialVersionUID = 1L
 
@@ -49,6 +51,7 @@ class ProjectItem implements NpubOwned, AccessControl, Classifiable, Attachable,
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		DomainTraitConstraints.applyAttachable(delegate)
+		DomainTraitConstraints.applyAssignable(delegate)
 		name nullable: false, blank: false, maxSize: 255
 		description nullable: true, maxSize: 4000
 		projectId nullable: false

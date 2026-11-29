@@ -285,12 +285,7 @@
     "selectTicket": "Ticket wählen",
     "start": "Starten",
     "resolve": "Erledigen",
-    "changeHint": "Integration (DIG1). Optionaler System-Link (DIG4). Keine Geldfelder (DIG7).",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "enterpriseArchitecture": "Unternehmensarchitektur ist geplant, nicht verfügbar.",
-      "changeBoards": "Formelle Change-Boards sind geplant, nicht verfügbar."
-    }
+    "changeHint": "Integration (DIG1). Optionaler System-Link (DIG4). Keine Geldfelder (DIG7)."
   },
   "finance": {
     "hubTitle": "Finanzgrundlagen",
@@ -559,11 +554,7 @@
     "emptyPrograms": "Noch keine Programme",
     "seedCommonProcesses": "Übliche Prozesse seeden",
     "seedCommonProcessesTitle": "Noch keine Prozesse",
-    "seedCommonProcessesHint": "Den eingebauten SYSTEM-Katalog laden (Einkauf, Verkauf, Finanzen, Lieferung, HR, Digital u. a.) mit Schritten und Abhängigkeiten. Später über Neu erneut seeden möglich. Oder einen HUMAN-Prozess über Neu anlegen.",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "body": "Vollständige Prozessmessung und -verbesserung, das KPI-Geflecht, Analyseprojekte, Wissensmanagement, die Unternehmenstaxonomie, vollständige Veränderungsprogramme, das unternehmensweite Qualitätssystem sowie Programme für Umwelt, Gesundheit und Sicherheit sind geplant, nicht verfügbar."
-    }
+    "seedCommonProcessesHint": "Den eingebauten SYSTEM-Katalog laden (Einkauf, Verkauf, Finanzen, Lieferung, HR, Digital u. a.) mit Schritten und Abhängigkeiten. Später über Neu erneut seeden möglich. Oder einen HUMAN-Prozess über Neu anlegen."
   },
   "agents": {
     "title": "Agentische Ressourcen",
@@ -654,11 +645,7 @@
     "sampleCompetitor": "Wettbewerber",
     "sampleFactor": "Strategischer Faktor",
     "sampleStrategy": "Geschäftsstrategie",
-    "sampleProject": "Strategieprojekt",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "body": "Voll typisierte Faktoren, die interne Bewertung, Restrukturierungsprojekte, der vollständige Initiativen-Lebenszyklus, Strategien für mehrere Einheiten und das Kundenerlebnis sowie Geschäftsmodelle sind geplant, nicht verfügbar."
-    }
+    "sampleProject": "Strategieprojekt"
   },
   "development": {
     "title": "Entwicklung",
@@ -669,10 +656,6 @@
     "createProject": "Projekt anlegen",
     "tabs": {
       "projects": "Projekte"
-    },
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "body": "Stufenfreigaben, Unterlagen zu Schutzrechten und Regulierung, der Testmarkt, die Garantie- und Rückrufrichtlinie (nur die Definition), der Projekttyp Regulierung und die Entwurfsbefugnis über das Stufenfeld hinaus sind geplant, nicht verfügbar."
     }
   },
   "asset": {

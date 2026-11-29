@@ -52,6 +52,7 @@ class SalesCustomerService {
                 currencyCode         : ccy,
                 communicationLocale  : locale,
                 active               : fields.containsKey('active') ? fields.active as Boolean : Boolean.TRUE,
+                parentCustomerId     : parentId(null, fields.parentCustomerId, npub),
                 status               : (fields.status ?: 'ACTIVE') as String,
                 *: AssignableSupport.initialPair(fields)
         )
@@ -78,6 +79,9 @@ class SalesCustomerService {
             c.communicationLocale = partnerLocaleService?.normalizeWritable(fields.communicationLocale as String)
         }
         if (fields.containsKey('active')) c.active = fields.active as Boolean
+        if (fields.containsKey('parentCustomerId')) {
+            c.parentCustomerId = parentId(c.id, fields.parentCustomerId, npubOwner)
+        }
         AssignableSupport.apply(c, fields)
         c.save(failOnError: true, flush: true)
         return c
@@ -126,6 +130,19 @@ class SalesCustomerService {
         [items: items, total: total?.intValue() ?: 0]
     }
 
+    private Long parentId(Long selfId, Object raw, String npub) {
+        if (raw == null || raw.toString().trim() == '') return null
+        Long id = raw as Long
+        if (selfId != null && id == selfId) {
+            throw new IllegalArgumentException('a customer cannot be its own parent')
+        }
+        Customer parent = Customer.get(id)
+        if (!parent || parent.npubOwner != requireNpub(npub)) {
+            throw new IllegalArgumentException('parent customer not found')
+        }
+        id
+    }
+
     Map toMap(Customer c) {
         if (!c) return null
         [
@@ -141,6 +158,7 @@ class SalesCustomerService {
                 currencyCode        : c.currencyCode,
                 communicationLocale : c.communicationLocale,
                 active              : c.active,
+                parentCustomerId    : c.parentCustomerId,
                 status              : c.status,
                 npubOwner           : c.npubOwner,
                 *: AssignableSupport.toMapFragment(c)

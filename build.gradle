@@ -152,6 +152,11 @@ tasks.named('bootRun').configure {
     }
 }
 
+tasks.withType(GroovyCompile).configureEach {
+    groovyOptions.fork = true
+    groovyOptions.forkOptions.memoryMaximumSize = '1536m'
+}
+
 // OI-V01 — embed build.version + build.time; keep Implementation-Version = project.version on bootJar
 tasks.named('bootJar').configure {
     manifest {

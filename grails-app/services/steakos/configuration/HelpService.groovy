@@ -647,7 +647,7 @@ GS-14 was checked and the development-testing label stays because WeChat is miss
 Stage, parent bill of materials, and level. A root is level 1. A child uses the same stage as its parent.
 
 ## Special situations
-WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane board is on Capability, Processes, above the process map. It groups the catalogue. It is not a 99% claim.
+WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane board is on Capability, Processes, above the process map. It groups the catalogue. It is not a 99% claim. On Gold, Capability also keeps registers for process measures and improvements, the KPI fabric, knowledge and taxonomy, change programs, the quality system, and EHS. Analytics shows the same KPI masters and analytics projects. These are lists you fill in. They do not calculate a score, and they are not a 99% claim. On Gold, Digital also keeps architecture principles and decisions on Systems, and change boards on Changes. A board decision does not approve the IT change. On Gold, Strategy topics also keep typed external factors, internal assessments, restructuring notes, initiative phases, unit and customer-experience strategies, and business models. A restructuring note does not open a second company or a second set of books. On Gold, Development also keeps stage gates, IP and regulatory records, a test market, warranty and recall policies, and a design-authority note. The project kind REGULATORY is on New. A policy does not open an after-sales claim or recall. The design-authority note does not change the bill of materials stage.
 
 ## Related
 - Configuration wizard
@@ -1118,7 +1118,7 @@ Empty lists are fine for early companies — create the first competitor or topi
              body: '''# Development desk
 
 ## Process overview
-SYSTEM process **DEV_PROJECT_DELIVER**: NPD / revision development projects from create through delivery milestones on this desk.
+SYSTEM process **DEV_PROJECT_DELIVER**: development projects from create through delivery milestones on this desk.
 
 ## Actions
 - **New** development project
@@ -1126,7 +1126,14 @@ SYSTEM process **DEV_PROJECT_DELIVER**: NPD / revision development projects from
 - Green **Process** pill — opens DEV_PROJECT_DELIVER
 
 ## Fields
-Project name, type (NPD / revision), description, status, linked artefacts via content rail.
+Project name, kind, description, status, and files on the content rail.
+
+**Kind** says what the project is for:
+
+- **NPD** — a new product or service.
+- **Revision** — a change to something you already offer.
+- **Regulatory** — a regulatory change. The kind names the work. It does not file.
+- **Other** — a development project that is none of those.
 
 ## Special situations
 Day-to-day portfolio work may also appear under Capability projects (**CAP_PROJECT**) — use this desk for product/development delivery specifically.
@@ -1200,7 +1207,7 @@ SYSTEM process **CAP_PROJECT** plus the process **catalogue** (SYSTEM / HUMAN / 
 Project portfolio fields; process kind/status (SYSTEM read-only seeds); quality, standards/KPIs, and change records as tabs provide.
 
 ## Special situations
-SYSTEM catalogue entries are read-only. Reseed from Settings or Capability → Reseed. Detail empty until row select.
+SYSTEM catalogue entries are read-only. Reseed from Settings or Capability → Reseed. Detail empty until row select. On Gold, the same tabs also hold process measures, the KPI fabric, knowledge and taxonomy, change programs, the quality system, and EHS. Analytics shows the same KPI masters. These lists do not calculate a score.
 
 ## Related
 - Process charts
@@ -1278,6 +1285,24 @@ A specialist is a template. Promote on the Specialists tab creates a draft agent
 - Hermes agent (API tokens) · Integrations hub
 - Digital desk (agent-opened IT tickets)
 - [Onboarding tour](/tour/)
+'''],
+            [key: 'agents.aic', title: 'Agentic intelligence coordinator (AIC)', route: '/agents', family: 'agents',
+             body: '''# Agentic intelligence coordinator (AIC)
+
+Also called **Coordinator**.
+
+## When it starts
+The Coordinator starts when a Hermes box is connected live under System → Integrations. A saved address alone does not start it. Disconnecting the box pauses it. It is not part of Seed 5 core agents.
+
+## What it does
+It routes a task you assigned to a listed agent, and it follows up. It does not take the work, settle money, or mark a task done. steakOS is the record of active agents and hives. Hermes mirrors that record.
+
+## Where you see it
+A robot pill to the left of search opens the chat. Busy and idle agents are listed there. Minimize returns the chat to the pill. The Coordinator is on the Agents desk and is not in the task assignee list.
+
+## Related
+- AI / Agentic hub
+- Hermes agent (API tokens)
 '''],
             [key: 'agents.activate', title: 'Hermes agent (API tokens)', route: '/system/integrations', family: 'agents',
              body: '''# Hermes agent (API tokens)
@@ -2519,7 +2544,7 @@ Emitido/confirmado solo Ver.
         // A3 — Agent activation cluster + Integrations hub
         if (path?.startsWith('/agents') || path == '/settings' || path?.startsWith('/settings')
                 || path?.startsWith('/system/integrations')) {
-            ['agents.activate', 'agents.hub', 'system.integrations', 'integrations.nostr',
+            ['agents.activate', 'agents.hub', 'agents.aic', 'system.integrations', 'integrations.nostr',
              'integrations.bitcoin', 'finance.primaryRail', 'finance.payments.live'].each { String key ->
                 HelpTopic t = HelpTopic.findByHelpKey(key)
                 if (t && t.id != primary?.id && !out.any { it.helpKey == key }) {
@@ -2719,6 +2744,7 @@ Emitido/confirmado solo Ver.
             'capability.hub'     : 'Capability-Hub',
             'capability.standards': 'Standards / KPIs',
             'agents.hub'         : 'KI- / Agenten-Hub',
+            'agents.aic'         : 'Agentic Intelligence Coordinator (AIC)',
             'finance.treasury'   : 'Treasury',
             'finance.invoices'   : 'Rechnungen',
             'help.gold.devTesting': 'Gold-Entwicklungstest',
@@ -2753,6 +2779,7 @@ Emitido/confirmado solo Ver.
             'capability.hub'     : 'Hub de capacidades',
             'capability.standards': 'Estándares / KPI',
             'agents.hub'         : 'Hub de IA / agentes',
+            'agents.aic'         : 'Coordinador de inteligencia agéntica (AIC)',
             'finance.treasury'   : 'Tesorería',
             'finance.invoices'   : 'Facturas',
             'help.gold.devTesting': 'Prueba de desarrollo Gold',
@@ -2776,7 +2803,7 @@ GS-14 wurde geprüft, und die Entwicklungstest-Kennzeichnung bleibt, weil WeChat
 Stufe, übergeordnete Stückliste und Ebene. Eine Wurzel ist Ebene 1. Ein Kind nutzt dieselbe Stufe wie die übergeordnete Liste.
 
 ## Besondere Situationen
-WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Sicht liegt unter Capability, Prozesse, über der Prozesslandkarte. Sie gruppiert den Katalog. Sie ist kein 99-%-Anspruch.
+WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Sicht liegt unter Capability, Prozesse, über der Prozesslandkarte. Sie gruppiert den Katalog. Sie ist kein 99-%-Anspruch. Bei Gold führt Capability zusätzlich Register für Prozessmessungen und Verbesserungen, das KPI-Geflecht, Wissen und Taxonomie, Veränderungsprogramme, das Qualitätssystem und EHS. Analytics zeigt dieselben KPI-Stammdaten und Analyseprojekte. Das sind Listen zum Ausfüllen. Sie rechnen keinen Wert und sind kein 99-%-Anspruch. Bei Gold führt Digital zusätzlich Architekturprinzipien und Entscheidungen unter Systeme und Change-Boards unter Änderungen. Ein Board-Beschluss ändert den IT-Change nicht. Bei Gold führt Strategie unter Themen zusätzlich typisierte externe Faktoren, interne Bewertungen, Restrukturierungsnotizen, Initiativenphasen, Einheits- und Kundenerlebnisstrategien und Geschäftsmodelle. Eine Restrukturierungsnotiz eröffnet keine zweite Firma und keinen zweiten Satz Bücher. Bei Gold führt Entwicklung zusätzlich Stufenfreigaben, Schutzrechts- und Regulierungsnotizen, einen Testmarkt, Garantie- und Rückrufrichtlinien und eine Entwurfsbefugnis. Die Projektart REGULATORY steht unter Neu. Eine Richtlinie eröffnet keinen After-Sales-Anspruch und keinen Rückruf. Die Entwurfsbefugnis ändert die Stücklistenstufe nicht.
 
 ## Verwandt
 - Konfigurationsassistent
@@ -3006,14 +3033,21 @@ Leere Listen sind früh ok. Keine Geldbewegung.
             'development.desk': '''# Development-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozess **DEV_PROJECT_DELIVER**: NPD-/Revisionsprojekte.
+SYSTEM-Prozess **DEV_PROJECT_DELIVER**: Entwicklungsprojekte von der Anlage bis zum Abschluss.
 
 ## Aktionen
 - Neu Projekt; Status voranbringen
 - Grüne **Prozess**-Pille — DEV_PROJECT_DELIVER
 
 ## Felder
-Name, Typ, Beschreibung, Status; Anhänge über Content-Leiste.
+Name, Art, Beschreibung, Status; Anhänge über die Content-Leiste.
+
+**Art** sagt, wofür das Projekt da ist:
+
+- **NPD** — ein neues Produkt oder eine neue Leistung.
+- **Revision** — eine Änderung an etwas, das Sie schon anbieten.
+- **Regulatory** — eine regulatorische Änderung. Die Art benennt die Arbeit. Sie reicht nichts ein.
+- **Other** — ein Entwicklungsprojekt, das keines davon ist.
 
 ## Besondere Situationen
 Portfolio-Arbeit auch unter Capability (**CAP_PROJECT**).
@@ -3103,6 +3137,19 @@ SYSTEM nur lesen; Reseed unter Einstellungen/Capability.
 ## Verwandt
 - Prozessdiagramme · Development-Desk
 - [Onboarding-Tour](/tour/)
+''',
+            'agents.aic': '''# Agentic Intelligence Coordinator (AIC)
+
+Auch **Coordinator**.
+
+## Wann er startet
+Der Coordinator startet, wenn eine Hermes-Box unter System → Integrationen live verbunden ist. Eine gespeicherte Adresse allein startet ihn nicht. Trennen pausiert ihn. Er gehört nicht zu Seed 5 core agents.
+
+## Was er tut
+Er leitet eine Aufgabe an den genannten Agenten weiter und hakt nach. Er übernimmt die Arbeit nicht, zahlt nicht und setzt keine Aufgabe auf erledigt. steakOS ist die Liste der aktiven Agenten und Hives. Hermes spiegelt diese Liste.
+
+## Wo Sie ihn sehen
+Eine Roboter-Pille links neben der Suche öffnet den Chat. Beschäftigte und freie Agenten stehen dort. Minimieren legt den Chat auf die Pille zurück. Der Coordinator steht auf dem Agenten-Desk und nicht in der Aufgaben-Zuweisung.
 ''',
             'agents.hub': '''# KI- / Agenten-Hub
 
@@ -3814,7 +3861,7 @@ GS-14 se revisó y la etiqueta de pruebas de desarrollo se mantiene porque falta
 Etapa, lista padre y nivel. Una raíz es el nivel 1. Un hijo usa la misma etapa que su padre.
 
 ## Situaciones especiales
-WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles está en Capability, Procesos, encima del mapa de procesos. Agrupa el catálogo. No es una afirmación del 99%.
+WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles está en Capability, Procesos, encima del mapa de procesos. Agrupa el catálogo. No es una afirmación del 99%. En Gold, Capability también guarda registros de medidas y mejoras de proceso, el tejido de KPI, conocimiento y taxonomía, programas de cambio, el sistema de calidad y EHS. Analytics muestra los mismos maestros de KPI y los proyectos de analítica. Son listas que se rellenan. No calculan un valor y no son una afirmación del 99%. En Gold, Digital también guarda principios y decisiones de arquitectura en Sistemas, y comités de cambio en Cambios. Una decisión del comité no aprueba el cambio de TI. En Gold, los temas de Estrategia también guardan factores externos tipados, evaluaciones internas, notas de reestructuración, fases de iniciativa, estrategias de unidad y de experiencia del cliente, y modelos de negocio. Una nota de reestructuración no abre una segunda empresa ni un segundo juego de libros. En Gold, Desarrollo también guarda compuertas de etapa, registros de propiedad intelectual y regulatorios, un mercado de prueba, políticas de garantía y retirada, y una nota de autoridad de diseño. El tipo de proyecto REGULATORY está en Nuevo. Una política no abre un reclamo ni una retirada de posventa. La nota de autoridad no cambia la etapa de la lista de materiales.
 
 ## Relacionado
 - Asistente de configuración
@@ -4040,7 +4087,7 @@ Listas vacías están bien al inicio. Sin movimiento de dinero.
             'development.desk': '''# Escritorio de desarrollo
 
 ## Resumen del proceso
-Proceso SYSTEM **DEV_PROJECT_DELIVER**: proyectos NPD / revisiones.
+Proceso SYSTEM **DEV_PROJECT_DELIVER**: proyectos de desarrollo desde el alta hasta el cierre.
 
 ## Acciones
 - Nuevo proyecto; avanzar estado
@@ -4048,6 +4095,13 @@ Proceso SYSTEM **DEV_PROJECT_DELIVER**: proyectos NPD / revisiones.
 
 ## Campos
 Nombre, tipo, descripción, estado; adjuntos en la barra de contenido.
+
+**Tipo** dice para qué es el proyecto:
+
+- **NPD** — un producto o servicio nuevo.
+- **Revision** — un cambio a algo que ya ofrece.
+- **Regulatory** — un cambio regulatorio. El tipo nombra el trabajo. No presenta nada.
+- **Other** — un proyecto de desarrollo que no es ninguno de esos.
 
 ## Situaciones especiales
 Trabajo de portafolio también en Capability (**CAP_PROJECT**).
@@ -4137,6 +4191,19 @@ SYSTEM solo lectura; reseed en Ajustes/Capability.
 ## Relacionado
 - Diagramas de proceso · Desarrollo
 - [Tour de incorporación](/tour/)
+''',
+            'agents.aic': '''# Coordinador de inteligencia agéntica (AIC)
+
+También **Coordinator**.
+
+## Cuándo empieza
+El Coordinator empieza cuando una caja Hermes está conectada en vivo en Sistema → Integraciones. Una dirección guardada no basta. Desconectar lo pausa. No forma parte de Seed 5 core agents.
+
+## Qué hace
+Enruta la tarea que usted asignó a un agente de la lista y hace el seguimiento. No hace el trabajo, no paga y no marca la tarea como hecha. steakOS es el registro de agentes y colmenas activos. Hermes refleja ese registro.
+
+## Dónde se ve
+Una pastilla con un robot a la izquierda de la búsqueda abre el chat. Ahí están los agentes ocupados y los libres. Minimizar devuelve el chat a la pastilla. El Coordinator está en el escritorio de Agentes y no en la lista de asignación.
 ''',
             'agents.hub': '''# Hub de IA / agentes
 

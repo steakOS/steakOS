@@ -89,8 +89,10 @@ class CapProjectService {
                 itemNo    : itemNo,
                 itemStatus: (fields.itemStatus ?: 'OPEN') as String,
                 taskId    : longOrNull(fields.taskId),
-                status    : (fields.itemStatus ?: 'OPEN') as String
+                status    : (fields.itemStatus ?: 'OPEN') as String,
+                *: AssignableSupport.initialPair(fields)
         )
+        ProjectItemAssignee.check(npub, item.assigneeHumanNpub as String, item.assigneeAgentId as Long)
         item.save(failOnError: true, flush: true)
         return item
     }
@@ -241,7 +243,8 @@ class CapProjectService {
                 itemNo    : i.itemNo,
                 itemStatus: i.itemStatus,
                 taskId    : i.taskId,
-                npubOwner : i.npubOwner
+                npubOwner : i.npubOwner,
+                *: AssignableSupport.toMapFragment(i)
         ]
     }
 

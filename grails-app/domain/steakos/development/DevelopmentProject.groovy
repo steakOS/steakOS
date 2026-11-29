@@ -38,7 +38,7 @@ class DevelopmentProject implements NpubOwned, AccessControl, Classifiable, Atta
 
 	String name
 	String description
-	/** NPD | REVISION | OTHER */
+	/** NPD | REVISION | REGULATORY | OTHER */
 	String projectKind = 'NPD'
 	/** DRAFT | ACTIVE | DONE | CANCELLED */
 	String projectStatus = 'DRAFT'
@@ -56,7 +56,7 @@ class DevelopmentProject implements NpubOwned, AccessControl, Classifiable, Atta
 		DomainTraitConstraints.applyAuditable(delegate)
 		name nullable: false, blank: false, maxSize: 255
 		description nullable: true, maxSize: 4000
-		projectKind nullable: false, blank: false, maxSize: 32, inList: ['NPD', 'REVISION', 'OTHER']
+		projectKind nullable: false, blank: false, maxSize: 32, inList: ['NPD', 'REVISION', 'REGULATORY', 'OTHER']
 		projectStatus nullable: false, blank: false, maxSize: 32,
 				inList: ['DRAFT', 'ACTIVE', 'DONE', 'CANCELLED']
 		catalogueItemId nullable: true

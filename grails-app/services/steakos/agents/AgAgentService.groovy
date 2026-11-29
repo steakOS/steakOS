@@ -27,6 +27,7 @@ class AgAgentService {
 
     DevelopmentModeService developmentModeService
     SpecialistCatalogueService specialistCatalogueService
+    AicBridgeService aicBridgeService
 
     /**
      * Fields copied from a specialist template onto a new draft agent.
@@ -108,6 +109,7 @@ Coordination: may work with Conductor and other BCR lane agents; distribute slic
                 status      : (fields.agentStatus ?: 'DRAFT') as String
         )
         a.save(failOnError: true, flush: true)
+        aicBridgeService?.noteAgent(npub)
         return a
     }
 
@@ -135,6 +137,7 @@ Coordination: may work with Conductor and other BCR lane agents; distribute slic
             a.hiveId = hiveId
         }
         a.save(failOnError: true, flush: true)
+        aicBridgeService?.noteAgent(npubOwner)
         return a
     }
 
@@ -346,6 +349,7 @@ Coordination: may work with Conductor and other BCR lane agents; distribute slic
         a.agentStatus = st
         a.status = st
         a.save(failOnError: true, flush: true)
+        aicBridgeService?.noteAgent(npubOwner)
         return a
     }
 

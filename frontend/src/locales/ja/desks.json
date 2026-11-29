@@ -285,12 +285,7 @@
     "selectTicket": "チケットを選択",
     "start": "開始",
     "resolve": "解決",
-    "changeHint": "連携（DIG1）。任意のシステムリンク（DIG4）。金額項目なし（DIG7）。",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "enterpriseArchitecture": "エンタープライズアーキテクチャは予定であり、利用できません。",
-      "changeBoards": "正式な変更委員会は予定であり、利用できません。"
-    }
+    "changeHint": "連携（DIG1）。任意のシステムリンク（DIG4）。金額項目なし（DIG7）。"
   },
   "finance": {
     "hubTitle": "財務の基本",
@@ -559,11 +554,7 @@
     "emptyPrograms": "プログラムはまだありません",
     "seedCommonProcesses": "共通プロセスを投入",
     "seedCommonProcessesTitle": "プロセスはまだありません",
-    "seedCommonProcessesHint": "組み込みの SYSTEM カタログ（購買、営業、財務、配送、人事、デジタルなど）を、ステップと依存関係つきで読み込みます。後から新規で再投入して更新できます。または新規で HUMAN プロセスを作ります。",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "body": "プロセスの測定と改善の全体、KPIの基盤、分析プロジェクト、ナレッジ管理、企業タクソノミ、変革プログラム全体、企業品質システム、ならびに環境・安全衛生のプログラムは予定であり、利用できません。"
-    }
+    "seedCommonProcessesHint": "組み込みの SYSTEM カタログ（購買、営業、財務、配送、人事、デジタルなど）を、ステップと依存関係つきで読み込みます。後から新規で再投入して更新できます。または新規で HUMAN プロセスを作ります。"
   },
   "agents": {
     "title": "エージェント資源",
@@ -654,11 +645,7 @@
     "sampleCompetitor": "競合",
     "sampleFactor": "戦略要因",
     "sampleStrategy": "事業戦略",
-    "sampleProject": "戦略プロジェクト",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "body": "完全に型付けされた要因、内部評価、再編プロジェクト、施策の全ライフサイクル、複数事業単位と顧客体験の戦略、およびビジネスモデルは予定であり、利用できません。"
-    }
+    "sampleProject": "戦略プロジェクト"
   },
   "development": {
     "title": "開発",
@@ -669,10 +656,6 @@
     "createProject": "プロジェクトを作成",
     "tabs": {
       "projects": "プロジェクト"
-    },
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "body": "段階関門、知的財産と規制の記録、試験市場、保証と回収の方針（定義のみ）、規制プロジェクト種別、および段階項目を超える設計権限は予定であり、利用できません。"
     }
   },
   "asset": {

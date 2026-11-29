@@ -76,15 +76,7 @@
     "servicesCount": "Services ({{count}})",
     "sku": "SKU",
     "viewReferenceHint": "Select a PO — related fields show as Name (Unique ID)",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "demandPlans": "Demand and materials plans are planned, not available.",
-      "masterSchedule": "The master production schedule is planned, not available.",
-      "distribution": "Distribution planning is planned, not available.",
-      "multiWarehouse": "Multi-warehouse is planned, not available.",
-      "lastMile": "Last mile is planned, not available.",
-      "routing": "Routing is planned, not available."
-    }
+    "routingLive": "Routing and MES reports are on the shop floor for a Gold company."
   },
   "delivery": {
     "title": "Delivery desk",
@@ -122,13 +114,7 @@
     "assignEmployee": "Assign employee",
     "noAssignee": "— none —",
     "emptyAssignees": "No active employees — add people in HR first.",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "running": "Running the delivery system is planned, not available.",
-      "dispatch": "Multi-resource dispatch is planned, not available.",
-      "sla": "The SLA engine and credits are planned, not available.",
-      "installed": "Installed-configuration depth on this desk is planned, not available."
-    }
+    "roadmapMoved": "Runs and dispatches are on this desk. SLA credits and the installed bill are on Advanced SCM."
   },
   "aftersales": {
     "title": "AfterSales desk",
@@ -192,12 +178,7 @@
     "coverLabel": "optional cover label",
     "productIdOptional": "optional SCM product id",
     "rmaNoStock": "RMA confirmed (no stock — set product id)",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "fieldJobs": "Field jobs are planned, not available.",
-      "recalls": "Recalls are planned, not available.",
-      "contactQueues": "Contact queues are planned, not available."
-    }
+    "goldRegisters": "Field jobs, recalls, and contact queues are on this desk for a Gold company."
   },
   "hr": {
     "title": "HR desk",
@@ -241,12 +222,7 @@
     "createPolicy": "Create policy",
     "newParty": "Party access",
     "createParty": "Create party access",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "training": "Training is planned, not available.",
-      "benefits": "Benefits are planned, not available.",
-      "workforceAnalytics": "Workforce analytics are planned, not available."
-    }
+    "goldRegisters": "Training, benefits, and workforce measures are on this desk for a Gold company."
   },
   "digital": {
     "title": "Digital desk",
@@ -285,12 +261,7 @@
     "selectTicket": "Select a ticket",
     "start": "Start",
     "resolve": "Resolve",
-    "changeHint": "integration (DIG1). Optional system link (DIG4). No money fields (DIG7).",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "enterpriseArchitecture": "Enterprise architecture is planned, not available.",
-      "changeBoards": "Formal change boards are planned, not available."
-    }
+    "changeHint": "integration (DIG1). Optional system link (DIG4). No money fields (DIG7)."
   },
   "finance": {
     "hubTitle": "Finance Basics",
@@ -484,12 +455,7 @@
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "Download invoice PDF",
     "paidTotal": "Paid total: {{amount}} EUR",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "fixedAssets": "Fixed assets are planned, not available.",
-      "taxFilings": "Tax filings are planned, not available.",
-      "hedgeTreasury": "Hedge treasury is planned, not available."
-    }
+    "roadmapMoved": "Fixed assets, tax filings, and hedge treasury now have their own places."
   },
   "capability": {
     "title": "Capability",
@@ -559,11 +525,7 @@
     "emptyPrograms": "No programs yet",
     "seedCommonProcesses": "Seed common processes",
     "seedCommonProcessesTitle": "No processes yet",
-    "seedCommonProcessesHint": "Load the built-in SYSTEM catalogue (purchase, sales, finance, delivery, HR, digital, and more) with steps and dependencies. You can reseed later from New to refresh. Or create a HUMAN process with New.",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "body": "Full process measurement and improvement, the KPI fabric, analytics projects, knowledge management, enterprise taxonomy, full change programs, the enterprise quality system, and environment, health, and safety programs are planned, not available."
-    }
+    "seedCommonProcessesHint": "Load the built-in SYSTEM catalogue (purchase, sales, finance, delivery, HR, digital, and more) with steps and dependencies. You can reseed later from New to refresh. Or create a HUMAN process with New."
   },
   "agents": {
     "title": "Agentic Resources",
@@ -654,11 +616,7 @@
     "sampleCompetitor": "Competitor",
     "sampleFactor": "Strategic factor",
     "sampleStrategy": "Business strategy",
-    "sampleProject": "Strategic project",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "body": "Full typed factors, internal assessment, restructuring projects, the full initiative lifecycle, multi-unit and customer-experience strategies, and business models are planned, not available."
-    }
+    "sampleProject": "Strategic project"
   },
   "development": {
     "title": "Development",
@@ -669,10 +627,6 @@
     "createProject": "Create project",
     "tabs": {
       "projects": "Projects"
-    },
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "body": "Stage gates, IP and regulatory records, test market, warranty and recall policy (definition only), the regulatory project type, and design authority beyond the stage field are planned, not available."
     }
   },
   "asset": {
@@ -985,15 +939,5 @@
     "proposed": "Match proposed for PO {{po}}.",
     "gapsTip": "Honesty notes: {{notes}}",
     "silverRequired": "Three-way match needs the Silver pack (or Iron eval). Upgrade the company template in Settings to use Finance Advanced."
-  },
-  "sales": {
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "accountHierarchy": "Account hierarchy is planned, not available.",
-      "modes": "Field, digital, and outlet modes are planned, not available.",
-      "showroom": "Showroom is planned, not available.",
-      "cpq": "Configure-price-quote is planned, not available.",
-      "partnerNetworks": "Partner networks are planned, not available."
-    }
   }
 }

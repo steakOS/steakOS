@@ -54,12 +54,12 @@ export const FK_RESOLVE_TARGETS = {
  * @param {unknown} id
  * @returns {string}
  */
-export function formatReferenceDisplay(name, id) {
+export function formatReferenceDisplay(name, id, includeId = false) {
   const idStr = id == null || id === '' ? '' : String(id).trim()
   const nameStr = name != null && String(name).trim() !== '' ? String(name).trim() : ''
-  if (nameStr && idStr) return `${nameStr} (${idStr})`
+  if (nameStr && idStr && includeId) return `${nameStr} (${idStr})`
   if (nameStr) return nameStr
-  if (idStr) return `(${idStr})`
+  if (includeId && idStr) return `(${idStr})`
   return '—'
 }
 
@@ -73,7 +73,7 @@ export function entityReferenceLabel(row, opts = {}) {
     return opts.fallback != null ? String(opts.fallback) : '—'
   }
   const name = entityDisplayLabel(row, { keys: opts.keys, fallback: '' })
-  return formatReferenceDisplay(name || null, row.id)
+  return formatReferenceDisplay(name || null, row.id, opts.includeId === true)
 }
 
 export function isForeignKeyField(key) {
@@ -143,6 +143,7 @@ export function referenceIdOf(value) {
  */
 export function buildReferenceAwareViewEntries(record, rawEntries, opts = {}) {
   const resolvedNames = opts.resolvedNames || {}
+  const includeId = opts.includeId === true
   const suppressed = new Set()
   const rows = []
 
@@ -170,7 +171,7 @@ export function buildReferenceAwareViewEntries(record, rawEntries, opts = {}) {
         continue
       }
       const name = resolveReferenceName(key, value, record, resolvedNames)
-      rows.push([key, formatReferenceDisplay(name, refId)])
+      rows.push([key, formatReferenceDisplay(name, refId, includeId)])
       continue
     }
 
@@ -182,7 +183,7 @@ export function buildReferenceAwareViewEntries(record, rawEntries, opts = {}) {
       value.id != null &&
       (value.name != null || value.title != null || value.code != null)
     ) {
-      rows.push([key, entityReferenceLabel(value)])
+      rows.push([key, entityReferenceLabel(value, { includeId })])
       continue
     }
 

@@ -285,12 +285,7 @@
     "selectTicket": "Seleccione un billete",
     "start": "Comenzar",
     "resolve": "Resolver",
-    "changeHint": "integración (DIG1). Enlace de sistema opcional (DIG4). Sin campos de dinero (DIG7).",
-    "plannedDepth": {
-      "title": "Notas de la hoja de ruta futura:",
-      "enterpriseArchitecture": "La arquitectura empresarial está planificada, no disponible.",
-      "changeBoards": "Los comités formales de cambios están planificados, no disponibles."
-    }
+    "changeHint": "integración (DIG1). Enlace de sistema opcional (DIG4). Sin campos de dinero (DIG7)."
   },
   "finance": {
     "hubTitle": "Bases de Finanzas",
@@ -559,11 +554,7 @@
     "emptyPrograms": "Aún no hay programas",
     "seedCommonProcesses": "Sembrar procesos comunes",
     "seedCommonProcessesTitle": "Aún no hay procesos",
-    "seedCommonProcessesHint": "Cargar el catálogo SYSTEM integrado (compras, ventas, finanzas, entrega, RR. HH., digital y más) con pasos y dependencias. Puede volver a sembrar desde Nuevo. O crear un proceso HUMAN con Nuevo.",
-    "plannedDepth": {
-      "title": "Notas de la hoja de ruta futura:",
-      "body": "La medición y mejora completa de procesos, el tejido de KPI, los proyectos de analítica, la gestión del conocimiento, la taxonomía empresarial, los programas de cambio completos, el sistema de calidad empresarial y los programas de medio ambiente, salud y seguridad están planificados, no disponibles."
-    }
+    "seedCommonProcessesHint": "Cargar el catálogo SYSTEM integrado (compras, ventas, finanzas, entrega, RR. HH., digital y más) con pasos y dependencias. Puede volver a sembrar desde Nuevo. O crear un proceso HUMAN con Nuevo."
   },
   "agents": {
     "title": "Recursos agentes",
@@ -654,11 +645,7 @@
     "sampleCompetitor": "Competidor",
     "sampleFactor": "Factor estratégico",
     "sampleStrategy": "Estrategia de negocio",
-    "sampleProject": "Proyecto estratégico",
-    "plannedDepth": {
-      "title": "Notas de la hoja de ruta futura:",
-      "body": "Los factores tipificados por completo, la evaluación interna, los proyectos de reestructuración, el ciclo de vida completo de las iniciativas, las estrategias multiunidad y de experiencia del cliente, y los modelos de negocio están planificados, no disponibles."
-    }
+    "sampleProject": "Proyecto estratégico"
   },
   "development": {
     "title": "Desarrollo",
@@ -669,10 +656,6 @@
     "createProject": "Crear proyecto",
     "tabs": {
       "projects": "Proyectos"
-    },
-    "plannedDepth": {
-      "title": "Notas de la hoja de ruta futura:",
-      "body": "Las compuertas de etapa, los registros de propiedad intelectual y regulatorios, el mercado de prueba, la política de garantía y retirada (solo la definición), el tipo de proyecto regulatorio y la autoridad de diseño más allá del campo de etapa están planificados, no disponibles."
     }
   },
   "asset": {

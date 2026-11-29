@@ -62,15 +62,36 @@ class CompanyConfigService {
 
     CompanySetting put(String npubOwner, String key, String value,
                        String category = 'general', String dataType = 'string') {
-        CompanySetting row = find(npubOwner, key)
-        if (!row) {
-            row = new CompanySetting(npubOwner: npubOwner, settingKey: key)
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            try {
+                CompanySetting row = find(npubOwner, key)
+                if (!row) {
+                    row = new CompanySetting(npubOwner: npubOwner, settingKey: key)
+                }
+                row.settingValue = value
+                row.category = category
+                row.dataType = dataType
+                row.save(failOnError: true, flush: true)
+                return row
+            } catch (RuntimeException e) {
+                if (attempt == 3 || !staleWrite(e)) throw e
+                CompanySetting.withSession { session -> session.clear() }
+            }
         }
-        row.settingValue = value
-        row.category = category
-        row.dataType = dataType
-        row.save(failOnError: true)
-        row
+        throw new IllegalStateException("could not save setting ${key}")
+    }
+
+    private static boolean staleWrite(Throwable e) {
+        Throwable cur = e
+        while (cur) {
+            String name = cur.class.name
+            String msg = cur.message ?: ''
+            if (name.contains('Optimistic') || name.contains('Stale') || msg.contains('unexpected row count')) {
+                return true
+            }
+            cur = cur.cause
+        }
+        false
     }
 
     CompanySetting putJson(String npubOwner, String key, Object value, String category = 'general') {

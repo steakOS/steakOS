@@ -15,6 +15,7 @@
 
 package steakos
 
+import groovy.util.logging.Slf4j
 import grails.plugin.springsecurity.SecurityFilterPosition
 import grails.plugin.springsecurity.SpringSecurityService
 import grails.plugin.springsecurity.SpringSecurityUtils
@@ -46,6 +47,7 @@ import steakos.security.RoleLevel
 import steakos.security.RoleProfileService
 import steakos.capability.CapProcessService
 
+@Slf4j
 class BootStrap {
 
     SpringSecurityService springSecurityService
@@ -62,11 +64,17 @@ class BootStrap {
     steakos.payments.BtcIntegrationLevelService btcIntegrationLevelService
     steakos.configuration.CompanyConfigService companyConfigService
     steakos.agents.AgAgentService agAgentService
+    steakos.agents.AgenticTaskPulseService agenticTaskPulseService
     steakos.configuration.DevelopmentModeService developmentModeService
     steakos.human.HrFileService hrFileService
     CapProcessService capProcessService
 
     def init = {
+        try {
+            agenticTaskPulseService?.start()
+        } catch (Exception e) {
+            log.warn('agentic pulse start: {}', e.message)
+        }
         // ADR-037: Bearer token filter after security context is established
         try {
             SpringSecurityUtils.clientRegisterFilter(

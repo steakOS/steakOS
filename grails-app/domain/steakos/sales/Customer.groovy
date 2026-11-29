@@ -57,6 +57,9 @@ class Customer implements NpubOwned, AccessControl, Classifiable, Attachable, Au
 
 	Boolean active = Boolean.TRUE
 
+	/** Parent account. Null when this customer is the top of its hierarchy. */
+	Long parentCustomerId
+
 	static constraints = {
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
@@ -77,6 +80,7 @@ class Customer implements NpubOwned, AccessControl, Classifiable, Attachable, Au
 		currencyCode nullable: false, blank: false, maxSize: 8
 		communicationLocale nullable: true, maxSize: 16
 		active nullable: true
+		parentCustomerId nullable: true
 	}
 
 	static mapping = {

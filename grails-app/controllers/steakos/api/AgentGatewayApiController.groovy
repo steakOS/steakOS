@@ -22,6 +22,8 @@ import steakos.User
 import steakos.agent.AgentCapabilityService
 import steakos.agent.AgentGatewayService
 import steakos.agents.AgApprovalService
+import steakos.agents.AgenticTaskPulseService
+import steakos.agents.AicBridgeService
 
 /**
  * ADR-037 P1–P3 — Hermes agent gateway: me, L0 summary, capabilities, L1 proposals.
@@ -31,6 +33,10 @@ class AgentGatewayApiController {
 
     static allowedMethods = [
             me           : 'GET',
+            aicMirror    : 'GET',
+            aicAck       : 'POST',
+            aicDeliver   : 'POST',
+            aicRun       : 'POST',
             l0Summary    : 'GET',
             capabilities : 'GET',
             proposalList : 'GET',
@@ -41,7 +47,39 @@ class AgentGatewayApiController {
     AgentGatewayService agentGatewayService
     AgentCapabilityService agentCapabilityService
     AgApprovalService agApprovalService
+    AicBridgeService aicBridgeService
+    AgenticTaskPulseService agenticTaskPulseService
     SpringSecurityService springSecurityService
+
+    /** GET /api/agent/aic/mirror — Hermes polls the steakOS record. */
+    def aicMirror() {
+        render(aicBridgeService.mirror(linkedTenant()) as JSON)
+    }
+
+    /** POST /api/agent/aic/dispatches/$id/ack */
+    def aicAck() {
+        render(aicBridgeService.ackDispatch(linkedTenant(), params.id as String) as JSON)
+    }
+
+    /** POST /api/agent/aic/runs — close one agentic task run. */
+    def aicRun() {
+        Map body = (request.JSON instanceof Map) ? (request.JSON as Map) : [:]
+        boolean stuck = body.stuck == true || body.stuck?.toString() == 'true'
+        List urls = body.urls instanceof List ? (body.urls as List) : []
+        render(agenticTaskPulseService.report(
+                linkedTenant(),
+                body.taskId as Long,
+                body.summary as String,
+                stuck,
+                body.issues as String,
+                urls) as JSON)
+    }
+
+    /** POST /api/agent/aic/results — the worker's read-only answer, placed in the chat by the Coordinator. */
+    def aicDeliver() {
+        Map body = (request.JSON instanceof Map) ? (request.JSON as Map) : [:]
+        render(aicBridgeService.deliver(linkedTenant(), body.dispatchId as String, body.text as String) as JSON)
+    }
 
     /** GET /api/agent/me */
     def me() {

@@ -2,6 +2,16 @@
   "title": "AI Support – The Hives",
   "pages": [
     {
+      "title": "Agentic intelligence coordinator (AIC)",
+      "icon": "🤖",
+      "text": "The agentic intelligence coordinator (AIC), also called Coordinator, appears when a Hermes box is connected live to steakOS.\n\nYou still assign work to a listed agent, such as Quote clerk. The Coordinator only routes that work and follows up. It does not do the job.\n\nA robot pill to the left of search opens a chat with the Coordinator. Busy agents and idle agents are listed there. Minimize sends the chat back to the pill.\n\nsteakOS is the record of active agents and hives. Hermes mirrors that record.",
+      "examples": [
+        "Connect the Hermes box under Integrations. The Coordinator row appears on the Agents desk.",
+        "Assign Send the Rivera quote to Quote clerk. The task says Routed. The Coordinator does not write the quote."
+      ],
+      "canSkip": true
+    },
+    {
       "title": "How is steakOS using AI: Hives vs AI Agents",
       "icon": "🐝",
       "text": "In SteakOS, we use two related but different concepts:\n\n• A **Hive** is a group of AI agents that work together in one specific area of your business (for example, Finance or Operations). Each Hive has an **agentic manager** that coordinates the team.\n\n• **AI Agents** are the individual specialists inside a Hive. They are experts in narrow tasks (like bookkeeping, sending reminders, or checking quality).\n\nThink of it like this: A Hive is a small specialized team. The individual AI Agents are the team members with specific skills.",

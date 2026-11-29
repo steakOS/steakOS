@@ -370,7 +370,7 @@
     },
     "DEV_PROJECT_DELIVER": {
       "name": "Proyecto de desarrollo",
-      "description": "Crear proyecto de NPD/revisión → activar → completar o cancelar. Escritorio de desarrollo.",
+      "description": "Crear un proyecto de desarrollo, fijar el tipo, luego activar, completar o cancelar. El tipo está en la ayuda del escritorio de desarrollo.",
       "steps": {
         "dev.proj.create": {
           "name": "Crear proyecto (borrador)"

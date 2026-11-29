@@ -3,7 +3,7 @@
 export const DESK_SPINE = {
   BRONZE: ['core', 'sales', 'finance', 'delivery'],
   SILVER: ['core', 'sales', 'finance', 'delivery', 'aftersales', 'human'],
-  GOLD: ['core', 'sales', 'finance', 'delivery', 'aftersales', 'human'],
+  GOLD: ['core', 'sales', 'finance', 'delivery', 'aftersales', 'human', 'customers', 'gtm', 'cpq', 'fixedassets', 'tax', 'advancedscm'],
 }
 
 export const DESK_OPTIONAL = {
@@ -39,6 +39,12 @@ const DESK_FAMILY = {
   asset: 'asset',
   grrc: 'grrc',
   stakeholder: 'stakeholder',
+  customers: 'sales',
+  gtm: 'sales',
+  cpq: 'sales',
+  fixedassets: 'finance',
+  tax: 'finance',
+  advancedscm: 'delivery',
 }
 
 export const DESK_LABEL = {
@@ -60,6 +66,12 @@ export const DESK_LABEL = {
   grrc: 'Governance',
   stakeholder: 'Stakeholders',
   analytics: 'Analytics',
+  customers: 'Customers',
+  gtm: 'go-to-Market',
+  cpq: 'CPQ',
+  fixedassets: 'Fixed assets',
+  tax: 'Tax',
+  advancedscm: 'Advanced SCM',
 }
 
 export function tierKey(tier) {
@@ -103,6 +115,12 @@ export function deskForPath(path) {
   if (p.startsWith('/assets') || p.startsWith('/domains/asset')) return 'asset'
   if (p.startsWith('/agents') || p.startsWith('/domains/agents')) return 'agents'
   if (p.startsWith('/grrc')) return 'grrc'
+  if (p.startsWith('/advanced-scm')) return 'advancedscm'
+  if (p.startsWith('/fixed-assets')) return 'fixedassets'
+  if (p === '/tax' || p.startsWith('/tax/')) return 'tax'
+  if (p.startsWith('/customers')) return 'customers'
+  if (p.startsWith('/go-to-market')) return 'gtm'
+  if (p.startsWith('/cpq')) return 'cpq'
   if (p.startsWith('/stakeholder')) return 'stakeholder'
   if (p.startsWith('/human') || p.startsWith('/domains/human')) return 'human'
   if (p.startsWith('/service') || p.startsWith('/domains/service') || p.startsWith('/aftersales')) return 'aftersales'

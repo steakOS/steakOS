@@ -41,7 +41,7 @@ import { fetchContentMap } from '../utils/contentSummary'
 import ResponsiveDataList from '../components/ResponsiveDataList'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
-import PlannedDepthNote from '../components/desk/PlannedDepthNote'
+import { DigitalGoldPanels } from './DigitalGoldPanels'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import useDeskSelection, { scrollSelectedIntoView } from '../hooks/useDeskSelection'
@@ -1380,6 +1380,7 @@ export default function DigitalDesk() {
 
   const systemsList = (
     <>
+      <DigitalGoldPanels which="systems" />
       <h2 className="section-label" style={{ marginTop: 0 }}>
         Systems ({sysPage.total || systems.length})
       </h2>
@@ -1731,6 +1732,7 @@ export default function DigitalDesk() {
 
   const changesList = (
     <>
+      <DigitalGoldPanels which="changes" />
       <h2 className="section-label" style={{ marginTop: 0 }}>
         Changes ({chgPage.total || changes.length})
       </h2>
@@ -2216,11 +2218,6 @@ export default function DigitalDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
-
-      <PlannedDepthNote
-        deskKey="digital"
-        itemKeys={['enterpriseArchitecture', 'changeBoards']}
-      />
 
       {loading && !error && (
         <p className="muted" style={{ marginBottom: '0.75rem' }}>

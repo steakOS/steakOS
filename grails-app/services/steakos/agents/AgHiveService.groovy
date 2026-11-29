@@ -23,6 +23,7 @@ import groovy.util.logging.Slf4j
 class AgHiveService {
 
     AgAgentService agAgentService
+    AicBridgeService aicBridgeService
 
     @Transactional
     Hive create(String npubOwner, Map fields) {
@@ -48,6 +49,7 @@ class AgHiveService {
             master.hiveId = h.id
             master.save(failOnError: true, flush: true)
         }
+        aicBridgeService?.noteAgent(npub)
         return h
     }
 
@@ -61,6 +63,7 @@ class AgHiveService {
             h.maxAgents = fields.maxAgents != null && fields.maxAgents != '' ? fields.maxAgents as Integer : null
         }
         h.save(failOnError: true, flush: true)
+        aicBridgeService?.noteAgent(npubOwner)
         return h
     }
 
@@ -72,6 +75,7 @@ class AgHiveService {
         master.hiveId = h.id
         master.save(failOnError: true, flush: true)
         h.save(failOnError: true, flush: true)
+        aicBridgeService?.noteAgent(npubOwner)
         return h
     }
 
@@ -87,6 +91,7 @@ class AgHiveService {
         }
         a.hiveId = hiveId
         a.save(failOnError: true, flush: true)
+        aicBridgeService?.noteAgent(npubOwner)
         return a
     }
 

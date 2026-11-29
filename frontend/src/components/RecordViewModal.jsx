@@ -245,8 +245,8 @@ export default function RecordViewModal({
         assigneeEmitted = true
         let display = null
         if (hasAgent) {
-          if (assigneeLabel) display = formatReferenceDisplay(assigneeLabel, agentId)
-          else if (showAllFields) display = formatReferenceDisplay(null, agentId)
+          if (assigneeLabel) display = formatReferenceDisplay(assigneeLabel, agentId, showAllFields)
+          else if (showAllFields) display = formatReferenceDisplay(null, agentId, true)
           else continue // wait for name resolve
         } else if (hasHuman) {
           display = String(human).trim()
@@ -263,6 +263,7 @@ export default function RecordViewModal({
 
     return buildReferenceAwareViewEntries(recordForFields, merged, {
       resolvedNames: resolvedFkNames,
+      includeId: showAllFields,
     })
   }, [rawEntries, recordForFields, assigneeLabel, showAllFields, resolvedFkNames])
 

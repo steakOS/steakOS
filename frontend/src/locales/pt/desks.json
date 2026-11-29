@@ -285,12 +285,7 @@
     "selectTicket": "Selecione um chamado",
     "start": "Iniciar",
     "resolve": "Resolver",
-    "changeHint": "integração (DIG1). Vínculo opcional de sistema (DIG4). Sem campos de dinheiro (DIG7).",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "enterpriseArchitecture": "A arquitetura empresarial está planejada, não disponível.",
-      "changeBoards": "Comitês formais de mudança estão planejados, não disponíveis."
-    }
+    "changeHint": "integração (DIG1). Vínculo opcional de sistema (DIG4). Sem campos de dinheiro (DIG7)."
   },
   "finance": {
     "hubTitle": "Básico do financeiro",
@@ -559,11 +554,7 @@
     "emptyPrograms": "Nenhum programa ainda",
     "seedCommonProcesses": "Popular processos comuns",
     "seedCommonProcessesTitle": "Nenhum processo ainda",
-    "seedCommonProcessesHint": "Carregue o catálogo SYSTEM integrado (compras, vendas, financeiro, entrega, RH, digital e mais) com etapas e dependências. Você pode repopular depois em Novo para atualizar. Ou crie um processo HUMAN com Novo.",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "body": "A medição e melhoria completa de processos, o tecido de KPI, projetos de análise, a gestão do conhecimento, a taxonomia empresarial, programas de mudança completos, o sistema de qualidade empresarial e os programas de meio ambiente, saúde e segurança estão planejados, não disponíveis."
-    }
+    "seedCommonProcessesHint": "Carregue o catálogo SYSTEM integrado (compras, vendas, financeiro, entrega, RH, digital e mais) com etapas e dependências. Você pode repopular depois em Novo para atualizar. Ou crie um processo HUMAN com Novo."
   },
   "agents": {
     "title": "Recursos agênticos",
@@ -654,11 +645,7 @@
     "sampleCompetitor": "Concorrente",
     "sampleFactor": "Fator estratégico",
     "sampleStrategy": "Estratégia de negócio",
-    "sampleProject": "Projeto estratégico",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "body": "Fatores totalmente tipados, a avaliação interna, projetos de reestruturação, o ciclo de vida completo das iniciativas, estratégias multiunidade e de experiência do cliente, e modelos de negócio estão planejados, não disponíveis."
-    }
+    "sampleProject": "Projeto estratégico"
   },
   "development": {
     "title": "Desenvolvimento",
@@ -669,10 +656,6 @@
     "createProject": "Criar projeto",
     "tabs": {
       "projects": "Projetos"
-    },
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "body": "Os portões de etapa, os registros de propriedade intelectual e regulatórios, o mercado de teste, a política de garantia e recolha (somente a definição), o tipo de projeto regulatório e a autoridade de projeto além do campo de etapa estão planejados, não disponíveis."
     }
   },
   "asset": {

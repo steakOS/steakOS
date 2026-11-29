@@ -31,15 +31,16 @@ import {
   X,
   Eye,
   Pencil,
+  Trash2,
 } from 'lucide-react'
-import { agentsApi, capabilityApi, deliveryApi, meApi } from '../api/client'
+import { agentsApi, capabilityApi, deliveryApi, domainsApi, meApi } from '../api/client'
 import ContentRail from '../components/ContentRail'
 import ContentChannelIcons from '../components/ContentChannelIcons'
 import ListPager from '../components/ListPager'
 import ListSortHeader from '../components/ListSortHeader'
 import ProcessDiagram from '../components/ProcessDiagram'
 import ProcessLaneBoard from '../components/ProcessLaneBoard'
-import PlannedDepthNote from '../components/desk/PlannedDepthNote'
+import { CapabilityGoldPanels } from './CapabilityGoldPanels'
 import ProcessMap from '../components/ProcessMap'
 import TaskAssigneeSelect from '../components/TaskAssigneeSelect'
 import { hasMasterFormSpec } from '../forms/masterFormSpecs'
@@ -102,16 +103,18 @@ export default function CapabilityHub() {
   const { t, i18n } = useTranslation(['desks', 'common', 'content', 'processes'])
   const loadAllRef = useRef(null)
   const getBelowFieldsRef = useRef(null)
+  const refreshItemsRef = useRef(null)
   const { viewModal, openView, openEdit } = useRecordView({
     modalEdit: true,
     canModalEdit: ({ pkg, resource }) => hasMasterFormSpec(pkg, resource),
     getBelowFields: (ctx) => getBelowFieldsRef.current?.(ctx) ?? null,
     onSaved: () => {
       loadAllRef.current?.().catch(() => {})
+      refreshItemsRef.current?.()
     },
   })
   const renderRowActions = useCallback(
-    (pkg, resource, record, others = null) => {
+    (pkg, resource, record, others = null, onDeleteRow = null) => {
       if (!record?.id && record?.id !== 0) return null
       const canEdit = hasMasterFormSpec(pkg, resource)
       return (
@@ -146,7 +149,22 @@ export default function CapabilityHub() {
               </button>
             ) : null
           }
-          delete={null}
+          delete={
+            onDeleteRow ? (
+              <button
+                type="button"
+                className={ROW_ACTION_CLASS}
+                title={t('actions.delete', { ns: 'common' })}
+                aria-label={t('actions.delete', { ns: 'common' })}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onDeleteRow(record)
+                }}
+              >
+                <Trash2 size={14} />
+              </button>
+            ) : null
+          }
           others={others}
         />
       )
@@ -384,7 +402,13 @@ export default function CapabilityHub() {
   })
   const [assigneeOptions, setAssigneeOptions] = useState([])
   const [meUsername, setMeUsername] = useState(null)
-  const [itemForm, setItemForm] = useState({ name: '', description: '', taskId: '' })
+  const [itemForm, setItemForm] = useState({
+    name: '',
+    description: '',
+    taskId: '',
+    assigneeHumanNpub: '',
+    assigneeAgentId: '',
+  })
   const [procForm, setProcForm] = useState({ name: '', description: '', processCode: '', processKind: 'HUMAN' })
   const [stepForm, setStepForm] = useState({ name: '', description: '', predecessorId: '' })
   const [procedureForm, setProcedureForm] = useState({ name: '', description: '', processId: '', versionLabel: '' })
@@ -767,6 +791,22 @@ export default function CapabilityHub() {
       setProjectItems(items.items || [])
     } catch (e) {
       setError(e.message)
+    }
+  }
+
+  refreshItemsRef.current = () => {
+    if (selectedProject?.id) return selectProject(selectedProject)
+  }
+
+  const deleteProjectItem = async (item) => {
+    const label = item?.name || t('view.untitled', { ns: 'common', defaultValue: 'this record' })
+    if (!window.confirm(t('actions.confirmDelete', { ns: 'common', label }))) return
+    try {
+      await domainsApi.remove('capability', 'ProjectItem', item.id)
+      setInfo(t('toast.namedDeleted', { ns: 'common', name: label, defaultValue: `Deleted ${label}` }))
+      if (selectedProject?.id) await selectProject(selectedProject)
+    } catch (e) {
+      setError(e.message || String(e))
     }
   }
 
@@ -2702,7 +2742,7 @@ export default function CapabilityHub() {
     <>
       {tab === 'processes' ? (
         <div id="capability-process-map">
-          <PlannedDepthNote deskKey="capability" itemKeys={['body']} />
+          <CapabilityGoldPanels which="processes" />
           <ProcessLaneBoard
             processes={processOptions}
             ready={!loading || processOptions.length > 0}
@@ -3020,6 +3060,7 @@ export default function CapabilityHub() {
 
   const qualityList = (
     <>
+      <CapabilityGoldPanels which="quality" />
       <h2 className="section-label" style={{ marginTop: 0 }}>
         Quality ({qualPage.total || qualities.length})
       </h2>
@@ -3160,6 +3201,7 @@ export default function CapabilityHub() {
 
   const changesList = (
     <>
+      <CapabilityGoldPanels which="changes" />
       <h2 className="section-label" style={{ marginTop: 0 }}>
         Org changes ({chgPage.total || changes.length})
       </h2>
@@ -3346,6 +3388,7 @@ export default function CapabilityHub() {
 
   const knowledgeList = (
     <>
+      <CapabilityGoldPanels which="knowledge" />
       <h2 className="section-label" style={{ marginTop: 0 }}>
         Knowledge areas ({knowPage.total || knowledge.length})
       </h2>
@@ -3454,6 +3497,7 @@ export default function CapabilityHub() {
 
   const standardsList = (
     <>
+      <CapabilityGoldPanels which="standards" />
       <h2 className="section-label" style={{ marginTop: 0 }}>
         {t('capability.standardsCount', {
           defaultValue: 'Standards ({{count}})',
@@ -3744,9 +3788,16 @@ export default function CapabilityHub() {
                 name: itemForm.name,
                 description: (itemForm.description || '').trim() || null,
                 taskId: itemForm.taskId || null,
+                ...assigneePairForBody(itemForm),
               })
               setInfo(t('capability.itemAdded'))
-              setItemForm({ name: '', description: '', taskId: '' })
+              setItemForm({
+                name: '',
+                description: '',
+                taskId: '',
+                assigneeHumanNpub: '',
+                assigneeAgentId: '',
+              })
               await selectProject(selectedProject)
             })
           }}
@@ -3776,15 +3827,32 @@ export default function CapabilityHub() {
               onChange={(e) => setItemForm((f) => ({ ...f, description: e.target.value }))}
             />
           </label>
+          <TaskAssigneeSelect
+            id="cap-item-assignee"
+            assigneeHumanNpub={itemForm.assigneeHumanNpub || ''}
+            assigneeAgentId={itemForm.assigneeAgentId || ''}
+            onChange={({ assigneeHumanNpub, assigneeAgentId }) =>
+              setItemForm((f) => ({
+                ...f,
+                assigneeHumanNpub: assigneeHumanNpub || '',
+                assigneeAgentId: assigneeAgentId || '',
+              }))
+            }
+          />
           <button type="submit" className="btn btn-primary" disabled={!!busy}>
             <Plus size={16} /> {t('actions.create', { ns: 'common' })}
           </button>
         </form>
-        <ul className="muted" style={{ marginTop: 8 }}>
+        <ul className="muted" style={{ marginTop: 8, listStyle: 'none', padding: 0 }}>
           {projectItems.map((i) => (
-            <li key={i.id}>
-              #{i.itemNo} {i.name}
-              {i.taskId ? ` · task ${i.taskId}` : ''} · {i.itemStatus}
+            <li key={i.id} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}>
+              <span>
+                #{i.itemNo} {i.name}
+                {assigneeLabel(i) ? ` · ${assigneeLabel(i)}` : ''}
+                {' · '}
+                {i.itemStatus}
+              </span>
+              {renderRowActions('capability', 'ProjectItem', i, null, deleteProjectItem)}
             </li>
           ))}
         </ul>

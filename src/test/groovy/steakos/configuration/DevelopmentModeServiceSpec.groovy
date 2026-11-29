@@ -10,6 +10,8 @@ class DevelopmentModeServiceSpec extends Specification {
         expect:
         DevelopmentModeService.isAiTaskStatus('AI:done')
         DevelopmentModeService.isAiTaskStatus('AI:new')
+        DevelopmentModeService.isAiTaskStatus('AI:working')
+        DevelopmentModeService.isAiTaskStatus('AI:stuck')
         !DevelopmentModeService.isAiTaskStatus('DONE')
         !DevelopmentModeService.isAiTaskStatus('IN_PROGRESS')
         DevelopmentModeService.isHumanTaskStatus('DONE')

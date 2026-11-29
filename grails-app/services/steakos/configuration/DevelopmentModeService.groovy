@@ -31,25 +31,33 @@ class DevelopmentModeService {
     /** Task.status values used by the Coder / Hermes / Grok Build pickup loop. */
     static final List<String> AI_TASK_STATUSES = [
             'AI:new',
+            'AI:working',
             'AI:conceptualizing',
             'AI:analyzing',
             'AI:fixing',
             'AI:waiting-go',
             'AI:done',
+            'AI:stuck',
     ].asImmutable()
 
     /** Statuses that still count as open work (My Work open filter). */
     static final List<String> AI_OPEN_STATUSES = [
             'AI:new',
+            'AI:working',
             'AI:conceptualizing',
             'AI:analyzing',
             'AI:fixing',
             'AI:waiting-go',
+            'AI:stuck',
     ].asImmutable()
+
+    /** Human statuses that start an agent run. OPEN is the existing new task. NEW is accepted too. */
+    static final List<String> AGENT_PICKUP_STATUSES = ['OPEN', 'NEW', 'IN_PROGRESS'].asImmutable()
 
     /** Human-only Task.status values (operators confirm completion with DONE). */
     static final List<String> HUMAN_TASK_STATUSES = [
             'OPEN',
+            'NEW',
             'IN_PROGRESS',
             'DONE',
             'CANCELLED',

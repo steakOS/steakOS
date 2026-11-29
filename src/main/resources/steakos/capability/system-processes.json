@@ -877,7 +877,7 @@
           "deskHint": "/development",
           "outcomeStatus": "DRAFT",
           "actorHint": "HUMAN",
-          "tipWhat": "Open a development project (NPD, revision, or other).",
+          "tipWhat": "Open a development project and set Kind. NPD is new. Revision changes what you offer. Regulatory names a regulatory change and does not file. Other is the rest.",
           "tipWho": "Product / engineering",
           "tipWhere": "Development desk",
           "tipPitfall": "Confusing with Capability portfolio projects.",

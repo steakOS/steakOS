@@ -2,6 +2,15 @@
   "title": "Hỗ trợ AI – Các tổ",
   "pages": [
     {
+      "title": "Điều phối trí tuệ tác nhân (AIC)",
+      "icon": "🤖",
+      "text": "Điều phối trí tuệ tác nhân (AIC), trên màn hình là Coordinator, xuất hiện khi một hộp Hermes được nối trực tiếp với steakOS.\n\nBạn vẫn giao việc cho một tác nhân trong danh sách. Coordinator chỉ chuyển và theo dõi. Nó không làm việc đó.\n\nNút robot bên trái ô tìm kiếm mở cuộc trò chuyện với Coordinator. Tác nhân đang bận và đang rảnh nằm ở đó. Thu nhỏ đưa cuộc trò chuyện về nút.\n\nsteakOS là sổ các tác nhân và tổ đang hoạt động. Hermes phản chiếu sổ đó.",
+      "examples": [
+        "Nối hộp Hermes trong Tích hợp. Dòng Coordinator hiện trên bàn Tác nhân."
+      ],
+      "canSkip": true
+    },
+    {
       "title": "steakOS dùng AI thế nào: Tổ và tác nhân AI",
       "icon": "🐝",
       "text": "Trong steakOS có hai khái niệm gần nhau nhưng khác nhau:\n\n• Một **Tổ** là một nhóm tác nhân AI cùng làm trong một mảng của doanh nghiệp (ví dụ Tài chính hoặc Vận hành). Mỗi Tổ có một **quản lý tác nhân** điều phối cả nhóm.\n\n• **Tác nhân AI** là các chuyên gia riêng lẻ trong một Tổ. Mỗi tác nhân giỏi một việc hẹp (như ghi sổ, gửi nhắc, hoặc kiểm tra chất lượng).\n\nHình dung thế này: một Tổ là một đội nhỏ chuyên biệt. Từng tác nhân AI là thành viên với một kỹ năng rõ.",

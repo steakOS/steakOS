@@ -141,6 +141,48 @@ class AgentTokenService {
         ]
     }
 
+    /**
+     * Mint the Coordinator token. No hive. Plaintext is returned once.
+     * Username principal is {@code coordinator:aic}.
+     */
+    Map mintForCoordinator(Long agentId, String linkedTenantKey, String actor) {
+        if (agentId == null) throw new IllegalArgumentException('agentId required')
+        String tenant = (linkedTenantKey ?: resolveDefaultTenantKey(actor))?.trim()
+        if (!tenant) tenant = 'user:admin'
+        Agent agent = agAgentService.get(agentId, tenant)
+        if (!'aic'.equalsIgnoreCase(agent.agentKey)) {
+            throw new IllegalArgumentException('token is only for the Coordinator')
+        }
+        String username = 'coordinator:aic'
+        User agentUser = ensureAgentUser(username, tenant)
+        if (AgentApiToken.countByUserAndRevoked(agentUser, Boolean.FALSE) > 0) {
+            return [username: username, already: true]
+        }
+        String secret = 'sos_' + randomSecret(32)
+        String hash = sha256Hex(secret)
+        String prefix = secret.length() >= 12 ? secret.substring(0, 12) : secret
+        AgentApiToken row = new AgentApiToken(
+                tokenPrefix     : prefix,
+                tokenHash       : hash,
+                label           : 'Coordinator',
+                user            : agentUser,
+                linkedTenantKey : tenant,
+                hostLabel       : 'hermes',
+                revoked         : Boolean.FALSE,
+                dateCreated     : new Date(),
+                createdBy       : actor ?: 'aic'
+        )
+        row.save(failOnError: true)
+        [
+                id       : row.id,
+                token    : secret,
+                username : username,
+                agentId  : agent.id,
+                agentKey : agent.agentKey,
+                already  : false,
+        ]
+    }
+
     /** @deprecated Free-text mint removed — use {@link #mintForHiveAgent}. */
     Map mint(String username, String label, String hostLabel, String linkedTenantKey, String actor) {
         throw new IllegalArgumentException(

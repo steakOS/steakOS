@@ -2,6 +2,16 @@
   "title": "Soporte de IA: las colmenas",
   "pages": [
     {
+      "title": "Coordinador de inteligencia agéntica (AIC)",
+      "icon": "🤖",
+      "text": "El coordinador de inteligencia agéntica (AIC), también llamado Coordinator, aparece cuando una caja Hermes está conectada en vivo a steakOS.\n\nUsted sigue asignando el trabajo a un agente de la lista, como el encargado de cotizaciones. El Coordinator solo enruta y hace el seguimiento. No hace el trabajo.\n\nUna pastilla con un robot a la izquierda de la búsqueda abre el chat con el Coordinator. Ahí están los agentes ocupados y los libres. Minimizar devuelve el chat a la pastilla.\n\nsteakOS es el registro de agentes y colmenas activos. Hermes refleja ese registro.",
+      "examples": [
+        "Conecte la caja Hermes en Integraciones. La fila Coordinator aparece en el escritorio de Agentes.",
+        "Asigne la cotización al agente de la lista. La tarea dice Enrutado. El Coordinator no redacta la cotización."
+      ],
+      "canSkip": true
+    },
+    {
       "title": "¿Cómo utiliza steakOS la IA: colmenas frente a agentes de IA?",
       "icon": "🐝",
       "text": "En steakOS utilizamos dos conceptos relacionados pero diferentes:\n\n• Una **Hive** es un grupo de agentes de IA que trabajan juntos en un área específica de su negocio (por ejemplo, Finanzas u Operaciones). Cada Hive tiene un **gerente agente** que coordina el equipo.\n\n• Los **Agentes de IA** son los especialistas individuales dentro de una colmena. Son expertos en tareas específicas (como contabilidad, envío de recordatorios o control de calidad).\n\nPiénselo así: una colmena es un pequeño equipo especializado. Los agentes de IA individuales son los miembros del equipo con habilidades específicas.",

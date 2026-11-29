@@ -29,9 +29,10 @@ import { domainGroupLabel, domainResourceLabel } from '../utils/domainLabels'
 import { isContentCompanionHost } from '../utils/contentCompanion'
 import { statusBadgeClass } from '../utils/humanize'
 import { resolveCurrentUserOwnerLabel } from '../utils/currentUserOwner'
+import { readShowEmptyFieldsPref, writeShowEmptyFieldsPref } from '../utils/viewFieldEmpty'
 
 /** Human-selectable Task statuses only. AI:* is set by Coder / Hermes via API. */
-const TASK_STATUSES = ['OPEN', 'IN_PROGRESS', 'DONE', 'CANCELLED']
+const TASK_STATUSES = ['OPEN', 'NEW', 'IN_PROGRESS', 'DONE', 'CANCELLED']
 
 const EISENHOWER_LEVELS = [
   { value: '1', label: '1 · Low' },
@@ -175,6 +176,7 @@ export default function RecordEditModal({
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
+  const [showAllFields, setShowAllFields] = useState(() => readShowEmptyFieldsPref())
 
   const docStatus = isPurchaseOrder
     ? poStatusOf(recordMeta)
@@ -449,6 +451,17 @@ export default function RecordEditModal({
             <span className="record-view-crumb">{crumbRes}</span>
           </nav>
           <div className="content-view-actions">
+            <label className="record-view-show-empty">
+              <input
+                type="checkbox"
+                checked={showAllFields}
+                onChange={(e) => {
+                  setShowAllFields(e.target.checked)
+                  writeShowEmptyFieldsPref(e.target.checked)
+                }}
+              />
+              <span>{t('view.showAllFields', { defaultValue: 'Show all fields' })}</span>
+            </label>
             <button
               type="button"
               className="btn btn-ghost"
@@ -534,6 +547,7 @@ export default function RecordEditModal({
               {error && <div className="banner-error">{error}</div>}
 
               <div className="form-grid record-edit-fields">
+                {showAllFields ? (
                 <label>
                   {t('view.uniqueId', {
                     ns: 'common',
@@ -552,6 +566,7 @@ export default function RecordEditModal({
                     })}
                   />
                 </label>
+                ) : null}
 
                 <label>
                   {t('pages.work.status', { ns: 'common', defaultValue: 'Status' })}
@@ -735,6 +750,7 @@ export default function RecordEditModal({
               {error && <div className="banner-error">{error}</div>}
 
               <div className="form-grid record-edit-fields">
+                {showAllFields ? (
                 <label>
                   {t('view.uniqueId', {
                     ns: 'common',
@@ -753,6 +769,7 @@ export default function RecordEditModal({
                     })}
                   />
                 </label>
+                ) : null}
                 <MasterEntityFields
                   spec={fieldsSpecForRender}
                   form={form}

@@ -139,6 +139,11 @@ export default function TaskAssigneeSelect({
           </option>
         ))}
       </select>
+      {String(value || '').startsWith('agent:') ? (
+        <span className="muted" style={{ display: 'block', marginTop: 4 }}>
+          {t('shell.aicRouted', { defaultValue: 'Routed' })}
+        </span>
+      ) : null}
       {loadError ? (
         <span className="muted" style={{ display: 'block', marginTop: 4 }}>
           {t('pages.work.assigneeLoadError', {

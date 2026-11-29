@@ -25,6 +25,8 @@ import {
   PieChart,
   Landmark,
   Users,
+  Map,
+  SlidersHorizontal,
   Shield,
   ShoppingCart,
   Package,
@@ -139,6 +141,8 @@ export function financeFeatureLinks(t, { showAdvanced = false } = {}) {
       keywords: 'payments btcpay bitcoin lightning',
     },
     { name: t('features.treasury'), path: '/finance/treasury', icon: Wallet },
+    { name: t('features.fixedAssetsDesk', { defaultValue: 'Fixed assets' }), path: '/fixed-assets', icon: Landmark, keywords: 'fixed assets depreciation' },
+    { name: t('features.taxDesk', { defaultValue: 'Tax filings' }), path: '/tax', icon: Landmark, keywords: 'tax filings' },
     { name: t('features.payables'), path: '/finance/payables', icon: Receipt },
     { name: t('features.budgets'), path: '/finance/budgets', icon: PieChart },
     { name: t('features.tax'), path: '/finance/tax', icon: Landmark, keywords: 'vat tax ust' },
@@ -177,6 +181,24 @@ export function salesFeatureLinks(t, { showAdvanced = false } = {}) {
       path: '/sales',
       icon: ShoppingCart,
       keywords: 'sales quotes orders',
+    },
+    {
+      name: t('features.customersDesk', { defaultValue: 'Customers' }),
+      path: '/customers',
+      icon: Users,
+      keywords: 'customers account hierarchy parent',
+    },
+    {
+      name: t('features.gtmDesk', { defaultValue: 'go-to-Market' }),
+      path: '/go-to-market',
+      icon: Map,
+      keywords: 'go to market field digital outlet showroom partners',
+    },
+    {
+      name: t('features.cpqDesk', { defaultValue: 'CPQ' }),
+      path: '/cpq',
+      icon: SlidersHorizontal,
+      keywords: 'cpq configure price quote',
     },
   ]
   if (showAdvanced) {
@@ -243,7 +265,10 @@ export function productionFeatureLinks(t) {
 }
 
 export function deliveryFeatureLinks(t) {
-  return [{ name: t('features.deliveryDesk'), path: '/delivery', icon: Briefcase }]
+  return [
+    { name: t('features.deliveryDesk'), path: '/delivery', icon: Briefcase },
+    { name: t('features.advancedScm', { defaultValue: 'Advanced SCM' }), path: '/advanced-scm', icon: Briefcase, keywords: 'sla credit ibom installed configuration' },
+  ]
 }
 
 export function afterSalesFeatureLinks(t) {

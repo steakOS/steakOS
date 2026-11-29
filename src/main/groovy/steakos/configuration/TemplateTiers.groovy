@@ -204,12 +204,26 @@ class TemplateTiers {
             quality: 'capability', capability: 'capability',
             agents: 'agents', digital: 'digital', strategy: 'strategy',
             development: 'development', asset: 'asset',
-            grrc: 'grrc', stakeholder: 'stakeholder'
+            grrc: 'grrc', stakeholder: 'stakeholder',
+            customers: 'sales', gtm: 'sales', cpq: 'sales',
+            fixedassets: 'finance', tax: 'finance',
+            advancedscm: 'delivery'
     ].asImmutable()
+
+    static final List<String> GOLD_SALES_DESKS = ['customers', 'gtm', 'cpq'].asImmutable()
+    static final List<String> GOLD_FINANCE_DESKS = ['fixedassets', 'tax'].asImmutable()
+    static final List<String> GOLD_SCM_DESKS = ['advancedscm'].asImmutable()
 
     static List<String> spineDesks(String tier) {
         String t = normalize(tier)
-        if (t == SILVER || t == GOLD || t == IRON) return new ArrayList<>(SILVER_SPINE)
+        if (t == GOLD) {
+            List<String> out = new ArrayList<>(SILVER_SPINE)
+            out.addAll(GOLD_SALES_DESKS)
+            out.addAll(GOLD_FINANCE_DESKS)
+            out.addAll(GOLD_SCM_DESKS)
+            return out
+        }
+        if (t == SILVER || t == IRON) return new ArrayList<>(SILVER_SPINE)
         return new ArrayList<>(BRONZE_SPINE)
     }
 
@@ -315,6 +329,15 @@ class TemplateTiers {
         if (p.startsWith('/api/assets') || p.startsWith('/api/asset')) return 'asset'
         if (p.startsWith('/api/agents')) return 'agents'
         if (p.startsWith('/api/grrc')) return 'grrc'
+        if (p.startsWith('/api/sales/channels') || p.startsWith('/api/sales/storefronts') || p.startsWith('/api/sales/partners')) {
+            return 'gtm'
+        }
+        if (p.startsWith('/api/sales/cpq')) return 'cpq'
+        if (p.startsWith('/api/finance/fixed-assets') || p.startsWith('/api/finance/depreciation-runs')) return 'fixedassets'
+        if (p.startsWith('/api/finance/tax-filings')) return 'tax'
+        if (p.startsWith('/api/scm/sla-credits') || p.startsWith('/api/scm/installed') || p.startsWith('/api/scm/iboms')) {
+            return 'advancedscm'
+        }
         if (p.startsWith('/api/stakeholder')) return 'stakeholder'
         if (p.startsWith('/api/human') || p.startsWith('/api/hr')) return 'human'
         if (p.startsWith('/api/aftersales') || p.startsWith('/api/service')) return 'aftersales'

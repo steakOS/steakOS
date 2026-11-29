@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next'
 import * as d3 from 'd3'
 import { BarChart3, Lock } from 'lucide-react'
 import { kpiApi } from '../api/client'
+import { CapabilityGoldPanels } from './CapabilityGoldPanels'
 
 const AREA_ORDER = ['sales', 'delivery', 'stock', 'finance', 'people', 'quality', 'work']
 
@@ -546,6 +547,8 @@ export default function AnalyticsDesk() {
           </button>
         </p>
       </header>
+
+      <CapabilityGoldPanels which="analytics" />
 
       <section className="analytics-hero-strip" aria-label="Hero KPIs">
         <h2 className="section-label">{t('analytics.hero', { defaultValue: 'Monday pulse' })}</h2>

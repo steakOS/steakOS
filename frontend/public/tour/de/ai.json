@@ -2,6 +2,16 @@
   "title": "KI-Unterstützung – Die Hives",
   "pages": [
     {
+      "title": "Agentic Intelligence Coordinator (AIC)",
+      "icon": "🤖",
+      "text": "Der agentic intelligence coordinator (AIC), auch Coordinator, erscheint, wenn eine Hermes-Box live mit steakOS verbunden ist.\n\nSie weisen die Arbeit weiter einem genannten Agenten zu, zum Beispiel dem Angebotssachbearbeiter. Der Coordinator leitet nur weiter und hakt nach. Er erledigt die Aufgabe nicht.\n\nEine Roboter-Pille links neben der Suche öffnet den Chat mit dem Coordinator. Beschäftigte und freie Agenten stehen dort. Minimieren legt den Chat auf die Pille zurück.\n\nsteakOS ist die Liste der aktiven Agenten und Hives. Hermes spiegelt diese Liste.",
+      "examples": [
+        "Verbinden Sie die Hermes-Box unter Integrationen. Die Zeile Coordinator erscheint auf dem Agenten-Desk.",
+        "Weisen Sie das Angebot dem genannten Agenten zu. Die Aufgabe zeigt Weitergeleitet. Der Coordinator schreibt das Angebot nicht."
+      ],
+      "canSkip": true
+    },
+    {
       "title": "Wie steakOS KI nutzt: Hives vs. KI-Agenten",
       "icon": "🐝",
       "text": "In steakOS nutzen wir zwei verwandte, aber unterschiedliche Konzepte:\n\n• Ein **Hive** ist eine Gruppe von KI-Agenten, die in einem bestimmten Geschäftsbereich zusammenarbeiten (z. B. Finanzen oder Operations). Jeder Hive hat einen **agentischen Manager**, der das Team koordiniert.\n\n• **KI-Agenten** sind die einzelnen Spezialisten in einem Hive. Sie sind Experten für enge Aufgaben (z. B. Buchhaltung, Erinnerungen senden oder Qualität prüfen).\n\nStellen Sie es sich so vor: Ein Hive ist ein kleines Spezialteam. Die einzelnen KI-Agenten sind die Teammitglieder mit klaren Fähigkeiten.",

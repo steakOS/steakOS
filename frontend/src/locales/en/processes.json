@@ -370,7 +370,7 @@
     },
     "DEV_PROJECT_DELIVER": {
       "name": "Development project",
-      "description": "Create NPD/revision project → activate → complete or cancel. Development desk.",
+      "description": "Create a development project, set its kind, then activate, complete, or cancel. Kind is explained in Help, Development desk.",
       "steps": {
         "dev.proj.create": {
           "name": "Create project (draft)"

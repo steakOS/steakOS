@@ -36,8 +36,42 @@ class AgentsApiController {
     AgMemoryService agMemoryService
     AgLinkService agLinkService
     SpecialistCatalogueService specialistCatalogueService
+    AicBridgeService aicBridgeService
     SpringSecurityService springSecurityService
     steakos.configuration.TenantNpubService tenantNpubService
+
+    /** Open greeting: connections, then ready or /retry. */
+    def aicGreet() {
+        wrap { String npub -> aicBridgeService.greet(npub) }
+    }
+
+    /** AIC status for the robot pill. */
+    def aicStatus() {
+        wrap { String npub -> aicBridgeService.status(npub) }
+    }
+
+    /** Connect a live Hermes box. Creates or resumes the Coordinator. */
+    def aicConnect() {
+        wrapBody { String npub, Map body ->
+            aicBridgeService.connect(npub, body.baseUrl as String)
+        }
+    }
+
+    def aicDisconnect() {
+        wrapBody { String npub, Map body ->
+            aicBridgeService.disconnect(npub)
+        }
+    }
+
+    def aicChat() {
+        wrapBody { String npub, Map body ->
+            aicBridgeService.chat(npub, body.text as String, body.aboutAgentKey as String)
+        }
+    }
+
+    def aicAckToken() {
+        wrap { String npub -> aicBridgeService.ackToken(npub) }
+    }
 
     /** GS-04 catalogue. No rows, no seed. */
     def specialists() {

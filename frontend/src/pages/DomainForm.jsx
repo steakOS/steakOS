@@ -60,7 +60,7 @@ const emptyTask = {
 }
 
 /** Human-selectable Task statuses only. AI:* is set by Coder / Hermes via API. */
-const TASK_STATUSES = ['OPEN', 'IN_PROGRESS', 'DONE', 'CANCELLED']
+const TASK_STATUSES = ['OPEN', 'NEW', 'IN_PROGRESS', 'DONE', 'CANCELLED']
 
 function isAiTaskStatus(status) {
   return typeof status === 'string' && status.startsWith('AI:')

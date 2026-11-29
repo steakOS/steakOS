@@ -2,6 +2,15 @@
   "title": "Suporte de IA – As colmeias",
   "pages": [
     {
+      "title": "Coordenador de inteligência agêntica (AIC)",
+      "icon": "🤖",
+      "text": "O coordenador de inteligência agêntica (AIC), também chamado Coordinator, aparece quando uma caixa Hermes está ligada ao vivo ao steakOS.\n\nVocê continua a atribuir o trabalho a um agente da lista. O Coordinator só encaminha e acompanha. Ele não faz o trabalho.\n\nUma pílula com um robô à esquerda da busca abre o chat com o Coordinator. Agentes ocupados e livres aparecem ali. Minimizar devolve o chat à pílula.\n\nO steakOS é o registro dos agentes e das colmeias ativos. O Hermes espelha esse registro.",
+      "examples": [
+        "Ligue a caixa Hermes em Integrações. A linha Coordinator aparece na mesa de Agentes."
+      ],
+      "canSkip": true
+    },
+    {
       "title": "Como o steakOS usa IA: colmeias e agentes de IA",
       "icon": "🐝",
       "text": "No steakOS, usamos dois conceitos próximos, mas diferentes:\n\n• Uma **colmeia** é um grupo de agentes de IA que trabalham juntos numa área específica do negócio (por exemplo, Finanças ou Operações). Cada colmeia tem um **gerente agêntico**, que coordena a equipe.\n\n• **Agentes de IA** são os especialistas individuais dentro de uma colmeia. São peritos em tarefas bem específicas (como escrituração, envio de lembretes ou checagem de qualidade).\n\nPense assim: uma colmeia é uma equipe pequena e especializada. Os agentes de IA são os membros da equipe, cada um com uma habilidade clara.",

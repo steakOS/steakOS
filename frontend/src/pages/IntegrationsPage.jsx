@@ -22,6 +22,101 @@ import WhatsAppNotifyBlock from '../components/WhatsAppNotifyBlock'
 
 const L2_WARN_DISMISS_KEY = 'steakos.btcLevel2WarnDismissed'
 
+function HermesBoxConnect() {
+  const { t } = useTranslation('common')
+  const [baseUrl, setBaseUrl] = useState('')
+  const [live, setLive] = useState(false)
+  const [msg, setMsg] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    agentsApi
+      .aic()
+      .then((view) => {
+        setLive(!!view?.live)
+        if (view?.baseUrl) setBaseUrl(view.baseUrl)
+      })
+      .catch(() => {})
+  }, [])
+
+  return (
+    <div className="banner-info" role="status" style={{ marginBottom: 12 }}>
+      <strong>
+        {t('shell.aicConnectTitle', {
+          defaultValue: 'Agentic intelligence coordinator (AIC)',
+        })}
+      </strong>
+      <p style={{ margin: '0.35rem 0' }}>
+        {t('shell.aicConnectBlurb', {
+          defaultValue:
+            'The Coordinator starts when this Hermes box answers. A saved address alone does not start it. Disconnecting pauses the Coordinator.',
+        })}
+      </p>
+      <label style={{ display: 'block' }}>
+        {t('shell.aicBoxUrl', { defaultValue: 'Hermes box address' })}
+        <input
+          value={baseUrl}
+          onChange={(e) => setBaseUrl(e.target.value)}
+          placeholder="https://hermes.example"
+          style={{ display: 'block', width: '100%', marginTop: 4 }}
+        />
+      </label>
+      <div style={{ marginTop: 8, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          disabled={busy || !baseUrl.trim()}
+          onClick={async () => {
+            setBusy(true)
+            setErr('')
+            setMsg('')
+            try {
+              const view = await agentsApi.aicConnect(baseUrl.trim())
+              setLive(!!view?.connected || !!view?.live)
+              setMsg(
+                view?.connected || view?.live
+                  ? t('shell.aicLive', { defaultValue: 'Coordinator is live.' })
+                  : t('shell.aicNotLive', {
+                      defaultValue: 'The box did not answer. The Coordinator stays off.',
+                    }),
+              )
+            } catch (e) {
+              setErr(e.message || String(e))
+            } finally {
+              setBusy(false)
+            }
+          }}
+        >
+          {t('shell.aicConnect', { defaultValue: 'Connect Hermes box' })}
+        </button>
+        <button
+          type="button"
+          className="btn btn-ghost"
+          disabled={busy || !live}
+          onClick={async () => {
+            setBusy(true)
+            setErr('')
+            try {
+              await agentsApi.aicDisconnect()
+              setLive(false)
+              setMsg(t('shell.aicPaused', { defaultValue: 'Coordinator paused.' }))
+            } catch (e) {
+              setErr(e.message || String(e))
+            } finally {
+              setBusy(false)
+            }
+          }}
+        >
+          {t('shell.aicDisconnect', { defaultValue: 'Disconnect' })}
+        </button>
+      </div>
+      {msg ? <p className="muted">{msg}</p> : null}
+      {err ? <p className="banner-warn">{err}</p> : null}
+    </div>
+  )
+}
+
 /**
  * System → Integrations — Nostr, Bitcoin receive level, messaging stubs, Hermes agent tokens.
  */
@@ -607,6 +702,7 @@ export default function IntegrationsPage() {
       <div className="card" style={{ marginTop: 16 }}>
         <h2>{t('pages.settings.hermesTitle')}</h2>
         <p className="page-sub">{t('pages.settings.hermesBlurb')}</p>
+        <HermesBoxConnect />
         <div className="banner-info" role="status" style={{ marginBottom: 12 }}>
           <strong>
             {t('pages.settings.activationChecklistTitle', { defaultValue: 'Activate agent (API)' })}

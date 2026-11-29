@@ -370,7 +370,7 @@
     },
     "DEV_PROJECT_DELIVER": {
       "name": "Entwicklungsprojekt",
-      "description": "NPD-/Revisionsprojekt anlegen → aktivieren → abschließen oder abbrechen. Entwicklungs-Desk.",
+      "description": "Entwicklungsprojekt anlegen, die Art setzen, dann aktivieren, abschließen oder abbrechen. Die Art steht in der Hilfe zum Entwicklungs-Desk.",
       "steps": {
         "dev.proj.create": {
           "name": "Projekt anlegen (Entwurf)"

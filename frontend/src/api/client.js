@@ -280,6 +280,11 @@ export async function api(path, options = {}) {
   return data
 }
 
+/** Same as api(). Mutations send X-Steakos-Request so the cross-site guard accepts them. */
+export function loadJson(path, options = {}) {
+  return api(path, options)
+}
+
 export const domainsApi = {
   list: (pkg, resource, params = {}) => {
     const q = new URLSearchParams()
@@ -1704,6 +1709,13 @@ export const digitalApi = {
 
 /** Agentic Resources (AR-S0–AR-S3) — /api/agents/* */
 export const agentsApi = {
+  aic: () => api('/api/agents/aic'),
+  aicGreet: () => api('/api/agents/aic/greet', { method: 'POST', body: {} }),
+  aicConnect: (baseUrl) => api('/api/agents/aic/connect', { method: 'POST', body: { baseUrl } }),
+  aicDisconnect: () => api('/api/agents/aic/disconnect', { method: 'POST', body: {} }),
+  aicChat: (text, aboutAgentKey) =>
+    api('/api/agents/aic/chat', { method: 'POST', body: { text, aboutAgentKey: aboutAgentKey || null } }),
+  aicAckToken: () => api('/api/agents/aic/token-ack', { method: 'POST', body: {} }),
   specialists: () => api('/api/agents/specialists'),
   promoteSpecialist: (code) =>
     api(`/api/agents/specialists/${encodeURIComponent(code)}/promote`, {

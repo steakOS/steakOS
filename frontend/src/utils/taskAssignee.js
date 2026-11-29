@@ -109,6 +109,7 @@ export function buildAssigneeOptions({ humans = [], agents = [], meUsername, meL
   const agentOpts = (agents || [])
     .filter((a) => {
       const st = String(a.agentStatus || a.status || '').toUpperCase()
+      if (String(a.agentKey || '').toLowerCase() === 'aic') return false
       return !st || st === 'ACTIVE'
     })
     .map((a) => {

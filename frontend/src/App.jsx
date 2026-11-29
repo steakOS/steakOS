@@ -28,12 +28,18 @@ const FinanceTransactions = lazy(() => import('./pages/FinanceTransactions'))
 const FinanceInvoices = lazy(() => import('./pages/FinanceInvoices'))
 const FinancePayments = lazy(() => import('./pages/FinancePayments'))
 const FinanceHub = lazy(() => import('./pages/FinanceHub'))
+const FixedAssetsDesk = lazy(() => import('./pages/FinanceRoadmapDesks').then((m) => ({ default: m.FixedAssetsDesk })))
+const TaxDesk = lazy(() => import('./pages/FinanceRoadmapDesks').then((m) => ({ default: m.TaxDesk })))
 const PostingRulesPage = lazy(() => import('./pages/PostingRulesPage'))
 const SalesDesk = lazy(() => import('./pages/SalesDesk'))
+const CustomersDesk = lazy(() => import('./pages/SalesRoadmapDesks').then((m) => ({ default: m.CustomersDesk })))
+const GoToMarketDesk = lazy(() => import('./pages/SalesRoadmapDesks').then((m) => ({ default: m.GoToMarketDesk })))
+const CpqDesk = lazy(() => import('./pages/SalesRoadmapDesks').then((m) => ({ default: m.CpqDesk })))
 const SalesPricingPage = lazy(() => import('./pages/SalesPricingPage'))
 const SalesCrmPage = lazy(() => import('./pages/SalesCrmPage'))
 const ScmDesk = lazy(() => import('./pages/ScmDesk'))
 const DeliveryDesk = lazy(() => import('./pages/DeliveryDesk'))
+const AdvancedScmDesk = lazy(() => import('./pages/ScmGoldPanels'))
 const AfterSalesDesk = lazy(() => import('./pages/AfterSalesDesk'))
 const HrDesk = lazy(() => import('./pages/HrDesk'))
 const DigitalDesk = lazy(() => import('./pages/DigitalDesk'))
@@ -208,6 +214,9 @@ export default function App() {
             <Route path="system/import" element={<ImportHub />} />
             <Route path="system/catalogs" element={<SystemCatalogs />} />
             <Route path="sales" element={<SalesDesk />} />
+            <Route path="customers" element={<CustomersDesk />} />
+            <Route path="go-to-market" element={<GoToMarketDesk />} />
+            <Route path="cpq" element={<CpqDesk />} />
             <Route path="sales/pricing" element={<SalesPricingPage />} />
             <Route path="sales/opportunities" element={<SalesCrmPage />} />
             <Route path="sales/crm" element={<Navigate to="/sales/opportunities" replace />} />
@@ -215,6 +224,7 @@ export default function App() {
             <Route path="scm/buyers" element={<ScmDesk desk="buyers" />} />
             <Route path="scm/shopfloor" element={<ScmDesk desk="shopfloor" />} />
             <Route path="delivery" element={<DeliveryDesk />} />
+            <Route path="advanced-scm" element={<AdvancedScmDesk />} />
             <Route path="aftersales" element={<AfterSalesDesk />} />
             <Route path="hr" element={<HrDesk />} />
             <Route path="digital" element={<DigitalDesk />} />
@@ -231,6 +241,8 @@ export default function App() {
             <Route path="agents" element={<Navigate to="/agents/agents" replace />} />
             <Route path="agents/sample" element={<AgentSamplePage />} />
             <Route path="agents/:section" element={<AgentHub />} />
+            <Route path="fixed-assets" element={<FixedAssetsDesk />} />
+            <Route path="tax" element={<TaxDesk />} />
             <Route path="finance/transactions" element={<FinanceTransactions />} />
             <Route path="finance/invoices" element={<FinanceInvoices />} />
             <Route path="finance/payments" element={<FinancePayments />} />

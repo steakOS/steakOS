@@ -24,12 +24,16 @@ import steakos.finance.Invoice
 import steakos.finance.JournalEntry
 import steakos.finance.JournalLine
 import steakos.helper.Countries
+import steakos.helper.AssignableSupport
+import steakos.capability.ProjectItem
+import steakos.capability.ProjectItemAssignee
 import steakos.human.Payroll
 import steakos.production.BillOfMaterials
 import steakos.production.BomItem
 import steakos.production.GoldBomRules
 import steakos.catalogue.CatalogueItem
 import steakos.configuration.DevelopmentModeService
+import steakos.agents.AicBridgeService
 import steakos.helper.DateParse
 import steakos.security.AgentPrincipal
 import grails.plugin.springsecurity.SpringSecurityService
@@ -44,6 +48,7 @@ class DomainRegistryService {
 
     GrailsApplication grailsApplication
     SpringSecurityService springSecurityService
+    AicBridgeService aicBridgeService
     steakos.catalogue.CatalogueService catalogueService
     steakos.asset.AssetBasicsService assetBasicsService
     steakos.configuration.CompanyCurrencyService companyCurrencyService
@@ -93,7 +98,7 @@ class DomainRegistryService {
             'processKind', 'processCode', 'processStatus', 'versionLabel', 'ownerRef',
             'stepCode', 'deskHint', 'outcomeStatus', 'actorHint',
             // strategy / development / asset G4 thin
-            'itemKind', 'projectKind', 'projectStatus', 'assetTag', 'location', 'ownerName',
+            'itemKind', 'projectKind', 'projectStatus', 'itemStatus', 'assetTag', 'location', 'ownerName',
             'sources',
             // configuration LegalEntity (Task 7623)
             'legalForm', 'registeredAddressText', 'website', 'mainEmail'
@@ -479,6 +484,11 @@ class DomainRegistryService {
         validateCurrencyWrite(instance)
         applyStockMoveDefaults(instance)
         applyAgentTaskStatusDefaults(instance)
+        guardAicAssignment(instance)
+        if (instance instanceof ProjectItem) {
+            ProjectItem item = (ProjectItem) instance
+            ProjectItemAssignee.check(item.npubOwner, item.assigneeHumanNpub, item.assigneeAgentId)
+        }
         if (!instance.save(flush: true)) {
             throw new IllegalArgumentException(formatValidationErrors(instance))
         }
@@ -516,6 +526,11 @@ class DomainRegistryService {
         }
         validateCurrencyWrite(instance)
         applyStockMoveDefaults(instance)
+        guardAicAssignment(instance)
+        if (instance instanceof ProjectItem) {
+            ProjectItem item = (ProjectItem) instance
+            ProjectItemAssignee.check(item.npubOwner, item.assigneeHumanNpub, item.assigneeAgentId)
+        }
         if (!instance.save(flush: true)) {
             throw new IllegalArgumentException(formatValidationErrors(instance))
         }
@@ -701,6 +716,20 @@ class DomainRegistryService {
         // CatalogueItem is the sole commercial master (legacy Product/Service removed)
         if (instance instanceof steakos.asset.PhysicalAsset && assetBasicsService != null) {
             assetBasicsService.ensureConfigItemLink((steakos.asset.PhysicalAsset) instance)
+        }
+        if (instance instanceof steakos.core.Task && aicBridgeService != null) {
+            steakos.core.Task task = (steakos.core.Task) instance
+            if (task.assigneeAgentId != null && task.npubOwner) {
+                aicBridgeService.onTaskAssigned(task.npubOwner, task.id, task.assigneeAgentId, task.name)
+            }
+        }
+    }
+
+    private void guardAicAssignment(Object instance) {
+        if (!(instance instanceof steakos.core.Task) || aicBridgeService == null) return
+        steakos.core.Task task = (steakos.core.Task) instance
+        if (task.assigneeAgentId != null && task.npubOwner) {
+            aicBridgeService.rejectCoordinatorAssignment(task.npubOwner, task.assigneeAgentId)
         }
     }
 
@@ -1265,6 +1294,9 @@ class DomainRegistryService {
             if (!instance.name?.trim()) {
                 instance.name = instance.vendorName ? "Payable ${instance.vendorName}" : 'Payable'
             }
+        }
+        if (instance.hasProperty('assigneeHumanNpub') || instance.hasProperty('assigneeAgentId')) {
+            AssignableSupport.apply(instance, body)
         }
     }
 
