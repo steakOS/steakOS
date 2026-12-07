@@ -1,4 +1,4 @@
-SMB R2.0 V0.3.7
+SMB R2.0 V0.3.8
 
 # steakOS
 
@@ -120,6 +120,8 @@ winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 **V0.3.6** A consolidated customer, a bill of material, a standard, a quality record, and an org change each stay one object. A higher metal (meaning a potentially larger company) adds fields on that object. Customers and vendors can hold several addresses. Gold kind lists use company type codes. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 **V0.3.7** A new Windows install can finish the admin password and authenticator steps. The installer adds the missing user column after the schema pack. The authenticator reloads the account before it saves. Gold features are an alpha development preview. Gold level is not yet for general availability.
+
+**V0.3.8** A new installation loads a schema that matches this version. An older database receives the missing tables and columns, including type codes, the customer parent, and address roles. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 ---
 
