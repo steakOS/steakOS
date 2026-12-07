@@ -1,0 +1,82 @@
+{
+  "app.search": {
+    "title": "Globale Suche",
+    "body": ""
+  },
+  "setup.wizard": {
+    "title": "Einrichtungsassistent",
+    "body": ""
+  },
+  "training.btc.basic": {
+    "title": "Bitcoin-Grundwissen",
+    "body": ""
+  },
+  "training.btc.security-advanced": {
+    "title": "Erweiterte Bitcoin-Sicherheit",
+    "body": ""
+  },
+  "system.integrations": {
+    "title": "Integrationen",
+    "body": ""
+  },
+  "integrations.bitcoin": {
+    "title": "Bitcoin-Integrationsstufe",
+    "body": ""
+  },
+  "integrations.nostr": {
+    "title": "Nostr-Integration",
+    "body": ""
+  },
+  "currency.catalog": {
+    "title": "Verwendete Währungen",
+    "body": ""
+  },
+  "finance.primaryRail": {
+    "title": "Hauptwertschiene und BTC-Kurs",
+    "body": ""
+  },
+  "finance.payments.live": {
+    "title": "Live-Zahlungen (BTCPay Server, experimentell)",
+    "body": ""
+  },
+  "finance.ledger": {
+    "title": "Hauptbuch",
+    "body": ""
+  },
+  "process.chart": {
+    "title": "Prozesskarten",
+    "body": ""
+  },
+  "agents.activate": {
+    "title": "Hermes-Agent (API-Token)",
+    "body": ""
+  },
+  "system.import": {
+    "title": "Datenimport",
+    "body": ""
+  },
+  "system.catalogs": {
+    "title": "Admin-Kataloge",
+    "body": ""
+  },
+  "app.about": {
+    "title": "Über steakOS",
+    "body": ""
+  },
+  "security.disclose": {
+    "title": "Sicherheitsproblem melden",
+    "body": ""
+  },
+  "app.tour": {
+    "title": "Einführungstour",
+    "body": ""
+  },
+  "help.docs.pdf": {
+    "title": "Geschäftsdokumente (A4)",
+    "body": ""
+  },
+  "content.rail": {
+    "title": "Inhalt an Datensätzen",
+    "body": ""
+  }
+}

@@ -1,11 +1,11 @@
 {
   "title": "Modelo Gold",
-  "description": "Testes de desenvolvimento — as mesmas mesas do Silver, mais listas de materiais produzidas, instaladas e de serviço. Não é uma alegação de 99%.",
+  "description": "Alfa — prévia de desenvolvimento, não para disponibilidade geral. As mesmas mesas do Silver, mais listas de materiais produzidas, instaladas e de serviço.",
   "pages": [
     {
-      "title": "Testes de desenvolvimento",
+      "title": "Alfa",
       "icon": "🧪",
-      "text": "O Gold pode ser escolhido nesta versão para testes de desenvolvimento. Ele usa as mesmas mesas do Silver. Você pode registrar três listas de materiais: produzida (pBOM), instalada (iBOM) e de serviço (sBOM). Cada uma pode ter até 12 níveis.\n\nIsto não é uma alegação de 99%. Uma empresa e uma contabilidade só. WhatsApp, WeChat e uma lista de 100 especialistas não estão nesta versão. As páginas seguintes descrevem a direção do Gold. Elas não são uma lista de telas prontas.",
+      "text": "O Gold pode ser escolhido nesta versão para prévia alfa de desenvolvimento. Ele usa as mesmas mesas do Silver. Você pode registrar três listas de materiais: produzida (pBOM), instalada (iBOM) e de serviço (sBOM). Cada uma pode ter até 12 níveis.\n\nUma empresa e uma contabilidade só. WhatsApp, WeChat e uma lista de 100 especialistas não estão nesta versão. As páginas seguintes descrevem a direção do Gold. Elas não são uma lista de telas prontas.",
       "examples": [
         "Uma oficina registra como um produto é produzido, como é instalado e como é atendido em serviço"
       ]

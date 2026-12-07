@@ -4,7 +4,7 @@
     {
       "title": "Bạn đã hoàn thành tour làm quen",
       "icon": "🎉",
-      "text": "Chúc mừng! Bạn đã hoàn thành tour làm quen của steakOS.\n\nBạn đã hiểu hành trình từ khái niệm tới việc dùng hằng ngày: mẫu (Đồng → Vàng), trợ giúp AI, Bitcoin, Nostr và bản đồ quy trình APQC.\n\n**Bước tiếp:** chạy trình hướng dẫn cấu hình trong ứng dụng. Nó hỏi vài câu đơn giản, tạo thiết lập công ty của bạn, và bật các bàn theo kim loại bạn chọn. Đồng, Bạc và Vàng đều chọn được. Vàng dùng để kiểm thử phát triển và không phải tuyên bố 99%.\n\nDùng các nút bên dưới — không cần máy chủ đào tạo riêng.",
+      "text": "Chúc mừng! Bạn đã hoàn thành tour làm quen của steakOS.\n\nBạn đã hiểu hành trình từ khái niệm tới việc dùng hằng ngày: mẫu (Đồng → Vàng), trợ giúp AI, Bitcoin, Nostr và bản đồ quy trình APQC.\n\n**Bước tiếp:** chạy trình hướng dẫn cấu hình trong ứng dụng. Nó hỏi vài câu đơn giản, tạo thiết lập công ty của bạn, và bật các bàn theo kim loại bạn chọn. Đồng, Bạc và Vàng đều chọn được. Vàng là bản xem trước alpha dành cho phát triển. Không dành cho phát hành rộng rãi.\n\nDùng các nút bên dưới — không cần máy chủ đào tạo riêng.",
       "examples": [
         "Tiếp tục trình hướng dẫn cấu hình trong trình duyệt này",
         "Hoặc mở bảng điều khiển nếu bạn đã thiết lập xong"

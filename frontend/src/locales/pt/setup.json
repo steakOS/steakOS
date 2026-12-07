@@ -176,14 +176,14 @@
   },
   "template": {
     "title": "Escolha o porte inicial",
-    "blurb": "Bronze, Silver e Gold estão abertos para seleção. Gold é para testes de desenvolvimento. Não é uma alegação de 99%.",
+    "blurb": "Bronze, Silver e Gold estão abertos para seleção. Gold é para prévia alfa de desenvolvimento.",
     "bronzeBlurb": "Pacote de equipe — início recomendado",
     "silverBlurb": "Empresa em crescimento — vendas/financeiro Avançado, Governança, Partes interessadas, e-mail/Telegram opcionais (desligados por padrão).",
-    "goldBlurb": "Testes de desenvolvimento — listas de materiais produzidas, instaladas e atendidas. Não é uma alegação de 99%.",
+    "goldBlurb": "Testes de desenvolvimento — listas de materiais produzidas, instaladas e atendidas.",
     "available": "Aberto para seleção",
     "comingSoon": "Em breve",
     "previewOnly": "Somente prévia",
-    "ladderNote": "Bronze, Silver e Gold podem ser selecionados. Gold é para testes de desenvolvimento.",
+    "ladderNote": "Bronze, Silver e Gold podem ser selecionados. Gold é para prévia alfa de desenvolvimento.",
     "notAvailable": "Ainda não virou produto — não está aberto para seleção de metal",
     "silverLockedHint": "Ainda não aberto. Quando virar produto: vendas/financeiro Avançado, mesas de Governança + Partes interessadas, e-mail/Telegram opcionais (desligados por padrão)."
   },

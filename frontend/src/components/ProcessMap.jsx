@@ -99,7 +99,7 @@ function codeFromNodeId(idAttr, idByCode) {
 }
 
 const MAP_NOTE =
-  '{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.'
+  '{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned.'
 
 /**
  * Catalogue map for the Capability processes tab.

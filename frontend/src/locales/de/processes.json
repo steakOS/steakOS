@@ -27,7 +27,7 @@
     "yours": "Eigene",
     "related": "Verwandt",
     "mapTitle": "Katalogübersicht",
-    "mapNote": "{{implemented}} von {{total}} Katalogprozessen sind umgesetzt. Der Rest ist geplant. Das ist keine 99%-Behauptung.",
+    "mapNote": "{{implemented}} von {{total}} Katalogprozessen sind umgesetzt. Der Rest ist geplant.",
     "mapEmpty": "Keine Katalogprozesse zum Anzeigen.",
     "laneOperational": "Operativ",
     "laneTactical": "Taktisch",

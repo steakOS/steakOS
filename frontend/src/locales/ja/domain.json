@@ -11,7 +11,13 @@
     "OrderLine": "受注明細",
     "GoToMarket": "市場展開",
     "Market": "市場",
-    "SalesPlan": "販売計画"
+    "SalesPlan": "販売計画",
+    "SalesChannel": "販売チャネル",
+    "Storefront": "ショールーム",
+    "SalesPartner": "販売パートナー",
+    "CpqConfiguration": "構成",
+    "PriceList": "価格表",
+    "PriceListLine": "価格表明細"
   },
   "procurement": {
     "CatalogueItem": "カタログ品目",
@@ -33,14 +39,26 @@
     "ProductionOrder": "製造オーダー",
     "Lot": "ロット",
     "Check": "検査",
-    "StockMove": "在庫移動"
+    "StockMove": "在庫移動",
+    "SlaCredit": "SLA クレジット",
+    "InstalledConfiguration": "設置済み構成",
+    "ProductionRoute": "工程経路",
+    "RouteStep": "工程ステップ",
+    "MesReport": "MES 報告",
+    "DemandPlan": "需要計画",
+    "MasterSchedule": "基準生産計画",
+    "DistributionPlan": "配送計画",
+    "WarehouseSite": "倉庫",
+    "LastMileShipment": "最終区間の出荷"
   },
   "delivery": {
     "CatalogueItem": "カタログ品目",
     "Service": "サービス",
     "Resource": "リソース",
     "ServiceOrder": "サービスオーダー",
-    "ServiceOrderLine": "サービスオーダー明細"
+    "ServiceOrderLine": "サービスオーダー明細",
+    "DeliveryRun": "配送運行",
+    "ResourceDispatch": "配車"
   },
   "service": {
     "Claims": "クレーム",
@@ -48,7 +66,10 @@
     "Rma": "RMA",
     "Satisfaction": "満足度",
     "ServiceLevel": "サービスレベル",
-    "Warranty": "保証"
+    "Warranty": "保証",
+    "ContactQueue": "連絡待ち行列",
+    "FieldJob": "フィールド作業",
+    "ProductRecall": "リコール"
   },
   "human": {
     "Candidate": "候補者",
@@ -58,7 +79,11 @@
     "PartyAccess": "関係者アクセス",
     "Payroll": "給与",
     "Policy": "方針",
-    "TimeTrack": "勤務時間"
+    "TimeTrack": "勤務時間",
+    "TrainingCourse": "コース",
+    "TrainingRecord": "研修記録",
+    "EmployeeBenefit": "給付",
+    "WorkforceMeasure": "人員指標"
   },
   "digital": {
     "ConfigItem": "構成項目",
@@ -66,7 +91,11 @@
     "ITChange": "IT変更",
     "ItTicket": "ITチケット",
     "Solution": "ソリューション",
-    "System": "システム"
+    "System": "システム",
+    "ArchitecturePrinciple": "アーキテクチャ原則",
+    "ArchitectureDecision": "アーキテクチャ決定",
+    "ChangeBoard": "変更委員会",
+    "ChangeBoardDecision": "委員会の決定"
   },
   "finance": {
     "Account": "勘定",
@@ -80,7 +109,11 @@
     "PayrollItem": "給与項目",
     "Tax": "税",
     "Treasury": "資金",
-    "TaxCode": "税コード"
+    "TaxCode": "税コード",
+    "FixedAsset": "固定資産",
+    "DepreciationRun": "減価償却の実行",
+    "TaxFiling": "税務申告",
+    "TreasuryHedge": "ヘッジ"
   },
   "capability": {
     "Change": "変更",
@@ -95,7 +128,20 @@
     "ProjectItem": "プロジェクト項目",
     "Quality": "品質",
     "QualityItem": "品質項目",
-    "Standard": "標準"
+    "Standard": "標準",
+    "ProcessMeasure": "プロセス指標",
+    "ProcessImprovement": "プロセス改善",
+    "KpiDefinition": "KPI",
+    "KpiReading": "KPI の記録",
+    "KnowledgeCapability": "知識ケイパビリティ",
+    "TaxonomyTerm": "タクソノミ用語",
+    "ChangeProgram": "変革プログラム",
+    "QualitySystem": "品質システム",
+    "QualityControl": "品質管理",
+    "EhsStandard": "EHS 規格",
+    "EhsProgram": "EHS プログラム",
+    "EhsCapability": "EHS ケイパビリティ",
+    "AnalyticsProject": "分析プロジェクト"
   },
   "agents": {
     "Agent": "エージェント",
@@ -144,11 +190,25 @@
   "editTitle": "{{resource}} を編集",
   "strategy": {
     "Competitor": "競合",
-    "StrategyItem": "戦略トピック"
+    "StrategyItem": "戦略トピック",
+    "StrategicFactor": "戦略要因",
+    "InternalAssessment": "内部評価",
+    "RestructureProject": "再編",
+    "StrategicInitiative": "施策",
+    "UnitStrategy": "部門戦略",
+    "ExperienceStrategy": "体験戦略",
+    "StrategyMessage": "メッセージ",
+    "BusinessModel": "ビジネスモデル"
   },
   "development": {
     "CatalogueItem": "カタログ品目",
-    "DevelopmentProject": "開発プロジェクト"
+    "DevelopmentProject": "開発プロジェクト",
+    "StageGate": "段階ゲート",
+    "IpRecord": "知財記録",
+    "TestMarket": "テスト市場",
+    "WarrantyPolicy": "保証方針",
+    "RecallPolicy": "リコール方針",
+    "DesignAuthority": "設計責任"
   },
   "asset": {
     "PhysicalAsset": "有形資産"

@@ -4,16 +4,16 @@
     {
       "title": "Startgröße wählen",
       "icon": "📏",
-      "text": "Es gibt fertige Startvorlagen, damit Sie nicht alles von Grund auf bauen müssen.\n\n**Bronze**, **Silber** und **Gold** sind wählbar. Gold dient dem Entwicklungstest und ist kein 99-%-Anspruch. Das Metall können Sie später ändern.",
+      "text": "Es gibt fertige Startvorlagen, damit Sie nicht alles von Grund auf bauen müssen.\n\n**Bronze**, **Silber** und **Gold** sind wählbar. Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen Einsatz. Das Metall können Sie später ändern.",
       "examples": [
         "Kleines Team (bis ca. 5 Mitarbeiter) -> Bronze (empfohlener Start)",
         "Wachsendes Unternehmen mit mehr Standorten und Prozessen -> Silber",
-        "Eine Firma, ein Satz Bücher, mit Stücklisten für Produktion, Installation und Service -> Gold (Entwicklungstest)"
+        "Eine Firma, ein Satz Bücher, mit Stücklisten für Produktion, Installation und Service -> Gold (Alpha)"
       ],
       "choices": [
         "Bronze-Vorlage: Kleines Team (bis ca. 5 Mitarbeiter) (empfohlen)",
         "Silber: Wachsendes Unternehmen, mehr Standorte, bis ca. 100 Mitarbeitende",
-        "Gold-Vorlage: Entwicklungstest — Stücklisten für Produktion, Installation und Service. Kein 99-%-Anspruch"
+        "Gold-Vorlage: Alpha — Entwicklungsvorschau, nicht für den allgemeinen Einsatz. Stücklisten für Produktion, Installation und Service."
       ],
       "contentchoice": [
         "templates/bronze.json",

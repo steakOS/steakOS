@@ -65,7 +65,7 @@ class ProcessCatalogueMapSpec extends Specification {
         out.implemented == 3
         out.total == 4
         out.claim99 == false
-        out.note == '3 of 4 catalogue processes are implemented. The rest are planned. This is not a 99% claim.'
+        out.note == '3 of 4 catalogue processes are implemented. The rest are planned.'
     }
 
     def "company processes are yours and ungrouped catalogue processes land in Other"() {
@@ -110,7 +110,7 @@ class ProcessCatalogueMapSpec extends Specification {
         out.claim99 == false
         out.implemented == 23
         out.total == 23
-        out.note == '23 of 23 catalogue processes are implemented. The rest are planned. This is not a 99% claim.'
+        out.note == '23 of 23 catalogue processes are implemented. The rest are planned.'
         out.groups*.name == [
                 'Sales', 'Supply', 'Delivery', 'After-sales', 'Finance', 'People', 'Capability',
                 'Development', 'Strategy', 'Governance', 'Stakeholders', 'IT', 'Assets', 'Agents'

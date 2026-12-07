@@ -27,7 +27,7 @@
     "yours": "Propios",
     "related": "Relacionado",
     "mapTitle": "Mapa del catálogo",
-    "mapNote": "{{implemented}} de {{total}} procesos del catálogo están implementados. El resto está planificado. Esto no es una afirmación del 99%.",
+    "mapNote": "{{implemented}} de {{total}} procesos del catálogo están implementados. El resto está planificado. Esto es una vista previa alfa.",
     "mapEmpty": "No hay procesos del catálogo que mostrar.",
     "laneOperational": "Operativo",
     "laneTactical": "Táctico",

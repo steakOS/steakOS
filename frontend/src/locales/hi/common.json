@@ -366,6 +366,7 @@
       "assigneeAgent": "एजेंट नियुक्त",
       "noAgent": "— कोई नहीं —",
       "status": "स्थिति",
+      "agentStatusHint": "एजेंटिक स्थिति {{status}}",
       "filterOpen": "खुले",
       "filterOverdue": "बकाया",
       "filterAssigned": "नियुक्त",
@@ -669,7 +670,7 @@
       },
       "closedBeta": "बंद बीटा",
       "closedBetaNote": "बंद-बीटा वेव ({{version}}) — 0.1.6 GOLDEN पर आधारित; इंटीग्रेशन हब, खरीदार/शॉप फ़्लोर, सहायता/Ctrl+K; केवल NDA आमंत्रण",
-      "ironNote": "Bronze, Silver और Gold धातु चयन के लिए खुले हैं। Gold विकास परीक्षण के लिए है और 99% का दावा नहीं है।",
+      "ironNote": "Bronze, Silver और Gold धातु चयन के लिए खुले हैं। Gold एक अल्फा विकास पूर्वावलोकन है। यह सामान्य उपलब्धता के लिए नहीं है।",
       "securityContact": "security@steakos.org",
       "securityReport": "सुरक्षा समस्या रिपोर्ट करें"
     },

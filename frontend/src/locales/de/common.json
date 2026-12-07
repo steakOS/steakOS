@@ -1,7 +1,7 @@
 {
   "appName": "steakOS",
   "nav": {
-    "dashboard": "Dashboard",
+    "dashboard": "Übersicht",
     "about": "Über",
     "system": "System",
     "settings": "Einstellungen",
@@ -44,14 +44,14 @@
     "strategy": "Strategie",
     "development": "Entwicklung",
     "asset": "Anlagen",
-    "generic": "Content",
+    "generic": "Inhalt",
     "configuration": "Konfiguration",
     "helper": "Referenzdaten",
     "agent": "Agent",
     "catalogue": "Komponenten/Produkte/Leistungen",
     "security": "Sicherheit",
     "supplychain": "Lieferkette",
-    "grrc": "Governance",
+    "grrc": "Unternehmensführung",
     "stakeholder": "Stakeholder"
   },
   "features": {
@@ -366,6 +366,7 @@
       "assigneeAgent": "Agent-Zuweisung",
       "noAgent": "— keiner —",
       "status": "Status",
+      "agentStatusHint": "Agentischer Status {{status}}",
       "filterOpen": "Offen",
       "filterOverdue": "Überfällig",
       "filterAssigned": "Zugewiesen",
@@ -669,7 +670,7 @@
       },
       "closedBeta": "Geschlossene Beta",
       "closedBetaNote": "Geschlossene-Beta-Welle ({{version}}) — auf 0.1.6 GOLDEN; Integrationen, Einkauf/Shop Floor, Hilfe/Ctrl+K; nur NDA-Einladung",
-      "ironNote": "Bronze, Silver und Gold sind zur Metallauswahl offen. Gold dient dem Entwicklungstest und ist kein 99-%-Anspruch.",
+      "ironNote": "Bronze, Silver und Gold sind zur Metallauswahl offen. Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen Einsatz.",
       "securityContact": "security@steakos.org",
       "securityReport": "Sicherheitsproblem melden"
     },

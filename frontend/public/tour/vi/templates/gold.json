@@ -1,11 +1,11 @@
 {
   "title": "Mẫu Vàng",
-  "description": "Kiểm thử phát triển — cùng các bàn với Bạc, thêm định mức đã sản xuất, đã lắp và đã bảo trì. Không phải tuyên bố 99%.",
+  "description": "Alpha — bản xem trước phát triển, không dành cho phát hành rộng rãi. Cùng các bàn với Bạc, thêm định mức đã sản xuất, đã lắp và đã bảo trì.",
   "pages": [
     {
-      "title": "Kiểm thử phát triển",
+      "title": "Alpha",
       "icon": "🧪",
-      "text": "Vàng chọn được trong bản này để kiểm thử phát triển. Nó dùng cùng các bàn với Bạc. Bạn ghi được ba định mức vật tư: đã sản xuất (pBOM), đã lắp (iBOM) và đã bảo trì (sBOM). Mỗi định mức sâu tới 12 cấp.\n\nĐây không phải tuyên bố 99%. Một công ty, một bộ sổ. WhatsApp, WeChat và danh sách 100 chuyên gia không có trong bản này. Các trang sau mô tả hướng đi của Vàng. Chúng không phải danh sách màn hình đã làm xong.",
+      "text": "Vàng chọn được trong bản này để bản xem trước alpha. Nó dùng cùng các bàn với Bạc. Bạn ghi được ba định mức vật tư: đã sản xuất (pBOM), đã lắp (iBOM) và đã bảo trì (sBOM). Mỗi định mức sâu tới 12 cấp.\n\nMột công ty, một bộ sổ. WhatsApp, WeChat và danh sách 100 chuyên gia không có trong bản này. Các trang sau mô tả hướng đi của Vàng. Chúng không phải danh sách màn hình đã làm xong.",
       "examples": [
         "Một xưởng ghi cách một sản phẩm được sản xuất, được lắp, và được bảo trì"
       ]

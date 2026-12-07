@@ -366,6 +366,7 @@
       "assigneeAgent": "Agent assignee",
       "noAgent": "— none —",
       "status": "Status",
+      "agentStatusHint": "Agentic status {{status}}",
       "filterOpen": "Open",
       "filterOverdue": "Overdue",
       "filterAssigned": "Assigned",
@@ -669,7 +670,7 @@
       },
       "closedBeta": "Closed beta",
       "closedBetaNote": "Closed-beta wave ({{version}}) — builds on 0.1.6 GOLDEN; Integrations hub, Buyers/Shop Floor, Help/Ctrl+K; NDA invite-only",
-      "ironNote": "Bronze, Silver, and Gold are open for metal selection. Gold is for development testing and is not a 99% claim.",
+      "ironNote": "Bronze, Silver, and Gold are open for metal selection. Gold is an alpha development preview. It is not for general availability.",
       "securityContact": "security@steakos.org",
       "securityReport": "Report a security issue"
     },

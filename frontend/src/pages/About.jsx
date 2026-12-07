@@ -134,7 +134,7 @@ export default function About() {
         <p className="muted" style={{ maxWidth: 42 + 'rem' }}>
           {t('pages.about.ironNote', {
             defaultValue:
-              'Bronze, Silver, and Gold are open for metal selection. Gold is for development testing and is not a 99% claim.',
+              'Bronze, Silver, and Gold are open for metal selection. Gold is an alpha development preview. It is not for general availability.',
           })}
         </p>
       </header>

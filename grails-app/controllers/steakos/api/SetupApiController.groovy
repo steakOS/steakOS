@@ -129,7 +129,7 @@ class SetupApiController {
         render(body as JSON)
     }
 
-    /** GET /api/setup/gold-coverage — honest first-slice map, not a 99% claim. */
+    /** GET /api/setup/gold-coverage — what this alpha preview includes. */
     def goldCoverage() {
         render(new steakos.configuration.GoldCoverageService().report() as JSON)
     }

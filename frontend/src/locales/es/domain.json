@@ -11,7 +11,13 @@
     "OrderLine": "línea de pedido",
     "GoToMarket": "Ir al mercado",
     "Market": "Mercado",
-    "SalesPlan": "plan de ventas"
+    "SalesPlan": "plan de ventas",
+    "SalesChannel": "Canal de ventas",
+    "Storefront": "Sala de exposición",
+    "SalesPartner": "Socio de ventas",
+    "CpqConfiguration": "Configuración",
+    "PriceList": "Lista de precios",
+    "PriceListLine": "Línea de lista de precios"
   },
   "procurement": {
     "CatalogueItem": "Artículos del catálogo",
@@ -33,14 +39,26 @@
     "ProductionOrder": "Orden de producción",
     "Lot": "Lote",
     "Check": "Controlar",
-    "StockMove": "Movimiento de acciones"
+    "StockMove": "Movimiento de acciones",
+    "SlaCredit": "Crédito de SLA",
+    "InstalledConfiguration": "Configuración instalada",
+    "ProductionRoute": "Ruta",
+    "RouteStep": "Paso de ruta",
+    "MesReport": "Informe MES",
+    "DemandPlan": "Plan de demanda",
+    "MasterSchedule": "Plan maestro",
+    "DistributionPlan": "Plan de distribución",
+    "WarehouseSite": "Almacén",
+    "LastMileShipment": "Envío de última milla"
   },
   "delivery": {
     "CatalogueItem": "Artículos del catálogo",
     "Service": "Servicio",
     "Resource": "Recurso",
     "ServiceOrder": "orden de servicio",
-    "ServiceOrderLine": "Línea de orden de servicio"
+    "ServiceOrderLine": "Línea de orden de servicio",
+    "DeliveryRun": "Recorrido de entrega",
+    "ResourceDispatch": "Asignación"
   },
   "service": {
     "Claims": "Reclamos",
@@ -48,7 +66,10 @@
     "Rma": "RMA",
     "Satisfaction": "Satisfacción",
     "ServiceLevel": "Nivel de servicio",
-    "Warranty": "Garantía"
+    "Warranty": "Garantía",
+    "ContactQueue": "Cola de contacto",
+    "FieldJob": "Trabajo de campo",
+    "ProductRecall": "Retirada"
   },
   "human": {
     "Candidate": "Candidato",
@@ -58,7 +79,11 @@
     "PartyAccess": "Acceso a la fiesta",
     "Payroll": "Nómina de sueldos",
     "Policy": "Política",
-    "TimeTrack": "Pista de tiempo"
+    "TimeTrack": "Pista de tiempo",
+    "TrainingCourse": "Curso",
+    "TrainingRecord": "Registro de formación",
+    "EmployeeBenefit": "Beneficio",
+    "WorkforceMeasure": "Medida de plantilla"
   },
   "digital": {
     "ConfigItem": "Elemento de configuración",
@@ -66,7 +91,11 @@
     "ITChange": "cambio de TI",
     "ItTicket": "billete de TI",
     "Solution": "Solución",
-    "System": "Sistema"
+    "System": "Sistema",
+    "ArchitecturePrinciple": "Principio de arquitectura",
+    "ArchitectureDecision": "Decisión de arquitectura",
+    "ChangeBoard": "Comité de cambio",
+    "ChangeBoardDecision": "Decisión del comité"
   },
   "finance": {
     "Account": "Cuenta",
@@ -80,7 +109,11 @@
     "PayrollItem": "Elemento de nómina",
     "Tax": "Impuesto",
     "Treasury": "Tesorería",
-    "TaxCode": "código fiscal"
+    "TaxCode": "código fiscal",
+    "FixedAsset": "Activo fijo",
+    "DepreciationRun": "Ejecución de depreciación",
+    "TaxFiling": "Declaración fiscal",
+    "TreasuryHedge": "Cobertura"
   },
   "capability": {
     "Change": "Cambiar",
@@ -95,7 +128,20 @@
     "ProjectItem": "Elemento del proyecto",
     "Quality": "Calidad",
     "QualityItem": "Artículo de calidad",
-    "Standard": "Estándar"
+    "Standard": "Estándar",
+    "ProcessMeasure": "Medida de proceso",
+    "ProcessImprovement": "Mejora de proceso",
+    "KpiDefinition": "KPI",
+    "KpiReading": "Lectura de KPI",
+    "KnowledgeCapability": "Capacidad de conocimiento",
+    "TaxonomyTerm": "Término de taxonomía",
+    "ChangeProgram": "Programa de cambio",
+    "QualitySystem": "Sistema de calidad",
+    "QualityControl": "Control de calidad",
+    "EhsStandard": "Estándar EHS",
+    "EhsProgram": "Programa EHS",
+    "EhsCapability": "Capacidad EHS",
+    "AnalyticsProject": "Proyecto de analítica"
   },
   "agents": {
     "Agent": "Agente",
@@ -144,11 +190,25 @@
   "editTitle": "Editar {{resource}}",
   "strategy": {
     "Competitor": "Competidor",
-    "StrategyItem": "Tema de estrategia"
+    "StrategyItem": "Tema de estrategia",
+    "StrategicFactor": "Factor estratégico",
+    "InternalAssessment": "Evaluación interna",
+    "RestructureProject": "Reestructuración",
+    "StrategicInitiative": "Iniciativa",
+    "UnitStrategy": "Estrategia de unidad",
+    "ExperienceStrategy": "Estrategia de experiencia",
+    "StrategyMessage": "Mensaje",
+    "BusinessModel": "Modelo de negocio"
   },
   "development": {
     "CatalogueItem": "Artículos del catálogo",
-    "DevelopmentProject": "Proyecto de desarrollo"
+    "DevelopmentProject": "Proyecto de desarrollo",
+    "StageGate": "Puerta de etapa",
+    "IpRecord": "Registro de PI",
+    "TestMarket": "Mercado de prueba",
+    "WarrantyPolicy": "Política de garantía",
+    "RecallPolicy": "Política de retiro",
+    "DesignAuthority": "Autoridad de diseño"
   },
   "asset": {
     "PhysicalAsset": "Activo físico"

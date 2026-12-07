@@ -1,11 +1,11 @@
 {
   "title": "Gold Template",
-  "description": "Development testing — same desks as Silver, plus produced, installed, and serviced bills of materials. Not a 99% claim.",
+  "description": "Alpha — a development preview, not for general availability. Same desks as Silver, plus produced, installed, and serviced bills of materials.",
   "pages": [
     {
-      "title": "Development testing",
+      "title": "Alpha",
       "icon": "🧪",
-      "text": "Gold can be selected in this build for development testing. It uses the same desks as Silver. You can record three bills of materials: produced (pBOM), installed (iBOM), and serviced (sBOM). Each can be up to 12 levels deep.\n\nThis is not a 99% claim. One company and one set of books. WhatsApp, WeChat, and a list of 100 specialists are not in this build. The pages after this one describe the Gold direction. They are not a list of finished screens.",
+      "text": "Gold can be selected in this build as an alpha development preview. It is not for general availability. It uses the same desks as Silver. You can record three bills of materials: produced (pBOM), installed (iBOM), and serviced (sBOM). Each can be up to 12 levels deep.\n\nOne company and one set of books. WhatsApp, WeChat, and a list of 100 specialists are not in this build. The pages after this one describe the Gold direction. They are not a list of finished screens.",
       "examples": [
         "A workshop records how a product is produced, how it is installed, and how it is serviced"
       ]

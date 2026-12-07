@@ -141,14 +141,14 @@
   },
   "template": {
     "title": "Startgröße wählen",
-    "blurb": "Bronze, Silver und Gold sind zur Auswahl freigegeben. Gold dient dem Entwicklungstest und ist kein 99-%-Anspruch.",
+    "blurb": "Bronze, Silver und Gold sind zur Auswahl freigegeben. Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen Einsatz.",
     "bronzeBlurb": "Team-Paket — empfohlener Start",
     "silverBlurb": "Wachsendes Unternehmen — Vertrieb/Finanzen Advanced, Governance, Stakeholder, optional E-Mail/Telegram (standardmäßig aus).",
-    "goldBlurb": "Entwicklungstest — Stücklisten für Produktion, Installation und Service. Kein 99-%-Anspruch.",
+    "goldBlurb": "Alpha — eine Entwicklungsvorschau, nicht für den allgemeinen Einsatz. Stücklisten für Produktion, Installation und Service.",
     "available": "Zur Auswahl freigegeben",
     "comingSoon": "Demnächst",
     "previewOnly": "Nur Vorschau",
-    "ladderNote": "Bronze, Silver und Gold sind jetzt wählbar. Gold dient dem Entwicklungstest.",
+    "ladderNote": "Bronze, Silver und Gold sind jetzt wählbar. Gold ist eine Alpha-Vorschau und nicht für den allgemeinen Einsatz.",
     "notAvailable": "Noch nicht produktisiert — nicht zur Metallauswahl freigegeben",
     "silverLockedHint": "Noch nicht freigegeben. Wenn produktisiert: Vertrieb/Finanzen Advanced, Governance- und Stakeholder-Desks, optional E-Mail/Telegram (standardmäßig aus)."
   },

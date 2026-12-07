@@ -11,7 +11,13 @@
     "OrderLine": "Auftragsposition",
     "GoToMarket": "Go-to-Market",
     "Market": "Markt",
-    "SalesPlan": "Vertriebsplan"
+    "SalesPlan": "Vertriebsplan",
+    "SalesChannel": "Vertriebskanal",
+    "Storefront": "Ausstellungsraum",
+    "SalesPartner": "Vertriebspartner",
+    "CpqConfiguration": "Konfiguration",
+    "PriceList": "Preisliste",
+    "PriceListLine": "Preislistenzeile"
   },
   "procurement": {
     "CatalogueItem": "Katalogartikel",
@@ -33,14 +39,26 @@
     "ProductionOrder": "Fertigungsauftrag",
     "Lot": "Charge / Lot",
     "Check": "Prüfung",
-    "StockMove": "Lagerbewegung"
+    "StockMove": "Lagerbewegung",
+    "SlaCredit": "SLA-Gutschrift",
+    "InstalledConfiguration": "Installierte Konfiguration",
+    "ProductionRoute": "Arbeitsplan",
+    "RouteStep": "Arbeitsgang",
+    "MesReport": "MES-Meldung",
+    "DemandPlan": "Bedarfsplan",
+    "MasterSchedule": "Hauptproduktionsplan",
+    "DistributionPlan": "Verteilplan",
+    "WarehouseSite": "Lager",
+    "LastMileShipment": "Sendung der letzten Meile"
   },
   "delivery": {
     "CatalogueItem": "Katalogartikel",
     "Service": "Leistung",
     "Resource": "Ressource",
     "ServiceOrder": "Serviceauftrag",
-    "ServiceOrderLine": "Serviceauftragsposition"
+    "ServiceOrderLine": "Serviceauftragsposition",
+    "DeliveryRun": "Lieferlauf",
+    "ResourceDispatch": "Disposition"
   },
   "service": {
     "Claims": "Claim",
@@ -48,7 +66,10 @@
     "Rma": "RMA",
     "Satisfaction": "Zufriedenheit",
     "ServiceLevel": "Service Level",
-    "Warranty": "Garantie / Warranty"
+    "Warranty": "Garantie / Warranty",
+    "ContactQueue": "Kontaktwarteschlange",
+    "FieldJob": "Außeneinsatz",
+    "ProductRecall": "Rückruf"
   },
   "human": {
     "Candidate": "Kandidat:in",
@@ -58,7 +79,11 @@
     "PartyAccess": "Party-Zugriff",
     "Payroll": "Lohnabrechnung",
     "Policy": "Richtlinie",
-    "TimeTrack": "Zeiterfassung"
+    "TimeTrack": "Zeiterfassung",
+    "TrainingCourse": "Kurs",
+    "TrainingRecord": "Schulungsnachweis",
+    "EmployeeBenefit": "Leistung",
+    "WorkforceMeasure": "Personalmesswert"
   },
   "digital": {
     "ConfigItem": "Config Item",
@@ -66,7 +91,11 @@
     "ITChange": "IT-Change",
     "ItTicket": "IT-Ticket",
     "Solution": "Lösung",
-    "System": "System"
+    "System": "System",
+    "ArchitecturePrinciple": "Architekturprinzip",
+    "ArchitectureDecision": "Architekturentscheidung",
+    "ChangeBoard": "Change-Board",
+    "ChangeBoardDecision": "Board-Entscheidung"
   },
   "finance": {
     "Account": "Konto",
@@ -80,7 +109,11 @@
     "PayrollItem": "Lohnposition",
     "Tax": "Steuer",
     "Treasury": "Treasury",
-    "TaxCode": "Steuercode"
+    "TaxCode": "Steuercode",
+    "FixedAsset": "Anlage",
+    "DepreciationRun": "Abschreibungslauf",
+    "TaxFiling": "Steuermeldung",
+    "TreasuryHedge": "Sicherung"
   },
   "capability": {
     "Change": "Änderung",
@@ -95,7 +128,20 @@
     "ProjectItem": "Projektposition",
     "Quality": "Qualität",
     "QualityItem": "Qualitätsposition",
-    "Standard": "Standard"
+    "Standard": "Standard",
+    "ProcessMeasure": "Prozessmessung",
+    "ProcessImprovement": "Prozessverbesserung",
+    "KpiDefinition": "KPI",
+    "KpiReading": "KPI-Messwert",
+    "KnowledgeCapability": "Wissensfähigkeit",
+    "TaxonomyTerm": "Taxonomiebegriff",
+    "ChangeProgram": "Veränderungsprogramm",
+    "QualitySystem": "Qualitätssystem",
+    "QualityControl": "Qualitätslenkung",
+    "EhsStandard": "EHS-Standard",
+    "EhsProgram": "EHS-Programm",
+    "EhsCapability": "EHS-Fähigkeit",
+    "AnalyticsProject": "Analyseprojekt"
   },
   "agents": {
     "Agent": "Agent",
@@ -144,11 +190,25 @@
   "editTitle": "Bearbeiten: {{resource}}",
   "strategy": {
     "Competitor": "Wettbewerber",
-    "StrategyItem": "Strategiethema"
+    "StrategyItem": "Strategiethema",
+    "StrategicFactor": "Strategischer Faktor",
+    "InternalAssessment": "Interne Bewertung",
+    "RestructureProject": "Umstrukturierung",
+    "StrategicInitiative": "Initiative",
+    "UnitStrategy": "Einheitsstrategie",
+    "ExperienceStrategy": "Erlebnisstrategie",
+    "StrategyMessage": "Botschaft",
+    "BusinessModel": "Geschäftsmodell"
   },
   "development": {
     "CatalogueItem": "Katalogartikel",
-    "DevelopmentProject": "Entwicklungsprojekt"
+    "DevelopmentProject": "Entwicklungsprojekt",
+    "StageGate": "Stufentor",
+    "IpRecord": "Schutzrecht",
+    "TestMarket": "Testmarkt",
+    "WarrantyPolicy": "Garantierichtlinie",
+    "RecallPolicy": "Rückrufrichtlinie",
+    "DesignAuthority": "Designverantwortung"
   },
   "asset": {
     "PhysicalAsset": "Physische Anlage"

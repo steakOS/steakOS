@@ -107,7 +107,7 @@ class ProcessCatalogueMap {
                 implemented: implemented,
                 total      : total,
                 claim99    : false,
-                note       : "${implemented} of ${total} catalogue processes are implemented. The rest are planned. This is not a 99% claim.".toString(),
+                note       : "${implemented} of ${total} catalogue processes are implemented. The rest are planned.".toString(),
                 groups     : groupsOut,
                 links      : links,
         ]

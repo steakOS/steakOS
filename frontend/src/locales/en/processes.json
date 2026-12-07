@@ -27,7 +27,7 @@
     "yours": "Yours",
     "related": "Related",
     "mapTitle": "Catalogue map",
-    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned. This is not a 99% claim.",
+    "mapNote": "{{implemented}} of {{total}} catalogue processes are implemented. The rest are planned.",
     "mapEmpty": "No catalogue processes to show.",
     "laneOperational": "Operational",
     "laneTactical": "Tactical",

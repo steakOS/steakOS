@@ -4,7 +4,7 @@
     {
       "title": "Has completado el recorrido de incorporación",
       "icon": "🎉",
-      "text": "¡Felicidades! Ha completado el recorrido de incorporación de steakOS.\n\nComprenderá el recorrido desde los conceptos hasta el uso diario: plantillas (Bronce → Oro), ayudantes de IA, Bitcoin, Nostr y el mapa de procesos APQC.\n\n**Siguiente paso:** ejecute el asistente de configuración en la aplicación. Hace algunas preguntas sencillas, crea la configuración de su empresa y enciende los escritorios del metal elegido. Bronce, Plata y Oro se pueden elegir. Oro es para pruebas de desarrollo y no es una afirmación del 99%.\n\nUtilice los botones a continuación: no se necesita un servidor de capacitación independiente.",
+      "text": "¡Felicidades! Ha completado el recorrido de incorporación de steakOS.\n\nComprenderá el recorrido desde los conceptos hasta el uso diario: plantillas (Bronce → Oro), ayudantes de IA, Bitcoin, Nostr y el mapa de procesos APQC.\n\n**Siguiente paso:** ejecute el asistente de configuración en la aplicación. Hace algunas preguntas sencillas, crea la configuración de su empresa y enciende los escritorios del metal elegido. Bronce, Plata y Oro se pueden elegir. Oro es una vista previa alfa de desarrollo. No está disponible de forma general.\n\nUtilice los botones a continuación: no se necesita un servidor de capacitación independiente.",
       "examples": [
         "Continúe con el asistente de configuración en este navegador",
         "O abra el panel si ya terminó la configuración"

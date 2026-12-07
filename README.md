@@ -43,19 +43,73 @@ irm https://raw.githubusercontent.com/steakOS/steakOS/main/scripts/install/boots
 
 When it finishes, the tour opens on port **9090**. After the tour, run the setup wizard at `/setup` before everyday work. The installer writes database and encryption secrets into `config/steakos.env` and does not print them. After the first start, paste the setup token from `run/setup-token` on that computer into the wizard.
 
+The same uninstall steps are in `README.txt` inside the installed folder (by default `~/steakOS` or `%USERPROFILE%\steakOS`).
+
+## Uninstall
+
+Stop steakOS, delete its folder, then drop its databases. This deletes the company data. Java and PostgreSQL stay unless you remove them in the optional last step. If the installer used a different folder, use that path instead of the home-folder path.
+
+**Linux and macOS**
+
+```bash
+~/steakOS/bin/steakos stop
+rm -rf ~/steakOS
+sudo -u postgres psql -c "DROP DATABASE IF EXISTS steakos_prod;"
+sudo -u postgres psql -c "DROP DATABASE IF EXISTS steakos_dev;"
+sudo -u postgres psql -c "DROP DATABASE IF EXISTS steakos_test;"
+sudo -u postgres psql -c "DROP ROLE IF EXISTS steakos;"
+```
+
+On macOS, if those `psql` commands say the `postgres` user does not exist, run the same four statements with `psql -d postgres -c "..."`.
+
+Optional, only when nothing else on the computer uses them:
+
+```bash
+# Linux
+sudo apt-get remove openjdk-21-jdk postgresql postgresql-contrib
+# macOS
+brew services stop postgresql@16
+brew uninstall postgresql@16
+brew uninstall --cask temurin@21
+```
+
+**Windows** (PowerShell)
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\steakOS\bin\steakos.ps1" stop
+Remove-Item "$env:USERPROFILE\Desktop\steakOS.lnk" -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:USERPROFILE\steakOS"
+```
+
+Close the steakOS power panel if it is still open. Then, in `psql` as the postgres superuser, run:
+
+```sql
+DROP DATABASE IF EXISTS steakos_prod;
+DROP DATABASE IF EXISTS steakos_dev;
+DROP DATABASE IF EXISTS steakos_test;
+DROP ROLE IF EXISTS steakos;
+```
+
+Optional, only when nothing else on the computer uses them:
+
+```powershell
+winget uninstall -e --id PostgreSQL.PostgreSQL.16
+winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
+```
+
 **0.2.17** is a security release. If you already run steakOS, upgrade to this version or a newer one as soon as you can. Sign-in attempts are limited. The company Nostr signing key belongs in `STEAKOS_BOT_NSEC` or `config/bot-nsec`, not in the database. User secret keys are not stored.
 
-**0.3.0** opens Gold for development testing. Desks stay the Silver set. You can record produced, installed, and serviced bills of materials, each up to 12 levels. This is not a 99% claim. WhatsApp, WeChat, and a list of 100 specialists are not in this version.
+**0.3.0** opens Gold as an alpha development preview. It is not for general availability. Desks stay the Silver set. You can record produced, installed, and serviced bills of materials, each up to 12 levels. WhatsApp, WeChat, and a list of 100 specialists are not in this version.
 
 **0.3.1** lets a Gold company promote a specialist template into a draft agent. The specialist list is still not a set of running agents.
 
 **0.3.2** adds a Strategy sample on the existing Strategy desk, and Hindi, Portuguese, Vietnamese, and Japanese. A country flag to the left of the currency pill sets the language. Switzerland is German. India is Hindi. Brazil and Portugal are Portuguese.
 
-**SMB R2.0 V0.3.3** keeps the Small & Mid-Size Business line and release 2. The software version continues from 0.3.2. It does not start again at 0.1.0. Gold is still development testing and is not a 99% claim.
+**SMB R2.0 V0.3.3** keeps the Small & Mid-Size Business line and release 2. The software version continues from 0.3.2. It does not start again at 0.1.0. Gold is an alpha development preview. It is not for general availability.
 
-**SMB R2.0 V0.3.4** continues from 0.3.3. Capability shows the catalogue on three lanes. Family desks carry future roadmap notes when Grails is in development. The specialist catalogue adds Generalists. Gold stays development testing and is not a 99% claim.
+**SMB R2.0 V0.3.4** continues from 0.3.3. Capability shows the catalogue on three lanes. Family desks carry future roadmap notes when Grails is in development. The specialist catalogue adds Generalists. Gold is an alpha development preview. It is not for general availability.
 
-**SMB R2.0 V0.3.5** continues from 0.3.4. The Gold registers sit on the existing desks as lists, with selects, Help, and translations. Gold stays development testing and is not a 99% claim.
+**SMB R2.0 V0.3.5** continues from 0.3.4. The Gold registers sit on the existing desks as lists, with selects, Help, and translations. Gold is an alpha development preview. It is not for general availability.
 
 ---
 
@@ -116,7 +170,7 @@ Think of desks in one building. They share customers, products, and company sett
 | **Strategy / Development / Assets / …** | Direction, product projects, physical asset register |
 | **Company / Settings / Help** | Profile, users, language, import, in-app Help |
 
-**Size tiers (Bronze → Silver → Gold)** mean starter → growing → development testing. Bronze and Silver are the packs that ship for everyday use. Gold in 0.3.0 can be selected so a company can try the bill-of-materials stages. It is not a 99% claim. Depth claims match what ships — helpers suggest; people approve money moves.
+**Size tiers (Bronze → Silver → Gold)** mean starter → growing → alpha preview. Bronze and Silver are the packs for everyday use. Gold is an alpha development preview and is not for general availability. A company can try the bill-of-materials stages. Depth claims match what ships — helpers suggest; people approve money moves.
 
 Most desks open with **tab pills** and a **full-width list**. An **Action** column holds View / Edit / Delete. Many details open in a **pop-up form** so the list stays in view.
 

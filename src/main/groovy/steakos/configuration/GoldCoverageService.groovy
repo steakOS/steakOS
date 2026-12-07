@@ -7,7 +7,7 @@ import groovy.transform.CompileStatic
 /**
  * Honest Gold coverage for dev testing (DW-03).
  * The denominator is the steakOS map below, not the APQC PDF line counts.
- * This is not a 99% claim.
+ *
  */
 @CompileStatic
 class GoldCoverageService {
@@ -23,7 +23,7 @@ class GoldCoverageService {
                 total       : total,
                 percent     : total ? ((implemented * 100) / total) : 0,
                 claim99     : false,
-                note        : 'Development testing. Not the 99% Gold claim. WeChat is a later gate.',
+                note        : 'Alpha development preview. Not for general availability. WeChat is a later gate.',
                 items       : map
         ]
     }

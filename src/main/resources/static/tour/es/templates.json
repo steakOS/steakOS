@@ -4,16 +4,16 @@
     {
       "title": "Elige tu talla inicial",
       "icon": "📏",
-      "text": "Disponemos de puntos de partida (plantillas) ya preparados para que no tengas que crear todo desde cero.\n\n**Bronce**, **Plata** y **Oro** se pueden elegir. Oro es para pruebas de desarrollo y no es una afirmación del 99%. Puede cambiar el metal más tarde.",
+      "text": "Disponemos de puntos de partida (plantillas) ya preparados para que no tengas que crear todo desde cero.\n\n**Bronce**, **Plata** y **Oro** se pueden elegir. Oro es una vista previa alfa de desarrollo. No está disponible de forma general. Puede cambiar el metal más tarde.",
       "examples": [
         "Un equipo pequeño (hasta unas 5 personas) -> Bronce (inicio recomendado)",
         "Una empresa en crecimiento con más ubicaciones y procesos -> Plata",
-        "Una empresa, un juego de libros, con listas de materiales de producción, instalación y servicio -> Gold (prueba de desarrollo)"
+        "Una empresa, un juego de libros, con listas de materiales de producción, instalación y servicio -> Gold (alfa)"
       ],
       "choices": [
         "Plantilla Bronce: equipo pequeño, hasta unas 5 personas (recomendado)",
         "Plantilla Plata: empresa en crecimiento, más ubicaciones, hasta ~100 empleados",
-        "Plantilla Gold: prueba de desarrollo — listas de materiales de producción, instalación y servicio. No es una afirmación del 99%"
+        "Plantilla Gold: alfa — vista previa de desarrollo, no disponible de forma general. Listas de materiales de producción, instalación y servicio."
       ],
       "contentchoice": [
         "plantillas/bronce.json",

@@ -208,6 +208,47 @@ Quick start
    for day-to-day eval prefer the installer's default path in QUICKSTART.md.
 
 Commands:  start | stop | status | logs | version
+
+Uninstall
+---------
+This removes steakOS from this computer. It also deletes the company data in the steakOS databases. Java and PostgreSQL stay installed unless you remove them yourself at the end. If you chose a different folder at install time, use that folder instead of the home folder path below.
+
+Stop steakOS first.
+
+Linux and macOS
+  ~/steakOS/bin/steakos stop
+  rm -rf ~/steakOS
+
+  Drop the databases and the login role. On Linux:
+    sudo -u postgres psql -c "DROP DATABASE IF EXISTS steakos_prod;"
+    sudo -u postgres psql -c "DROP DATABASE IF EXISTS steakos_dev;"
+    sudo -u postgres psql -c "DROP DATABASE IF EXISTS steakos_test;"
+    sudo -u postgres psql -c "DROP ROLE IF EXISTS steakos;"
+
+  On macOS, if those commands say the postgres user does not exist, run the same four statements with:
+    psql -d postgres -c "..."
+
+  Optional, only if nothing else on this computer uses them:
+    Linux:  sudo apt-get remove openjdk-21-jdk postgresql postgresql-contrib
+    macOS:  brew services stop postgresql@16
+            brew uninstall postgresql@16
+            brew uninstall --cask temurin@21
+
+Windows (PowerShell)
+  powershell -NoProfile -ExecutionPolicy Bypass -File "\$env:USERPROFILE\steakOS\bin\steakos.ps1" stop
+  Close the steakOS power panel if it is still open.
+  Remove-Item "\$env:USERPROFILE\Desktop\steakOS.lnk" -ErrorAction SilentlyContinue
+  Remove-Item -Recurse -Force "\$env:USERPROFILE\steakOS"
+
+  Then, in psql as the postgres superuser (the password you set when PostgreSQL was installed):
+    DROP DATABASE IF EXISTS steakos_prod;
+    DROP DATABASE IF EXISTS steakos_dev;
+    DROP DATABASE IF EXISTS steakos_test;
+    DROP ROLE IF EXISTS steakos;
+
+  Optional, only if nothing else on this computer uses them:
+    winget uninstall -e --id PostgreSQL.PostgreSQL.16
+    winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 EOF
 
 # Package-level checksum of contents (paths relative to package root)

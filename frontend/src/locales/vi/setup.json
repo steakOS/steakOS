@@ -176,14 +176,14 @@
   },
   "template": {
     "title": "Chọn quy mô ban đầu",
-    "blurb": "Đồng, Bạc và Vàng đều mở để chọn. Vàng dùng để kiểm thử phát triển. Đây không phải tuyên bố 99%.",
+    "blurb": "Đồng, Bạc và Vàng đều mở để chọn. Vàng là bản xem trước alpha dành cho phát triển. Không dành cho phát hành rộng rãi.",
     "bronzeBlurb": "Gói nhóm — nên bắt đầu từ đây",
     "silverBlurb": "Công ty đang lớn — Bán hàng/Tài chính nâng cao, Quản trị, Các bên liên quan, email/Telegram tùy chọn (tắt mặc định).",
-    "goldBlurb": "Kiểm thử phát triển — định mức đã sản xuất, đã lắp và đã bảo trì. Không phải tuyên bố 99%.",
+    "goldBlurb": "Alpha — bản xem trước phát triển, không dành cho phát hành rộng rãi. Định mức đã sản xuất, đã lắp và đã bảo trì.",
     "available": "Mở để chọn",
     "comingSoon": "Sắp có",
     "previewOnly": "Chỉ xem trước",
-    "ladderNote": "Đồng, Bạc và Vàng đều chọn được. Vàng dùng để kiểm thử phát triển.",
+    "ladderNote": "Đồng, Bạc và Vàng đều chọn được. Vàng dùng để bản xem trước alpha.",
     "notAvailable": "Chưa thành sản phẩm — chưa mở để chọn kim loại",
     "silverLockedHint": "Chưa mở. Khi thành sản phẩm: Bán hàng/Tài chính nâng cao, bàn Quản trị + Các bên liên quan, email/Telegram tùy chọn (tắt mặc định)."
   },

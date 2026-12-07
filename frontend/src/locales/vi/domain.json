@@ -11,7 +11,13 @@
     "OrderLine": "Dòng đơn",
     "GoToMarket": "Ra thị trường",
     "Market": "Thị trường",
-    "SalesPlan": "Kế hoạch bán hàng"
+    "SalesPlan": "Kế hoạch bán hàng",
+    "SalesChannel": "Kênh bán hàng",
+    "Storefront": "Phòng trưng bày",
+    "SalesPartner": "Đối tác bán hàng",
+    "CpqConfiguration": "Cấu hình",
+    "PriceList": "Bảng giá",
+    "PriceListLine": "Dòng bảng giá"
   },
   "procurement": {
     "CatalogueItem": "Mặt hàng danh mục",
@@ -33,14 +39,26 @@
     "ProductionOrder": "Lệnh sản xuất",
     "Lot": "Lô",
     "Check": "Kiểm tra",
-    "StockMove": "Phiếu chuyển kho"
+    "StockMove": "Phiếu chuyển kho",
+    "SlaCredit": "Tín dụng SLA",
+    "InstalledConfiguration": "Cấu hình đã lắp",
+    "ProductionRoute": "Lộ trình",
+    "RouteStep": "Bước lộ trình",
+    "MesReport": "Báo cáo MES",
+    "DemandPlan": "Kế hoạch nhu cầu",
+    "MasterSchedule": "Kế hoạch tổng",
+    "DistributionPlan": "Kế hoạch phân phối",
+    "WarehouseSite": "Kho",
+    "LastMileShipment": "Lô dặm cuối"
   },
   "delivery": {
     "CatalogueItem": "Mặt hàng danh mục",
     "Service": "Dịch vụ",
     "Resource": "Nguồn lực",
     "ServiceOrder": "Đơn dịch vụ",
-    "ServiceOrderLine": "Dòng đơn dịch vụ"
+    "ServiceOrderLine": "Dòng đơn dịch vụ",
+    "DeliveryRun": "Chuyến giao",
+    "ResourceDispatch": "Điều phối"
   },
   "service": {
     "Claims": "Khiếu nại",
@@ -48,7 +66,10 @@
     "Rma": "RMA",
     "Satisfaction": "Hài lòng",
     "ServiceLevel": "Mức dịch vụ",
-    "Warranty": "Bảo hành"
+    "Warranty": "Bảo hành",
+    "ContactQueue": "Hàng đợi liên hệ",
+    "FieldJob": "Việc hiện trường",
+    "ProductRecall": "Thu hồi"
   },
   "human": {
     "Candidate": "Ứng viên",
@@ -58,7 +79,11 @@
     "PartyAccess": "Quyền truy cập bên",
     "Payroll": "Tiền lương",
     "Policy": "Chính sách",
-    "TimeTrack": "Chấm công"
+    "TimeTrack": "Chấm công",
+    "TrainingCourse": "Khóa học",
+    "TrainingRecord": "Hồ sơ đào tạo",
+    "EmployeeBenefit": "Phúc lợi",
+    "WorkforceMeasure": "Chỉ số nhân sự"
   },
   "digital": {
     "ConfigItem": "Mục cấu hình",
@@ -66,7 +91,11 @@
     "ITChange": "Thay đổi CNTT",
     "ItTicket": "Phiếu CNTT",
     "Solution": "Giải pháp",
-    "System": "Hệ thống"
+    "System": "Hệ thống",
+    "ArchitecturePrinciple": "Nguyên tắc kiến trúc",
+    "ArchitectureDecision": "Quyết định kiến trúc",
+    "ChangeBoard": "Ban thay đổi",
+    "ChangeBoardDecision": "Quyết định của ban"
   },
   "finance": {
     "Account": "Tài khoản",
@@ -80,7 +109,11 @@
     "PayrollItem": "Hạng mục lương",
     "Tax": "Thuế",
     "Treasury": "Kho bạc",
-    "TaxCode": "Mã thuế"
+    "TaxCode": "Mã thuế",
+    "FixedAsset": "Tài sản cố định",
+    "DepreciationRun": "Lần khấu hao",
+    "TaxFiling": "Khai báo thuế",
+    "TreasuryHedge": "Phòng hộ"
   },
   "capability": {
     "Change": "Thay đổi",
@@ -95,7 +128,20 @@
     "ProjectItem": "Hạng mục dự án",
     "Quality": "Chất lượng",
     "QualityItem": "Hạng mục chất lượng",
-    "Standard": "Tiêu chuẩn"
+    "Standard": "Tiêu chuẩn",
+    "ProcessMeasure": "Đo lường quy trình",
+    "ProcessImprovement": "Cải tiến quy trình",
+    "KpiDefinition": "KPI",
+    "KpiReading": "Lần đọc KPI",
+    "KnowledgeCapability": "Năng lực tri thức",
+    "TaxonomyTerm": "Thuật ngữ phân loại",
+    "ChangeProgram": "Chương trình thay đổi",
+    "QualitySystem": "Hệ thống chất lượng",
+    "QualityControl": "Kiểm soát chất lượng",
+    "EhsStandard": "Tiêu chuẩn EHS",
+    "EhsProgram": "Chương trình EHS",
+    "EhsCapability": "Năng lực EHS",
+    "AnalyticsProject": "Dự án phân tích"
   },
   "agents": {
     "Agent": "Tác nhân",
@@ -144,11 +190,25 @@
   "editTitle": "Sửa {{resource}}",
   "strategy": {
     "Competitor": "Đối thủ",
-    "StrategyItem": "Chủ đề chiến lược"
+    "StrategyItem": "Chủ đề chiến lược",
+    "StrategicFactor": "Yếu tố chiến lược",
+    "InternalAssessment": "Đánh giá nội bộ",
+    "RestructureProject": "Tái cơ cấu",
+    "StrategicInitiative": "Sáng kiến",
+    "UnitStrategy": "Chiến lược đơn vị",
+    "ExperienceStrategy": "Chiến lược trải nghiệm",
+    "StrategyMessage": "Thông điệp",
+    "BusinessModel": "Mô hình kinh doanh"
   },
   "development": {
     "CatalogueItem": "Mặt hàng danh mục",
-    "DevelopmentProject": "Dự án phát triển"
+    "DevelopmentProject": "Dự án phát triển",
+    "StageGate": "Cổng giai đoạn",
+    "IpRecord": "Hồ sơ SHTT",
+    "TestMarket": "Thị trường thử",
+    "WarrantyPolicy": "Chính sách bảo hành",
+    "RecallPolicy": "Chính sách thu hồi",
+    "DesignAuthority": "Thẩm quyền thiết kế"
   },
   "asset": {
     "PhysicalAsset": "Tài sản vật lý"

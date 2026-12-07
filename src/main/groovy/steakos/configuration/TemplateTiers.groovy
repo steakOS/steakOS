@@ -43,8 +43,7 @@ class TemplateTiers {
 
     /**
      * Metals open for metal selection in wizard/settings today.
-     * Bronze, Silver, and Gold are selectable. Gold in 0.3.0 is for development
-     * testing of the first slice. It is not a 99% APQC claim.
+     * Bronze, Silver, and Gold are selectable. Gold is an alpha development preview. It is not for general availability.
      */
     static final List<String> OPEN_FOR_METAL_SELECTION = [BRONZE, SILVER, GOLD].asImmutable()
 
@@ -460,8 +459,8 @@ class TemplateTiers {
                  blurb: 'Team pack — sales, money, supply chain, delivery, people (HR), IT, and thin Strategy/Development/Asset. Recommended start.'],
                 [code: SILVER, label: 'Silver', openForMetalSelection: isOpenForMetalSelection(SILVER),
                  blurb: 'Growing company — Bronze plus Sales/Finance Advanced, Governance, and Stakeholder. Optional email/Telegram (off by default).'],
-                [code: GOLD, label: 'Gold', openForMetalSelection: isOpenForMetalSelection(GOLD),
-                 blurb: 'Development testing — produced, installed, and serviced bills of materials. Not a 99% claim.']
+                [code: GOLD, label: 'Gold · Alpha', openForMetalSelection: isOpenForMetalSelection(GOLD),
+                 blurb: 'Alpha — a development preview, not for general availability. Produced, installed, and serviced bills of materials.']
         ]
     }
 }

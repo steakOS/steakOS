@@ -621,33 +621,33 @@ Administrative first-run setup — not a desk SYSTEM processCode. Walks Tour →
 Company/legal entity, site, banking, Bitcoin level, and template tier. Primary value rail (books currency) is chosen separately from Bitcoin receive level.
 
 ## Special situations
-Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle. Incomplete wizard blocks normal desk use. Bronze, Silver, and Gold can be selected. Gold is for development testing: produced, installed, and serviced bills of materials, up to 12 levels. It is not a 99% claim.
+Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle. Incomplete wizard blocks normal desk use. Bronze, Silver, and Gold can be selected. Gold is an alpha development preview. It is not for general availability. It includes produced, installed, and serviced bills of materials, up to 12 levels.
 
 ## Related
 - Integrations hub · Bitcoin integration level
 - Settings
-- Gold development testing
+- Gold alpha
 - [Onboarding tour](/tour/)
 '''],
-            [key: 'help.gold.devTesting', title: 'Gold development testing', route: null, family: 'core',
-             body: '''# Gold development testing
+            [key: 'help.gold.devTesting', title: 'Gold alpha', route: null, family: 'core',
+             body: '''# Gold alpha
 
 ## Process overview
-Gold in 0.3.0 is open so a company can try it. It is not the finished Gold pack. Desks stay the Silver set. One company, one set of books.
+Gold is an alpha development preview. It is not for general availability. Desks stay the Silver set. One company, one set of books.
 
-GS-14 was checked and the development-testing label stays because WeChat is missing, the process map is not a 99% claim, and the security checklist still has gaps.
+WeChat is not in this build, and the security checklist still has gaps.
 
 ## Actions
-- Choose **Gold** in the setup wizard, or **Select Gold for development testing** under Settings
+- Choose **Gold** in the setup wizard, or **Select Gold (alpha preview)** under Settings
 - Open a bill of materials and set the stage: Produced (pBOM), Installed (iBOM), or Serviced (sBOM)
 - Add a parent bill of materials to go one level deeper, up to 12
-- Read `GET /api/setup/gold-coverage` for the honest map. `claim99` stays false
+- Read `GET /api/setup/gold-coverage` for what this preview includes
 
 ## Fields
 Stage, parent bill of materials, and level. A root is level 1. A child uses the same stage as its parent.
 
 ## Special situations
-WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane board is on Capability, Processes, above the process map. It groups the catalogue. It is not a 99% claim. On Gold, Capability also keeps registers for process measures and improvements, the KPI fabric, knowledge and taxonomy, change programs, the quality system, and EHS. Analytics holds analytics projects and can open a KPI. The KPI master and its readings stay on Standards. These are lists you fill in. They do not calculate a score, and they are not a 99% claim. On Gold, Digital also keeps architecture principles and decisions on Systems, and change boards on Changes. A board decision does not approve the IT change. On Gold, Strategy topics also keep typed external factors, internal assessments, restructuring notes, initiative phases, unit and customer-experience strategies, messages, and business models. A restructuring note does not open a second company or a second set of books. On Gold, Development also keeps stage gates, IP and regulatory records, a test market, warranty and recall policies, and a design-authority note. The project kind REGULATORY is on New. A policy does not open an after-sales claim or recall. The design-authority note does not change the bill of materials stage.
+WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane board is on Capability, Processes, above the process map. It groups the catalogue. On Gold, Capability also keeps registers for process measures and improvements, the KPI fabric, knowledge and taxonomy, change programs, the quality system, and EHS. Analytics holds analytics projects and can open a KPI. The KPI master and its readings stay on Standards. These are lists you fill in. They do not calculate a score. On Gold, Digital also keeps architecture principles and decisions on Systems, and change boards on Changes. A board decision does not approve the IT change. On Gold, Strategy topics also keep typed external factors, internal assessments, restructuring notes, initiative phases, unit and customer-experience strategies, messages, and business models. A restructuring note does not open a second company or a second set of books. On Gold, Development also keeps stage gates, IP and regulatory records, a test market, warranty and recall policies, and a design-authority note. The project kind REGULATORY is on New. A policy does not open an after-sales claim or recall. The design-authority note does not change the bill of materials stage.
 
 ## Related
 - Configuration wizard
@@ -1721,6 +1721,9 @@ Urgency and importance (low/medium/high); status (human OPEN/IN_PROGRESS/DONE/CA
 ## Special situations
 Board does not invent priorities. Done/cancelled stay off the human board. Agents finish with **AI:done**; a human sets **DONE** after review.
 
+## Agent status
+An agentic task keeps a status the agent sets, such as **AI:new**. The edit form shows that line. It is not a choice in the status list. The list is the human status: OPEN, NEW, IN_PROGRESS, DONE, or CANCELLED. Saving writes the human status you choose. The agent sets **AI:*** on its own path. A person sets **DONE** after review.
+
 ## Related
 - CEO dashboard
 - AI / Agentic hub (AR_HITL_APPROVAL)
@@ -2769,7 +2772,7 @@ Emitido/confirmado solo Ver.
             'agents.aic'         : 'Agentic Intelligence Coordinator (AIC)',
             'finance.treasury'   : 'Treasury',
             'finance.invoices'   : 'Rechnungen',
-            'help.gold.devTesting': 'Gold-Entwicklungstest',
+            'help.gold.devTesting': 'Gold Alpha',
     ].asImmutable()
 
     private static final Map FEATURE_TITLES_ES = [
@@ -2805,28 +2808,28 @@ Emitido/confirmado solo Ver.
             'agents.aic'         : 'Coordinador de inteligencia agéntica (AIC)',
             'finance.treasury'   : 'Tesorería',
             'finance.invoices'   : 'Facturas',
-            'help.gold.devTesting': 'Prueba de desarrollo Gold',
+            'help.gold.devTesting': 'Gold alfa',
     ].asImmutable()
 
     private static final Map FEATURE_BODIES_DE = [
-            'help.gold.devTesting': '''# Gold-Entwicklungstest
+            'help.gold.devTesting': '''# Gold Alpha
 
 ## Prozessüberblick
 Gold in 0.3.0 ist offen, damit eine Firma es ausprobieren kann. Es ist nicht das fertige Gold-Paket. Die Desks bleiben die Silver-Desks. Eine Firma, ein Satz Bücher.
 
-GS-14 wurde geprüft, und die Entwicklungstest-Kennzeichnung bleibt, weil WeChat fehlt, die Prozesslandkarte kein 99-%-Anspruch ist und die Sicherheitscheckliste noch Lücken hat.
+Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen Einsatz. WeChat ist nicht in diesem Stand, und die Sicherheitscheckliste hat noch Lücken.
 
 ## Aktionen
-- **Gold** im Einrichtungsassistenten wählen, oder unter Einstellungen **Gold für den Entwicklungstest wählen**
+- **Gold** im Einrichtungsassistenten wählen, oder unter Einstellungen **Gold (Alpha-Vorschau) wählen**
 - Eine Stückliste öffnen und die Stufe setzen: Produziert (pBOM), Installiert (iBOM) oder Service (sBOM)
 - Eine übergeordnete Stückliste setzen, um eine Ebene tiefer zu gehen, bis 12
-- `GET /api/setup/gold-coverage` lesen. `claim99` bleibt false
+- `GET /api/setup/gold-coverage` lesen, um zu sehen, was diese Vorschau enthält
 
 ## Felder
 Stufe, übergeordnete Stückliste und Ebene. Eine Wurzel ist Ebene 1. Ein Kind nutzt dieselbe Stufe wie die übergeordnete Liste.
 
 ## Besondere Situationen
-WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Sicht liegt unter Capability, Prozesse, über der Prozesslandkarte. Sie gruppiert den Katalog. Sie ist kein 99-%-Anspruch. Bei Gold führt Capability zusätzlich Register für Prozessmessungen und Verbesserungen, das KPI-Geflecht, Wissen und Taxonomie, Veränderungsprogramme, das Qualitätssystem und EHS. Analytics hält Analyseprojekte und kann einen KPI öffnen. Der KPI-Stamm und seine Messwerte bleiben unter Standards. Das sind Listen zum Ausfüllen. Sie rechnen keinen Wert und sind kein 99-%-Anspruch. Bei Gold führt Digital zusätzlich Architekturprinzipien und Entscheidungen unter Systeme und Change-Boards unter Änderungen. Ein Board-Beschluss ändert den IT-Change nicht. Bei Gold führt Strategie unter Themen zusätzlich typisierte externe Faktoren, interne Bewertungen, Restrukturierungsnotizen, Initiativenphasen, Einheits- und Kundenerlebnisstrategien und Geschäftsmodelle. Eine Restrukturierungsnotiz eröffnet keine zweite Firma und keinen zweiten Satz Bücher. Bei Gold führt Entwicklung zusätzlich Stufenfreigaben, Schutzrechts- und Regulierungsnotizen, einen Testmarkt, Garantie- und Rückrufrichtlinien und eine Entwurfsbefugnis. Die Projektart REGULATORY steht unter Neu. Eine Richtlinie eröffnet keinen After-Sales-Anspruch und keinen Rückruf. Die Entwurfsbefugnis ändert die Stücklistenstufe nicht.
+WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Sicht liegt unter Capability, Prozesse, über der Prozesslandkarte. Sie gruppiert den Katalog. Bei Gold führt Capability zusätzlich Register für Prozessmessungen und Verbesserungen, das KPI-Geflecht, Wissen und Taxonomie, Veränderungsprogramme, das Qualitätssystem und EHS. Analytics hält Analyseprojekte und kann einen KPI öffnen. Der KPI-Stamm und seine Messwerte bleiben unter Standards. Das sind Listen zum Ausfüllen. Sie rechnen keinen Wert. Bei Gold führt Digital zusätzlich Architekturprinzipien und Entscheidungen unter Systeme und Change-Boards unter Änderungen. Ein Board-Beschluss ändert den IT-Change nicht. Bei Gold führt Strategie unter Themen zusätzlich typisierte externe Faktoren, interne Bewertungen, Restrukturierungsnotizen, Initiativenphasen, Einheits- und Kundenerlebnisstrategien und Geschäftsmodelle. Eine Restrukturierungsnotiz eröffnet keine zweite Firma und keinen zweiten Satz Bücher. Bei Gold führt Entwicklung zusätzlich Stufenfreigaben, Schutzrechts- und Regulierungsnotizen, einen Testmarkt, Garantie- und Rückrufrichtlinien und eine Entwurfsbefugnis. Die Projektart REGULATORY steht unter Neu. Eine Richtlinie eröffnet keinen After-Sales-Anspruch und keinen Rückruf. Die Entwurfsbefugnis ändert die Stücklistenstufe nicht.
 
 ## Verwandt
 - Konfigurationsassistent
@@ -3304,6 +3307,9 @@ Dringlichkeit/Wichtigkeit; Status (OPEN/IN_PROGRESS/DONE/CANCELLED bzw. AI:*); F
 ## Besondere Situationen
 Board erfindet keine Prioritäten. Agenten enden mit AI:done; Mensch setzt DONE.
 
+## Agentenstatus
+Eine agentische Aufgabe behält einen Status, den der Agent setzt, zum Beispiel **AI:new**. Das Bearbeiten zeigt diese Zeile. Sie ist keine Wahl in der Statusliste. Die Liste ist der menschliche Status: OPEN, NEW, IN_PROGRESS, DONE oder CANCELLED. Speichern schreibt den gewählten menschlichen Status. Den Status **AI:*** setzt der Agent auf seinem eigenen Weg. Eine Person setzt **DONE** nach der Prüfung.
+
 ## Verwandt
 - CEO-Dashboard · Agenten-Hub
 - [Onboarding-Tour](/tour/)
@@ -3546,7 +3552,7 @@ Administratives Erst-Setup — kein Desk-SYSTEM-processCode. Ablauf: Tour → Fi
 Firma/Rechtsträger, Standort, Banking, Bitcoin-Stufe und Vorlagen-Tier. Primärschiene (Bücherwährung) ist getrennt von der Bitcoin-Empfangsstufe.
 
 ## Besondere Situationen
-Admin kann Setup unter **Einstellungen** für Demos zurücksetzen. DEMO-Firmen bleiben auf Mock-Settle. Unvollständiger Assistent blockiert normalen Desk-Betrieb. Bronze, Silver und Gold sind wählbar. Gold dient dem Entwicklungstest: Stücklisten für Produktion, Installation und Service, bis zu 12 Ebenen. Kein 99-%-Anspruch.
+Admin kann Setup unter **Einstellungen** für Demos zurücksetzen. DEMO-Firmen bleiben auf Mock-Settle. Unvollständiger Assistent blockiert normalen Desk-Betrieb. Bronze, Silver und Gold sind wählbar. Gold ist eine Alpha-Vorschau und nicht für den allgemeinen Einsatz: Stücklisten für Produktion, Installation und Service, bis zu 12 Ebenen.
 
 ## Verwandt
 - Integrationen · Bitcoin-Integrationsstufe
@@ -3891,24 +3897,24 @@ Die Kacheln des Montagspulses bleiben unverändert. Diese Seite hat kein Formula
     ].asImmutable()
 
     private static final Map FEATURE_BODIES_ES = [
-            'help.gold.devTesting': '''# Prueba de desarrollo Gold
+            'help.gold.devTesting': '''# Gold alfa
 
 ## Resumen del proceso
-Gold en 0.3.0 está abierto para que una empresa lo pruebe. No es el paquete Gold terminado. Los escritorios siguen siendo los de Plata. Una empresa, un juego de libros.
+Gold es una vista previa alfa de desarrollo. No está disponible de forma general. Los escritorios siguen siendo los de Plata. Una empresa, un juego de libros.
 
-GS-14 se revisó y la etiqueta de pruebas de desarrollo se mantiene porque falta WeChat, el mapa de procesos no es una afirmación del 99% y la lista de comprobación de seguridad todavía tiene huecos.
+WeChat no está en esta versión, y la lista de comprobación de seguridad todavía tiene huecos.
 
 ## Acciones
-- Elegir **Gold** en el asistente, o **Seleccionar Gold para pruebas de desarrollo** en Configuración
+- Elegir **Gold** en el asistente, o **Seleccionar Gold (vista previa alfa)** en Configuración
 - Abrir una lista de materiales y fijar la etapa: Producida (pBOM), Instalada (iBOM) o Servicio (sBOM)
 - Añadir una lista padre para bajar un nivel, hasta 12
-- Leer `GET /api/setup/gold-coverage`. `claim99` sigue en false
+- Leer `GET /api/setup/gold-coverage` para ver qué incluye esta vista previa
 
 ## Campos
 Etapa, lista padre y nivel. Una raíz es el nivel 1. Un hijo usa la misma etapa que su padre.
 
 ## Situaciones especiales
-WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles está en Capability, Procesos, encima del mapa de procesos. Agrupa el catálogo. No es una afirmación del 99%. En Gold, Capability también guarda registros de medidas y mejoras de proceso, el tejido de KPI, conocimiento y taxonomía, programas de cambio, el sistema de calidad y EHS. Analytics guarda proyectos de analítica y puede abrir un KPI. El maestro de KPI y sus lecturas se quedan en Estándares. Son listas que se rellenan. No calculan un valor y no son una afirmación del 99%. En Gold, Digital también guarda principios y decisiones de arquitectura en Sistemas, y comités de cambio en Cambios. Una decisión del comité no aprueba el cambio de TI. En Gold, los temas de Estrategia también guardan factores externos tipados, evaluaciones internas, notas de reestructuración, fases de iniciativa, estrategias de unidad y de experiencia del cliente, y modelos de negocio. Una nota de reestructuración no abre una segunda empresa ni un segundo juego de libros. En Gold, Desarrollo también guarda compuertas de etapa, registros de propiedad intelectual y regulatorios, un mercado de prueba, políticas de garantía y retirada, y una nota de autoridad de diseño. El tipo de proyecto REGULATORY está en Nuevo. Una política no abre un reclamo ni una retirada de posventa. La nota de autoridad no cambia la etapa de la lista de materiales.
+WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles está en Capability, Procesos, encima del mapa de procesos. Agrupa el catálogo. En Gold, Capability también guarda registros de medidas y mejoras de proceso, el tejido de KPI, conocimiento y taxonomía, programas de cambio, el sistema de calidad y EHS. Analytics guarda proyectos de analítica y puede abrir un KPI. El maestro de KPI y sus lecturas se quedan en Estándares. Son listas que se rellenan. No calculan un valor. En Gold, Digital también guarda principios y decisiones de arquitectura en Sistemas, y comités de cambio en Cambios. Una decisión del comité no aprueba el cambio de TI. En Gold, los temas de Estrategia también guardan factores externos tipados, evaluaciones internas, notas de reestructuración, fases de iniciativa, estrategias de unidad y de experiencia del cliente, y modelos de negocio. Una nota de reestructuración no abre una segunda empresa ni un segundo juego de libros. En Gold, Desarrollo también guarda compuertas de etapa, registros de propiedad intelectual y regulatorios, un mercado de prueba, políticas de garantía y retirada, y una nota de autoridad de diseño. El tipo de proyecto REGULATORY está en Nuevo. Una política no abre un reclamo ni una retirada de posventa. La nota de autoridad no cambia la etapa de la lista de materiales.
 
 ## Relacionado
 - Asistente de configuración
@@ -4364,6 +4370,9 @@ Urgencia/importancia; estado; plazo; asignación.
 ## Situaciones especiales
 El tablero no inventa prioridades. Agentes terminan con AI:done; humano pone DONE.
 
+## Estado agéntico
+Una tarea agéntica conserva un estado que pone el agente, por ejemplo **AI:new**. La edición muestra esa línea. No es una opción de la lista. La lista es el estado humano: OPEN, NEW, IN_PROGRESS, DONE o CANCELLED. Al guardar se escribe el estado humano que elija. El agente fija **AI:*** por su propia vía. Una persona pone **DONE** después de revisarlo.
+
 ## Relacionado
 - Panel CEO · Hub de agentes
 - [Tour de incorporación](/tour/)
@@ -4572,7 +4581,7 @@ Configuración administrativa inicial — sin processCode SYSTEM de escritorio. 
 Empresa/entidad legal, sitio, banca, nivel Bitcoin y nivel de plantilla. El rail primario (moneda de libros) se elige aparte del nivel de recepción Bitcoin.
 
 ## Situaciones especiales
-Admin puede restablecer el setup en **Configuración** para demos. Empresas DEMO se quedan en settle mock. Un asistente incompleto bloquea el uso normal de escritorios. Bronce, Plata y Oro son seleccionables. Oro es para pruebas de desarrollo: listas de materiales de producción, instalación y servicio, hasta 12 niveles. No es una afirmación del 99%.
+Admin puede restablecer el setup en **Configuración** para demos. Empresas DEMO se quedan en settle mock. Un asistente incompleto bloquea el uso normal de escritorios. Bronce, Plata y Oro son seleccionables. Oro es para vista previa alfa de desarrollo: listas de materiales de producción, instalación y servicio, hasta 12 niveles.
 
 ## Relacionado
 - Integraciones · Nivel de integración Bitcoin
@@ -4972,12 +4981,46 @@ Las baldosas del pulso del lunes no cambian. Esta página no tiene un formulario
 '''
     ].asImmutable()
 
-    private static final Map FEATURE_TITLES_HI = ['analytics.desk': 'विश्लेषण'].asImmutable()
-    private static final Map FEATURE_TITLES_PT = ['analytics.desk': 'Análise'].asImmutable()
-    private static final Map FEATURE_TITLES_VI = ['analytics.desk': 'Phân tích'].asImmutable()
-    private static final Map FEATURE_TITLES_JA = ['analytics.desk': '分析'].asImmutable()
+    private static final Map FEATURE_TITLES_HI = [
+            'analytics.desk': 'विश्लेषण',
+            'help.work.actionNow': 'कार्य — अभी',
+    ].asImmutable()
+    private static final Map FEATURE_TITLES_PT = [
+            'analytics.desk': 'Análise',
+            'help.work.actionNow': 'Ação — AGORA',
+    ].asImmutable()
+    private static final Map FEATURE_TITLES_VI = [
+            'analytics.desk': 'Phân tích',
+            'help.work.actionNow': 'Việc — NGAY',
+    ].asImmutable()
+    private static final Map FEATURE_TITLES_JA = [
+            'analytics.desk': '分析',
+            'help.work.actionNow': '作業 — 今',
+    ].asImmutable()
 
     private static final Map FEATURE_BODIES_HI = [
+            'help.work.actionNow': '''# कार्य — अभी
+
+## प्रक्रिया अवलोकन
+मानव कार्य कतार (आइज़नहावर) — **कोई SYSTEM processCode नहीं**। एजेंट के AI:* कार्य मानव **DONE** की प्रतीक्षा करते हैं।
+
+## क्रियाएँ
+- नया कार्य · ताज़ा करें · एजेंटिक कार्य स्विच · कार्य सूची
+- कक्ष या कार्य खोलें — तात्कालिकता, महत्व, समय सीमा, नियुक्ति
+
+## फ़ील्ड
+तात्कालिकता और महत्व; स्थिति; समय सीमा; नियुक्ति।
+
+## विशेष स्थितियाँ
+बोर्ड प्राथमिकता नहीं गढ़ता। एजेंट AI:done पर समाप्त होते हैं। व्यक्ति समीक्षा के बाद DONE लगाता है।
+
+## एजेंटिक स्थिति
+एक एजेंटिक कार्य वह स्थिति रखता है जो एजेंट लगाता है, जैसे **AI:new**। संपादन वह पंक्ति दिखाता है। वह सूची में विकल्प नहीं है। सूची मानव स्थिति है: OPEN, NEW, IN_PROGRESS, DONE, या CANCELLED। सहेजने पर चुनी हुई मानव स्थिति लिखी जाती है। एजेंट **AI:*** अपनी राह पर लगाता है। व्यक्ति समीक्षा के बाद **DONE** लगाता है।
+
+## संबंधित
+- CEO डैशबोर्ड · एजेंट हब
+- [ऑनबोर्डिंग टूर](/tour/)
+''',
             'analytics.desk': '''# विश्लेषण
 
 ## प्रक्रिया अवलोकन
@@ -5002,6 +5045,28 @@ Las baldosas del pulso del lunes no cambian. Esta página no tiene un formulario
     ].asImmutable()
 
     private static final Map FEATURE_BODIES_PT = [
+            'help.work.actionNow': '''# Ação — AGORA
+
+## Visão do processo
+Fila de trabalho humana (Eisenhower) — **sem processCode SYSTEM**. Itens AI:* esperam o **DONE** humano.
+
+## Ações
+- Nova tarefa · Atualizar · interruptor Tarefas agênticas · Lista de tarefas
+- Abrir célula ou tarefa — urgência, importância, prazo, responsável
+
+## Campos
+Urgência e importância; estado; prazo; responsável.
+
+## Situações especiais
+O quadro não inventa prioridades. Agentes terminam com AI:done. Uma pessoa define DONE depois da revisão.
+
+## Estado agêntico
+Uma tarefa agêntica guarda um estado que o agente define, por exemplo **AI:new**. A edição mostra essa linha. Ela não é uma opção da lista. A lista é o estado humano: OPEN, NEW, IN_PROGRESS, DONE ou CANCELLED. Ao salvar, grava-se o estado humano escolhido. O agente define **AI:*** pelo próprio caminho. Uma pessoa define **DONE** depois da revisão.
+
+## Relacionado
+- Painel CEO · Hub de agentes
+- [Tour de integração](/tour/)
+''',
             'analytics.desk': '''# Análise
 
 ## Visão do processo
@@ -5026,6 +5091,28 @@ Os blocos do pulso de segunda permanecem. Esta página não tem formulário de l
     ].asImmutable()
 
     private static final Map FEATURE_BODIES_VI = [
+            'help.work.actionNow': '''# Việc — NGAY
+
+## Tổng quan quy trình
+Hàng đợi việc của người (Eisenhower) — **không có processCode SYSTEM**. Việc AI:* chờ người đặt **DONE**.
+
+## Thao tác
+- Việc mới · Làm mới · công tắc Việc của tác nhân · Danh sách việc
+- Mở ô hoặc việc — mức gấp, mức quan trọng, hạn, người nhận
+
+## Trường
+Mức gấp và mức quan trọng; trạng thái; hạn; người nhận.
+
+## Tình huống đặc biệt
+Bảng không tự đặt ưu tiên. Tác nhân kết thúc bằng AI:done. Người đặt DONE sau khi xem lại.
+
+## Trạng thái tác nhân
+Một việc của tác nhân giữ trạng thái do tác nhân đặt, ví dụ **AI:new**. Màn sửa hiện dòng đó. Dòng đó không có trong danh sách. Danh sách là trạng thái của người: OPEN, NEW, IN_PROGRESS, DONE, hoặc CANCELLED. Khi lưu, hệ thống ghi trạng thái người bạn chọn. Tác nhân tự đặt **AI:***. Người đặt **DONE** sau khi xem lại.
+
+## Liên quan
+- Bảng CEO · Trung tâm tác nhân
+- [Tour làm quen](/tour/)
+''',
             'analytics.desk': '''# Phân tích
 
 ## Tổng quan quy trình
@@ -5050,6 +5137,28 @@ Các ô nhịp thứ Hai không đổi. Trang này không có biểu mẫu lần
     ].asImmutable()
 
     private static final Map FEATURE_BODIES_JA = [
+            'help.work.actionNow': '''# 作業 — 今
+
+## プロセスの概要
+人の作業待ち（アイゼンハワー）— **SYSTEM の processCode はありません**。AI:* の作業は人の **DONE** を待ちます。
+
+## 操作
+- 新しい作業 · 更新 · エージェント作業の切替 · 作業一覧
+- マスまたは作業を開く — 緊急度、重要度、期限、担当
+
+## 項目
+緊急度と重要度、状態、期限、担当。
+
+## 特別な状況
+ボードは優先度を作りません。エージェントは AI:done で終えます。人は確認のあと DONE にします。
+
+## エージェント状態
+エージェントの作業は、エージェントが付ける状態を持ちます。例は **AI:new** です。編集画面はその行を示します。一覧の選択肢ではありません。一覧は人の状態です。OPEN、NEW、IN_PROGRESS、DONE、CANCELLED です。保存すると、選んだ人の状態が書かれます。**AI:*** はエージェントが自分の経路で付けます。人は確認のあと **DONE** にします。
+
+## 関連
+- CEO ダッシュボード · エージェントハブ
+- [導入ツアー](/tour/)
+''',
             'analytics.desk': '''# 分析
 
 ## プロセスの概要
@@ -5073,6 +5182,30 @@ Các ô nhịp thứ Hai không đổi. Trang này không có biểu mẫu lần
 '''
     ].asImmutable()
 
+    private static final Map HELP_JSON = new java.util.concurrent.ConcurrentHashMap()
+
+    /** Packaged Help for languages that are not inlined above. */
+    private static Map helpJson(String lang) {
+        if (!lang) return [:]
+        if (HELP_JSON.containsKey(lang)) {
+            return (Map) HELP_JSON.get(lang)
+        }
+        Map parsed = [:]
+        InputStream stream = HelpService.class.classLoader.getResourceAsStream("help/${lang}.json")
+        if (stream != null) {
+            try {
+                def loaded = new groovy.json.JsonSlurper().parse(new InputStreamReader(stream, 'UTF-8'))
+                if (loaded instanceof Map) parsed = (Map) loaded
+            } catch (ignored) {
+                parsed = [:]
+            } finally {
+                try { stream.close() } catch (ignoredClose) { }
+            }
+        }
+        HELP_JSON.put(lang, parsed)
+        return parsed
+    }
+
     private static String featureText(String lang, String helpKey, boolean title) {
         Map table = null
         if (lang == 'de') table = title ? FEATURE_TITLES_DE : FEATURE_BODIES_DE
@@ -5081,9 +5214,16 @@ Các ô nhịp thứ Hai không đổi. Trang này không có biểu mẫu lần
         else if (lang == 'pt') table = title ? FEATURE_TITLES_PT : FEATURE_BODIES_PT
         else if (lang == 'vi') table = title ? FEATURE_TITLES_VI : FEATURE_BODIES_VI
         else if (lang == 'ja') table = title ? FEATURE_TITLES_JA : FEATURE_BODIES_JA
-        if (!table) return null
-        def value = table[helpKey]
-        return value ? value as String : null
+        if (table) {
+            def inline = table[helpKey]
+            if (inline) return inline as String
+        }
+        def entry = helpJson(lang)?.get(helpKey)
+        if (entry instanceof Map) {
+            def packed = title ? entry.title : entry.body
+            if (packed) return packed as String
+        }
+        return null
     }
 
     private static String humanize(String resource) {

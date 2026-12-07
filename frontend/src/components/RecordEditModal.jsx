@@ -590,7 +590,7 @@ export default function RecordEditModal({
                       {t('pages.work.agentStatusHint', {
                         ns: 'common',
                         defaultValue:
-                          'Agent status {{status}} (Coder/Hermes). Not selectable here — saving applies the human status above.',
+                          'Agentic status {{status}}',
                         status: agentStatusHint,
                       })}
                     </span>

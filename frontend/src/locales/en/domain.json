@@ -11,7 +11,13 @@
     "OrderLine": "Order line",
     "GoToMarket": "Go-to-market",
     "Market": "Market",
-    "SalesPlan": "Sales plan"
+    "SalesPlan": "Sales plan",
+    "SalesChannel": "Sales channel",
+    "Storefront": "Showroom",
+    "SalesPartner": "Sales partner",
+    "CpqConfiguration": "Configuration",
+    "PriceList": "Price list",
+    "PriceListLine": "Price list line"
   },
   "procurement": {
     "CatalogueItem": "Catalog Items",
@@ -33,14 +39,26 @@
     "ProductionOrder": "Production order",
     "Lot": "Lot",
     "Check": "Check",
-    "StockMove": "Stock move"
+    "StockMove": "Stock move",
+    "SlaCredit": "SLA credit",
+    "InstalledConfiguration": "Installed configuration",
+    "ProductionRoute": "Routing",
+    "RouteStep": "Route step",
+    "MesReport": "MES report",
+    "DemandPlan": "Demand plan",
+    "MasterSchedule": "Master schedule",
+    "DistributionPlan": "Distribution plan",
+    "WarehouseSite": "Warehouse",
+    "LastMileShipment": "Last-mile shipment"
   },
   "delivery": {
     "CatalogueItem": "Catalog Items",
     "Service": "Service",
     "Resource": "Resource",
     "ServiceOrder": "Service order",
-    "ServiceOrderLine": "Service order line"
+    "ServiceOrderLine": "Service order line",
+    "DeliveryRun": "Delivery run",
+    "ResourceDispatch": "Dispatch"
   },
   "service": {
     "Claims": "Claims",
@@ -48,7 +66,10 @@
     "Rma": "RMA",
     "Satisfaction": "Satisfaction",
     "ServiceLevel": "Service level",
-    "Warranty": "Warranty"
+    "Warranty": "Warranty",
+    "ContactQueue": "Contact queue",
+    "FieldJob": "Field job",
+    "ProductRecall": "Recall"
   },
   "human": {
     "Candidate": "Candidate",
@@ -58,7 +79,11 @@
     "PartyAccess": "Party access",
     "Payroll": "Payroll",
     "Policy": "Policy",
-    "TimeTrack": "Time track"
+    "TimeTrack": "Time track",
+    "TrainingCourse": "Course",
+    "TrainingRecord": "Training record",
+    "EmployeeBenefit": "Benefit",
+    "WorkforceMeasure": "Workforce measure"
   },
   "digital": {
     "ConfigItem": "Config item",
@@ -66,7 +91,11 @@
     "ITChange": "IT change",
     "ItTicket": "IT ticket",
     "Solution": "Solution",
-    "System": "System"
+    "System": "System",
+    "ArchitecturePrinciple": "Architecture principle",
+    "ArchitectureDecision": "Architecture decision",
+    "ChangeBoard": "Change board",
+    "ChangeBoardDecision": "Board decision"
   },
   "finance": {
     "Account": "Account",
@@ -80,7 +109,11 @@
     "PayrollItem": "Payroll item",
     "Tax": "Tax",
     "Treasury": "Treasury",
-    "TaxCode": "Tax Code"
+    "TaxCode": "Tax Code",
+    "FixedAsset": "Fixed asset",
+    "DepreciationRun": "Depreciation run",
+    "TaxFiling": "Tax filing",
+    "TreasuryHedge": "Hedge"
   },
   "capability": {
     "Change": "Change",
@@ -95,7 +128,20 @@
     "ProjectItem": "Project item",
     "Quality": "Quality",
     "QualityItem": "Quality item",
-    "Standard": "Standard"
+    "Standard": "Standard",
+    "ProcessMeasure": "Process measure",
+    "ProcessImprovement": "Process improvement",
+    "KpiDefinition": "KPI",
+    "KpiReading": "KPI reading",
+    "KnowledgeCapability": "Knowledge capability",
+    "TaxonomyTerm": "Taxonomy term",
+    "ChangeProgram": "Change program",
+    "QualitySystem": "Quality system",
+    "QualityControl": "Quality control",
+    "EhsStandard": "EHS standard",
+    "EhsProgram": "EHS program",
+    "EhsCapability": "EHS capability",
+    "AnalyticsProject": "Analytics project"
   },
   "agents": {
     "Agent": "Agent",
@@ -144,11 +190,25 @@
   "editTitle": "Edit {{resource}}",
   "strategy": {
     "Competitor": "Competitor",
-    "StrategyItem": "Strategy topic"
+    "StrategyItem": "Strategy topic",
+    "StrategicFactor": "Strategic factor",
+    "InternalAssessment": "Internal assessment",
+    "RestructureProject": "Restructuring",
+    "StrategicInitiative": "Initiative",
+    "UnitStrategy": "Unit strategy",
+    "ExperienceStrategy": "Experience strategy",
+    "StrategyMessage": "Message",
+    "BusinessModel": "Business model"
   },
   "development": {
     "CatalogueItem": "Catalog Items",
-    "DevelopmentProject": "Development project"
+    "DevelopmentProject": "Development project",
+    "StageGate": "Stage gate",
+    "IpRecord": "IP record",
+    "TestMarket": "Test market",
+    "WarrantyPolicy": "Warranty policy",
+    "RecallPolicy": "Recall policy",
+    "DesignAuthority": "Design authority"
   },
   "asset": {
     "PhysicalAsset": "Physical asset"

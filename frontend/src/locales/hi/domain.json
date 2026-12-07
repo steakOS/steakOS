@@ -11,7 +11,13 @@
     "OrderLine": "आदेश पंक्ति",
     "GoToMarket": "बाज़ार में प्रवेश",
     "Market": "बाज़ार",
-    "SalesPlan": "बिक्री योजना"
+    "SalesPlan": "बिक्री योजना",
+    "SalesChannel": "बिक्री चैनल",
+    "Storefront": "शोरूम",
+    "SalesPartner": "बिक्री साझेदार",
+    "CpqConfiguration": "कॉन्फ़िगरेशन",
+    "PriceList": "मूल्य सूची",
+    "PriceListLine": "मूल्य सूची पंक्ति"
   },
   "procurement": {
     "CatalogueItem": "कैटलॉग आइटम",
@@ -33,14 +39,26 @@
     "ProductionOrder": "उत्पादन आदेश",
     "Lot": "लॉट",
     "Check": "जाँच",
-    "StockMove": "स्टॉक स्थानांतरण"
+    "StockMove": "स्टॉक स्थानांतरण",
+    "SlaCredit": "SLA क्रेडिट",
+    "InstalledConfiguration": "स्थापित कॉन्फ़िगरेशन",
+    "ProductionRoute": "रूटिंग",
+    "RouteStep": "मार्ग चरण",
+    "MesReport": "MES रिपोर्ट",
+    "DemandPlan": "माँग योजना",
+    "MasterSchedule": "मास्टर अनुसूची",
+    "DistributionPlan": "वितरण योजना",
+    "WarehouseSite": "गोदाम",
+    "LastMileShipment": "लास्ट-माइल शिपमेंट"
   },
   "delivery": {
     "CatalogueItem": "कैटलॉग आइटम",
     "Service": "सेवा",
     "Resource": "संसाधन",
     "ServiceOrder": "सेवा आदेश",
-    "ServiceOrderLine": "सेवा आदेश पंक्ति"
+    "ServiceOrderLine": "सेवा आदेश पंक्ति",
+    "DeliveryRun": "डिलीवरी रन",
+    "ResourceDispatch": "प्रेषण"
   },
   "service": {
     "Claims": "दावे",
@@ -48,7 +66,10 @@
     "Rma": "RMA",
     "Satisfaction": "संतुष्टि",
     "ServiceLevel": "सेवा स्तर",
-    "Warranty": "वारंटी"
+    "Warranty": "वारंटी",
+    "ContactQueue": "संपर्क कतार",
+    "FieldJob": "फील्ड कार्य",
+    "ProductRecall": "रिकॉल"
   },
   "human": {
     "Candidate": "उम्मीदवार",
@@ -58,7 +79,11 @@
     "PartyAccess": "पक्ष पहुँच",
     "Payroll": "पेरोल",
     "Policy": "नीति",
-    "TimeTrack": "समय ट्रैक"
+    "TimeTrack": "समय ट्रैक",
+    "TrainingCourse": "पाठ्यक्रम",
+    "TrainingRecord": "प्रशिक्षण अभिलेख",
+    "EmployeeBenefit": "लाभ",
+    "WorkforceMeasure": "कार्यबल माप"
   },
   "digital": {
     "ConfigItem": "कॉन्फ़िग आइटम",
@@ -66,7 +91,11 @@
     "ITChange": "आईटी परिवर्तन",
     "ItTicket": "आईटी टिकट",
     "Solution": "समाधान",
-    "System": "सिस्टम"
+    "System": "सिस्टम",
+    "ArchitecturePrinciple": "वास्तुकला सिद्धांत",
+    "ArchitectureDecision": "वास्तुकला निर्णय",
+    "ChangeBoard": "परिवर्तन बोर्ड",
+    "ChangeBoardDecision": "बोर्ड निर्णय"
   },
   "finance": {
     "Account": "खाता",
@@ -80,7 +109,11 @@
     "PayrollItem": "पेरोल आइटम",
     "Tax": "कर",
     "Treasury": "कोष",
-    "TaxCode": "कर कोड"
+    "TaxCode": "कर कोड",
+    "FixedAsset": "अचल परिसंपत्ति",
+    "DepreciationRun": "मूल्यह्रास रन",
+    "TaxFiling": "कर रिपोर्ट",
+    "TreasuryHedge": "हेज"
   },
   "capability": {
     "Change": "परिवर्तन",
@@ -95,7 +128,20 @@
     "ProjectItem": "परियोजना आइटम",
     "Quality": "गुणवत्ता",
     "QualityItem": "गुणवत्ता आइटम",
-    "Standard": "मानक"
+    "Standard": "मानक",
+    "ProcessMeasure": "प्रक्रिया माप",
+    "ProcessImprovement": "प्रक्रिया सुधार",
+    "KpiDefinition": "KPI",
+    "KpiReading": "KPI पाठ",
+    "KnowledgeCapability": "ज्ञान क्षमता",
+    "TaxonomyTerm": "वर्गीकरण शब्द",
+    "ChangeProgram": "परिवर्तन कार्यक्रम",
+    "QualitySystem": "गुणवत्ता प्रणाली",
+    "QualityControl": "गुणवत्ता नियंत्रण",
+    "EhsStandard": "EHS मानक",
+    "EhsProgram": "EHS कार्यक्रम",
+    "EhsCapability": "EHS क्षमता",
+    "AnalyticsProject": "विश्लेषण परियोजना"
   },
   "agents": {
     "Agent": "एजेंट",
@@ -144,11 +190,25 @@
   "editTitle": "{{resource}} संपादित करें",
   "strategy": {
     "Competitor": "प्रतिस्पर्धी",
-    "StrategyItem": "रणनीति विषय"
+    "StrategyItem": "रणनीति विषय",
+    "StrategicFactor": "रणनीतिक कारक",
+    "InternalAssessment": "आंतरिक आकलन",
+    "RestructureProject": "पुनर्गठन",
+    "StrategicInitiative": "पहल",
+    "UnitStrategy": "इकाई रणनीति",
+    "ExperienceStrategy": "अनुभव रणनीति",
+    "StrategyMessage": "संदेश",
+    "BusinessModel": "व्यापार मॉडल"
   },
   "development": {
     "CatalogueItem": "कैटलॉग आइटम",
-    "DevelopmentProject": "विकास परियोजना"
+    "DevelopmentProject": "विकास परियोजना",
+    "StageGate": "स्टेज गेट",
+    "IpRecord": "आईपी अभिलेख",
+    "TestMarket": "परीक्षण बाज़ार",
+    "WarrantyPolicy": "वारंटी नीति",
+    "RecallPolicy": "रिकॉल नीति",
+    "DesignAuthority": "डिज़ाइन प्राधिकरण"
   },
   "asset": {
     "PhysicalAsset": "भौतिक संपत्ति"

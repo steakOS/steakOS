@@ -336,7 +336,7 @@ export default function ConfigurationPage() {
                     onClick={() => beginUpgrade('GOLD')}
                   >
                     {t('pages.settings.templateUpgradeGold', {
-                      defaultValue: 'Select Gold for development testing',
+                      defaultValue: 'Select Gold (alpha preview)',
                     })}
                   </button>
                 )}
@@ -364,7 +364,7 @@ export default function ConfigurationPage() {
                     {upgradeTarget === 'GOLD'
                       ? t('pages.settings.templateUpgradeConfirmBodyGold', {
                           defaultValue:
-                            'Selects Gold for development testing. Desks stay the Silver set. Produced, installed, and serviced bills of materials can be recorded up to 12 levels. This is not a 99% claim. Existing data stays.',
+                            'Selects Gold, an alpha development preview. It is not for general availability. Desks stay the Silver set. Produced, installed, and serviced bills of materials can be recorded up to 12 levels. Existing data stays.',
                         })
                       : t('pages.settings.templateUpgradeConfirmBody', {
                           defaultValue:

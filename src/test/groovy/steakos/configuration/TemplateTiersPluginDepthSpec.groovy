@@ -135,6 +135,6 @@ class TemplateTiersPluginDepthSpec extends Specification {
         (silver.blurb as String).toLowerCase().contains('advanced')
         gold.openForMetalSelection == true
         !(gold.blurb as String).toLowerCase().contains('coming soon')
-        (gold.blurb as String).toLowerCase().contains('development testing')
+        (gold.blurb as String).toLowerCase().contains('alpha')
     }
 }

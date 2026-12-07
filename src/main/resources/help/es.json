@@ -1,0 +1,94 @@
+{
+  "app.search": {
+    "title": "Búsqueda global",
+    "body": ""
+  },
+  "setup.wizard": {
+    "title": "Asistente de configuración",
+    "body": ""
+  },
+  "training.btc.basic": {
+    "title": "Nociones básicas de Bitcoin",
+    "body": ""
+  },
+  "training.btc.security-advanced": {
+    "title": "Seguridad avanzada de Bitcoin",
+    "body": ""
+  },
+  "system.integrations": {
+    "title": "Centro de integraciones",
+    "body": ""
+  },
+  "integrations.bitcoin": {
+    "title": "Nivel de integración Bitcoin",
+    "body": ""
+  },
+  "integrations.nostr": {
+    "title": "Integración Nostr",
+    "body": ""
+  },
+  "currency.catalog": {
+    "title": "Monedas que usamos",
+    "body": ""
+  },
+  "finance.primaryRail": {
+    "title": "Carril de valor principal y tipo BTC",
+    "body": ""
+  },
+  "finance.payments.live": {
+    "title": "Pagos en vivo (BTCPay Server, experimental)",
+    "body": ""
+  },
+  "finance.ledger": {
+    "title": "Libro mayor",
+    "body": ""
+  },
+  "finance.postingRules": {
+    "title": "Reglas de contabilización",
+    "body": ""
+  },
+  "process.chart": {
+    "title": "Mapas de procesos",
+    "body": ""
+  },
+  "agents.activate": {
+    "title": "Agente Hermes (tokens de API)",
+    "body": ""
+  },
+  "system.import": {
+    "title": "Importación de datos",
+    "body": ""
+  },
+  "system.catalogs": {
+    "title": "Catálogos de administración",
+    "body": ""
+  },
+  "app.about": {
+    "title": "Acerca de steakOS",
+    "body": ""
+  },
+  "security.disclose": {
+    "title": "Informar un problema de seguridad",
+    "body": ""
+  },
+  "app.tour": {
+    "title": "Tour de incorporación",
+    "body": ""
+  },
+  "help.tax.ust": {
+    "title": "Códigos de IVA alemán (USt)",
+    "body": ""
+  },
+  "help.tax.reverseCharge": {
+    "title": "Inversión del sujeto pasivo e intracomunitario",
+    "body": ""
+  },
+  "help.docs.pdf": {
+    "title": "PDF de negocio (A4)",
+    "body": ""
+  },
+  "content.rail": {
+    "title": "Contenido en registros",
+    "body": ""
+  }
+}

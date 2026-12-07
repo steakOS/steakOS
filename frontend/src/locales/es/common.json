@@ -366,6 +366,7 @@
       "assigneeAgent": "Agente cesionario",
       "noAgent": "- ninguno -",
       "status": "Estado",
+      "agentStatusHint": "Estado agéntico {{status}}",
       "filterOpen": "Abierto",
       "filterOverdue": "Atrasado",
       "filterAssigned": "Asignado",
@@ -669,7 +670,7 @@
       },
       "closedBeta": "Beta cerrada",
       "closedBetaNote": "Ola beta cerrada ({{version}}): se basa en 0.1.6 GOLDEN; Centro de integraciones, Compradores/Planta de producción, Ayuda/Ctrl+K; NDA solo por invitación",
-      "ironNote": "Bronce, Plata y Oro están abiertos a la selección. Oro es para pruebas de desarrollo y no es una afirmación del 99%.",
+      "ironNote": "Bronce, Plata y Oro están abiertos a la selección. Oro es una vista previa alfa de desarrollo. No está disponible de forma general.",
       "securityContact": "seguridad@steakos.org",
       "securityReport": "Informar un problema de seguridad"
     },

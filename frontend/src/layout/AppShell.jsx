@@ -85,7 +85,9 @@ function readDeskShellHelpContext(pathname) {
 function formatTierLabel(tier) {
   if (!tier) return ''
   const t = String(tier)
-  return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()
+  const label = t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()
+  if (t.toUpperCase() === 'GOLD') return `${label} · Alpha`
+  return label
 }
 
 function groupContainsPath(group, pathname) {

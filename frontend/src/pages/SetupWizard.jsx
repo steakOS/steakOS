@@ -1889,7 +1889,7 @@ export default function SetupWizard() {
                       label: 'Gold',
                       blurb: t('template.goldBlurb', {
                         defaultValue:
-                          'Development testing — produced, installed, and serviced bills of materials. Not a 99% claim.',
+                          'Alpha — a development preview, not for general availability. Produced, installed, and serviced bills of materials.',
                       }),
                       openForMetalSelection: true,
                     },
@@ -1914,7 +1914,7 @@ export default function SetupWizard() {
                       ? t('template.goldBlurb', {
                           defaultValue:
                             tier.blurb ||
-                            'Development testing — produced, installed, and serviced bills of materials. Not a 99% claim.',
+                            'Alpha — a development preview, not for general availability. Produced, installed, and serviced bills of materials.',
                         })
                       : code === 'BRONZE'
                         ? t('template.bronzeBlurb', {

@@ -176,14 +176,14 @@
   },
   "template": {
     "title": "Choose your starting size",
-    "blurb": "Bronze, Silver, and Gold are open for selection. Gold is for development testing. It is not a 99% claim.",
+    "blurb": "Bronze, Silver, and Gold are open for selection. Gold is an alpha development preview. It is not for general availability.",
     "bronzeBlurb": "Team pack — recommended start",
     "silverBlurb": "Growing company — Advanced sales/finance, Governance, Stakeholder, optional email/Telegram (off by default).",
-    "goldBlurb": "Development testing — produced, installed, and serviced bills of materials. Not a 99% claim.",
+    "goldBlurb": "Alpha — a development preview, not for general availability. Produced, installed, and serviced bills of materials.",
     "available": "Open for selection",
     "comingSoon": "Coming soon",
     "previewOnly": "Preview only",
-    "ladderNote": "Bronze, Silver, and Gold are selectable. Gold is for development testing.",
+    "ladderNote": "Bronze, Silver, and Gold are selectable. Gold is an alpha development preview. It is not for general availability.",
     "notAvailable": "Not productized yet — not open for metal selection",
     "silverLockedHint": "Not open yet. When productized: Sales/Finance Advanced, Governance + Stakeholder desks, optional email/Telegram (off by default)."
   },

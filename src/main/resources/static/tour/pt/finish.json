@@ -4,7 +4,7 @@
     {
       "title": "Você concluiu o tour de integração",
       "icon": "🎉",
-      "text": "Parabéns! Você concluiu o tour de integração do steakOS.\n\nVocê entende a jornada dos conceitos ao uso diário: modelos (Bronze → Gold), assistentes de IA, Bitcoin, Nostr e o mapa de processos APQC.\n\n**Próximo passo:** rode o assistente de configuração no aplicativo. Ele faz algumas perguntas simples, cria a configuração da sua empresa e liga as mesas do metal que você escolher. Bronze, Silver e Gold podem ser escolhidos. Gold é para testes de desenvolvimento e não é uma alegação de 99%.\n\nUse os botões abaixo — não precisa de um servidor de treinamento separado.",
+      "text": "Parabéns! Você concluiu o tour de integração do steakOS.\n\nVocê entende a jornada dos conceitos ao uso diário: modelos (Bronze → Gold), assistentes de IA, Bitcoin, Nostr e o mapa de processos APQC.\n\n**Próximo passo:** rode o assistente de configuração no aplicativo. Ele faz algumas perguntas simples, cria a configuração da sua empresa e liga as mesas do metal que você escolher. Bronze, Silver e Gold podem ser escolhidos. Gold é uma prévia alfa de desenvolvimento. Não é para disponibilidade geral.\n\nUse os botões abaixo — não precisa de um servidor de treinamento separado.",
       "examples": [
         "Continue para o assistente de configuração neste navegador",
         "Ou abra o painel, se você já concluiu a configuração"

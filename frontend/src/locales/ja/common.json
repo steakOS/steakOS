@@ -366,6 +366,7 @@
       "assigneeAgent": "担当エージェント",
       "noAgent": "— なし —",
       "status": "ステータス",
+      "agentStatusHint": "エージェント状態 {{status}}",
       "filterOpen": "未完了",
       "filterOverdue": "期限超過",
       "filterAssigned": "割り当て済み",
@@ -669,7 +670,7 @@
       },
       "closedBeta": "クローズドベータ",
       "closedBetaNote": "クローズドベータの波（{{version}}）— 0.1.6 GOLDEN を土台に、連携ハブ、購買/現場、ヘルプ/Ctrl+K。NDAの招待制",
-      "ironNote": "ブロンズ、シルバー、ゴールドは選択できます。ゴールドは開発テスト用で、99%という主張ではありません。",
+      "ironNote": "ブロンズ、シルバー、ゴールドは選択できます。ゴールドは開発用のアルファプレビューです。一般提供ではありません。",
       "securityContact": "security@steakos.org",
       "securityReport": "セキュリティ問題を報告"
     },

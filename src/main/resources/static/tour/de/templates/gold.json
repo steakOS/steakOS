@@ -1,11 +1,11 @@
 {
   "title": "Gold-Vorlage",
-  "description": "Entwicklungstest — dieselben Desks wie Silver, plus Stücklisten für Produktion, Installation und Service. Kein 99-%-Anspruch.",
+  "description": "Alpha — eine Entwicklungsvorschau, nicht für den allgemeinen Einsatz. Dieselben Desks wie Silver, plus Stücklisten für Produktion, Installation und Service.",
   "pages": [
     {
-      "title": "Entwicklungstest",
+      "title": "Alpha",
       "icon": "🧪",
-      "text": "Gold kann in diesem Stand für den Entwicklungstest gewählt werden. Es nutzt dieselben Desks wie Silver. Sie können drei Stücklisten führen: produziert (pBOM), installiert (iBOM) und Service (sBOM). Jede kann bis zu 12 Ebenen tief sein.\n\nDas ist kein 99-%-Anspruch. Eine Firma, ein Satz Bücher. WhatsApp, WeChat und eine Liste von 100 Spezialisten sind nicht in diesem Stand. Die folgenden Seiten beschreiben die Gold-Richtung. Sie sind keine Liste fertiger Bildschirme.",
+      "text": "Gold kann in diesem Stand als Alpha-Vorschau gewählt werden. Sie ist nicht für den allgemeinen Einsatz. Es nutzt dieselben Desks wie Silver. Sie können drei Stücklisten führen: produziert (pBOM), installiert (iBOM) und Service (sBOM). Jede kann bis zu 12 Ebenen tief sein.\n\nEine Firma, ein Satz Bücher. WhatsApp, WeChat und eine Liste von 100 Spezialisten sind nicht in diesem Stand. Die folgenden Seiten beschreiben die Gold-Richtung. Sie sind keine Liste fertiger Bildschirme.",
       "examples": [
         "Eine Werkstatt erfasst, wie ein Produkt produziert, installiert und gewartet wird"
       ]
