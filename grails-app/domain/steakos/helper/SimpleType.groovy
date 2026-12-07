@@ -33,13 +33,35 @@ class SimpleType implements Classifiable, Serializable {
 
 	private static final long serialVersionUID = 1L
 
+	/** Company that owns this code. */
+	String npubOwner
+
+	/** Which dropdown, for example sales.channel.mode. */
+	String family
+
+	/** Stable value stored on the business row. */
+	String code
+
 	String name
 	String description
 
+	Integer sortOrder = 0
+
+	Boolean enabled = Boolean.TRUE
+
+	/** True when steakOS inserted this code. False when an admin added it. */
+	Boolean seeded = Boolean.FALSE
+
 	static constraints = {
 		DomainTraitConstraints.applyClassifiable(delegate)
+		npubOwner nullable: false, blank: false, maxSize: 200
+		family nullable: false, blank: false, maxSize: 64
+		code nullable: false, blank: false, maxSize: 32, matches: /[A-Z][A-Z0-9_]*/, unique: ['npubOwner', 'family']
 		name nullable: false, blank: false, maxSize: 255
 		description nullable: true, maxSize: 4000
+		sortOrder nullable: true
+		enabled nullable: true
+		seeded nullable: true
 	}
 
 	static mapping = {

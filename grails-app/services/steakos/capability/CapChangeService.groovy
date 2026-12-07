@@ -37,8 +37,24 @@ class CapChangeService {
                 plannedStart: parseDate(fields.plannedStart),
                 plannedEnd  : parseDate(fields.plannedEnd),
                 impactNote  : fields.impactNote as String,
+                phase       : cleanPhase(fields.phase),
+                currentNote : fields.containsKey('currentNote') ? fields.currentNote as String : null,
+                futureNote  : fields.containsKey('futureNote') ? fields.futureNote as String : null,
                 status      : (fields.changeStatus ?: 'PLANNED') as String
         )
+        c.save(failOnError: true, flush: true)
+        return c
+    }
+
+    @Transactional
+    Change updateChange(Long id, String npubOwner, Map fields) {
+        Change c = loadChange(id, npubOwner)
+        if (fields.name) c.name = fields.name as String
+        if (fields.containsKey('description')) c.description = fields.description as String
+        if (fields.containsKey('impactNote')) c.impactNote = fields.impactNote as String
+        if (fields.containsKey('phase')) c.phase = cleanPhase(fields.phase)
+        if (fields.containsKey('currentNote')) c.currentNote = fields.currentNote as String
+        if (fields.containsKey('futureNote')) c.futureNote = fields.futureNote as String
         c.save(failOnError: true, flush: true)
         return c
     }
@@ -166,6 +182,9 @@ class CapChangeService {
                 plannedStart: c.plannedStart,
                 plannedEnd  : c.plannedEnd,
                 impactNote  : c.impactNote,
+                phase       : c.phase,
+                currentNote : c.currentNote,
+                futureNote  : c.futureNote,
                 npubOwner   : c.npubOwner
         ]
     }
@@ -209,6 +228,15 @@ class CapChangeService {
             try { return Date.parse('yyyy-MM-dd', s.substring(0, 10)) } catch (ignored) {}
         }
         null
+    }
+
+    private static String cleanPhase(Object raw) {
+        String phase = raw?.toString()?.trim()
+        if (!phase) return null
+        if (!(phase in ['PLAN', 'DESIGN', 'IMPLEMENT', 'SUSTAIN'])) {
+            throw new IllegalArgumentException("invalid phase: ${phase}")
+        }
+        phase
     }
 
     private static String requireNpub(String n) {

@@ -56,9 +56,10 @@ export const FK_RESOLVE_TARGETS = {
   routeId: { package: 'supplychain', resource: 'ProductionRoute' },
   routeStepId: { package: 'supplychain', resource: 'RouteStep' },
   kpiId: { package: 'capability', resource: 'KpiDefinition' },
+  standardRefId: { package: 'capability', resource: 'Standard' },
   standardId: { package: 'capability', resource: 'EhsStandard' },
   'TaxonomyTerm.parentId': { package: 'capability', resource: 'TaxonomyTerm' },
-  'QualityControl.systemId': { package: 'capability', resource: 'QualitySystem' },
+  'QualityControl.systemId': { package: 'capability', resource: 'Quality' },
   'EhsCapability.programId': { package: 'capability', resource: 'EhsProgram' },
 }
 

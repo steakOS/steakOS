@@ -34,6 +34,8 @@ class CapStandardService {
                 metricCode    : fields.metricCode as String,
                 targetValue   : fields.targetValue as String,
                 unit          : fields.unit as String,
+                processNote   : fields.containsKey('processNote') ? fields.processNote as String : null,
+                benchmarkNote : fields.containsKey('benchmarkNote') ? fields.benchmarkNote as String : null,
                 standardStatus: (fields.standardStatus ?: 'ACTIVE') as String,
                 status        : (fields.standardStatus ?: 'ACTIVE') as String
         )
@@ -49,6 +51,8 @@ class CapStandardService {
         if (fields.containsKey('metricCode')) s.metricCode = fields.metricCode as String
         if (fields.containsKey('targetValue')) s.targetValue = fields.targetValue as String
         if (fields.containsKey('unit')) s.unit = fields.unit as String
+        if (fields.containsKey('processNote')) s.processNote = fields.processNote as String
+        if (fields.containsKey('benchmarkNote')) s.benchmarkNote = fields.benchmarkNote as String
         if (fields.standardStatus) {
             String st = fields.standardStatus as String
             if (!(st in ['ACTIVE', 'INACTIVE'])) throw new IllegalArgumentException("invalid standardStatus: ${st}")
@@ -98,6 +102,8 @@ class CapStandardService {
                 metricCode    : s.metricCode,
                 targetValue   : s.targetValue,
                 unit          : s.unit,
+                processNote   : s.processNote,
+                benchmarkNote : s.benchmarkNote,
                 standardStatus: s.standardStatus,
                 npubOwner     : s.npubOwner
         ]

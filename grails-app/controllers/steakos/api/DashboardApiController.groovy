@@ -153,7 +153,7 @@ class DashboardApiController {
                 [id: 'sales', label: 'Sales & Marketing', package: 'sales',
                  metrics: ['Customer', 'CustomerQuote', 'SalesOrder'],
                  actions: [[label: 'New Quote', route: '/domains/sales/CustomerQuote/new'],
-                           [label: 'Customers', route: '/domains/sales/Customer']]],
+                           [label: 'Customers', route: '/sales?tab=customers']]],
                 [id: 'procurement', label: 'Procurement', package: 'procurement',
                  metrics: ['Vendor', 'PurchaseOrder', 'Receipt'],
                  actions: [[label: 'New PO', route: '/domains/procurement/PurchaseOrder/new'],

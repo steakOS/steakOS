@@ -68,6 +68,17 @@ class Address implements NpubOwned, AccessControl, Classifiable, Attachable, Aud
 
 	Boolean active = Boolean.TRUE
 
+	/** CUSTOMER or VENDOR. Null on an address that is not on a party yet. */
+	String ownerKind
+
+	/** Id of the customer or vendor. Null when ownerKind is null. */
+	Long ownerId
+
+	/** Roles on that party. An address may carry more than one. All false on older rows. */
+	Boolean roleBilling = Boolean.FALSE
+	Boolean roleDelivery = Boolean.FALSE
+	Boolean roleRegistered = Boolean.FALSE
+
 	String formatLine() {
 		String streetPart = [street, streetNo].findAll { it }?.join(' ')
 		String cityPart = [postalCode, city].findAll { it }?.join(' ')
@@ -109,6 +120,11 @@ class Address implements NpubOwned, AccessControl, Classifiable, Attachable, Aud
 		latitude nullable: true, scale: 8
 		longitude nullable: true, scale: 8
 		active nullable: true
+		ownerKind nullable: true, maxSize: 16, inList: ['CUSTOMER', 'VENDOR']
+		ownerId nullable: true
+		roleBilling nullable: true
+		roleDelivery nullable: true
+		roleRegistered nullable: true
 	}
 
 	static mapping = {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The steakOS Authors
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Plus } from 'lucide-react'
 import { meApi } from '../api/client'
@@ -9,10 +9,6 @@ import { isGoldMetal } from '../utils/silverSurfaces'
 import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
 import useRecordView from '../hooks/useRecordView'
 import DeskShell from '../components/desk/DeskShell'
-
-const IBOM_LIST = { bomStage: 'IBOM' }
-const IBOM_DEFAULTS = { bomStage: 'IBOM', bomStatus: 'ACTIVE', structureLevel: 1 }
-const IBOM_HIDDEN = ['bomStage', 'bomStatus', 'structureLevel', 'description']
 
 function GoldListBlock({ title, open, onToggle, reg, newLabel, cancelLabel }) {
   return (
@@ -107,7 +103,6 @@ export default function AdvancedScmDesk() {
   const [info, setInfo] = useState(null)
   const [creditOpen, setCreditOpen] = useState(false)
   const [installedOpen, setInstalledOpen] = useState(false)
-  const [ibomOpen, setIbomOpen] = useState(false)
   const opts = {
     openView,
     onError: (message) => setError(message),
@@ -133,19 +128,6 @@ export default function AdvancedScmDesk() {
     secondaryOf: (row) => row.site || '—',
     secondaryLabel: t('scm.site', { defaultValue: 'Site' }),
     onCreated: () => setInstalledOpen(false),
-  })
-  const ibomReg = useGoldDomainRegister({
-    ...opts,
-    pkg: 'production',
-    resource: 'BillOfMaterials',
-    enabled: true,
-    empty: t('scm.emptyIboms', { defaultValue: 'No installed bills yet.' }),
-    secondaryOf: (row) => [row.bomStage, row.structureLevel != null ? `level ${row.structureLevel}` : null].filter(Boolean).join(' · ') || '—',
-    secondaryLabel: t('scm.stage', { defaultValue: 'Stage' }),
-    listParams: IBOM_LIST,
-    hiddenFields: IBOM_HIDDEN,
-    defaults: IBOM_DEFAULTS,
-    onCreated: () => setIbomOpen(false),
   })
   const newLabel = t('actions.new', { ns: 'common', defaultValue: 'New' })
   const cancelLabel = t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })
@@ -176,14 +158,15 @@ export default function AdvancedScmDesk() {
               newLabel={newLabel}
               cancelLabel={cancelLabel}
             />
-            <GoldListBlock
-              title={t('scm.iboms', { defaultValue: 'Installed bills' })}
-              open={ibomOpen}
-              onToggle={() => setIbomOpen((v) => !v)}
-              reg={ibomReg}
-              newLabel={newLabel}
-              cancelLabel={cancelLabel}
-            />
+            <p className="muted">
+              {t('scm.billsOnForm', {
+                defaultValue:
+                  'Installed and serviced bills are stages on the bill of materials. Open that list to add one when the company is Gold.',
+              })}{' '}
+              <Link to="/domains/production/BillOfMaterials">
+                {t('scm.openBills', { defaultValue: 'Open bills' })}
+              </Link>
+            </p>
           </>
         )}
       />

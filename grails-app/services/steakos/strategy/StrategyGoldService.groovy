@@ -8,6 +8,14 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class StrategyGoldService {
 
+    steakos.helper.SimpleTypeService simpleTypeService
+
+    private String code(String npubOwner, String family, Object value, String fallback) {
+        String owner = npub(npubOwner)
+        simpleTypeService?.ensure(owner)
+        steakos.helper.TypeCodeCatalog.requireCode(owner, family, value, fallback)
+    }
+
     private static final List<String> FACTOR_TYPES = ['ECONOMIC', 'POLITICAL', 'TECHNOLOGY', 'DEMOGRAPHIC', 'SOCIAL', 'ECOLOGICAL', 'IP', 'IP_ACQUISITION']
     private static final List<String> ASSESSMENT_KINDS = ['ORGANIZATION', 'OPERATIONS', 'PROCESS_BASELINE', 'SYSTEMS', 'FINANCIAL', 'COMPETENCY']
     private static final List<String> DEAL_KINDS = ['OPPORTUNITY', 'DUE_DILIGENCE', 'ACQUISITION', 'MERGER', 'DEMERGER', 'DIVESTITURE']
@@ -41,7 +49,7 @@ class StrategyGoldService {
         StrategicFactor row = new StrategicFactor(
             npubOwner: npub(npubOwner),
             name: required(fields.name, 'name'),
-            factorType: oneOf(fields.factorType, FACTOR_TYPES, '', 'type'),
+            factorType: code(npubOwner, 'strategy.factor.type', fields.factorType, 'ECONOMIC'),
             score: fields.score as String,
             unitName: fields.unitName as String,
             status: 'ACTIVE')
@@ -59,7 +67,7 @@ class StrategyGoldService {
         InternalAssessment row = new InternalAssessment(
             npubOwner: npub(npubOwner),
             name: required(fields.name, 'name'),
-            assessmentKind: oneOf(fields.assessmentKind, ASSESSMENT_KINDS, '', 'kind'),
+            assessmentKind: code(npubOwner, 'strategy.assessment.kind', fields.assessmentKind, 'ORGANIZATION'),
             finding: fields.finding as String,
             status: 'ACTIVE')
         row.save(failOnError: true, flush: true)
@@ -76,7 +84,7 @@ class StrategyGoldService {
         RestructureProject row = new RestructureProject(
             npubOwner: npub(npubOwner),
             name: required(fields.name, 'name'),
-            dealKind: oneOf(fields.dealKind, DEAL_KINDS, '', 'kind'),
+            dealKind: code(npubOwner, 'strategy.deal.kind', fields.dealKind, 'OPPORTUNITY'),
             impactNote: fields.impactNote as String,
             status: 'ACTIVE')
         row.save(failOnError: true, flush: true)
@@ -93,7 +101,7 @@ class StrategyGoldService {
         StrategicInitiative row = new StrategicInitiative(
             npubOwner: npub(npubOwner),
             name: required(fields.name, 'name'),
-            phase: oneOf(fields.phase, PHASES, 'SELECT', 'phase'),
+            phase: code(npubOwner, 'strategy.initiative.phase', fields.phase, 'SELECT'),
             note: fields.note as String,
             status: 'ACTIVE')
         row.save(failOnError: true, flush: true)
@@ -142,7 +150,7 @@ class StrategyGoldService {
     Map addMessage(String npubOwner, Map fields) {
         StrategyMessage row = new StrategyMessage(
             npubOwner: npub(npubOwner),
-            audience: oneOf(fields.audience, ['INTERNAL', 'EXTERNAL'], 'INTERNAL', 'audience'),
+            audience: code(npubOwner, 'strategy.message.audience', fields.audience, 'INTERNAL'),
             messageNote: required(fields.messageNote, 'message'),
             status: 'ACTIVE')
         row.save(failOnError: true, flush: true)

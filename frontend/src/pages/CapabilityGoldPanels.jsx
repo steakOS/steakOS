@@ -55,7 +55,7 @@ function KpiOpenList({ openView }) {
   const [loading, setLoading] = useState(true)
   useEffect(() => {
     let cancelled = false
-    domainsApi.list('capability', 'KpiDefinition', { max: 100, sort: 'name', order: 'asc' })
+    domainsApi.list('capability', 'Standard', { max: 100, sort: 'name', order: 'asc' })
       .then((res) => {
         if (cancelled) return
         const items = Array.isArray(res?.items) ? res.items : (Array.isArray(res) ? res : [])
@@ -84,7 +84,7 @@ function KpiOpenList({ openView }) {
         <ul className="inv-list">
           {rows.map((row) => (
             <li key={row.id}>
-              <button type="button" className="btn btn-ghost" onClick={() => openView('capability', 'KpiDefinition', row)}>
+              <button type="button" className="btn btn-ghost" onClick={() => openView('capability', 'Standard', row)}>
                 {row.name || '—'}
               </button>
             </li>
@@ -139,27 +139,18 @@ function ProcessGold() {
 function StandardsGold() {
   const { t } = useTranslation(['desks', 'common'])
   const { viewModal, openView } = useDeskView()
-  const [kpiOpen, setKpiOpen] = useState(false)
   const [readingOpen, setReadingOpen] = useState(false)
-  const opts = { openView, pageSize: 100, defaults: { status: 'ACTIVE' } }
-  const kpisReg = useGoldDomainRegister({
-    ...opts,
-    pkg: 'capability',
-    resource: 'KpiDefinition',
-    enabled: true,
-    empty: t('capability.emptyKpis', { defaultValue: 'No KPIs yet.' }),
-    secondaryOf: (row) => [row.target, row.unit].filter(Boolean).join(' ') || '—',
-    secondaryLabel: t('capability.target', { defaultValue: 'Target' }),
-    onCreated: () => setKpiOpen(false),
-  })
   const readingsReg = useGoldDomainRegister({
-    ...opts,
+    openView,
+    pageSize: 100,
+    defaults: { status: 'ACTIVE' },
     pkg: 'capability',
     resource: 'KpiReading',
     enabled: true,
     empty: t('capability.emptyReadings', { defaultValue: 'No KPI readings yet.' }),
     sortField: 'id',
     nameField: 'period',
+    hiddenFields: ['kpiId'],
     primaryOf: (row) => row.period || '—',
     primaryLabel: t('capability.period', { defaultValue: 'Period' }),
     secondaryOf: (row) => row.readingValue || '—',
@@ -171,7 +162,6 @@ function StandardsGold() {
   return (
     <>
       {viewModal}
-      <GoldListBlock title={t('capability.kpis', { defaultValue: 'KPIs' })} open={kpiOpen} onToggle={() => setKpiOpen((v) => !v)} reg={kpisReg} newLabel={newLabel} cancelLabel={cancelLabel} />
       <GoldListBlock title={t('capability.readings', { defaultValue: 'KPI readings' })} open={readingOpen} onToggle={() => setReadingOpen((v) => !v)} reg={readingsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
     </>
   )
@@ -215,55 +205,17 @@ function KnowledgeGold() {
 }
 
 function ChangesGold() {
-  const { t } = useTranslation(['desks', 'common'])
-  const { viewModal, openView } = useDeskView()
-  const [open, setOpen] = useState(false)
-  const reg = useGoldDomainRegister({
-    openView,
-    pageSize: 100,
-    defaults: { status: 'ACTIVE' },
-    pkg: 'capability',
-    resource: 'ChangeProgram',
-    enabled: true,
-    empty: t('capability.emptyChangePrograms', { defaultValue: 'No change programs yet.' }),
-    secondaryOf: (row) => row.phase || '—',
-    secondaryLabel: t('capability.phase', { defaultValue: 'Phase' }),
-    onCreated: () => setOpen(false),
-  })
-  return (
-    <>
-      {viewModal}
-      <GoldListBlock
-        title={t('capability.changePrograms', { defaultValue: 'Change programs' })}
-        open={open}
-        onToggle={() => setOpen((v) => !v)}
-        reg={reg}
-        newLabel={t('actions.new', { ns: 'common', defaultValue: 'New' })}
-        cancelLabel={t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })}
-      />
-    </>
-  )
+  return null
 }
 
 function QualityGold() {
   const { t } = useTranslation(['desks', 'common'])
   const { viewModal, openView } = useDeskView()
-  const [systemOpen, setSystemOpen] = useState(false)
   const [controlOpen, setControlOpen] = useState(false)
   const [standardOpen, setStandardOpen] = useState(false)
   const [programOpen, setProgramOpen] = useState(false)
   const [capOpen, setCapOpen] = useState(false)
   const opts = { openView, pageSize: 100, defaults: { status: 'ACTIVE' } }
-  const systemsReg = useGoldDomainRegister({
-    ...opts,
-    pkg: 'capability',
-    resource: 'QualitySystem',
-    enabled: true,
-    empty: t('capability.emptySystems', { defaultValue: 'No quality systems yet.' }),
-    secondaryOf: (row) => row.requirementNote || '—',
-    secondaryLabel: t('capability.requirementNote', { defaultValue: 'Requirement' }),
-    onCreated: () => setSystemOpen(false),
-  })
   const controlsReg = useGoldDomainRegister({
     ...opts,
     pkg: 'capability',
@@ -313,7 +265,6 @@ function QualityGold() {
   return (
     <>
       {viewModal}
-      <GoldListBlock title={t('capability.qualitySystems', { defaultValue: 'Quality systems' })} open={systemOpen} onToggle={() => setSystemOpen((v) => !v)} reg={systemsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
       <GoldListBlock title={t('capability.qualityControls', { defaultValue: 'Quality controls' })} open={controlOpen} onToggle={() => setControlOpen((v) => !v)} reg={controlsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
       <GoldListBlock title={t('capability.ehsStandards', { defaultValue: 'EHS standards' })} open={standardOpen} onToggle={() => setStandardOpen((v) => !v)} reg={standardsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
       <GoldListBlock title={t('capability.ehsPrograms', { defaultValue: 'EHS programs' })} open={programOpen} onToggle={() => setProgramOpen((v) => !v)} reg={programsReg} newLabel={newLabel} cancelLabel={cancelLabel} />

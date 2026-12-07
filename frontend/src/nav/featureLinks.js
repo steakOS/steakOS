@@ -180,13 +180,7 @@ export function salesFeatureLinks(t, { showAdvanced = false } = {}) {
       name: t('desk.title', { ns: 'sales' }),
       path: '/sales',
       icon: ShoppingCart,
-      keywords: 'sales quotes orders',
-    },
-    {
-      name: t('features.customersDesk', { defaultValue: 'Customers' }),
-      path: '/customers',
-      icon: Users,
-      keywords: 'customers account hierarchy parent',
+      keywords: 'sales quotes orders customers',
     },
     {
       name: t('features.gtmDesk', { defaultValue: 'go-to-Market' }),

@@ -8,6 +8,8 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class SalesRoadmapService {
 
+    steakos.helper.SimpleTypeService simpleTypeService
+
     private String npub(String npubOwner) {
         String n = npubOwner?.trim()
         if (!n) throw new IllegalArgumentException('company required')
@@ -19,9 +21,10 @@ class SalesRoadmapService {
     }
 
     Map addChannel(String npubOwner, Map fields) {
-        String mode = (fields.mode ?: 'FIELD').toString().toUpperCase()
-        if (!(mode in ['FIELD', 'DIGITAL', 'OUTLET'])) throw new IllegalArgumentException('mode must be FIELD, DIGITAL, or OUTLET')
-        SalesChannel row = new SalesChannel(npubOwner: npub(npubOwner), name: required(fields.name), description: fields.description as String, mode: mode, status: 'ACTIVE')
+        String owner = npub(npubOwner)
+        simpleTypeService?.ensure(owner)
+        String mode = steakos.helper.TypeCodeCatalog.requireCode(owner, 'sales.channel.mode', fields.mode, 'FIELD')
+        SalesChannel row = new SalesChannel(npubOwner: owner, name: required(fields.name), description: fields.description as String, mode: mode, status: 'ACTIVE')
         row.save(failOnError: true, flush: true)
         channel(row)
     }

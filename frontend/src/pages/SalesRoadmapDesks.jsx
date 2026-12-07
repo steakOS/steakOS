@@ -32,42 +32,6 @@ function useSalesRecordView() {
   })
 }
 
-export function CustomersDesk() {
-  const { t } = useTranslation(['desks', 'common'])
-  const { viewModal, openView } = useSalesRecordView()
-  const [error, setError] = useState(null)
-  const [info, setInfo] = useState(null)
-  const [open, setOpen] = useState(false)
-  const customersReg = useGoldDomainRegister({
-    pkg: 'sales',
-    resource: 'Customer',
-    enabled: true,
-    empty: t('sales.emptyCustomers', { defaultValue: 'No customers yet.' }),
-    openView,
-    onError: (message) => setError(message),
-    onInfo: (message) => setInfo(message),
-    onCreated: () => setOpen(false),
-    pageSize: 100,
-  })
-  return (
-    <>
-      {error ? <div className="banner-error">{error}</div> : null}
-      {info ? <div className="banner-info">{info}</div> : null}
-      {viewModal}
-      <DeskShell
-        layout="single"
-        title={t('features.customersDesk', { ns: 'common', defaultValue: 'Customers' })}
-        helpContext={{ desk: 'sales', resource: 'Customer' }}
-        newExpanded={open}
-        onToggleNew={() => setOpen((v) => !v)}
-        newLabel={t('sales.newCustomer', { defaultValue: 'New customer' })}
-        newPanel={customersReg.createPanel}
-        list={customersReg.list}
-      />
-    </>
-  )
-}
-
 export function GoToMarketDesk() {
   const { t } = useTranslation(['desks', 'common'])
   const { viewModal, openView } = useSalesRecordView()

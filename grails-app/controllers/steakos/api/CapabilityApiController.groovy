@@ -307,6 +307,12 @@ class CapabilityApiController {
         wrap { String npub -> capQualityService.toQualityMap(capQualityService.get(params.long('id'), npub)) }
     }
 
+    def qualityUpdate() {
+        wrapBody { String npub, Map body ->
+            capQualityService.toQualityMap(capQualityService.updateQuality(params.long('id'), npub, body))
+        }
+    }
+
     def qualityArchive() {
         wrapBody { String npub, Map body ->
             capQualityService.toQualityMap(capQualityService.archive(params.long('id'), npub))
@@ -363,6 +369,12 @@ class CapabilityApiController {
 
     def changeShow() {
         wrap { String npub -> capChangeService.toChangeMap(capChangeService.get(params.long('id'), npub)) }
+    }
+
+    def changeUpdate() {
+        wrapBody { String npub, Map body ->
+            capChangeService.toChangeMap(capChangeService.updateChange(params.long('id'), npub, body))
+        }
     }
 
     def changeImplement() {

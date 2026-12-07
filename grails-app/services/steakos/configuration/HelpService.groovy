@@ -639,7 +639,7 @@ WeChat is not in this build, and the security checklist still has gaps.
 
 ## Actions
 - Choose **Gold** in the setup wizard, or **Select Gold (alpha preview)** under Settings
-- Open a bill of materials and set the stage: Produced (pBOM), Installed (iBOM), or Serviced (sBOM)
+- Open a bill of materials. Produced (pBOM) is the stage on every metal. Installed (iBOM) and Serviced (sBOM) appear when the company is Gold
 - Add a parent bill of materials to go one level deeper, up to 12
 - Read `GET /api/setup/gold-coverage` for what this preview includes
 
@@ -767,7 +767,7 @@ DEMO companies do not publish. Without bot key, publish stays honest (`stubbed`)
              body: '''# Sales desk
 
 ## Process overview
-SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/reject → order → confirm. Confirming an order can create a draft invoice and connects downstream to **FIN_INVOICE_SETTLE**. Gold companies also get Market, Go to market, and Sales plan tabs on this desk. Customers may name a parent customer. A customer cannot be its own parent. go-to-Market holds modes, showrooms, and partners. CPQ holds a named configuration and a price note. It does not run a pricing-rules engine.
+SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/reject → order → confirm. Confirming an order can create a draft invoice and connects downstream to **FIN_INVOICE_SETTLE**. Gold companies also get Market, Go to market, and Sales plan tabs on this desk. On Gold, this customer form can name a parent customer. The parent may be blank. A customer cannot be its own parent. Bronze and Silver keep the same customer rows and do not show that field. go-to-Market holds modes, showrooms, and partners. CPQ holds a named configuration and a price note. It does not run a pricing-rules engine.
 
 ## Actions
 - **New** customer / quote / order — start the commercial path
@@ -776,7 +776,7 @@ SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/
 - Green **Process** pill — opens the SALES_QUOTE_TO_ORDER process modal
 
 ## Fields
-- Customer: kind (PERSON/ORGANIZATION), contact, preferred currency, taxId, active
+- Customer: kind (PERSON/ORGANIZATION), contact, preferred currency, taxId, active. On Gold, a parent customer. The same rows stay when the company moves up a metal.
 - Quote / order: partner, document currency, lines (catalogue ref, qty, price, tax code)
 - Soft currency warnings when document, partner, and catalogue currencies differ (save still allowed)
 
@@ -940,7 +940,7 @@ Bad or missing rules **block** settle/pay (`POSTING_RULES_*`) — no silent fall
              body: '''# Buyers Desk
 
 ## Process overview
-SYSTEM process **SCM_PO_FULFILL**: vendor → purchase order → send → confirm → receive (stock / Finance payable). Shop floor make-to-stock is a separate process on Shop Floor Control (**SCM_MAKE_TO_STOCK**). Gold companies also get Contract, Sourcing category, and Sourcing plan tabs on this desk. Advanced SCM lists SLA credits, installed configurations, and installed bills. A credit does not post to the ledger. An installed bill is stage IBOM on the bill that already exists. Buyers also lists distribution plans, warehouses, and last-mile shipments. None of them posts stock or calls a carrier.
+SYSTEM process **SCM_PO_FULFILL**: vendor → purchase order → send → confirm → receive (stock / Finance payable). Shop floor make-to-stock is a separate process on Shop Floor Control (**SCM_MAKE_TO_STOCK**). Gold companies also get Contract, Sourcing category, and Sourcing plan tabs on this desk. Advanced SCM lists SLA credits and installed configurations. A credit does not post to the ledger. Installed and serviced stages are fields on the same bill of materials, and they show when the company is Gold. A save on Bronze or Silver does not change a stage already set. Buyers also lists distribution plans, warehouses, and last-mile shipments. None of them posts stock or calls a carrier.
 
 ## Actions
 - **New** vendor / product / service / PO — start procurement
@@ -2631,7 +2631,7 @@ Emitido/confirmado solo Ver.
                 actions << [label: 'General ledger', path: '/finance/transactions']
             }
         } else if (path == '/system/import') {
-            actions << [label: 'Customer master data', path: '/domains/sales/Customer']
+            actions << [label: 'Customer master data', path: '/sales?tab=customers']
             actions << [label: 'Vendor master data', path: '/domains/procurement/Vendor']
         } else if (path == '/roles' || path?.startsWith('/roles/')) {
             actions << [label: 'Invite users', path: '/users']
@@ -2821,7 +2821,7 @@ Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen
 
 ## Aktionen
 - **Gold** im Einrichtungsassistenten wählen, oder unter Einstellungen **Gold (Alpha-Vorschau) wählen**
-- Eine Stückliste öffnen und die Stufe setzen: Produziert (pBOM), Installiert (iBOM) oder Service (sBOM)
+- Eine Stückliste öffnen. Produziert (pBOM) gilt auf jedem Metall. Installiert (iBOM) und Service (sBOM) erscheinen, wenn die Firma Gold ist
 - Eine übergeordnete Stückliste setzen, um eine Ebene tiefer zu gehen, bis 12
 - `GET /api/setup/gold-coverage` lesen, um zu sehen, was diese Vorschau enthält
 
@@ -2880,7 +2880,7 @@ Fehlt ein Desk in der Nav: Rollen-**See** und freigeschaltete Familien prüfen.
             'sales.desk': '''# Innendienst
 
 ## Prozessüberblick
-SYSTEM-Prozess **SALES_QUOTE_TO_ORDER**: Kunde → Angebot → senden → annehmen/ablehnen → Auftrag → bestätigen. Verbindet sich mit **FIN_INVOICE_SETTLE**. Gold-Firmen sehen hier zusätzlich die Tabs Markt, Markteinführung und Vertriebsplan. Ein Kunde kann einen übergeordneten Kunden nennen. Ein Kunde kann nicht sein eigener Vorgänger sein. Markteinführung hält Modi, Showrooms und Partner. CPQ hält eine benannte Konfiguration und eine Preisnotiz. Es ist keine Preisregel-Maschine.
+SYSTEM-Prozess **SALES_QUOTE_TO_ORDER**: Kunde → Angebot → senden → annehmen/ablehnen → Auftrag → bestätigen. Verbindet sich mit **FIN_INVOICE_SETTLE**. Gold-Firmen sehen hier zusätzlich die Tabs Markt, Markteinführung und Vertriebsplan. Auf Gold kann dieses Kundenformular einen übergeordneten Kunden nennen. Der Vorgänger darf leer bleiben. Ein Kunde kann nicht sein eigener Vorgänger sein. Bronze und Silber behalten dieselben Kundenzeilen und zeigen das Feld nicht. Markteinführung hält Modi, Showrooms und Partner. CPQ hält eine benannte Konfiguration und eine Preisnotiz. Es ist keine Preisregel-Maschine.
 
 ## Aktionen
 - **Neu** Kunde/Angebot/Auftrag
@@ -2889,7 +2889,7 @@ SYSTEM-Prozess **SALES_QUOTE_TO_ORDER**: Kunde → Angebot → senden → annehm
 - Grüne **Prozess**-Pille — SALES_QUOTE_TO_ORDER
 
 ## Felder
-Kunde (Art, Kontakt, Währung, taxId); Angebot/Auftrag (Belegwährung, Positionen, Steuer).
+Kunde (Art, Kontakt, Währung, taxId; auf Gold ein übergeordneter Kunde); Angebot/Auftrag (Belegwährung, Positionen, Steuer).
 
 ## Besondere Situationen
 Office darf anlegen, aber kein Geld ausgleichen. Ohne Kunde kein Angebot.
@@ -2901,7 +2901,7 @@ Office darf anlegen, aber kein Geld ausgleichen. Ohne Kunde kein Angebot.
             'scm.desk': '''# Einkaufs-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozess **SCM_PO_FULFILL**: Lieferant → Bestellung → senden → bestätigen → Wareneingang. Shopfloor separat (**SCM_MAKE_TO_STOCK**). Gold-Firmen sehen hier zusätzlich die Tabs Vertrag, Beschaffungskategorie und Beschaffungsplan. Advanced SCM listet SLA-Gutschriften, installierte Konfigurationen und installierte Stücklisten. Eine Gutschrift bucht nicht ins Hauptbuch. Eine installierte Stückliste ist die Stufe IBOM der vorhandenen Stückliste. Einkauf listet auch Verteilpläne, Lager und die letzte Meile. Keines davon bucht Bestand oder ruft einen Spediteur.
+SYSTEM-Prozess **SCM_PO_FULFILL**: Lieferant → Bestellung → senden → bestätigen → Wareneingang. Shopfloor separat (**SCM_MAKE_TO_STOCK**). Gold-Firmen sehen hier zusätzlich die Tabs Vertrag, Beschaffungskategorie und Beschaffungsplan. Advanced SCM listet SLA-Gutschriften und installierte Konfigurationen. Eine Gutschrift bucht nicht ins Hauptbuch. Installierte und Service-Stufen sind Felder derselben Stückliste und erscheinen, wenn die Firma Gold ist. Ein Speichern auf Bronze oder Silber ändert eine gesetzte Stufe nicht. Einkauf listet auch Verteilpläne, Lager und die letzte Meile. Keines davon bucht Bestand oder ruft einen Spediteur.
 
 ## Aktionen
 - **Neu** Lieferant/Produkt/Service/Bestellung
@@ -3906,7 +3906,7 @@ WeChat no está en esta versión, y la lista de comprobación de seguridad todav
 
 ## Acciones
 - Elegir **Gold** en el asistente, o **Seleccionar Gold (vista previa alfa)** en Configuración
-- Abrir una lista de materiales y fijar la etapa: Producida (pBOM), Instalada (iBOM) o Servicio (sBOM)
+- Abrir una lista de materiales. Producida (pBOM) es la etapa en todo metal. Instalada (iBOM) y de servicio (sBOM) aparecen cuando la empresa es Gold
 - Añadir una lista padre para bajar un nivel, hasta 12
 - Leer `GET /api/setup/gold-coverage` para ver qué incluye esta vista previa
 
@@ -3963,7 +3963,7 @@ Si falta un escritorio en la nav: revisar **See** y familias habilitadas.
             'sales.desk': '''# Escritorio de ventas
 
 ## Resumen del proceso
-Proceso SYSTEM **SALES_QUOTE_TO_ORDER**: cliente → oferta → enviar → aceptar/rechazar → pedido → confirmar. Conecta con **FIN_INVOICE_SETTLE**. Las empresas Gold también ven aquí las pestañas Mercado, Salida al mercado y Plan de ventas. Un cliente puede nombrar un cliente padre. Un cliente no puede ser su propio padre. Salida al mercado guarda modos, salas de exposición y socios. CPQ guarda una configuración con nombre y una nota de precio. No es un motor de reglas de precio.
+Proceso SYSTEM **SALES_QUOTE_TO_ORDER**: cliente → oferta → enviar → aceptar/rechazar → pedido → confirmar. Conecta con **FIN_INVOICE_SETTLE**. Las empresas Gold también ven aquí las pestañas Mercado, Salida al mercado y Plan de ventas. En Gold, este formulario de cliente puede nombrar un cliente padre. El padre puede quedar en blanco. Un cliente no puede ser su propio padre. Bronze y Silver conservan las mismas filas y no muestran ese campo. Salida al mercado guarda modos, salas de exposición y socios. CPQ guarda una configuración con nombre y una nota de precio. No es un motor de reglas de precio.
 
 ## Acciones
 - **Nuevo** cliente/oferta/pedido
@@ -3972,7 +3972,7 @@ Proceso SYSTEM **SALES_QUOTE_TO_ORDER**: cliente → oferta → enviar → acept
 - Pastilla verde **Proceso** — SALES_QUOTE_TO_ORDER
 
 ## Campos
-Cliente (tipo, contacto, moneda, taxId); oferta/pedido (moneda del documento, líneas, impuesto).
+Cliente (tipo, contacto, moneda, taxId; en Gold un cliente padre); oferta/pedido (moneda del documento, líneas, impuesto).
 
 ## Situaciones especiales
 Office puede crear pero no liquidar dinero. Sin cliente no hay oferta.
@@ -3984,7 +3984,7 @@ Office puede crear pero no liquidar dinero. Sin cliente no hay oferta.
             'scm.desk': '''# Escritorio de compradores
 
 ## Resumen del proceso
-Proceso SYSTEM **SCM_PO_FULFILL**: proveedor → OC → enviar → confirmar → recibir. Taller aparte (**SCM_MAKE_TO_STOCK**). Las empresas Gold también ven aquí las pestañas Contrato, Categoría de abastecimiento y Plan de abastecimiento. SCM avanzado lista créditos de SLA, configuraciones instaladas y listas instaladas. Un crédito no se contabiliza. Una lista instalada es la etapa IBOM de la lista que ya existe. Compradores también lista planes de distribución, almacenes y la última milla. Ninguno contabiliza stock ni llama a un transportista.
+Proceso SYSTEM **SCM_PO_FULFILL**: proveedor → OC → enviar → confirmar → recibir. Taller aparte (**SCM_MAKE_TO_STOCK**). Las empresas Gold también ven aquí las pestañas Contrato, Categoría de abastecimiento y Plan de abastecimiento. SCM avanzado lista créditos de SLA y configuraciones instaladas. Un crédito no se contabiliza. Las etapas instalada y de servicio son campos de la misma lista de materiales y aparecen cuando la empresa es Gold. Guardar en Bronze o Silver no cambia una etapa ya fijada. Compradores también lista planes de distribución, almacenes y la última milla. Ninguno contabiliza stock ni llama a un transportista.
 
 ## Acciones
 - **Nuevo** proveedor/producto/servicio/OC

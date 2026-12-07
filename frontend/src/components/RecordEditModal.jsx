@@ -16,7 +16,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react'
-import { catalogueApi, domainsApi, salesApi, scmApi } from '../api/client'
+import { catalogueApi, domainsApi, meApi, salesApi, scmApi } from '../api/client'
 import TaskAssigneeSelect from './TaskAssigneeSelect'
 import DocumentLinesEditor, {
   emptyDocLine,
@@ -24,7 +24,8 @@ import DocumentLinesEditor, {
 } from './DocumentLinesEditor'
 import ContentRail from './ContentRail'
 import MasterEntityFields from '../forms/MasterEntityFields'
-import { getMasterFormSpec } from '../forms/masterFormSpecs'
+import { getMasterFormSpec, specForMetal } from '../forms/masterFormSpecs'
+import { isGoldMetal } from '../utils/silverSurfaces'
 import { domainGroupLabel, domainResourceLabel } from '../utils/domainLabels'
 import { isContentCompanionHost } from '../utils/contentCompanion'
 import { statusBadgeClass } from '../utils/humanize'
@@ -156,9 +157,22 @@ export default function RecordEditModal({
 }) {
   const { t } = useTranslation(['common', 'domain'])
   const isTask = pkg === 'core' && resource === 'Task'
+  const [gold, setGold] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    meApi
+      .get()
+      .then((me) => {
+        if (!cancelled) setGold(isGoldMetal(me?.templateTier))
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
   const masterSpec = useMemo(
-    () => (isTask ? null : getMasterFormSpec(pkg, resource)),
-    [isTask, pkg, resource],
+    () => (isTask ? null : specForMetal(getMasterFormSpec(pkg, resource), gold)),
+    [isTask, pkg, resource, gold],
   )
   const isMaster = !!masterSpec
   const isPurchaseOrder = resource === 'PurchaseOrder'
@@ -259,6 +273,8 @@ export default function RecordEditModal({
         } else if (isSalesOrder) {
           // Sales API map includes lines; domains get often omits them.
           row = await salesApi.orders.get(recordId)
+        } else if (pkg === 'sales' && resource === 'Customer') {
+          row = await salesApi.customers.get(recordId)
         } else {
           row = await domainsApi.get(pkg, resource, recordId)
         }

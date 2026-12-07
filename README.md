@@ -111,6 +111,8 @@ winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 
 **SMB R2.0 V0.3.5** continues from 0.3.4. The Gold registers sit on the existing desks as lists, with selects, Help, and translations. Gold is an alpha development preview. It is not for general availability.
 
+**SMB R2.0 V0.3.6** continues from 0.3.5. A customer, a bill of materials, a standard, a quality record, and an org change each stay one object. A higher metal adds fields on that object. Customers and vendors can hold several addresses. Gold kind lists use company type codes. Gold is an alpha development preview. It is not for general availability.
+
 ---
 
 ## What steakOS is

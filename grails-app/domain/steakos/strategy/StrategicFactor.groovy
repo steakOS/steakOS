@@ -18,7 +18,7 @@ class StrategicFactor implements NpubOwned, AccessControl, Classifiable, Seriali
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
-		factorType nullable: false, blank: false, maxSize: 32, inList: ['ECONOMIC', 'POLITICAL', 'TECHNOLOGY', 'DEMOGRAPHIC', 'SOCIAL', 'ECOLOGICAL', 'IP', 'IP_ACQUISITION']
+		factorType nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('strategy.factor.type')
 		score nullable: true, maxSize: 64
 		unitName nullable: true, maxSize: 255
 	}

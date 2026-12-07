@@ -45,6 +45,8 @@ import ProcessMap from '../components/ProcessMap'
 import TaskAssigneeSelect from '../components/TaskAssigneeSelect'
 import { hasMasterFormSpec } from '../forms/masterFormSpecs'
 import useRecordView from '../hooks/useRecordView'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import TypeCodeSelect from '../components/TypeCodeSelect'
 import PendingContentComposer, {
   attachPendingContent,
 } from '../components/PendingContentComposer'
@@ -101,6 +103,19 @@ const CAPABILITY_CONTENT_RESOURCES = new Set([
 
 export default function CapabilityHub() {
   const { t, i18n } = useTranslation(['desks', 'common', 'content', 'processes'])
+  const [gold, setGold] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    meApi
+      .get()
+      .then((me) => {
+        if (!cancelled) setGold(isGoldMetal(me?.templateTier))
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
   const loadAllRef = useRef(null)
   const getBelowFieldsRef = useRef(null)
   const refreshItemsRef = useRef(null)
@@ -1933,7 +1948,9 @@ export default function CapabilityHub() {
       onSubmit={(e) => {
         e.preventDefault()
         run('qual', async () => {
-          const q = await capabilityApi.qualities.create(qualForm)
+          const body = { ...qualForm }
+          if (!gold) delete body.requirementNote
+          const q = await capabilityApi.qualities.create(body)
           if (pendingQualityContent.length) {
             await attachPendingContent(
               'capability',
@@ -1978,6 +1995,16 @@ export default function CapabilityHub() {
           onChange={(e) => setQualForm((f) => ({ ...f, qualityCode: e.target.value }))}
         />
       </label>
+      {gold ? (
+        <label>
+          Requirement
+          <textarea
+            rows={2}
+            value={qualForm.requirementNote || ''}
+            onChange={(e) => setQualForm((f) => ({ ...f, requirementNote: e.target.value }))}
+          />
+        </label>
+      ) : null}
       <PendingContentComposer
         package="capability"
         resource="Quality"
@@ -2000,7 +2027,13 @@ export default function CapabilityHub() {
         onSubmit={(e) => {
           e.preventDefault()
           run('chg', async () => {
-            const c = await capabilityApi.changes.create(chgForm)
+            const body = { ...chgForm }
+            if (!gold) {
+              delete body.phase
+              delete body.currentNote
+              delete body.futureNote
+            }
+            const c = await capabilityApi.changes.create(body)
             if (pendingChangeContent.length) {
               await attachPendingContent(
                 'capability',
@@ -2046,6 +2079,35 @@ export default function CapabilityHub() {
             onChange={(e) => setChgForm((f) => ({ ...f, impactNote: e.target.value }))}
           />
         </label>
+        {gold ? (
+          <>
+            <label>
+              Phase
+              <TypeCodeSelect
+                family="capability.change.phase"
+                name="phase"
+                value={chgForm.phase || ''}
+                onChange={(e) => setChgForm((f) => ({ ...f, phase: e.target.value }))}
+              />
+            </label>
+            <label>
+              Current
+              <textarea
+                rows={2}
+                value={chgForm.currentNote || ''}
+                onChange={(e) => setChgForm((f) => ({ ...f, currentNote: e.target.value }))}
+              />
+            </label>
+            <label>
+              Future
+              <textarea
+                rows={2}
+                value={chgForm.futureNote || ''}
+                onChange={(e) => setChgForm((f) => ({ ...f, futureNote: e.target.value }))}
+              />
+            </label>
+          </>
+        ) : null}
         <PendingContentComposer
           package="capability"
           resource="Change"
@@ -2152,7 +2214,12 @@ export default function CapabilityHub() {
         onSubmit={(e) => {
           e.preventDefault()
           run('std', async () => {
-            const created = await capabilityApi.standards.create(stdForm)
+            const body = { ...stdForm }
+            if (!gold) {
+              delete body.processNote
+              delete body.benchmarkNote
+            }
+            const created = await capabilityApi.standards.create(body)
             if (pendingStandardContent.length && created?.id != null) {
               await attachPendingContent(
                 'capability',
@@ -2207,6 +2274,25 @@ export default function CapabilityHub() {
             onChange={(e) => setStdForm((f) => ({ ...f, unit: e.target.value }))}
           />
         </label>
+        {gold ? (
+          <>
+            <label>
+              Process note
+              <input
+                value={stdForm.processNote || ''}
+                onChange={(e) => setStdForm((f) => ({ ...f, processNote: e.target.value }))}
+              />
+            </label>
+            <label>
+              Benchmark note
+              <textarea
+                rows={2}
+                value={stdForm.benchmarkNote || ''}
+                onChange={(e) => setStdForm((f) => ({ ...f, benchmarkNote: e.target.value }))}
+              />
+            </label>
+          </>
+        ) : null}
         <PendingContentComposer
           package="capability"
           resource="Standard"
@@ -4001,6 +4087,31 @@ export default function CapabilityHub() {
         <h2 className="section-label" style={{ marginTop: 0 }}>
           Items · {selectedQuality.name}
         </h2>
+        {gold ? (
+          <form
+            className="form-grid"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const fd = new FormData(e.currentTarget)
+              run('qualReq', async () => {
+                const updated = await capabilityApi.qualities.update(selectedQuality.id, {
+                  requirementNote: String(fd.get('requirementNote') || '').trim() || null,
+                })
+                setSelectedQuality(updated)
+                setInfo(t('toast.saved', { ns: 'common', defaultValue: 'Saved' }))
+                await loadAllRef.current?.()
+              })
+            }}
+          >
+            <label>
+              Requirement
+              <textarea name="requirementNote" rows={2} defaultValue={selectedQuality.requirementNote || ''} />
+            </label>
+            <button type="submit" className="btn" disabled={!!busy}>
+              {t('actions.save', { ns: 'common' })}
+            </button>
+          </form>
+        ) : null}
         <form
           className="form-grid"
           onSubmit={(e) => {
@@ -4152,13 +4263,18 @@ export default function CapabilityHub() {
             e.preventDefault()
             const fd = new FormData(e.currentTarget)
             run('stdSave', async () => {
-              const updated = await capabilityApi.standards.update(selectedStandard.id, {
+              const payload = {
                 name: String(fd.get('name') || '').trim(),
                 description: String(fd.get('description') || '').trim() || null,
                 metricCode: String(fd.get('metricCode') || '').trim() || null,
                 targetValue: String(fd.get('targetValue') || '').trim() || null,
                 unit: String(fd.get('unit') || '').trim() || null,
-              })
+              }
+              if (gold) {
+                payload.processNote = String(fd.get('processNote') || '').trim() || null
+                payload.benchmarkNote = String(fd.get('benchmarkNote') || '').trim() || null
+              }
+              const updated = await capabilityApi.standards.update(selectedStandard.id, payload)
               setSelectedStandard(updated)
               setInfo(t('toast.saved', { ns: 'common', defaultValue: 'Saved' }))
               await loadAllRef.current?.()
@@ -4192,6 +4308,18 @@ export default function CapabilityHub() {
             {t('wb.unit', { ns: 'common' })}
             <input name="unit" defaultValue={selectedStandard.unit || ''} />
           </label>
+          {gold ? (
+            <>
+              <label>
+                Process note
+                <input name="processNote" defaultValue={selectedStandard.processNote || ''} />
+              </label>
+              <label>
+                Benchmark note
+                <textarea name="benchmarkNote" rows={2} defaultValue={selectedStandard.benchmarkNote || ''} />
+              </label>
+            </>
+          ) : null}
           <button type="submit" className="btn btn-primary" disabled={!!busy}>
             {t('actions.save', { ns: 'common' })}
           </button>
@@ -4212,6 +4340,46 @@ export default function CapabilityHub() {
         <h2 className="section-label" style={{ marginTop: 0 }}>
           Lines · {selectedChange.name}
         </h2>
+        {gold ? (
+          <form
+            className="form-grid"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const fd = new FormData(e.currentTarget)
+              run('chgGold', async () => {
+                const updated = await capabilityApi.changes.update(selectedChange.id, {
+                  phase: String(fd.get('phase') || '').trim() || null,
+                  currentNote: String(fd.get('currentNote') || '').trim() || null,
+                  futureNote: String(fd.get('futureNote') || '').trim() || null,
+                })
+                setSelectedChange(updated)
+                setInfo(t('toast.saved', { ns: 'common', defaultValue: 'Saved' }))
+                await loadAllRef.current?.()
+              })
+            }}
+          >
+            <label>
+              Phase
+              <TypeCodeSelect
+                family="capability.change.phase"
+                name="phase"
+                value={selectedChange.phase || ''}
+                onChange={(e) => setSelectedChange((row) => ({ ...row, phase: e.target.value }))}
+              />
+            </label>
+            <label>
+              Current
+              <textarea name="currentNote" rows={2} defaultValue={selectedChange.currentNote || ''} />
+            </label>
+            <label>
+              Future
+              <textarea name="futureNote" rows={2} defaultValue={selectedChange.futureNote || ''} />
+            </label>
+            <button type="submit" className="btn" disabled={!!busy}>
+              {t('actions.save', { ns: 'common' })}
+            </button>
+          </form>
+        ) : null}
         <form
           className="form-grid"
           onSubmit={(e) => {

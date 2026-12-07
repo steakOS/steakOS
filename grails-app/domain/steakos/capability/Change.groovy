@@ -42,6 +42,12 @@ class Change implements NpubOwned, AccessControl, Classifiable, Attachable, Seri
 	Date plannedStart
 	Date plannedEnd
 	String impactNote
+	/** Gold. PLAN | DESIGN | IMPLEMENT | SUSTAIN. Blank on lower metals. */
+	String phase
+	/** Gold. */
+	String currentNote
+	/** Gold. */
+	String futureNote
 
 	static constraints = {
 		DomainTraitConstraints.applyNpubOwned(delegate)
@@ -55,12 +61,17 @@ class Change implements NpubOwned, AccessControl, Classifiable, Attachable, Seri
 		plannedStart nullable: true
 		plannedEnd nullable: true
 		impactNote nullable: true, maxSize: 4000
+		phase nullable: true, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('capability.change.phase')
+		currentNote nullable: true, maxSize: 4000
+		futureNote nullable: true, maxSize: 4000
 	}
 
 	static mapping = {
 		table 'change_request'
 		description type: 'text'
 		impactNote type: 'text'
+		currentNote type: 'text'
+		futureNote type: 'text'
 		changeStatus index: 'cap_change_status_idx'
 	}
 }

@@ -40,6 +40,10 @@ class Standard implements NpubOwned, AccessControl, Classifiable, Attachable, Se
 	String metricCode
 	String targetValue
 	String unit
+	/** Gold. A process this KPI is about. Blank on lower metals. */
+	String processNote
+	/** Gold. A benchmark note. Blank on lower metals. */
+	String benchmarkNote
 	/** ACTIVE | INACTIVE */
 	String standardStatus = 'ACTIVE'
 
@@ -53,11 +57,14 @@ class Standard implements NpubOwned, AccessControl, Classifiable, Attachable, Se
 		metricCode nullable: true, maxSize: 64
 		targetValue nullable: true, maxSize: 128
 		unit nullable: true, maxSize: 64
+		processNote nullable: true, maxSize: 255
+		benchmarkNote nullable: true, maxSize: 4000
 		standardStatus nullable: false, blank: false, maxSize: 32,
 				inList: ['ACTIVE', 'INACTIVE']
 	}
 
 	static mapping = {
 		description type: 'text'
+		benchmarkNote type: 'text'
 	}
 }

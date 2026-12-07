@@ -29,6 +29,7 @@ import steakos.supplychain.*
 class ScmApiController {
 
     ScmVendorService scmVendorService
+    steakos.helper.PartyAddressService partyAddressService
     ScmProductService scmProductService
     ScmPurchaseService scmPurchaseService
     ScmBomService scmBomService
@@ -72,6 +73,24 @@ class ScmApiController {
     def vendorUpdate() {
         wrapBody { String npub, Map body ->
             scmVendorService.toMap(scmVendorService.updateVendor(params.long('id'), npub, body))
+        }
+    }
+
+    def vendorAddresses() {
+        wrap { String npub ->
+            [items: partyAddressService.list(npub, 'VENDOR', params.long('id'))]
+        }
+    }
+
+    def vendorAddressCreate() {
+        wrapBody { String npub, Map body ->
+            [status: 201, body: partyAddressService.create(npub, 'VENDOR', params.long('id'), body)]
+        }
+    }
+
+    def vendorAddressUpdate() {
+        wrapBody { String npub, Map body ->
+            partyAddressService.update(npub, 'VENDOR', params.long('id'), params.long('addressId'), body)
         }
     }
 

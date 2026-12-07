@@ -1088,12 +1088,12 @@
     "optionalBomItem": "任意 — 既定は部品の製品名"
   },
   "toast": {
-    "namedCreated": "{{what}} {{name}} を作成しました",
-    "namedCreatedId": "{{what}} {{name}} を作成しました",
-    "namedStatus": "{{what}}「{{name}}」— {{status}}",
-    "numberOpened": "{{what}} {{number}} を開きました",
-    "numberStatus": "{{what}} {{number}} → {{status}}",
-    "numberAmount": "{{what}} {{number}} · {{amount}} EUR",
+    "namedCreated": "{{name}} を作成しました",
+    "namedCreatedId": "{{name}} を作成しました",
+    "namedStatus": "「{{name}}」— {{status}}",
+    "numberOpened": "{{number}} を開きました",
+    "numberStatus": "{{number}} → {{status}}",
+    "numberAmount": "{{number}} · {{amount}} EUR",
     "sent": "{{number}} を送付しました",
     "rejected": "{{name}} を却下しました",
     "cancelled": "{{number}} をキャンセルしました",

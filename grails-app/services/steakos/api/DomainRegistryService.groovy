@@ -24,6 +24,7 @@ import steakos.finance.Invoice
 import steakos.finance.JournalEntry
 import steakos.finance.JournalLine
 import steakos.helper.Countries
+import steakos.helper.SimpleTypeService
 import steakos.helper.AssignableSupport
 import steakos.capability.ProjectItem
 import steakos.capability.ProjectItemAssignee
@@ -48,6 +49,7 @@ class DomainRegistryService {
 
     GrailsApplication grailsApplication
     SpringSecurityService springSecurityService
+    SimpleTypeService simpleTypeService
     AicBridgeService aicBridgeService
     steakos.catalogue.CatalogueService catalogueService
     steakos.asset.AssetBasicsService assetBasicsService
@@ -77,6 +79,7 @@ class DomainRegistryService {
             'taxStatus', 'jurisdiction', 'payrollStatus', 'personRef', 'period',
             // sales S-S0
             'customerKind', 'email', 'phone', 'contactName', 'customerNpub', 'taxId',
+            'ownerKind',
             'quoteNumber', 'quoteStatus', 'orderNumber', 'orderStatus', 'productRefType',
             // sales Advanced CRM opportunity (OI-S08)
             'stage', 'contactEmail', 'source',
@@ -96,6 +99,7 @@ class DomainRegistryService {
             'assigneeHumanNpub',
             // capability processes
             'processKind', 'processCode', 'processStatus', 'versionLabel', 'ownerRef',
+            'processNote', 'benchmarkNote', 'requirementNote', 'phase', 'currentNote', 'futureNote',
             'stepCode', 'deskHint', 'outcomeStatus', 'actorHint',
             // strategy / development / asset G4 thin
             'itemKind', 'projectKind', 'projectStatus', 'itemStatus', 'assetTag', 'location', 'ownerName',
@@ -149,7 +153,7 @@ class DomainRegistryService {
             // digital Gold registers
             'principleId', 'boardId', 'changeId', 'courseId', 'fixedAssetId', 'parentCustomerId',
             'routeId', 'routeStepId',
-            'kpiId', 'parentId', 'standardId', 'programId'
+            'kpiId', 'standardRefId', 'parentId', 'standardId', 'programId', 'ownerId'
     ].asImmutable()
 
     private static final List INTEGER_FIELDS = [
@@ -219,7 +223,8 @@ class DomainRegistryService {
             'enabled', 'active', 'systemAccount', 'posted', 'recurring',
             'isService', 'trackLots', 'itManaged',
             'financialDepreciation', 'requiresMaintenance',
-            'canBeSold', 'canBeBought'
+            'canBeSold', 'canBeBought',
+            'roleBilling', 'roleDelivery', 'roleRegistered'
     ].asImmutable()
 
     Class resolve(String pkg, String resource) {
@@ -528,6 +533,7 @@ class DomainRegistryService {
             instance['npubOwner'] = activeNpub.trim()
         }
         validateCurrencyWrite(instance)
+        if (activeNpub?.trim()) simpleTypeService?.ensure(activeNpub.trim())
         applyStockMoveDefaults(instance)
         applyAgentTaskStatusDefaults(instance)
         guardAicAssignment(instance)
@@ -571,6 +577,7 @@ class DomainRegistryService {
             }
         }
         validateCurrencyWrite(instance)
+        if (activeNpub?.trim()) simpleTypeService?.ensure(activeNpub.trim())
         applyStockMoveDefaults(instance)
         guardAicAssignment(instance)
         if (instance instanceof ProjectItem) {
@@ -704,6 +711,14 @@ class DomainRegistryService {
 
         // Ensure allow-listed bindable props appear even if not in constrainedProperties
         ensureAllowListed(domainClass, fields, seen)
+        String typeName = domainClass?.simpleName
+        fields.each { Map f ->
+            String family = steakos.helper.TypeCodeCatalog.familyFor(typeName, f.name as String)
+            if (family) {
+                f.type = 'enum'
+                f.catalogFamily = family
+            }
+        }
 
         // G4 light families: hide trait noise and optional FKs on create/edit forms
         String shortPkg = pkg?.toString()?.toLowerCase()
@@ -716,6 +731,11 @@ class DomainRegistryService {
         }
         if (shortPkg in ['supplychain']) {
             fields = fields.findAll { Map f -> !(f.name in SUPPLYCHAIN_FORM_HIDE) }
+        }
+        if (domainClass?.simpleName in ['Standard', 'Quality', 'Change']) {
+            fields = fields.findAll { Map f ->
+                !(f.name in ['processNote', 'benchmarkNote', 'requirementNote', 'phase', 'currentNote', 'futureNote'])
+            }
         }
 
         // PaymentOption.invoice is an association, not invoiceId. The binder already accepts invoiceId.
@@ -1259,6 +1279,12 @@ class DomainRegistryService {
         }
         STRING_FIELDS.each { String p ->
             if (body.containsKey(p) && instance.hasProperty(p)) {
+                if (p == 'currencyCode') {
+                    // "EUR — Euro" and a blank default both become the ISO code.
+                    String code = steakos.configuration.CompanyCurrencyService.normalizeCode(body[p]?.toString())
+                    instance[p] = code ?: 'EUR'
+                    return
+                }
                 instance[p] = body[p]
             }
         }
@@ -1278,6 +1304,16 @@ class DomainRegistryService {
             }
         }
         LONG_FIELDS.each { String p ->
+            // Blank parent clears the link. Omitting the key leaves a parent set on a higher metal.
+            if (p == 'parentCustomerId' && instance.hasProperty(p) && body.containsKey(p)) {
+                def rawParent = body[p]
+                if (rawParent == null || rawParent.toString().trim() == '') {
+                    instance[p] = null
+                } else {
+                    instance[p] = rawParent as Long
+                }
+                return
+            }
             if (body.containsKey(p) && instance.hasProperty(p) && body[p] != null && body[p] != '') {
                 // Skip GORM association synthetic FKs (read-only); bound via association below.
                 // StockMove has a real Long productId (no Product association) — still assign there.
@@ -1525,9 +1561,9 @@ class DomainRegistryService {
     private static void applyCapabilityRefs(Class domainClass, List fields) {
         String simple = domainClass?.simpleName
         Map spec = null
-        if (simple == 'KpiReading') spec = [kpiId: 'KpiDefinition']
+        if (simple == 'KpiReading') spec = [standardRefId: 'Standard']
         else if (simple == 'TaxonomyTerm') spec = [parentId: 'TaxonomyTerm']
-        else if (simple == 'QualityControl') spec = [systemId: 'QualitySystem']
+        else if (simple == 'QualityControl') spec = [systemId: 'Quality']
         else if (simple == 'EhsProgram') spec = [standardId: 'EhsStandard']
         else if (simple == 'EhsCapability') spec = [programId: 'EhsProgram']
         if (!spec) return
@@ -1537,25 +1573,49 @@ class DomainRegistryService {
                 f.type = 'ref'
                 f.refPackage = 'capability'
                 f.refResource = resource
+                if (f.name == 'standardRefId') f.label = 'Standard'
+                if (f.name == 'systemId' && resource == 'Quality') f.label = 'Quality'
             }
         }
     }
 
     private static void requireCapabilityRefs(Object instance) {
         if (instance instanceof steakos.capability.KpiReading) {
-            requireOwned(instance, instance.kpiId, steakos.capability.KpiDefinition, 'KPI', true)
+            boolean hasStandard = instance.standardRefId != null
+            boolean hasLegacy = instance.kpiId != null
+            if (!hasStandard && !hasLegacy) {
+                throw new IllegalArgumentException('Standard is required')
+            }
+            if (hasStandard) {
+                requireOwned(instance, instance.standardRefId, steakos.capability.Standard, 'Standard', true)
+            }
         } else if (instance instanceof steakos.capability.TaxonomyTerm) {
             if (instance.id && instance.parentId && instance.parentId == instance.id) {
                 throw new IllegalArgumentException('a term cannot be its own parent')
             }
             requireOwned(instance, instance.parentId, steakos.capability.TaxonomyTerm, 'parent', false)
         } else if (instance instanceof steakos.capability.QualityControl) {
-            requireOwned(instance, instance.systemId, steakos.capability.QualitySystem, 'quality system', true)
+            requireQualityParent(instance)
         } else if (instance instanceof steakos.capability.EhsProgram) {
             requireOwned(instance, instance.standardId, steakos.capability.EhsStandard, 'EHS standard', false)
         } else if (instance instanceof steakos.capability.EhsCapability) {
             requireOwned(instance, instance.programId, steakos.capability.EhsProgram, 'EHS program', true)
         }
+    }
+
+    /** New controls name a Quality. Older rows may still name a QualitySystem. Neither is rewritten. */
+    private static void requireQualityParent(Object instance) {
+        Object raw = instance.systemId
+        if (raw == null || raw.toString().trim() == '') {
+            throw new IllegalArgumentException('quality is required')
+        }
+        Long id = raw as Long
+        String owner = instance.hasProperty('npubOwner') ? instance.npubOwner as String : null
+        steakos.capability.Quality quality = steakos.capability.Quality.get(id)
+        if (quality && quality.npubOwner == owner) return
+        steakos.capability.QualitySystem legacy = steakos.capability.QualitySystem.get(id)
+        if (legacy && legacy.npubOwner == owner) return
+        throw new IllegalArgumentException('quality not found')
     }
 
     private static void requireOwned(Object instance, Object rawId, Class type, String label, boolean required) {

@@ -17,6 +17,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { domainsApi } from '../api/client'
 import SimpleStatusSelect from '../components/SimpleStatusSelect'
+import TypeCodeSelect from '../components/TypeCodeSelect'
 import CurrencySelect from '../components/CurrencySelect'
 import LocaleSelect from '../components/LocaleSelect'
 import CatalogueItemSelect from '../components/CatalogueItemSelect'
@@ -185,6 +186,23 @@ export default function SchemaFormFields({
               {field.required ? ' *' : ''}
               <SimpleStatusSelect
                 name="status"
+                value={val ?? ''}
+                onChange={onChange}
+                disabled={disabled}
+                required={!!field.required}
+              />
+            </label>
+          )
+        }
+
+        if (field.catalogFamily) {
+          return (
+            <label key={field.name}>
+              {label}
+              {field.required ? ' *' : ''}
+              <TypeCodeSelect
+                family={field.catalogFamily}
+                name={field.name}
                 value={val ?? ''}
                 onChange={onChange}
                 disabled={disabled}

@@ -17,7 +17,7 @@ class InternalAssessment implements NpubOwned, AccessControl, Classifiable, Seri
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
-		assessmentKind nullable: false, blank: false, maxSize: 32, inList: ['ORGANIZATION', 'OPERATIONS', 'PROCESS_BASELINE', 'SYSTEMS', 'FINANCIAL', 'COMPETENCY']
+		assessmentKind nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('strategy.assessment.kind')
 		finding nullable: true, maxSize: 4000
 	}
 	static mapping = { finding type: 'text' }

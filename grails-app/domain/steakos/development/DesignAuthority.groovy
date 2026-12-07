@@ -16,7 +16,7 @@ class DesignAuthority implements NpubOwned, AccessControl, Classifiable, Seriali
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
-		stageName nullable: false, blank: false, maxSize: 32, inList: ['ENGINEERING', 'QUOTE', 'SELL', 'PROCURE', 'MAKE', 'DELIVER', 'SERVICE']
+		stageName nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('development.authority.stage')
 		holder nullable: false, blank: false, maxSize: 255
 		handoffNote nullable: true, maxSize: 4000
 	}

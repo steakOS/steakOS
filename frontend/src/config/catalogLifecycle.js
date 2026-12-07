@@ -19,7 +19,7 @@ export const CATALOG_LIFECYCLE = {
   'helper/Classification': 'reserve',
   'helper/SimpleClass': 'reserve',
   'helper/SimpleStatus': 'reserve',
-  'helper/SimpleType': 'reserve',
+  'helper/SimpleType': 'in_use',
   'helper/SimpleUnit': 'in_use',
   'helper/Tag': 'reserve',
 

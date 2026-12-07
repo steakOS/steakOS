@@ -92,22 +92,22 @@ class CapabilityGoldService {
 
     List<Map> readings(String npubOwner) {
         KpiReading.findAllByNpubOwner(npub(npubOwner), [sort: 'id', order: 'desc']).collect {
-            [id: it.id, kpiId: it.kpiId, period: it.period, readingValue: it.readingValue]
+            [id: it.id, kpiId: it.kpiId, standardRefId: it.standardRefId, period: it.period, readingValue: it.readingValue]
         }
     }
 
     Map addReading(String npubOwner, Map fields) {
         String owner = npub(npubOwner)
-        Long kpiId = requiredId(fields.kpiId, 'KPI')
-        ownedRow(KpiDefinition.get(kpiId), owner, 'KPI')
+        Long standardRefId = requiredId(fields.standardRefId, 'Standard')
+        ownedRow(Standard.get(standardRefId), owner, 'Standard')
         KpiReading row = new KpiReading(
             npubOwner: owner,
-            kpiId: kpiId,
+            standardRefId: standardRefId,
             period: fields.period as String,
             readingValue: fields.readingValue as String,
             status: 'ACTIVE')
         row.save(failOnError: true, flush: true)
-        [id: row.id, kpiId: row.kpiId, period: row.period, readingValue: row.readingValue]
+        [id: row.id, standardRefId: row.standardRefId, period: row.period, readingValue: row.readingValue]
     }
 
     List<Map> projects(String npubOwner) {
@@ -212,7 +212,7 @@ class CapabilityGoldService {
     Map addControl(String npubOwner, Map fields) {
         String owner = npub(npubOwner)
         Long systemId = requiredId(fields.systemId, 'quality system')
-        ownedRow(QualitySystem.get(systemId), owner, 'quality system')
+        ownedRow(Quality.get(systemId), owner, 'quality')
         QualityControl row = new QualityControl(
             npubOwner: owner,
             systemId: systemId,

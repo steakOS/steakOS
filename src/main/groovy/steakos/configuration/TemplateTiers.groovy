@@ -204,12 +204,12 @@ class TemplateTiers {
             agents: 'agents', digital: 'digital', strategy: 'strategy',
             development: 'development', asset: 'asset',
             grrc: 'grrc', stakeholder: 'stakeholder',
-            customers: 'sales', gtm: 'sales', cpq: 'sales',
+            gtm: 'sales', cpq: 'sales',
             fixedassets: 'finance', tax: 'finance',
             advancedscm: 'delivery'
     ].asImmutable()
 
-    static final List<String> GOLD_SALES_DESKS = ['customers', 'gtm', 'cpq'].asImmutable()
+    static final List<String> GOLD_SALES_DESKS = ['gtm', 'cpq'].asImmutable()
     static final List<String> GOLD_FINANCE_DESKS = ['fixedassets', 'tax'].asImmutable()
     static final List<String> GOLD_SCM_DESKS = ['advancedscm'].asImmutable()
 

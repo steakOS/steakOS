@@ -38,6 +38,8 @@ class Quality implements NpubOwned, AccessControl, Classifiable, Attachable, Ser
 	String description
 
 	String qualityCode
+	/** Gold. The requirement this quality record states. */
+	String requirementNote
 	/** ACTIVE | ARCHIVED */
 	String qualityStatus = 'ACTIVE'
 
@@ -49,11 +51,13 @@ class Quality implements NpubOwned, AccessControl, Classifiable, Attachable, Ser
 		name nullable: false, blank: false, maxSize: 255
 		description nullable: true, maxSize: 4000
 		qualityCode nullable: true, maxSize: 64
+		requirementNote nullable: true, maxSize: 4000
 		qualityStatus nullable: false, blank: false, maxSize: 32,
 				inList: ['ACTIVE', 'ARCHIVED']
 	}
 
 	static mapping = {
 		description type: 'text'
+		requirementNote type: 'text'
 	}
 }

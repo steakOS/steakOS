@@ -44,6 +44,12 @@ import DocumentLinesEditor, {
   linesToApiPayload,
 } from '../components/DocumentLinesEditor'
 import MasterEntityFields from '../forms/MasterEntityFields'
+import PartyAddresses, {
+  AddressFields,
+  addressBody,
+  addressHasContent,
+  emptyAddressDraft,
+} from '../components/PartyAddresses'
 import { getMasterFormSpec } from '../forms/masterFormSpecs'
 
 const vendorMasterSpec = getMasterFormSpec('procurement', 'Vendor')
@@ -178,6 +184,10 @@ export default function ScmDesk({ desk = 'buyers' }) {
 
   useEffect(() => {
     let cancelled = false
+    domainsApi
+      .list('helper', 'Countries')
+      .then((data) => setAddressCountries(data.items || []))
+      .catch(() => setAddressCountries([]))
     meApi
       .get()
       .then((me) => {
@@ -213,6 +223,8 @@ export default function ScmDesk({ desk = 'buyers' }) {
   const [busy, setBusy] = useState(null)
 
   const [vendorForm, setVendorForm] = useState(() => vendorMasterSpec.empty())
+  const [vendorAddress, setVendorAddress] = useState(() => emptyAddressDraft())
+  const [addressCountries, setAddressCountries] = useState([])
   const [productForm, setProductForm] = useState(() => productMasterSpec.empty())
   const [serviceForm, setServiceForm] = useState(() => ({
     ...productMasterSpec.empty(),
@@ -776,7 +788,11 @@ export default function ScmDesk({ desk = 'buyers' }) {
     setBusy('v')
     setError(null)
     try {
-      await scmApi.vendors.create(vendorMasterSpec.toBody(vendorForm))
+      const created = await scmApi.vendors.create(vendorMasterSpec.toBody(vendorForm))
+      if (created?.id != null && addressHasContent(vendorAddress)) {
+        await scmApi.vendors.addAddress(created.id, addressBody(vendorAddress, gold === true))
+        setVendorAddress(emptyAddressDraft())
+      }
       setInfo(t('toast.namedCreated', { ns: 'common', what: t('labels.vendor', { ns: 'common' }), name: vendorForm.name }))
       setVendorForm(vendorMasterSpec.empty())
       setNewExpanded(false)
@@ -1328,6 +1344,9 @@ export default function ScmDesk({ desk = 'buyers' }) {
   )
 
   getBelowFieldsRef.current = ({ resource, record }) => {
+    if (resource === 'Vendor' && record?.id != null) {
+      return <PartyAddresses kind="VENDOR" partyId={record.id} gold={gold === true} />
+    }
     if (!isBuyers || resource !== 'PurchaseOrder' || !record) return null
     const live = selectedPoRef.current
     const po = live?.id === record.id ? live : record
@@ -1452,6 +1471,17 @@ export default function ScmDesk({ desk = 'buyers' }) {
         onChange={onMasterField(setVendorForm)}
         disabled={!!busy}
         showDescription={false}
+      />
+      <h3 className="section-label">{t('addresses.title', { ns: 'common', defaultValue: 'Addresses' })}</h3>
+      <p className="muted" style={{ marginTop: 0 }}>
+        {t('addresses.optional', { ns: 'common', defaultValue: 'Optional. Leave blank if this party has no postal address yet.' })}
+      </p>
+      <AddressFields
+        draft={vendorAddress}
+        onChange={setVendorAddress}
+        gold={gold === true}
+        disabled={!!busy}
+        countries={addressCountries}
       />
       <button type="submit" className="btn btn-primary" disabled={!!busy}>
         <Plus size={16} /> {t('scm.createVendor')}

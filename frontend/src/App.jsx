@@ -32,7 +32,6 @@ const FixedAssetsDesk = lazy(() => import('./pages/FinanceRoadmapDesks').then((m
 const TaxDesk = lazy(() => import('./pages/FinanceRoadmapDesks').then((m) => ({ default: m.TaxDesk })))
 const PostingRulesPage = lazy(() => import('./pages/PostingRulesPage'))
 const SalesDesk = lazy(() => import('./pages/SalesDesk'))
-const CustomersDesk = lazy(() => import('./pages/SalesRoadmapDesks').then((m) => ({ default: m.CustomersDesk })))
 const GoToMarketDesk = lazy(() => import('./pages/SalesRoadmapDesks').then((m) => ({ default: m.GoToMarketDesk })))
 const CpqDesk = lazy(() => import('./pages/SalesRoadmapDesks').then((m) => ({ default: m.CpqDesk })))
 const SalesPricingPage = lazy(() => import('./pages/SalesPricingPage'))
@@ -60,6 +59,7 @@ const ConfigurationPage = lazy(() => import('./pages/ConfigurationPage'))
 const IntegrationsPage = lazy(() => import('./pages/IntegrationsPage'))
 const CompanyProfile = lazy(() => import('./pages/CompanyProfile'))
 const SystemCatalogs = lazy(() => import('./pages/SystemCatalogs'))
+const TypeCodesPage = lazy(() => import('./pages/TypeCodesPage'))
 const HelpCenter = lazy(() => import('./pages/HelpCenter'))
 const ItSupportPage = lazy(() => import('./pages/ItSupportPage'))
 const ImportHub = lazy(() => import('./pages/ImportHub'))
@@ -213,8 +213,9 @@ export default function App() {
             <Route path="help/it-support" element={<ItSupportPage />} />
             <Route path="system/import" element={<ImportHub />} />
             <Route path="system/catalogs" element={<SystemCatalogs />} />
+            <Route path="system/catalogs/type-codes" element={<TypeCodesPage />} />
             <Route path="sales" element={<SalesDesk />} />
-            <Route path="customers" element={<CustomersDesk />} />
+            <Route path="customers" element={<Navigate to="/sales?tab=customers" replace />} />
             <Route path="go-to-market" element={<GoToMarketDesk />} />
             <Route path="cpq" element={<CpqDesk />} />
             <Route path="sales/pricing" element={<SalesPricingPage />} />
@@ -251,6 +252,10 @@ export default function App() {
             <Route path="finance/match" element={<FinanceMatchPage />} />
             <Route path="finance" element={<Navigate to="/finance/treasury" replace />} />
             <Route path="finance/:section" element={<FinanceHub />} />
+            <Route path="domains/sales/Customer" element={<Navigate to="/sales?tab=customers" replace />} />
+            <Route path="domains/sales/GoToMarket" element={<Navigate to="/go-to-market" replace />} />
+            <Route path="domains/sales/GoToMarket/new" element={<Navigate to="/go-to-market" replace />} />
+            <Route path="domains/sales/Customer/new" element={<Navigate to="/sales?tab=customers&new=1" replace />} />
             <Route path="domains/:package/:resource" element={<DomainList />} />
             <Route path="domains/:package/:resource/new" element={<DomainForm />} />
             <Route path="domains/:package/:resource/:id" element={<DomainForm />} />

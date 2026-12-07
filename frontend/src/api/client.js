@@ -830,6 +830,14 @@ export const nostrApi = {
   identity: () => api('/api/nostr/identity'),
 }
 
+export const catalogApi = {
+  typeCodes: (family) => api(`/api/catalog/type-codes/${encodeURIComponent(family)}`),
+  catalog: () => api('/api/catalog/type-codes'),
+  add: (body) => api('/api/catalog/type-codes', { method: 'POST', body }),
+  setEnabled: (id, enabled) => api(`/api/catalog/type-codes/id/${id}`, { method: 'PUT', body: { enabled } }),
+  remove: (id) => api(`/api/catalog/type-codes/id/${id}`, { method: 'DELETE' }),
+}
+
 export const salesApi = {
   customers: {
     list: (params = {}) => {
@@ -846,6 +854,10 @@ export const salesApi = {
     get: (id) => api(`/api/sales/customers/${id}`),
     create: (body) => api('/api/sales/customers', { method: 'POST', body }),
     update: (id, body) => api(`/api/sales/customers/${id}`, { method: 'PUT', body }),
+    addresses: (id) => api(`/api/sales/customers/${id}/addresses`),
+    addAddress: (id, body) => api(`/api/sales/customers/${id}/addresses`, { method: 'POST', body }),
+    updateAddress: (id, addressId, body) =>
+      api(`/api/sales/customers/${id}/addresses/${addressId}`, { method: 'PUT', body }),
   },
   quotes: {
     list: (params = {}) => {
@@ -1254,6 +1266,7 @@ export const capabilityApi = {
     },
     get: (id) => api(`/api/capability/qualities/${id}`),
     create: (body) => api('/api/capability/qualities', { method: 'POST', body }),
+    update: (id, body) => api(`/api/capability/qualities/${id}`, { method: 'PUT', body }),
     archive: (id) =>
       api(`/api/capability/qualities/${id}/archive`, { method: 'POST', body: {} }),
     items: (id) => api(`/api/capability/qualities/${id}/items`),
@@ -1278,6 +1291,7 @@ export const capabilityApi = {
     open: () => api('/api/capability/changes/open'),
     get: (id) => api(`/api/capability/changes/${id}`),
     create: (body) => api('/api/capability/changes', { method: 'POST', body }),
+    update: (id, body) => api(`/api/capability/changes/${id}`, { method: 'PUT', body }),
     implement: (id) =>
       api(`/api/capability/changes/${id}/implement`, { method: 'POST', body: {} }),
     close: (id) => api(`/api/capability/changes/${id}/close`, { method: 'POST', body: {} }),
@@ -1335,6 +1349,10 @@ export const scmApi = {
     get: (id) => api(`/api/scm/vendors/${id}`),
     create: (body) => api('/api/scm/vendors', { method: 'POST', body }),
     update: (id, body) => api(`/api/scm/vendors/${id}`, { method: 'PUT', body }),
+    addresses: (id) => api(`/api/scm/vendors/${id}/addresses`),
+    addAddress: (id, body) => api(`/api/scm/vendors/${id}/addresses`, { method: 'POST', body }),
+    updateAddress: (id, addressId, body) =>
+      api(`/api/scm/vendors/${id}/addresses/${addressId}`, { method: 'PUT', body }),
   },
   products: {
     list: () => api('/api/scm/products'),

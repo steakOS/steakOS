@@ -393,9 +393,20 @@ class UrlMappings {
         "/api/sales/partners"(controller: 'salesRoadmapApi', action: 'addPartner', method: 'POST')
         "/api/sales/cpq"(controller: 'salesRoadmapApi', action: 'cpq', method: 'GET')
         "/api/sales/cpq"(controller: 'salesRoadmapApi', action: 'addCpq', method: 'POST')
+        "/api/catalog/type-codes"(controller: 'catalogApi') {
+            action = [GET: 'typeCodes', POST: 'addTypeCode']
+        }
+        "/api/catalog/type-codes/$family"(controller: 'catalogApi', action: 'typeCodesForFamily', method: 'GET')
+        "/api/catalog/type-codes/id/$id"(controller: 'catalogApi') {
+            action = [PUT: 'updateTypeCode', DELETE: 'deleteTypeCode']
+        }
         "/api/sales/customers"(controller: 'salesApi') {
             action = [GET: 'customerList', POST: 'customerCreate']
         }
+        "/api/sales/customers/$id/addresses"(controller: 'salesApi') {
+            action = [GET: 'customerAddresses', POST: 'customerAddressCreate']
+        }
+        "/api/sales/customers/$id/addresses/$addressId"(controller: 'salesApi', action: 'customerAddressUpdate', method: 'PUT')
         "/api/sales/customers/$id"(controller: 'salesApi') {
             action = [GET: 'customerShow', PUT: 'customerUpdate']
         }
@@ -448,6 +459,10 @@ class UrlMappings {
         "/api/scm/vendors"(controller: 'scmApi') {
             action = [GET: 'vendorList', POST: 'vendorCreate']
         }
+        "/api/scm/vendors/$id/addresses"(controller: 'scmApi') {
+            action = [GET: 'vendorAddresses', POST: 'vendorAddressCreate']
+        }
+        "/api/scm/vendors/$id/addresses/$addressId"(controller: 'scmApi', action: 'vendorAddressUpdate', method: 'PUT')
         "/api/scm/vendors/$id"(controller: 'scmApi') {
             action = [GET: 'vendorShow', PUT: 'vendorUpdate']
         }
@@ -689,7 +704,9 @@ class UrlMappings {
         "/api/capability/qualities"(controller: 'capabilityApi') {
             action = [GET: 'qualityList', POST: 'qualityCreate']
         }
-        "/api/capability/qualities/$id"(controller: 'capabilityApi', action: 'qualityShow', method: 'GET')
+        "/api/capability/qualities/$id"(controller: 'capabilityApi') {
+            action = [GET: 'qualityShow', PUT: 'qualityUpdate']
+        }
         "/api/capability/qualities/$id/archive"(controller: 'capabilityApi', action: 'qualityArchive', method: 'POST')
         "/api/capability/qualities/$id/items"(controller: 'capabilityApi') {
             action = [GET: 'qualityItems', POST: 'qualityItemCreate']
@@ -699,7 +716,9 @@ class UrlMappings {
             action = [GET: 'changeList', POST: 'changeCreate']
         }
         "/api/capability/changes/open"(controller: 'capabilityApi', action: 'changeOpen', method: 'GET')
-        "/api/capability/changes/$id"(controller: 'capabilityApi', action: 'changeShow', method: 'GET')
+        "/api/capability/changes/$id"(controller: 'capabilityApi') {
+            action = [GET: 'changeShow', PUT: 'changeUpdate']
+        }
         "/api/capability/changes/$id/implement"(controller: 'capabilityApi', action: 'changeImplement', method: 'POST')
         "/api/capability/changes/$id/close"(controller: 'capabilityApi', action: 'changeClose', method: 'POST')
         "/api/capability/changes/$id/cancel"(controller: 'capabilityApi', action: 'changeCancel', method: 'POST')

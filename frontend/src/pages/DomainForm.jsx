@@ -17,7 +17,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ExternalLink } from 'lucide-react'
-import { domainsApi } from '../api/client'
+import { domainsApi, meApi } from '../api/client'
 import {
   deskHref,
   domainListReturnKey,
@@ -26,8 +26,10 @@ import {
   listReturnHref,
   safeReturnTo,
 } from '../config/domainRegistry'
-import { getMasterFormSpec } from '../forms/masterFormSpecs'
+import { getMasterFormSpec, specForMetal } from '../forms/masterFormSpecs'
+import { isGoldMetal } from '../utils/silverSurfaces'
 import MasterEntityFields from '../forms/MasterEntityFields'
+import PartyAddresses from '../components/PartyAddresses'
 import SchemaFormFields, {
   emptyFromSchema,
   bodyFromSchemaForm,
@@ -292,7 +294,23 @@ export default function DomainForm() {
     })
   }, [createMeta.deskPath, createMeta.defaultTab, isNew, id])
 
-  const masterSpec = useMemo(() => getMasterFormSpec(pkg, resource), [pkg, resource])
+  const [gold, setGold] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    meApi
+      .get()
+      .then((me) => {
+        if (!cancelled) setGold(isGoldMetal(me?.templateTier))
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+  const masterSpec = useMemo(
+    () => specForMetal(getMasterFormSpec(pkg, resource), gold),
+    [pkg, resource, gold],
+  )
   const isMasterPack = !!masterSpec
   const isLegacySpecial = LEGACY_SPECIAL.has(resource) && !isMasterPack
   const useSchemaForm = !isMasterPack && !isLegacySpecial
@@ -398,7 +416,7 @@ export default function DomainForm() {
   useEffect(() => {
     if (isNew) {
       if (!useSchemaForm) {
-        setForm(emptyFor(resource, pkg))
+        setForm(masterSpec ? masterSpec.empty() : emptyFor(resource, pkg))
       }
       setAgentStatusHint(null)
       setLoading(false)
@@ -631,24 +649,26 @@ export default function DomainForm() {
         addressType: form.addressType,
         street: form.street,
         streetNo: form.streetNo || null,
-        street2: form.street2 || null,
-        street3: form.street3 || null,
-        street4: form.street4 || null,
-        street5: form.street5 || null,
-        street6: form.street6 || null,
-        lot: form.lot || null,
-        building: form.building || null,
-        room: form.room || null,
-        locality: form.locality || null,
         postalCode: form.postalCode || null,
         city: form.city,
-        region: form.region || null,
-        county: form.county || null,
         countryCode: form.countryCode,
-        latitude: form.latitude === '' ? null : form.latitude,
-        longitude: form.longitude === '' ? null : form.longitude,
         status: form.status || null,
         active: form.active,
+      }
+      if (gold) {
+        body.street2 = form.street2 || null
+        body.street3 = form.street3 || null
+        body.street4 = form.street4 || null
+        body.street5 = form.street5 || null
+        body.street6 = form.street6 || null
+        body.lot = form.lot || null
+        body.building = form.building || null
+        body.room = form.room || null
+        body.locality = form.locality || null
+        body.region = form.region || null
+        body.county = form.county || null
+        body.latitude = form.latitude === '' ? null : form.latitude
+        body.longitude = form.longitude === '' ? null : form.longitude
       }
     } else if (isInvoice) {
       body = {
@@ -702,11 +722,13 @@ export default function DomainForm() {
         description: form.description || null,
         productId: form.productId,
         bomStatus: form.bomStatus || 'ACTIVE',
-        bomStage: form.bomStage || 'PBOM',
         parentBomId: form.parentBomId || null,
         structureLevel: form.parentBomId ? undefined : 1,
         status: form.status || form.bomStatus || null,
       }
+      // Installed and serviced stages are Gold. A lower metal leaves an existing stage alone.
+      if (gold) body.bomStage = form.bomStage || 'PBOM'
+      else if (isNew) body.bomStage = 'PBOM'
     } else if (isBomItem) {
       if (!form.bomId) {
         setError('Parent BOM is required')
@@ -1009,6 +1031,13 @@ export default function DomainForm() {
         {isMasterPack && (
           <>
             <MasterEntityFields spec={masterSpec} form={form} onChange={onChange} />
+            {!isNew && id && (resource === 'Customer' || resource === 'Vendor') ? (
+              <PartyAddresses
+                kind={resource === 'Vendor' ? 'VENDOR' : 'CUSTOMER'}
+                partyId={id}
+                gold={gold}
+              />
+            ) : null}
             <label>
               {t('wb.status', { ns: 'common', defaultValue: 'Status' })}
               <SimpleStatusSelect
@@ -1191,19 +1220,26 @@ export default function DomainForm() {
                 ))}
               </select>
             </label>
-            <label>
-              Stage
-              <select
-                name="bomStage"
-                value={form.bomStage || 'PBOM'}
-                onChange={onChange}
-                disabled={!!form.parentBomId}
-              >
-                <option value="PBOM">Produced (pBOM)</option>
-                <option value="IBOM">Installed (iBOM)</option>
-                <option value="SBOM">Serviced (sBOM)</option>
-              </select>
-            </label>
+            {gold ? (
+              <label>
+                Stage
+                <select
+                  name="bomStage"
+                  value={form.bomStage || 'PBOM'}
+                  onChange={onChange}
+                  disabled={!!form.parentBomId}
+                >
+                  <option value="PBOM">Produced (pBOM)</option>
+                  <option value="IBOM">Installed (iBOM)</option>
+                  <option value="SBOM">Serviced (sBOM)</option>
+                </select>
+              </label>
+            ) : (
+              <p className="muted" style={{ margin: 0 }}>
+                Stage {form.bomStage && form.bomStage !== 'PBOM' ? form.bomStage : 'PBOM'}.
+                Installed and serviced stages are set when the company is Gold.
+              </p>
+            )}
             <label>
               Parent bill of materials
               <select
@@ -1555,32 +1591,36 @@ export default function DomainForm() {
                 <input name="streetNo" value={form.streetNo} onChange={onChange} />
               </label>
             </div>
-            {[2, 3, 4, 5, 6].map((n) => (
-              <label key={n}>
-                Street line {n}
-                <input name={`street${n}`} value={form[`street${n}`]} onChange={onChange} />
-              </label>
-            ))}
-            <div className="form-row-2">
-              <label>
-                Building
-                <input name="building" value={form.building} onChange={onChange} />
-              </label>
-              <label>
-                Room / suite
-                <input name="room" value={form.room} onChange={onChange} />
-              </label>
-            </div>
-            <div className="form-row-2">
-              <label>
-                Lot
-                <input name="lot" value={form.lot} onChange={onChange} />
-              </label>
-              <label>
-                Locality
-                <input name="locality" value={form.locality} onChange={onChange} />
-              </label>
-            </div>
+            {gold ? (
+              <>
+                {[2, 3, 4, 5, 6].map((n) => (
+                  <label key={n}>
+                    Street line {n}
+                    <input name={`street${n}`} value={form[`street${n}`]} onChange={onChange} />
+                  </label>
+                ))}
+                <div className="form-row-2">
+                  <label>
+                    Building
+                    <input name="building" value={form.building} onChange={onChange} />
+                  </label>
+                  <label>
+                    Room / suite
+                    <input name="room" value={form.room} onChange={onChange} />
+                  </label>
+                </div>
+                <div className="form-row-2">
+                  <label>
+                    Lot
+                    <input name="lot" value={form.lot} onChange={onChange} />
+                  </label>
+                  <label>
+                    Locality
+                    <input name="locality" value={form.locality} onChange={onChange} />
+                  </label>
+                </div>
+              </>
+            ) : null}
             <div className="form-row-2">
               <label>
                 Postal code
@@ -1591,16 +1631,18 @@ export default function DomainForm() {
                 <input name="city" value={form.city} onChange={onChange} required />
               </label>
             </div>
-            <div className="form-row-2">
-              <label>
-                Region / state
-                <input name="region" value={form.region} onChange={onChange} />
-              </label>
-              <label>
-                County
-                <input name="county" value={form.county} onChange={onChange} />
-              </label>
-            </div>
+            {gold ? (
+              <div className="form-row-2">
+                <label>
+                  Region / state
+                  <input name="region" value={form.region} onChange={onChange} />
+                </label>
+                <label>
+                  County
+                  <input name="county" value={form.county} onChange={onChange} />
+                </label>
+              </div>
+            ) : null}
             <label>
               Country *
               <select name="countryCode" value={form.countryCode} onChange={onChange} required>
@@ -1612,16 +1654,18 @@ export default function DomainForm() {
                 ))}
               </select>
             </label>
-            <div className="form-row-2">
-              <label>
-                Latitude
-                <input name="latitude" value={form.latitude} onChange={onChange} placeholder={t('ph.lat', { ns: 'common' })} />
-              </label>
-              <label>
-                Longitude
-                <input name="longitude" value={form.longitude} onChange={onChange} placeholder={t('ph.lng', { ns: 'common' })} />
-              </label>
-            </div>
+            {gold ? (
+              <div className="form-row-2">
+                <label>
+                  Latitude
+                  <input name="latitude" value={form.latitude} onChange={onChange} placeholder={t('ph.lat', { ns: 'common' })} />
+                </label>
+                <label>
+                  Longitude
+                  <input name="longitude" value={form.longitude} onChange={onChange} placeholder={t('ph.lng', { ns: 'common' })} />
+                </label>
+              </div>
+            ) : null}
             <label className="checkbox-label">
               <input type="checkbox" name="active" checked={!!form.active} onChange={onChange} />
               Active

@@ -8,6 +8,14 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class DevelopmentGoldService {
 
+    steakos.helper.SimpleTypeService simpleTypeService
+
+    private String code(String npubOwner, String family, Object value, String fallback) {
+        String owner = npub(npubOwner)
+        simpleTypeService?.ensure(owner)
+        steakos.helper.TypeCodeCatalog.requireCode(owner, family, value, fallback)
+    }
+
     private static final List<String> GATES = ['IDEA', 'LAUNCH', 'RETIRE']
     private static final List<String> RECORD_KINDS = ['PATENT', 'COPYRIGHT', 'REGULATORY']
     private static final List<String> STAGES = ['ENGINEERING', 'QUOTE', 'SELL', 'PROCURE', 'MAKE', 'DELIVER', 'SERVICE']
@@ -40,7 +48,7 @@ class DevelopmentGoldService {
         StageGate row = new StageGate(
             npubOwner: npub(npubOwner),
             name: required(fields.name, 'name'),
-            gate: oneOf(fields.gate, GATES, 'IDEA', 'gate'),
+            gate: code(npubOwner, 'development.gate', fields.gate, 'IDEA'),
             siteNote: fields.siteNote as String,
             gateStatus: oneOf(fields.gateStatus, ['OPEN', 'PASSED'], 'OPEN', 'status'),
             status: 'ACTIVE')
@@ -58,7 +66,7 @@ class DevelopmentGoldService {
         IpRecord row = new IpRecord(
             npubOwner: npub(npubOwner),
             name: required(fields.name, 'name'),
-            recordKind: oneOf(fields.recordKind, RECORD_KINDS, '', 'kind'),
+            recordKind: code(npubOwner, 'development.ip.kind', fields.recordKind, 'PATENT'),
             citation: fields.citation as String,
             reviewNote: fields.reviewNote as String,
             status: 'ACTIVE')
@@ -124,7 +132,7 @@ class DevelopmentGoldService {
     Map addAuthority(String npubOwner, Map fields) {
         DesignAuthority row = new DesignAuthority(
             npubOwner: npub(npubOwner),
-            stageName: oneOf(fields.stageName, STAGES, '', 'stage'),
+            stageName: code(npubOwner, 'development.authority.stage', fields.stageName, 'ENGINEERING'),
             holder: required(fields.holder, 'holder'),
             handoffNote: fields.handoffNote as String,
             status: 'ACTIVE')

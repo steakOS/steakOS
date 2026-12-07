@@ -124,7 +124,7 @@
         },
         {
           "name": "Customer",
-          "path": "/domains/sales/Customer"
+          "path": "/sales?tab=customers"
         },
         {
           "name": "SalesChannel",
@@ -809,7 +809,7 @@
         },
         {
           "name": "SimpleType",
-          "path": "/domains/helper/SimpleType"
+          "path": "/system/catalogs/type-codes"
         },
         {
           "name": "SimpleUnit",

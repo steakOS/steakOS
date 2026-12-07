@@ -60,6 +60,15 @@ export default function CurrencySelect({
     }
   }, [])
 
+  // The closed list shows the first currency while the form value is still blank.
+  // Write that code into the form so save does not send an empty currencyCode.
+  useEffect(() => {
+    if (allowEmpty || loading || value) return
+    const preferred = items.find((c) => c.code === 'EUR') || items[0]
+    if (!preferred?.code) return
+    onChange({ target: { name, value: preferred.code, type: 'select-one' } })
+  }, [allowEmpty, items, loading, name, onChange, value])
+
   const known = new Set(items.map((c) => c.code).filter(Boolean))
   const orphan = value && !known.has(value) ? value : null
 

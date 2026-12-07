@@ -29,6 +29,7 @@ import steakos.sales.*
 class SalesApiController {
 
     SalesCustomerService salesCustomerService
+    steakos.helper.PartyAddressService partyAddressService
     SalesQuoteService salesQuoteService
     SalesOrderService salesOrderService
     steakos.core.CommercialDocumentPdfService commercialDocumentPdfService
@@ -67,6 +68,24 @@ class SalesApiController {
     def customerUpdate() {
         wrapBody { String npub, Map body ->
             salesCustomerService.toMap(salesCustomerService.updateCustomer(params.long('id'), npub, body))
+        }
+    }
+
+    def customerAddresses() {
+        wrap { String npub ->
+            [items: partyAddressService.list(npub, 'CUSTOMER', params.long('id'))]
+        }
+    }
+
+    def customerAddressCreate() {
+        wrapBody { String npub, Map body ->
+            [status: 201, body: partyAddressService.create(npub, 'CUSTOMER', params.long('id'), body)]
+        }
+    }
+
+    def customerAddressUpdate() {
+        wrapBody { String npub, Map body ->
+            partyAddressService.update(npub, 'CUSTOMER', params.long('id'), params.long('addressId'), body)
         }
     }
 

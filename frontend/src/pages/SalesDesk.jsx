@@ -33,7 +33,6 @@ import {
   Pencil,
   Trash2,
   Store,
-  Megaphone,
   ClipboardList,
 } from 'lucide-react'
 import { agentsApi, contentApi, salesApi, catalogueApi, deliveryApi, domainsApi, meApi, setupApi } from '../api/client'
@@ -45,9 +44,15 @@ import DocumentLinesEditor, {
   linesToApiPayload,
 } from '../components/DocumentLinesEditor'
 import MasterEntityFields from '../forms/MasterEntityFields'
-import { getMasterFormSpec } from '../forms/masterFormSpecs'
+import {
+  AddressFields,
+  addressBody,
+  addressHasContent,
+  emptyAddressDraft,
+} from '../components/PartyAddresses'
+import PartyAddresses from '../components/PartyAddresses'
+import { getMasterFormSpec, specForMetal } from '../forms/masterFormSpecs'
 
-const customerMasterSpec = getMasterFormSpec('sales', 'Customer')
 const productMasterSpec = getMasterFormSpec('production', 'Product')
 const serviceMasterSpec = getMasterFormSpec('delivery', 'Service')
 import ContentRail from '../components/ContentRail'
@@ -81,7 +86,7 @@ import {
 } from '../utils/taskAssignee'
 
 const ROW_ACTION_CLASS = 'btn btn-ghost btn-danger'
-const SALES_GOLD_TABS = new Set(['markets', 'go-to-market', 'sales-plans'])
+const SALES_GOLD_TABS = new Set(['markets', 'sales-plans'])
 
 const DEFAULT_QUOTE_LINES = () => [
   emptyDocLine({ name: 'Consulting day', quantity: '1', unitPriceEur: '500' }),
@@ -150,6 +155,10 @@ export default function SalesDesk() {
   const onConfirmOrderRef = useRef(async () => {})
   const onCancelOrderRef = useRef(async () => {})
   const [gold, setGold] = useState(null)
+  const customerMasterSpec = useMemo(
+    () => specForMetal(getMasterFormSpec('sales', 'Customer'), gold === true),
+    [gold],
+  )
   const [salesDepth, setSalesDepth] = useState('')
   const tabs = useMemo(() => {
     const base = [
@@ -163,7 +172,6 @@ export default function SalesDesk() {
     return [
       ...base,
       { id: 'markets', label: t('desk.tabs.markets'), icon: Store },
-      { id: 'go-to-market', label: t('desk.tabs.goToMarket'), icon: Megaphone },
       { id: 'sales-plans', label: t('desk.tabs.salesPlans'), icon: ClipboardList },
     ]
   }, [t, gold])
@@ -300,6 +308,21 @@ export default function SalesDesk() {
   }, [])
 
   const [customerForm, setCustomerForm] = useState(() => customerMasterSpec.empty())
+  useEffect(() => {
+    domainsApi
+      .list('helper', 'Countries')
+      .then((data) => setAddressCountries(data.items || []))
+      .catch(() => setAddressCountries([]))
+  }, [])
+
+  useEffect(() => {
+    if (gold !== true) return
+    setCustomerForm((form) => (
+      Object.prototype.hasOwnProperty.call(form, 'parentCustomerId')
+        ? form
+        : { ...form, parentCustomerId: '' }
+    ))
+  }, [gold])
   const [productForm, setProductForm] = useState(() => productMasterSpec.empty())
   const [svcForm, setSvcForm] = useState(() => serviceMasterSpec.empty())
 
@@ -323,6 +346,8 @@ export default function SalesDesk() {
   const [pendingQuoteContent, setPendingQuoteContent] = useState([])
   const [pendingOrderContent, setPendingOrderContent] = useState([])
   const [pendingCustomerContent, setPendingCustomerContent] = useState([])
+  const [customerAddress, setCustomerAddress] = useState(() => emptyAddressDraft())
+  const [addressCountries, setAddressCountries] = useState([])
   const [pendingProductContent, setPendingProductContent] = useState([])
   const [pendingServiceContent, setPendingServiceContent] = useState([])
   const [quoteContentMap, setQuoteContentMap] = useState({})
@@ -448,13 +473,6 @@ export default function SalesDesk() {
     enabled: gold === true && tab === 'markets',
     empty: t('desk.emptyMarkets'),
   })
-  const goToMarketReg = useGoldDomainRegister({
-    ...goldRegisterOpts,
-    pkg: 'sales',
-    resource: 'GoToMarket',
-    enabled: gold === true && tab === 'go-to-market',
-    empty: t('desk.emptyGoToMarket'),
-  })
   const salesPlanReg = useGoldDomainRegister({
     ...goldRegisterOpts,
     pkg: 'sales',
@@ -464,7 +482,6 @@ export default function SalesDesk() {
   })
 
   const resetMarkets = marketsReg.reset
-  const resetGoToMarket = goToMarketReg.reset
   const resetSalesPlans = salesPlanReg.reset
 
   const canEditRecord = useCallback((resource, record) => {
@@ -850,9 +867,8 @@ export default function SalesDesk() {
     setSvcForm(serviceMasterSpec.empty())
     setPendingServiceContent([])
     resetMarkets()
-    resetGoToMarket()
     resetSalesPlans()
-  }, [resetMarkets, resetGoToMarket, resetSalesPlans])
+  }, [customerMasterSpec, resetMarkets, resetSalesPlans])
 
   const createDirty = useMemo(() => {
     if (tab === 'quotes') {
@@ -900,13 +916,11 @@ export default function SalesDesk() {
       )
     }
     if (tab === 'markets') return marketsReg.dirty
-    if (tab === 'go-to-market') return goToMarketReg.dirty
     if (tab === 'sales-plans') return salesPlanReg.dirty
     return false
   }, [
     tab,
     marketsReg.dirty,
-    goToMarketReg.dirty,
     salesPlanReg.dirty,
     quoteForm,
     quoteLines,
@@ -957,10 +971,9 @@ export default function SalesDesk() {
     if (tab === 'products') return products.map((p) => p.id)
     if (tab === 'services') return services.map((s) => s.id)
     if (tab === 'markets') return marketsReg.itemIds
-    if (tab === 'go-to-market') return goToMarketReg.itemIds
     if (tab === 'sales-plans') return salesPlanReg.itemIds
     return []
-  }, [tab, quotes, orders, customers, products, services, marketsReg.itemIds, goToMarketReg.itemIds, salesPlanReg.itemIds])
+  }, [tab, quotes, orders, customers, products, services, marketsReg.itemIds, salesPlanReg.itemIds])
 
   useDeskKeyboard({
     enabled: !newExpanded,
@@ -1091,6 +1104,10 @@ export default function SalesDesk() {
     setInfo(null)
     try {
       const c = await salesApi.customers.create(customerMasterSpec.toBody(customerForm))
+      if (c?.id != null && addressHasContent(customerAddress)) {
+        await salesApi.customers.addAddress(c.id, addressBody(customerAddress, gold === true))
+        setCustomerAddress(emptyAddressDraft())
+      }
       if (pendingCustomerContent.length && c?.id != null) {
         await attachPendingContent('sales', 'Customer', c.id, pendingCustomerContent)
         setPendingCustomerContent([])
@@ -1372,7 +1389,6 @@ export default function SalesDesk() {
     if (tab === 'products') return t('product.new')
     if (tab === 'services') return t('service.new')
     if (tab === 'markets') return t('desk.newMarket')
-    if (tab === 'go-to-market') return t('desk.newGoToMarket')
     if (tab === 'sales-plans') return t('desk.newSalesPlan')
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
@@ -1565,6 +1581,17 @@ export default function SalesDesk() {
         disabled={!!busy}
         showDescription={false}
       />
+      <h3 className="section-label">{t('addresses.title', { ns: 'common', defaultValue: 'Addresses' })}</h3>
+      <p className="muted" style={{ marginTop: 0 }}>
+        {t('addresses.optional', { ns: 'common', defaultValue: 'Optional. Leave blank if this party has no postal address yet.' })}
+      </p>
+      <AddressFields
+        draft={customerAddress}
+        onChange={setCustomerAddress}
+        gold={gold === true}
+        disabled={!!busy}
+        countries={addressCountries}
+      />
       <PendingContentComposer
         package="sales"
         resource="Customer"
@@ -1654,11 +1681,9 @@ export default function SalesDesk() {
               ? serviceCreatePanel
               : gold === true && tab === 'markets'
                 ? marketsReg.createPanel
-                : gold === true && tab === 'go-to-market'
-                  ? goToMarketReg.createPanel
-                  : gold === true && tab === 'sales-plans'
-                    ? salesPlanReg.createPanel
-                    : null
+                : gold === true && tab === 'sales-plans'
+                  ? salesPlanReg.createPanel
+                  : null
 
   // —— lists —— (no page search / status filter toolbar — ADR-050; use top-bar FTS)
   const quotesList = (
@@ -2232,16 +2257,17 @@ export default function SalesDesk() {
               ? servicesList
               : gold === true && tab === 'markets'
                 ? marketsReg.list
-                : gold === true && tab === 'go-to-market'
-                  ? goToMarketReg.list
-                  : gold === true && tab === 'sales-plans'
-                    ? salesPlanReg.list
-                    : null
+                : gold === true && tab === 'sales-plans'
+                  ? salesPlanReg.list
+                  : null
 
   const toolbar = null
 
   getBelowFieldsRef.current = ({ resource, record }) => {
     if (!record) return null
+    if (resource === 'Customer' && record.id != null) {
+      return <PartyAddresses kind="CUSTOMER" partyId={record.id} gold={gold === true} />
+    }
     if (resource === 'CustomerQuote') {
       const live = selectedQuoteRef.current
       const q = live?.id === record.id ? live : record

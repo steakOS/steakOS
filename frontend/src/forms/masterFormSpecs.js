@@ -75,6 +75,7 @@ const customerSpec = {
     currencyCode: 'EUR',
     communicationLocale: '',
     active: true,
+    parentCustomerId: '',
     assigneeHumanNpub: '',
     assigneeAgentId: '',
   }),
@@ -103,20 +104,34 @@ const customerSpec = {
     },
     ASSIGNEE_FIELD,
     { name: 'active', label: 'Active', type: 'checkbox' },
+    {
+      name: 'parentCustomerId',
+      label: 'Parent customer',
+      type: 'customer',
+      goldOnly: true,
+    },
   ],
-  toBody: (f) => ({
-    name: f.name,
-    description: f.description || null,
-    customerKind: f.customerKind || 'ORGANIZATION',
-    contactName: f.contactName || null,
-    email: f.email || null,
-    phone: f.phone || null,
-    taxId: f.taxId || null,
-    currencyCode: f.currencyCode || 'EUR',
-    communicationLocale: f.communicationLocale || null,
-    active: f.active !== false,
-    ...assigneePairForBody(f),
-  }),
+  toBody: (f) => {
+    const body = {
+      name: f.name,
+      description: f.description || null,
+      customerKind: f.customerKind || 'ORGANIZATION',
+      contactName: f.contactName || null,
+      email: f.email || null,
+      phone: f.phone || null,
+      taxId: f.taxId || null,
+      currencyCode: f.currencyCode || 'EUR',
+      communicationLocale: f.communicationLocale || null,
+      active: f.active !== false,
+      ...assigneePairForBody(f),
+    }
+    // Present only when the Gold form is showing the field. A lower metal omits it.
+    if (Object.prototype.hasOwnProperty.call(f, 'parentCustomerId')) {
+      const raw = f.parentCustomerId
+      body.parentCustomerId = raw === '' || raw == null ? null : raw
+    }
+    return body
+  },
   fromRow: (row, empty) => ({
     ...empty,
     name: row.name || '',
@@ -129,6 +144,10 @@ const customerSpec = {
     currencyCode: row.currencyCode || 'EUR',
     communicationLocale: row.communicationLocale || '',
     active: row.active !== false,
+    parentCustomerId:
+      row.parentCustomerId != null && row.parentCustomerId !== ''
+        ? String(row.parentCustomerId)
+        : '',
     ...assigneePairFromRow(row),
   }),
   listColumns: [
@@ -1581,6 +1600,31 @@ const SPECS = {
   Warranty: warrantySpec,
   Claims: claimsSpec,
   Rma: rmaSpec,
+}
+
+/**
+ * Hide goldOnly fields unless the company is Gold, and keep them out of the save body.
+ * The stored row is unchanged. Moving up a metal only reveals the fields.
+ */
+export function specForMetal(spec, gold) {
+  if (!spec?.fields?.some((field) => field.goldOnly)) return spec
+  if (gold) return spec
+  const hidden = new Set(spec.fields.filter((field) => field.goldOnly).map((field) => field.name))
+  const strip = (obj) => {
+    if (!obj || typeof obj !== 'object') return obj
+    const next = { ...obj }
+    hidden.forEach((name) => {
+      delete next[name]
+    })
+    return next
+  }
+  return {
+    ...spec,
+    fields: spec.fields.filter((field) => !field.goldOnly),
+    empty: () => strip(spec.empty()),
+    fromRow: (row) => strip(spec.fromRow(row, spec.empty())),
+    toBody: (form) => strip(spec.toBody(form)),
+  }
 }
 
 /** @returns {typeof customerSpec | null} */

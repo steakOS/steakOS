@@ -56,6 +56,14 @@ class TemplateTiersDeskSpec extends Specification {
         next.containsAll(['grrc', 'stakeholder', 'analytics', 'aftersales', 'human', 'buyers'])
     }
 
+    def 'gold keeps go-to-market and cpq and does not add a second customer desk'() {
+        expect:
+        TemplateTiers.spineDesks('GOLD').containsAll(['sales', 'gtm', 'cpq'])
+        !TemplateTiers.spineDesks('GOLD').contains('customers')
+        !TemplateTiers.sanitizeEnabledDesks('GOLD', ['sales', 'customers', 'gtm']).contains('customers')
+        TemplateTiers.sanitizeEnabledDesks('GOLD', ['sales', 'customers', 'gtm']).contains('gtm')
+    }
+
     def 'shop floor api is production and quality is not the rest of capability'() {
         expect:
         TemplateTiers.deskForApiPath('/api/scm/production-orders/4') == 'production'

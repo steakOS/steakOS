@@ -17,7 +17,7 @@ class RestructureProject implements NpubOwned, AccessControl, Classifiable, Seri
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
-		dealKind nullable: false, blank: false, maxSize: 32, inList: ['OPPORTUNITY', 'DUE_DILIGENCE', 'ACQUISITION', 'MERGER', 'DEMERGER', 'DIVESTITURE']
+		dealKind nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('strategy.deal.kind')
 		impactNote nullable: true, maxSize: 4000
 	}
 	static mapping = { impactNote type: 'text' }

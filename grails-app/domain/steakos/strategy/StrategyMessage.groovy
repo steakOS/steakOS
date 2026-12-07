@@ -15,7 +15,7 @@ class StrategyMessage implements NpubOwned, AccessControl, Classifiable, Seriali
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
-		audience nullable: false, blank: false, maxSize: 32, inList: ['INTERNAL', 'EXTERNAL']
+		audience nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('strategy.message.audience')
 		messageNote nullable: false, blank: false, maxSize: 4000
 	}
 	static mapping = { messageNote type: 'text' }

@@ -32,9 +32,21 @@ class CapQualityService {
                 name         : name,
                 description  : fields.description as String,
                 qualityCode  : fields.qualityCode as String,
+                requirementNote: fields.containsKey('requirementNote') ? fields.requirementNote as String : null,
                 qualityStatus: (fields.qualityStatus ?: 'ACTIVE') as String,
                 status       : (fields.qualityStatus ?: 'ACTIVE') as String
         )
+        q.save(failOnError: true, flush: true)
+        return q
+    }
+
+    @Transactional
+    Quality updateQuality(Long id, String npubOwner, Map fields) {
+        Quality q = loadQuality(id, npubOwner)
+        if (fields.name) q.name = fields.name as String
+        if (fields.containsKey('description')) q.description = fields.description as String
+        if (fields.containsKey('qualityCode')) q.qualityCode = fields.qualityCode as String
+        if (fields.containsKey('requirementNote')) q.requirementNote = fields.requirementNote as String
         q.save(failOnError: true, flush: true)
         return q
     }
@@ -127,6 +139,7 @@ class CapQualityService {
                 name         : q.name,
                 description  : q.description,
                 qualityCode  : q.qualityCode,
+                requirementNote: q.requirementNote,
                 qualityStatus: q.qualityStatus,
                 npubOwner    : q.npubOwner
         ]

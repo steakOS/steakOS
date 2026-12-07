@@ -18,7 +18,7 @@ class ChangeProgram implements NpubOwned, AccessControl, Classifiable, Serializa
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
-		phase nullable: false, blank: false, maxSize: 32, inList: ['PLAN', 'DESIGN', 'IMPLEMENT', 'SUSTAIN']
+		phase nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('capability.change.phase')
 		currentNote nullable: true, maxSize: 4000
 		futureNote nullable: true, maxSize: 4000
 	}

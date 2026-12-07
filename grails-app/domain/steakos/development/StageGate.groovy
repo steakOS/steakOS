@@ -19,7 +19,7 @@ class StageGate implements NpubOwned, AccessControl, Classifiable, Serializable 
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
-		gate nullable: false, blank: false, maxSize: 32, inList: ['IDEA', 'LAUNCH', 'RETIRE']
+		gate nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('development.gate')
 		siteNote nullable: true, maxSize: 255
 		gateStatus nullable: false, blank: false, maxSize: 32, inList: ['OPEN', 'PASSED']
 	}

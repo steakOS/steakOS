@@ -39,9 +39,9 @@ export const CREATE_META = {
     entityClass: 'A',
     createMode: 'domain',
     interaction: 'deskShell',
-    deskPath: '/customers',
+    deskPath: '/sales',
     defaultTab: 'customers',
-    deskLabel: 'Customers',
+    deskLabel: 'Sales',
   },
   'sales/SalesChannel': {
     entityClass: 'B',
@@ -109,9 +109,8 @@ export const CREATE_META = {
     entityClass: 'E',
     createMode: 'deskRedirect',
     interaction: 'deskShell',
-    deskPath: '/sales',
-    defaultTab: 'go-to-market',
-    deskLabel: 'Sales desk',
+    deskPath: '/go-to-market',
+    deskLabel: 'go-to-Market',
   },
   'sales/Market': {
     entityClass: 'E',

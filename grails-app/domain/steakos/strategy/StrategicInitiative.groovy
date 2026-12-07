@@ -17,7 +17,7 @@ class StrategicInitiative implements NpubOwned, AccessControl, Classifiable, Ser
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
-		phase nullable: false, blank: false, maxSize: 32, inList: ['SELECT', 'RANK', 'MEASURE', 'REVIEW', 'REFINE']
+		phase nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('strategy.initiative.phase')
 		note nullable: true, maxSize: 4000
 	}
 	static mapping = { note type: 'text' }

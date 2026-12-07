@@ -18,7 +18,7 @@ class IpRecord implements NpubOwned, AccessControl, Classifiable, Serializable {
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
-		recordKind nullable: false, blank: false, maxSize: 32, inList: ['PATENT', 'COPYRIGHT', 'REGULATORY']
+		recordKind nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('development.ip.kind')
 		citation nullable: true, maxSize: 255
 		reviewNote nullable: true, maxSize: 4000
 	}

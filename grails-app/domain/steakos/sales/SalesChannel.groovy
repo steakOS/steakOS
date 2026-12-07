@@ -17,6 +17,6 @@ class SalesChannel implements NpubOwned, AccessControl, Classifiable, Serializab
 		DomainTraitConstraints.applyClassifiable(delegate)
 		name nullable: false, blank: false, maxSize: 255
 		description nullable: true, maxSize: 4000
-		mode nullable: false, blank: false, inList: ['FIELD', 'DIGITAL', 'OUTLET']
+		mode nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('sales.channel.mode')
 	}
 }
