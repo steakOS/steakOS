@@ -445,6 +445,51 @@ ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON SEQUENC
 & psql -U postgres -d steakos_prod -v ON_ERROR_STOP=1 -c $grantSql
 if ($LASTEXITCODE -ne 0) { Die 'Could not grant steakos access to steakos_prod. Do not switch to development.' }
 
+# The 0.2.6 schema pack has no last_totp_step. Production does not alter tables.
+# The admin password step is the first query that reads "user", so a missing
+# column comes back as "could not extract ResultSet". Run the repair from a
+# file: PowerShell strips quotes passed to psql with -c, and user is reserved.
+Write-Info 'Applying production schema repair'
+$repair = Join-Path $env:TEMP 'steakos-prod-schema-repair.sql'
+@'
+ALTER TABLE "user" ADD COLUMN IF NOT EXISTS last_totp_step bigint;
+ALTER TABLE "user" DROP COLUMN IF EXISTS nsec;
+CREATE TABLE IF NOT EXISTS webhook_delivery (
+    id bigserial PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 0,
+    delivery_id varchar(200) NOT NULL UNIQUE
+);
+ALTER TABLE bill_of_materials ADD COLUMN IF NOT EXISTS bom_stage varchar(16) NOT NULL DEFAULT 'PBOM';
+ALTER TABLE bill_of_materials ADD COLUMN IF NOT EXISTS structure_level integer NOT NULL DEFAULT 1;
+ALTER TABLE bill_of_materials ADD COLUMN IF NOT EXISTS parent_bom_id bigint;
+ALTER TABLE bill_of_materials DROP CONSTRAINT IF EXISTS bill_of_materials_stage_chk;
+ALTER TABLE bill_of_materials
+    ADD CONSTRAINT bill_of_materials_stage_chk
+    CHECK (bom_stage IN ('PBOM', 'IBOM', 'SBOM'));
+ALTER TABLE bill_of_materials DROP CONSTRAINT IF EXISTS bill_of_materials_level_chk;
+ALTER TABLE bill_of_materials
+    ADD CONSTRAINT bill_of_materials_level_chk
+    CHECK (structure_level >= 1 AND structure_level <= 12);
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conname = 'bill_of_materials_parent_fk'
+    ) THEN
+        ALTER TABLE bill_of_materials
+            ADD CONSTRAINT bill_of_materials_parent_fk
+            FOREIGN KEY (parent_bom_id) REFERENCES bill_of_materials (id);
+    END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS bill_of_materials_parent_idx ON bill_of_materials (parent_bom_id);
+CREATE INDEX IF NOT EXISTS bill_of_materials_stage_idx ON bill_of_materials (npub_owner, bom_stage);
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO steakos;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO steakos;
+'@ | Set-Content -Path $repair -Encoding ascii
+& psql -U postgres -d steakos_prod -v ON_ERROR_STOP=1 -f $repair
+$repairExit = $LASTEXITCODE
+Remove-Item $repair -ErrorAction SilentlyContinue
+if ($repairExit -ne 0) { Die 'Schema repair failed. Do not switch to development.' }
+
 $envFile = Join-Path $Prefix 'config\steakos.env'
 if (Test-Path $envFile) {
     $rawEnv = [IO.File]::ReadAllText($envFile)

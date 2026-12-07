@@ -77,7 +77,9 @@ class User implements Serializable {
 	}
 
 	def beforeUpdate() {
-		if (isDirty('password')) {
+		// hasChanged is safe inside beforeUpdate. isDirty flushes the row first,
+		// then the real update matches 0 rows (StaleStateException).
+		if (hasChanged('password')) {
 			encodePassword()
 		}
 	}

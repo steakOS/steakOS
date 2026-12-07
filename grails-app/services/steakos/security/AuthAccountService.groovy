@@ -48,31 +48,55 @@ class AuthAccountService {
     }
 
     Map beginTotpEnrol(User user) {
-        String secret = totpService.generateSecret()
-        user.totpSecret = secret
-        user.totpEnabled = false
-        user.save(failOnError: true, flush: true)
-        String uri = totpService.otpAuthUri(secret, user.username)
-        [
-                secret   : secret,
-                otpauth  : uri,
-                qrDataUrl: totpService.qrDataUrl(uri),
-                username : user.username
-        ]
+        Long id = user?.id
+        if (!id) {
+            throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
+        }
+        // The wizard loads the user, then saves it in a later call. A stale version
+        // makes "update user where id=? and version=?" match 0 rows.
+        User.withNewTransaction {
+            User managed = User.get(id)
+            if (!managed) {
+                throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
+            }
+            managed.springSecurityService = springSecurityService
+            String secret = totpService.generateSecret()
+            managed.totpSecret = secret
+            managed.totpEnabled = false
+            managed.save(failOnError: true, flush: true)
+            String uri = totpService.otpAuthUri(secret, managed.username)
+            [
+                    secret   : secret,
+                    otpauth  : uri,
+                    qrDataUrl: totpService.qrDataUrl(uri),
+                    username : managed.username
+            ]
+        }
     }
 
     Map confirmTotpEnrol(User user, String code) {
-        if (!user.totpSecret) {
-            throw new IllegalStateException('start enrolment first')
+        Long id = user?.id
+        if (!id) {
+            throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
         }
-        if (!totpService.verifyCode(user.totpSecret, code)) {
-            throw new IllegalArgumentException('invalid authenticator code')
+        User.withNewTransaction {
+            User managed = User.get(id)
+            if (!managed) {
+                throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
+            }
+            if (!managed.totpSecret) {
+                throw new IllegalStateException('start enrolment first')
+            }
+            if (!totpService.verifyCode(managed.totpSecret, code)) {
+                throw new IllegalArgumentException('invalid authenticator code')
+            }
+            managed.springSecurityService = springSecurityService
+            List<String> codes = totpService.generateRecoveryCodes(10)
+            managed.totpEnabled = true
+            managed.totpRecoveryCodes = JsonOutput.toJson(hashRecoveryCodes(codes))
+            managed.save(failOnError: true, flush: true)
+            [ok: true, recoveryCodes: codes]
         }
-        List<String> codes = totpService.generateRecoveryCodes(10)
-        user.totpEnabled = true
-        user.totpRecoveryCodes = JsonOutput.toJson(hashRecoveryCodes(codes))
-        user.save(failOnError: true, flush: true)
-        [ok: true, recoveryCodes: codes]
     }
 
     boolean verifyTotpOrRecovery(User user, String code) {
