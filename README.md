@@ -1,4 +1,4 @@
-# steakOS
+SMB R2.0 V0.3.6# steakOS
 
 <p align="center">
   <img src="content/brand/bbq-banner.jpg" alt="steakOS — Run the business. Keep the keys." width="720" />
@@ -97,21 +97,25 @@ winget uninstall -e --id PostgreSQL.PostgreSQL.16
 winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 ```
 
-**0.2.17** is a security release. If you already run steakOS, upgrade to this version or a newer one as soon as you can. Sign-in attempts are limited. The company Nostr signing key belongs in `STEAKOS_BOT_NSEC` or `config/bot-nsec`, not in the database. User secret keys are not stored.
+---
 
-**0.3.0** opens Gold as an alpha development preview. It is not for general availability. Desks stay the Silver set. You can record produced, installed, and serviced bills of materials, each up to 12 levels. WhatsApp, WeChat, and a list of 100 specialists are not in this version.
+## steakOS Version History
 
-**0.3.1** lets a Gold company promote a specialist template into a draft agent. The specialist list is still not a set of running agents.
+**V0.2.17** is a security release. If you already run steakOS, upgrade to this version or a newer one as soon as you can. Sign-in attempts are limited. The company Nostr signing key belongs in `STEAKOS_BOT_NSEC` or `config/bot-nsec`, not in the database. User secret keys are not stored.
 
-**0.3.2** adds a Strategy sample on the existing Strategy desk, and Hindi, Portuguese, Vietnamese, and Japanese. A country flag to the left of the currency pill sets the language. Switzerland is German. India is Hindi. Brazil and Portugal are Portuguese.
+**V0.3.0** opens Gold as an alpha development preview. It is not for general availability. Desks stay the Silver set. You can record produced, installed, and serviced bills of materials, each up to 12 levels. WhatsApp, WeChat, and a list of 100 specialists are not in this version.
 
-**SMB R2.0 V0.3.3** keeps the Small & Mid-Size Business line and release 2. The software version continues from 0.3.2. It does not start again at 0.1.0. Gold is an alpha development preview. It is not for general availability.
+**V0.3.1** lets a Gold company promote a specialist template into a draft agent. The specialist list is still not a set of running agents.
 
-**SMB R2.0 V0.3.4** continues from 0.3.3. Capability shows the catalogue on three lanes. Family desks carry future roadmap notes when Grails is in development. The specialist catalogue adds Generalists. Gold is an alpha development preview. It is not for general availability.
+**V0.3.2** adds a Strategy sample on the existing Strategy desk, and Hindi, Portuguese, Vietnamese, and Japanese. A country flag to the left of the currency pill sets the language. Switzerland is German. India is Hindi. Brazil and Portugal are Portuguese.
 
-**SMB R2.0 V0.3.5** continues from 0.3.4. The Gold registers sit on the existing desks as lists, with selects, Help, and translations. Gold is an alpha development preview. It is not for general availability.
+**V0.3.3** keeps the Small & Mid-Size Business line and release 2. The software version continues from 0.3.2. It does not start again at 0.1.0. Gold is an alpha development preview. It is not for general availability.
 
-**SMB R2.0 V0.3.6** continues from 0.3.5. A customer, a bill of materials, a standard, a quality record, and an org change each stay one object. A higher metal adds fields on that object. Customers and vendors can hold several addresses. Gold kind lists use company type codes. Gold is an alpha development preview. It is not for general availability.
+**V0.3.4** Capability shows the catalogue on three lanes. Family desks carry future roadmap notes when Grails is in development. The specialist catalogue adds Generalists. Gold is an alpha development preview. It is not for general availability.
+
+**V0.3.5** The new Gold registers sit on the existing desks as lists, with selects, Help, and translations. Gold is an alpha development preview. It is not for general availability.
+
+**V0.3.6** A consolidated customer, a bill of material, a standard, a quality record, and an org change each stay one object. A higher metal (meaning a potentially larger company) adds fields on that object. Customers and vendors can hold several addresses. Gold kind lists use company type codes. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 ---
 
