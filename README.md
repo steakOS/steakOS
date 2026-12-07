@@ -55,6 +55,8 @@ When it finishes, the tour opens on port **9090**. After the tour, run the setup
 
 **SMB R2.0 V0.3.4** continues from 0.3.3. Capability shows the catalogue on three lanes. Family desks carry future roadmap notes when Grails is in development. The specialist catalogue adds Generalists. Gold stays development testing and is not a 99% claim.
 
+**SMB R2.0 V0.3.5** continues from 0.3.4. The Gold registers sit on the existing desks as lists, with selects, Help, and translations. Gold stays development testing and is not a 99% claim.
+
 ---
 
 ## What steakOS is
