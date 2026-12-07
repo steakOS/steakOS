@@ -30,8 +30,13 @@ import {
   UserCog,
   Eye,
   Pencil,
+  GraduationCap,
+  Gift,
+  BarChart3,
 } from 'lucide-react'
 import { hrApi, meApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ContentRail from '../components/ContentRail'
 import ContentChannelIcons from '../components/ContentChannelIcons'
@@ -47,7 +52,6 @@ import ListPager from '../components/ListPager'
 import ListSortHeader from '../components/ListSortHeader'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
-import { HrGoldPanels } from './HrGoldPanels'
 import ConfirmDialog from '../components/ConfirmDialog'
 import useDeskSelection, { scrollSelectedIntoView } from '../hooks/useDeskSelection'
 import useDeskMemory from '../hooks/useDeskMemory'
@@ -65,6 +69,8 @@ const TAB_DEFS = [
   { id: 'parties', labelKey: 'hr.tabs.parties', icon: UserCog },
 ]
 
+const HR_GOLD_TABS = new Set(['courses', 'training', 'benefits', 'workforce'])
+
 /** Current calendar month as YYYY-MM (payroll period key). */
 function currentPayrollPeriod() {
   const d = new Date()
@@ -81,6 +87,8 @@ const ACTION_TH = (t) => t('wb.action', { ns: 'common', defaultValue: 'Action' }
 export default function HrDesk() {
   const { t } = useTranslation(['desks', 'common', 'content'])
   const loadAllRef = useRef(null)
+  const resetGoldRef = useRef(() => {})
+  const dirtyRef = useRef(false)
   const { viewModal, openView, openEdit } = useRecordView({
     modalEdit: true,
     canModalEdit: ({ pkg, resource }) => hasMasterFormSpec(pkg, resource),
@@ -131,10 +139,18 @@ export default function HrDesk() {
     [openEdit, openView, t],
   )
   const narrow = useNarrowViewport()
-  const tabs = useMemo(
-    () => TAB_DEFS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon })),
-    [t],
-  )
+  const [gold, setGold] = useState(null)
+  const tabs = useMemo(() => {
+    const base = TAB_DEFS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon }))
+    if (gold !== true) return base
+    return [
+      ...base,
+      { id: 'courses', label: t('hr.tabs.courses'), icon: GraduationCap },
+      { id: 'training', label: t('hr.tabs.training'), icon: GraduationCap },
+      { id: 'benefits', label: t('hr.tabs.benefits'), icon: Gift },
+      { id: 'workforce', label: t('hr.tabs.workforce'), icon: BarChart3 },
+    ]
+  }, [t, gold])
 
   const [tab, setTab] = useState(() => {
     if (typeof window === 'undefined') return 'files'
@@ -192,6 +208,7 @@ export default function HrDesk() {
         if (cancelled) return
         const cid = me?.activeCompanyId ?? me?.activeCompany?.id
         if (cid != null && cid !== '') setCompanyId(String(cid))
+        setGold(isGoldMetal(me?.templateTier))
       })
       .catch(() => {})
     return () => {
@@ -893,6 +910,7 @@ export default function HrDesk() {
     setPartyForm({ name: '', partyKind: 'BUSINESS_PARTNER', username: '' })
     setPendingFileContent([])
     setPendingCandContent([])
+    resetGoldRef.current()
   }, [])
 
   const createDirty = useMemo(() => {
@@ -978,7 +996,7 @@ export default function HrDesk() {
   }, [resetCreateForms])
 
   const requestToggleNew = useCallback(() => {
-    if (newExpanded && createDirty) {
+    if (newExpanded && dirtyRef.current) {
       setPendingNav({ type: 'collapse' })
       setDiscardOpen(true)
       return
@@ -1004,7 +1022,7 @@ export default function HrDesk() {
   const requestTabChange = useCallback(
     (nextTab) => {
       if (nextTab === tab) return
-      if (newExpanded && createDirty) {
+      if (newExpanded && dirtyRef.current) {
         setPendingNav({ type: 'tab', tab: nextTab })
         setDiscardOpen(true)
         return
@@ -1042,6 +1060,10 @@ export default function HrDesk() {
     if (tab === 'goals') return t('hr.createGoal')
     if (tab === 'policies') return t('hr.createPolicy')
     if (tab === 'parties') return t('hr.provisionParty', { defaultValue: 'Provision party' })
+    if (tab === 'courses') return t('hr.newCourse', { defaultValue: 'New course' })
+    if (tab === 'training') return t('hr.newTraining', { defaultValue: 'New training record' })
+    if (tab === 'benefits') return t('hr.newBenefit', { defaultValue: 'New benefit' })
+    if (tab === 'workforce') return t('hr.newMeasure', { defaultValue: 'New measure' })
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
 
@@ -1434,6 +1456,78 @@ export default function HrDesk() {
     </form>
   )
 
+  useEffect(() => {
+    if (!HR_GOLD_TABS.has(tab)) return
+    if (gold == null) return
+    if (!gold) {
+      setTab('files')
+      setNewExpanded(false)
+    }
+  }, [tab, gold])
+
+  const goldRegOpts = {
+    openView,
+    selectedId,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    onCreated: () => setNewExpanded(false),
+    pageSize: 100,
+  }
+  const coursesReg = useGoldDomainRegister({
+    ...goldRegOpts,
+    pkg: 'human',
+    resource: 'TrainingCourse',
+    enabled: gold === true && tab === 'courses',
+    empty: t('hr.emptyCourses', { defaultValue: 'No courses yet.' }),
+  })
+  const trainingReg = useGoldDomainRegister({
+    ...goldRegOpts,
+    pkg: 'human',
+    resource: 'TrainingRecord',
+    enabled: gold === true && tab === 'training',
+    empty: t('hr.emptyTraining', { defaultValue: 'No training records yet.' }),
+    sortField: 'id',
+    nameField: 'personName',
+    primaryOf: (row) => row.personName || '—',
+    primaryLabel: t('hr.person', { defaultValue: 'Person' }),
+    secondaryOf: (row) => row.completed || '—',
+    secondaryLabel: t('hr.completed', { defaultValue: 'Completed' }),
+  })
+  const benefitsReg = useGoldDomainRegister({
+    ...goldRegOpts,
+    pkg: 'human',
+    resource: 'EmployeeBenefit',
+    enabled: gold === true && tab === 'benefits',
+    empty: t('hr.emptyBenefits', { defaultValue: 'No benefits yet.' }),
+    secondaryOf: (row) => row.payForm || '—',
+    secondaryLabel: t('hr.payForm', { defaultValue: 'Pay form' }),
+  })
+  const workforceReg = useGoldDomainRegister({
+    ...goldRegOpts,
+    pkg: 'human',
+    resource: 'WorkforceMeasure',
+    enabled: gold === true && tab === 'workforce',
+    empty: t('hr.emptyWorkforce', { defaultValue: 'No workforce measures yet.' }),
+    secondaryOf: (row) => [row.period, row.measureValue].filter(Boolean).join(' · ') || '—',
+    secondaryLabel: t('hr.measureValue', { defaultValue: 'Value' }),
+  })
+  const resetCourses = coursesReg.reset
+  const resetTraining = trainingReg.reset
+  const resetBenefits = benefitsReg.reset
+  const resetWorkforce = workforceReg.reset
+  resetGoldRef.current = () => {
+    resetCourses()
+    resetTraining()
+    resetBenefits()
+    resetWorkforce()
+  }
+  dirtyRef.current =
+    createDirty ||
+    (tab === 'courses' && coursesReg.dirty) ||
+    (tab === 'training' && trainingReg.dirty) ||
+    (tab === 'benefits' && benefitsReg.dirty) ||
+    (tab === 'workforce' && workforceReg.dirty)
+
   const newPanel =
     tab === 'files'
       ? fileCreatePanel
@@ -1451,7 +1545,15 @@ export default function HrDesk() {
                   ? policyCreatePanel
                   : tab === 'parties'
                     ? partyCreatePanel
-                    : null
+                    : gold === true && tab === 'courses'
+                      ? coursesReg.createPanel
+                      : gold === true && tab === 'training'
+                        ? trainingReg.createPanel
+                        : gold === true && tab === 'benefits'
+                          ? benefitsReg.createPanel
+                          : gold === true && tab === 'workforce'
+                            ? workforceReg.createPanel
+                            : null
 
   const filesList = (
     <>
@@ -2252,7 +2354,15 @@ export default function HrDesk() {
                   ? policiesList
                   : tab === 'parties'
                     ? partiesList
-                    : null
+                    : gold === true && tab === 'courses'
+                      ? coursesReg.list
+                      : gold === true && tab === 'training'
+                        ? trainingReg.list
+                        : gold === true && tab === 'benefits'
+                          ? benefitsReg.list
+                          : gold === true && tab === 'workforce'
+                            ? workforceReg.list
+                            : null
 
   let detail = null
   let detailFooter = null
@@ -2440,8 +2550,6 @@ export default function HrDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
-
-      <HrGoldPanels />
 
       <div className="toolbar" style={{ marginBottom: '0.75rem' }}>
         <button type="button" className="btn" onClick={refresh} disabled={loading || !!busy}>

@@ -100,6 +100,23 @@ class DomainRegistryService {
             // strategy / development / asset G4 thin
             'itemKind', 'projectKind', 'projectStatus', 'itemStatus', 'assetTag', 'location', 'ownerName',
             'sources',
+            // digital Gold registers
+            'statement', 'choice', 'roadmapNote', 'meetNote', 'decisionStatus', 'outcome', 'note',
+            'site', 'whenNote', 'jobState', 'productNote', 'hazardNote', 'recallState',
+            'personName', 'completed', 'payForm', 'measureValue',
+            'filingState', 'instrument', 'notional',
+            'mode', 'role', 'url', 'choices', 'priceNote',
+            'reference', 'runState', 'resources', 'tier', 'creditAmount', 'bomStage', 'bomStatus',
+            'demandNote', 'materialsNote', 'itemNote', 'coordinatesWith', 'destination',
+            'workCenter', 'instruction', 'reportState',
+            'factorType', 'score', 'unitName', 'assessmentKind', 'finding', 'dealKind', 'impactNote',
+            'phase', 'strategyNote', 'competencyNote', 'promiseNote', 'audience', 'messageNote',
+            'variantNote', 'governanceNote', 'modelStatus',
+            'gate', 'siteNote', 'gateStatus', 'recordKind', 'citation', 'reviewNote',
+            'planNote', 'resultNote', 'termsNote', 'stageName', 'holder', 'handoffNote',
+            'processName', 'measureName', 'processNote', 'target', 'benchmarkNote', 'readingValue',
+            'hypothesis', 'modelNote', 'reportNote', 'gapNote', 'systemOfRecord',
+            'currentNote', 'futureNote', 'requirementNote', 'method', 'sampleNote', 'programStatus', 'aimNote',
             // configuration LegalEntity (Task 7623)
             'legalForm', 'registeredAddressText', 'website', 'mainEmail'
     ].asImmutable()
@@ -111,7 +128,8 @@ class DomainRegistryService {
             'defaultDuration', 'listPriceEur', 'listPrice', 'capacityHours',
             'defaultDiscountPercent',
             // sales Advanced CRM opportunity
-            'expectedAmountEur'
+            'expectedAmountEur',
+            'cost', 'amount'
     ].asImmutable()
 
     private static final List LONG_FIELDS = [
@@ -127,11 +145,16 @@ class DomainRegistryService {
             // sales Advanced CRM
             'resultingQuoteId',
             // asset / digital G4
-            'configItemId', 'physicalAssetId', 'systemId', 'solutionId'
+            'configItemId', 'physicalAssetId', 'systemId', 'solutionId',
+            // digital Gold registers
+            'principleId', 'boardId', 'changeId', 'courseId', 'fixedAssetId', 'parentCustomerId',
+            'routeId', 'routeStepId',
+            'kpiId', 'parentId', 'standardId', 'programId'
     ].asImmutable()
 
     private static final List INTEGER_FIELDS = [
-            'urgency', 'importance', 'itemNo', 'stepNo', 'sortOrder', 'decimals',
+            'urgency', 'importance', 'itemNo', 'stepNo', 'sortOrder', 'decimals', 'waitingCount',
+            'usefulLifeMonths', 'sequenceNo',
             'responseHours', 'resolveHours', 'structureLevel'
     ].asImmutable()
 
@@ -169,6 +192,14 @@ class DomainRegistryService {
             vendorId          : [refPackage: 'procurement', refResource: 'Vendor'],
             bomId             : [refPackage: 'production', refResource: 'BillOfMaterials'],
             lotId             : [refPackage: 'production', refResource: 'Lot'],
+            principleId       : [refPackage: 'digital', refResource: 'ArchitecturePrinciple'],
+            boardId           : [refPackage: 'digital', refResource: 'ChangeBoard'],
+            changeId          : [refPackage: 'digital', refResource: 'ITChange'],
+            courseId          : [refPackage: 'human', refResource: 'TrainingCourse'],
+            fixedAssetId      : [refPackage: 'finance', refResource: 'FixedAsset'],
+            parentCustomerId  : [refPackage: 'sales', refResource: 'Customer'],
+            routeId           : [refPackage: 'supplychain', refResource: 'ProductionRoute'],
+            routeStepId       : [refPackage: 'supplychain', refResource: 'RouteStep'],
     ].asImmutable()
 
     private static final List DATE_FIELDS = [
@@ -255,7 +286,7 @@ class DomainRegistryService {
     static final List DOMAIN_SORT_FIELDS = [
             'id', 'name', 'code', 'status', 'dateCreated', 'lastUpdated',
             'amountEur', 'customerName', 'kind', 'active', 'priority',
-            'referenceText', 'description'
+            'referenceText', 'description', 'unitName', 'stageName', 'processName'
     ].asImmutable()
 
     static final List TASK_SORT_FIELDS = (
@@ -291,6 +322,7 @@ class DomainRegistryService {
                     if (scoped) {
                         eq('npubOwner', activeNpub)
                     }
+                    eqBomStage(delegate, domainClass, filters)
                     assocFilters.each { String assoc, Long id ->
                         eq("${assoc}.id", id)
                     }
@@ -306,6 +338,7 @@ class DomainRegistryService {
                     if (scoped) {
                         eq('npubOwner', activeNpub)
                     }
+                    eqBomStage(delegate, domainClass, filters)
                     assocFilters.each { String assoc, Long id ->
                         eq("${assoc}.id", id)
                     }
@@ -329,15 +362,28 @@ class DomainRegistryService {
         if (scoped) {
             List items = domainClass.createCriteria().list(max: limit, offset: off) {
                 eq('npubOwner', activeNpub)
+                eqBomStage(delegate, domainClass, filters)
                 applyListOrders(delegate, so)
             } as List
-            Number total = domainClass.countByNpubOwner(activeNpub) as Number
+            Number total = filters?.bomStage
+                    ? domainClass.createCriteria().count {
+                        eq('npubOwner', activeNpub)
+                        eqBomStage(delegate, domainClass, filters)
+                    } as Number
+                    : domainClass.countByNpubOwner(activeNpub) as Number
             return listEnvelope(items ?: [], total?.intValue() ?: 0, so)
         }
         List items = domainClass.createCriteria().list(max: limit, offset: off) {
             applyListOrders(delegate, so)
         } as List
         listEnvelope(items ?: [], (domainClass.count() ?: 0) as int, so)
+    }
+
+    private static void eqBomStage(Object builder, Class domainClass, Map filters) {
+        String stage = filters?.bomStage?.toString()?.trim()
+        if (!stage) return
+        if (domainClass.metaClass.getMetaProperty('bomStage') == null) return
+        builder.eq('bomStage', stage)
     }
 
     private static Map resolveListSort(Class domainClass, Map filters, Collection baseAllowed) {
@@ -685,6 +731,159 @@ class DomainRegistryService {
             seen.add('invoiceId')
         }
 
+        if (domainClass?.simpleName in [
+                'ArchitecturePrinciple', 'ArchitectureDecision', 'ChangeBoard', 'ChangeBoardDecision',
+                'FieldJob', 'ProductRecall', 'ContactQueue',
+                'TrainingCourse', 'TrainingRecord', 'EmployeeBenefit', 'WorkforceMeasure',
+                'FixedAsset', 'DepreciationRun', 'TaxFiling', 'TreasuryHedge',
+                'SalesChannel', 'Storefront', 'SalesPartner', 'CpqConfiguration',
+                'DeliveryRun', 'ResourceDispatch', 'SlaCredit', 'InstalledConfiguration',
+                'ProductionRoute', 'RouteStep', 'MesReport', 'DemandPlan', 'MasterSchedule',
+                'DistributionPlan', 'WarehouseSite', 'LastMileShipment',
+                'StrategicFactor', 'InternalAssessment', 'RestructureProject', 'StrategicInitiative',
+                'UnitStrategy', 'ExperienceStrategy', 'StrategyMessage', 'BusinessModel',
+                'StageGate', 'IpRecord', 'TestMarket', 'WarrantyPolicy', 'RecallPolicy', 'DesignAuthority',
+                'ProcessMeasure', 'ProcessImprovement', 'KpiDefinition', 'KpiReading', 'AnalyticsProject',
+                'KnowledgeCapability', 'TaxonomyTerm', 'ChangeProgram', 'QualitySystem', 'QualityControl',
+                'EhsStandard', 'EhsProgram', 'EhsCapability',
+        ]) {
+            fields = fields.findAll { Map f -> f.name != 'status' }
+            Map labels = [
+                    statement     : 'Statement',
+                    principleId   : 'Principle',
+                    choice        : 'Choice',
+                    roadmapNote   : 'Roadmap note',
+                    decisionStatus: 'Status',
+                    meetNote      : 'When it meets',
+                    boardId       : 'Board',
+                    changeId      : 'IT change',
+                    outcome       : 'Outcome',
+                    note          : 'Note',
+                    site          : 'Site',
+                    whenNote      : 'When',
+                    jobState      : 'State',
+                    productNote   : 'Product',
+                    hazardNote    : 'Hazard',
+                    recallState   : 'State',
+                    channel       : 'Channel',
+                    waitingCount  : 'Waiting',
+                    courseId      : 'Course',
+                    personName    : 'Person',
+                    completed     : 'Completed',
+                    payForm       : 'Pay form',
+                    measureValue  : 'Value',
+                    fixedAssetId  : 'Asset',
+                    usefulLifeMonths: 'Life in months',
+                    filingState   : 'State',
+                    instrument    : 'Instrument',
+                    notional      : 'Notional',
+                    mode          : 'Mode',
+                    role          : 'Role',
+                    url           : 'Address',
+                    choices       : 'Choices',
+                    priceNote     : 'Price note',
+                    reference     : 'Reference',
+                    runState      : 'State',
+                    resources     : 'Resources',
+                    tier          : 'Tier',
+                    creditAmount  : 'Credit',
+                    bomId         : 'Installed bill',
+                    bomStage      : 'Stage',
+                    demandNote    : 'Demand',
+                    materialsNote : 'Materials',
+                    itemNote      : 'What is made',
+                    coordinatesWith: 'Coordinates with',
+                    destination   : 'Destination',
+                    workCenter    : 'Work center',
+                    instruction   : 'Instruction',
+                    reportState   : 'State',
+                    routeId       : 'Routing',
+                    routeStepId   : 'Step',
+                    sequenceNo    : 'Sequence',
+                    factorType    : 'Type',
+                    score         : 'Score',
+                    unitName      : 'Unit',
+                    assessmentKind: 'Kind',
+                    finding       : 'Finding',
+                    dealKind      : 'Kind',
+                    impactNote    : 'Impact',
+                    phase         : 'Phase',
+                    strategyNote  : 'Strategy',
+                    competencyNote: 'Competency',
+                    promiseNote   : 'Promise',
+                    audience      : 'Audience',
+                    messageNote   : 'Message',
+                    variantNote   : 'Variant',
+                    governanceNote: 'Governance',
+                    modelStatus   : 'Status',
+                    gate          : 'Gate',
+                    siteNote      : 'Site',
+                    gateStatus    : 'Status',
+                    recordKind    : 'Kind',
+                    citation      : 'Citation',
+                    reviewNote    : 'Review',
+                    planNote      : 'Plan',
+                    resultNote    : 'Result',
+                    termsNote     : 'Terms',
+                    stageName     : 'Stage',
+                    holder        : 'Holder',
+                    handoffNote   : 'Hand-off',
+                    processName   : 'Process',
+                    measureName   : 'Measure',
+                    processNote   : 'Process',
+                    target        : 'Target',
+                    benchmarkNote : 'Benchmark',
+                    readingValue  : 'Value',
+                    hypothesis    : 'Hypothesis',
+                    modelNote     : 'Model note',
+                    reportNote    : 'Report note',
+                    projectStatus : 'Status',
+                    gapNote       : 'Gap',
+                    systemOfRecord: 'System of record',
+                    currentNote   : 'Current',
+                    futureNote    : 'Future',
+                    requirementNote: 'Requirement',
+                    method        : 'Method',
+                    sampleNote    : 'Sample note',
+                    programStatus : 'Status',
+                    aimNote       : 'Aim',
+                    kpiId         : 'KPI',
+                    parentId      : 'Parent',
+                    systemId      : 'System',
+                    standardId    : 'Standard',
+                    programId     : 'Program',
+            ]
+            fields.each { Map f ->
+                if (labels[f.name]) f.label = labels[f.name]
+            }
+        }
+        if (domainClass?.simpleName == 'Customer') {
+            fields.each { Map f ->
+                if (f.name == 'parentCustomerId') f.label = 'Parent customer'
+            }
+        }
+        if (domainClass?.simpleName == 'BillOfMaterials') {
+            fields << [
+                    name       : 'catalogueItemId',
+                    type       : 'ref',
+                    label      : 'Catalogue item',
+                    required   : true,
+                    refPackage : 'catalogue',
+                    refResource: 'CatalogueItem',
+            ]
+        }
+        if (domainClass?.simpleName in [
+                'StrategicFactor', 'InternalAssessment', 'RestructureProject', 'StrategicInitiative',
+                'UnitStrategy', 'ExperienceStrategy', 'StrategyMessage', 'BusinessModel',
+                'StageGate', 'IpRecord', 'TestMarket', 'WarrantyPolicy', 'RecallPolicy', 'DesignAuthority',
+                'ProcessMeasure', 'ProcessImprovement', 'KpiDefinition', 'KpiReading', 'AnalyticsProject',
+                'KnowledgeCapability', 'TaxonomyTerm', 'ChangeProgram', 'QualitySystem', 'QualityControl',
+                'EhsStandard', 'EhsProgram', 'EhsCapability',
+        ]) {
+            fields = fields.findAll { Map f -> f.name != 'type' }
+        }
+        applyCapabilityRefs(domainClass, fields)
+
         // Attach picker metadata for known FK id fields
         fields.each { Map f ->
             Map meta = REF_META[f.name]
@@ -781,8 +980,20 @@ class DomainRegistryService {
 
     private static int schemaFieldRank(String name) {
         switch (name) {
-            case 'name': return 0
-            case 'type': return 1
+            case 'name':
+            case 'unitName':
+            case 'stageName':
+            case 'processName': return 0
+            case 'type':
+            case 'factorType':
+            case 'assessmentKind':
+            case 'dealKind':
+            case 'phase':
+            case 'audience':
+            case 'modelStatus':
+            case 'gate':
+            case 'gateStatus':
+            case 'recordKind': return 1
             case 'description': return 2
             case 'sources': return 3
             case 'catalogueItemId':
@@ -1297,6 +1508,67 @@ class DomainRegistryService {
         }
         if (instance.hasProperty('assigneeHumanNpub') || instance.hasProperty('assigneeAgentId')) {
             AssignableSupport.apply(instance, body)
+        }
+        if (instance?.class?.simpleName in [
+                'StrategicFactor', 'InternalAssessment', 'RestructureProject', 'StrategicInitiative',
+                'UnitStrategy', 'ExperienceStrategy', 'StrategyMessage', 'BusinessModel',
+                'StageGate', 'IpRecord', 'TestMarket', 'WarrantyPolicy', 'RecallPolicy', 'DesignAuthority',
+                'ProcessMeasure', 'ProcessImprovement', 'KpiDefinition', 'KpiReading', 'AnalyticsProject',
+                'KnowledgeCapability', 'TaxonomyTerm', 'ChangeProgram', 'QualitySystem', 'QualityControl',
+                'EhsStandard', 'EhsProgram', 'EhsCapability',
+        ] && instance.hasProperty('status') && !instance['status']) {
+            instance['status'] = 'ACTIVE'
+        }
+        requireCapabilityRefs(instance)
+    }
+
+    private static void applyCapabilityRefs(Class domainClass, List fields) {
+        String simple = domainClass?.simpleName
+        Map spec = null
+        if (simple == 'KpiReading') spec = [kpiId: 'KpiDefinition']
+        else if (simple == 'TaxonomyTerm') spec = [parentId: 'TaxonomyTerm']
+        else if (simple == 'QualityControl') spec = [systemId: 'QualitySystem']
+        else if (simple == 'EhsProgram') spec = [standardId: 'EhsStandard']
+        else if (simple == 'EhsCapability') spec = [programId: 'EhsProgram']
+        if (!spec) return
+        fields.each { Map f ->
+            String resource = spec[f.name]
+            if (resource) {
+                f.type = 'ref'
+                f.refPackage = 'capability'
+                f.refResource = resource
+            }
+        }
+    }
+
+    private static void requireCapabilityRefs(Object instance) {
+        if (instance instanceof steakos.capability.KpiReading) {
+            requireOwned(instance, instance.kpiId, steakos.capability.KpiDefinition, 'KPI', true)
+        } else if (instance instanceof steakos.capability.TaxonomyTerm) {
+            if (instance.id && instance.parentId && instance.parentId == instance.id) {
+                throw new IllegalArgumentException('a term cannot be its own parent')
+            }
+            requireOwned(instance, instance.parentId, steakos.capability.TaxonomyTerm, 'parent', false)
+        } else if (instance instanceof steakos.capability.QualityControl) {
+            requireOwned(instance, instance.systemId, steakos.capability.QualitySystem, 'quality system', true)
+        } else if (instance instanceof steakos.capability.EhsProgram) {
+            requireOwned(instance, instance.standardId, steakos.capability.EhsStandard, 'EHS standard', false)
+        } else if (instance instanceof steakos.capability.EhsCapability) {
+            requireOwned(instance, instance.programId, steakos.capability.EhsProgram, 'EHS program', true)
+        }
+    }
+
+    private static void requireOwned(Object instance, Object rawId, Class type, String label, boolean required) {
+        if (rawId == null || rawId.toString().trim() == '') {
+            if (required) throw new IllegalArgumentException("${label} is required")
+            return
+        }
+        Long id = rawId as Long
+        Object row = type.get(id)
+        String owner = instance.hasProperty('npubOwner') ? instance.npubOwner as String : null
+        String rowOwner = row?.hasProperty('npubOwner') ? row.npubOwner as String : null
+        if (!row || (owner && rowOwner != owner)) {
+            throw new IllegalArgumentException("${label} not found: ${id}")
         }
     }
 

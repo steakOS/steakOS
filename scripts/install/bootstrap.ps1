@@ -55,6 +55,75 @@ function Resolve-ReleaseBase {
 function Write-Info([string] $Msg) { Write-Host "==> $Msg" }
 function Die([string] $Msg) { throw "error: $Msg" }
 
+# psql prints one command tag per statement (CREATE TABLE, ALTER TABLE, CREATE INDEX, …).
+# Count those starts in the schema file, then draw one updating line per kind.
+function Get-SchemaStatementTotals([string] $Path) {
+    $totals = @{}
+    foreach ($line in [System.IO.File]::ReadLines($Path)) {
+        $t = $line.Trim()
+        $tag = $null
+        if ($t -match '^CREATE TABLE\b') { $tag = 'CREATE TABLE' }
+        elseif ($t -match '^CREATE (UNIQUE )?INDEX\b') { $tag = 'CREATE INDEX' }
+        elseif ($t -match '^ALTER TABLE\b') { $tag = 'ALTER TABLE' }
+        elseif ($t -match '^CREATE SEQUENCE\b') { $tag = 'CREATE SEQUENCE' }
+        elseif ($t -match '^ALTER SEQUENCE\b') { $tag = 'ALTER SEQUENCE' }
+        if (-not $tag) { continue }
+        if (-not $totals.ContainsKey($tag)) { $totals[$tag] = 0 }
+        $totals[$tag]++
+    }
+    return $totals
+}
+
+function Write-SchemaProgress([hashtable] $Totals, [string] $SqlPath, [string] $PsqlExe) {
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $PsqlExe
+    $psi.Arguments = "-U postgres -d steakos_prod -v ON_ERROR_STOP=1 -f `"$SqlPath`""
+    $psi.UseShellExecute = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.CreateNoWindow = $true
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $psi
+    try {
+        [void] $proc.Start()
+        $errTask = $proc.StandardError.ReadToEndAsync()
+        $done = @{}
+        $last = $null
+        while (($line = $proc.StandardOutput.ReadLine()) -ne $null) {
+            $tag = $null
+            if ($line -match '^(CREATE TABLE|ALTER TABLE|CREATE INDEX|CREATE SEQUENCE|ALTER SEQUENCE)$') {
+                $tag = $Matches[1]
+            }
+            if ($tag) {
+                if (-not $done.ContainsKey($tag)) { $done[$tag] = 0 }
+                $done[$tag]++
+                $total = 0
+                if ($Totals.ContainsKey($tag)) { $total = [int] $Totals[$tag] }
+                if ($done[$tag] -gt $total) { $total = $done[$tag] }
+                if ($last -and $last -ne $tag) { Write-Host '' }
+                Write-Host -NoNewline ("`r{0} {1}/{2}   " -f $tag, $done[$tag], $total)
+                $last = $tag
+            } else {
+                if ($last) { Write-Host ''; $last = $null }
+                if ($line) { Write-Host $line }
+            }
+        }
+        if ($last) { Write-Host '' }
+        $proc.WaitForExit()
+        $errText = ''
+        try { $errText = $errTask.GetAwaiter().GetResult() } catch { $errText = '' }
+        if ($errText) { $errText = $errText.Trim() }
+        if ($proc.ExitCode -ne 0) {
+            if ($errText) { Write-Host $errText }
+            return $proc.ExitCode
+        }
+        return 0
+    } finally {
+        if (-not $proc.HasExited) { try { $proc.Kill() } catch {} }
+        $proc.Dispose()
+    }
+}
+
 function Test-IsAdmin {
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
     $p = New-Object Security.Principal.WindowsPrincipal($id)
@@ -360,8 +429,8 @@ if ($marked -and $marked.Trim() -eq 'schema_pack') {
     Write-Info 'schema_pack already present - not reapplying schema'
 } else {
     Write-Info "Applying production schema $($schema.Name)"
-    & psql -U postgres -d steakos_prod -v ON_ERROR_STOP=1 -f $schema.FullName
-    if ($LASTEXITCODE -ne 0) { Die 'Schema pack failed. Do not switch to development.' }
+    $schemaExit = Write-SchemaProgress (Get-SchemaStatementTotals $schema.FullName) $schema.FullName $psqlCmd.Source
+    if ($schemaExit -ne 0) { Die 'Schema pack failed. Do not switch to development.' }
 }
 # Schema SQL is applied as postgres, so tables are owned by postgres.
 # The app logs in as steakos and otherwise gets "permission denied for table".
@@ -519,10 +588,14 @@ if ($started -and $openUrl) {
     Write-Host "  http://127.0.0.1:${port}/tour/index.html"
     Write-Host ''
     Write-Host 'Use 127.0.0.1 if localhost refuses. Admin and CEO passwords are set in the wizard, not in this download.'
+    Write-Host ''
+    Write-Host 'Setup complete. Enter EXIT to close this powershell window.'
 } elseif ($NoStart) {
     Write-Host "Package installed under $Prefix (not started; -NoStart)."
     Write-Host "When ready: powershell -NoProfile -ExecutionPolicy Bypass -File `"$Prefix\bin\steakos.ps1`" start"
     Write-Host "Then open http://127.0.0.1:${port}/login/auth (tour: http://127.0.0.1:${port}/tour/index.html when this build serves it)"
+    Write-Host ''
+    Write-Host 'Setup complete. Enter EXIT to close this powershell window.'
 } else {
     Write-Host 'Install finished but steakOS did not start.'
     Write-Host "Fix the error under $Prefix\logs, then: powershell -NoProfile -ExecutionPolicy Bypass -File `"$Prefix\bin\steakos.ps1`" start"

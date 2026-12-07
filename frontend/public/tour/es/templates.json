@@ -6,12 +6,12 @@
       "icon": "📏",
       "text": "Disponemos de puntos de partida (plantillas) ya preparados para que no tengas que crear todo desde cero.\n\n**Bronce**, **Plata** y **Oro** se pueden elegir. Oro es para pruebas de desarrollo y no es una afirmación del 99%. Puede cambiar el metal más tarde.",
       "examples": [
-        "Un equipo pequeño con una cartera establecida (alrededor de 5 a 20 personas) -> Bronce (inicio recomendado)",
+        "Un equipo pequeño (hasta unas 5 personas) -> Bronce (inicio recomendado)",
         "Una empresa en crecimiento con más ubicaciones y procesos -> Plata",
         "Una empresa, un juego de libros, con listas de materiales de producción, instalación y servicio -> Gold (prueba de desarrollo)"
       ],
       "choices": [
-        "Plantilla Bronce: Equipo pequeño con cartera de productos, aproximadamente entre 5 y 20 empleados (recomendado)",
+        "Plantilla Bronce: equipo pequeño, hasta unas 5 personas (recomendado)",
         "Plantilla Plata: empresa en crecimiento, más ubicaciones, hasta ~100 empleados",
         "Plantilla Gold: prueba de desarrollo — listas de materiales de producción, instalación y servicio. No es una afirmación del 99%"
       ],

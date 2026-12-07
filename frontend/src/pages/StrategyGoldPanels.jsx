@@ -1,137 +1,163 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The steakOS Authors
 import { useEffect, useState } from 'react'
-import { loadJson } from '../api/client'
+import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { Plus } from 'lucide-react'
+import { meApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
+import useRecordView from '../hooks/useRecordView'
 
-function AddForm({ fields, onSubmit }) {
-  const [values, setValues] = useState({})
-  const [err, setErr] = useState('')
+function GoldListBlock({ title, open, onToggle, reg, newLabel, cancelLabel }) {
   return (
-    <form
-      onSubmit={async (e) => {
-        e.preventDefault()
-        setErr('')
-        try {
-          await onSubmit(values)
-          setValues({})
-        } catch (ex) {
-          setErr(ex.message || String(ex))
-        }
-      }}
-      style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '0.5rem 0' }}
-    >
-      {fields.map((f) => (
-        <input
-          key={f.name}
-          aria-label={f.label}
-          placeholder={f.label}
-          value={values[f.name] || ''}
-          onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
-        />
-      ))}
-      <button type="submit" className="btn btn-primary">Add</button>
-      {err ? <span className="banner-warn">{err}</span> : null}
-    </form>
+    <section style={{ marginBottom: '1.25rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <h2 className="section-label" style={{ margin: 0 }}>{title}</h2>
+        <button type="button" className="btn" onClick={onToggle}>
+          <Plus size={14} /> {open ? cancelLabel : newLabel}
+        </button>
+      </div>
+      {open ? <div style={{ marginTop: '0.75rem' }}>{reg.createPanel}</div> : null}
+      {reg.list}
+    </section>
   )
 }
 
-const PATHS = [
-  '/api/strategy/factors',
-  '/api/strategy/assessments',
-  '/api/strategy/restructures',
-  '/api/strategy/initiatives',
-  '/api/strategy/unit-strategies',
-  '/api/strategy/experience-strategies',
-  '/api/strategy/strategy-messages',
-  '/api/strategy/business-models',
-]
+function joined(row, fields) {
+  const parts = fields.map((key) => row?.[key]).filter((value) => value != null && String(value).trim() !== '')
+  return parts.length ? parts.join(' · ') : '—'
+}
 
 export function StrategyGoldPanels() {
+  const { t } = useTranslation(['desks', 'common'])
+  const navigate = useNavigate()
+  const { viewModal, openView } = useRecordView({
+    onEdit: (pkg, resource, row) => {
+      if (row?.id != null) navigate(`/domains/${pkg}/${resource}/${row.id}`)
+    },
+  })
   const [gold, setGold] = useState(false)
-  const [data, setData] = useState({})
+  const [factorOpen, setFactorOpen] = useState(false)
+  const [assessmentOpen, setAssessmentOpen] = useState(false)
+  const [restructureOpen, setRestructureOpen] = useState(false)
+  const [initiativeOpen, setInitiativeOpen] = useState(false)
+  const [unitOpen, setUnitOpen] = useState(false)
+  const [experienceOpen, setExperienceOpen] = useState(false)
+  const [messageOpen, setMessageOpen] = useState(false)
+  const [modelOpen, setModelOpen] = useState(false)
   useEffect(() => {
-    fetch('/api/health', { credentials: 'include' })
-      .then((r) => r.json())
-      .then((d) => setGold(d.tier === 'GOLD'))
-      .catch(() => setGold(false))
-  }, [])
-  const load = () => {
-    Promise.all(PATHS.map((p) => loadJson(p).catch(() => []))).then((lists) => {
-      const next = {}
-      PATHS.forEach((p, i) => { next[p] = lists[i] })
-      setData(next)
+    let cancelled = false
+    meApi.get().then((me) => {
+      if (!cancelled) setGold(isGoldMetal(me?.templateTier))
+    }).catch(() => {
+      if (!cancelled) setGold(false)
     })
-  }
-  useEffect(() => { if (gold) load() }, [gold])
+    return () => { cancelled = true }
+  }, [])
+  const opts = { openView, pageSize: 100, defaults: { status: 'ACTIVE' } }
+  const factorsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'StrategicFactor',
+    enabled: gold,
+    empty: t('strategy.emptyFactors', { defaultValue: 'No external factors yet.' }),
+    secondaryOf: (row) => joined(row, ['factorType', 'score']),
+    secondaryLabel: t('strategy.factorType', { defaultValue: 'Type' }),
+    onCreated: () => setFactorOpen(false),
+  })
+  const assessmentsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'InternalAssessment',
+    enabled: gold,
+    empty: t('strategy.emptyAssessments', { defaultValue: 'No internal assessments yet.' }),
+    secondaryOf: (row) => row.assessmentKind || '—',
+    secondaryLabel: t('strategy.assessmentKind', { defaultValue: 'Kind' }),
+    onCreated: () => setAssessmentOpen(false),
+  })
+  const restructuresReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'RestructureProject',
+    enabled: gold,
+    empty: t('strategy.emptyRestructures', { defaultValue: 'No restructuring notes yet.' }),
+    secondaryOf: (row) => row.dealKind || '—',
+    secondaryLabel: t('strategy.dealKind', { defaultValue: 'Kind' }),
+    onCreated: () => setRestructureOpen(false),
+  })
+  const initiativesReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'StrategicInitiative',
+    enabled: gold,
+    empty: t('strategy.emptyInitiatives', { defaultValue: 'No initiatives yet.' }),
+    secondaryOf: (row) => row.phase || '—',
+    secondaryLabel: t('strategy.phase', { defaultValue: 'Phase' }),
+    onCreated: () => setInitiativeOpen(false),
+  })
+  const unitsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'UnitStrategy',
+    enabled: gold,
+    empty: t('strategy.emptyUnits', { defaultValue: 'No unit strategies yet.' }),
+    sortField: 'unitName',
+    nameField: 'unitName',
+    primaryOf: (row) => row.unitName || '—',
+    primaryLabel: t('strategy.unitName', { defaultValue: 'Unit' }),
+    secondaryOf: (row) => row.strategyNote || '—',
+    secondaryLabel: t('strategy.strategyNote', { defaultValue: 'Strategy' }),
+    onCreated: () => setUnitOpen(false),
+  })
+  const experiencesReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'ExperienceStrategy',
+    enabled: gold,
+    empty: t('strategy.emptyExperiences', { defaultValue: 'No experience strategies yet.' }),
+    secondaryOf: (row) => row.promiseNote || '—',
+    secondaryLabel: t('strategy.promiseNote', { defaultValue: 'Promise' }),
+    onCreated: () => setExperienceOpen(false),
+  })
+  const messagesReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'StrategyMessage',
+    enabled: gold,
+    empty: t('strategy.emptyMessages', { defaultValue: 'No messages yet.' }),
+    sortField: 'id',
+    nameField: 'messageNote',
+    primaryOf: (row) => row.audience || '—',
+    primaryLabel: t('strategy.audience', { defaultValue: 'Audience' }),
+    secondaryOf: (row) => row.messageNote || '—',
+    secondaryLabel: t('strategy.messageNote', { defaultValue: 'Message' }),
+    onCreated: () => setMessageOpen(false),
+  })
+  const modelsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'strategy',
+    resource: 'BusinessModel',
+    enabled: gold,
+    empty: t('strategy.emptyModels', { defaultValue: 'No business models yet.' }),
+    secondaryOf: (row) => row.modelStatus || '—',
+    secondaryLabel: t('strategy.modelStatus', { defaultValue: 'Status' }),
+    onCreated: () => setModelOpen(false),
+  })
   if (!gold) return null
-  const list = (path) => data[path] || []
-  const post = (path) => async (values) => { await loadJson(path, { method: 'POST', body: values }); load() }
+  const newLabel = t('actions.new', { ns: 'common', defaultValue: 'New' })
+  const cancelLabel = t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })
   return (
-    <section style={{ marginBottom: '1rem' }}>
-      <h2>Typed factors</h2>
-      <p className="muted">Type is ECONOMIC, POLITICAL, TECHNOLOGY, DEMOGRAPHIC, SOCIAL, ECOLOGICAL, IP, or IP_ACQUISITION. The score is what you type. The unit name does not create a company.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Factor' }, { name: 'factorType', label: 'Type' }, { name: 'score', label: 'Score' }, { name: 'unitName', label: 'Unit' }]}
-        onSubmit={post('/api/strategy/factors')}
-      />
-      <ul className="inv-list">
-        {list('/api/strategy/factors').map((r) => <li key={r.id}>{r.factorType} · {r.name}{r.score ? ` · ${r.score}` : ''}{r.unitName ? ` · ${r.unitName}` : ''}</li>)}
-      </ul>
-      <h2>Internal assessment</h2>
-      <p className="muted">Kind is ORGANIZATION, OPERATIONS, PROCESS_BASELINE, SYSTEMS, FINANCIAL, or COMPETENCY. A financial finding does not read the ledger.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'assessmentKind', label: 'Kind' }, { name: 'finding', label: 'Finding' }]}
-        onSubmit={post('/api/strategy/assessments')}
-      />
-      <ul className="inv-list">
-        {list('/api/strategy/assessments').map((r) => <li key={r.id}>{r.assessmentKind} · {r.name}</li>)}
-      </ul>
-      <h2>Restructuring</h2>
-      <p className="muted">Kind is OPPORTUNITY, DUE_DILIGENCE, ACQUISITION, MERGER, DEMERGER, or DIVESTITURE. This note does not open a second company or a second set of books.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'dealKind', label: 'Kind' }, { name: 'impactNote', label: 'Impact' }]}
-        onSubmit={post('/api/strategy/restructures')}
-      />
-      <ul className="inv-list">
-        {list('/api/strategy/restructures').map((r) => <li key={r.id}>{r.dealKind} · {r.name}</li>)}
-      </ul>
-      <h2>Initiatives</h2>
-      <p className="muted">Phase is SELECT, RANK, MEASURE, REVIEW, or REFINE. This does not start a project.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Initiative' }, { name: 'phase', label: 'Phase' }, { name: 'note', label: 'Note' }]}
-        onSubmit={post('/api/strategy/initiatives')}
-      />
-      <ul className="inv-list">
-        {list('/api/strategy/initiatives').map((r) => <li key={r.id}>{r.name} · {r.phase}</li>)}
-      </ul>
-      <h2>Unit and customer experience</h2>
-      <p className="muted">A unit strategy, a customer promise, and a message. Audience is INTERNAL or EXTERNAL. The message is not sent.</p>
-      <AddForm
-        fields={[{ name: 'unitName', label: 'Unit' }, { name: 'strategyNote', label: 'Strategy' }, { name: 'competencyNote', label: 'Competency' }]}
-        onSubmit={post('/api/strategy/unit-strategies')}
-      />
-      <AddForm
-        fields={[{ name: 'name', label: 'Experience' }, { name: 'promiseNote', label: 'Promise' }]}
-        onSubmit={post('/api/strategy/experience-strategies')}
-      />
-      <AddForm
-        fields={[{ name: 'audience', label: 'INTERNAL or EXTERNAL' }, { name: 'messageNote', label: 'Message' }]}
-        onSubmit={post('/api/strategy/strategy-messages')}
-      />
-      <ul className="inv-list">
-        {list('/api/strategy/unit-strategies').map((r) => <li key={`u${r.id}`}>{r.unitName}</li>)}
-        {list('/api/strategy/experience-strategies').map((r) => <li key={`e${r.id}`}>{r.name}</li>)}
-        {list('/api/strategy/strategy-messages').map((r) => <li key={`m${r.id}`}>{r.audience} · {r.messageNote}</li>)}
-      </ul>
-      <h2>Business models</h2>
-      <p className="muted">DRAFT or ACCEPTED. The governance note is the change control. This does not run a workflow.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Model' }, { name: 'variantNote', label: 'Variant' }, { name: 'governanceNote', label: 'Governance' }, { name: 'modelStatus', label: 'DRAFT or ACCEPTED' }]}
-        onSubmit={post('/api/strategy/business-models')}
-      />
-      <ul className="inv-list">
-        {list('/api/strategy/business-models').map((r) => <li key={r.id}>{r.name} · {r.modelStatus}</li>)}
-      </ul>
-    </section>
+    <>
+      {viewModal}
+      <GoldListBlock title={t('strategy.factors', { defaultValue: 'External factors' })} open={factorOpen} onToggle={() => setFactorOpen((v) => !v)} reg={factorsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('strategy.assessments', { defaultValue: 'Internal assessments' })} open={assessmentOpen} onToggle={() => setAssessmentOpen((v) => !v)} reg={assessmentsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('strategy.restructures', { defaultValue: 'Restructuring' })} open={restructureOpen} onToggle={() => setRestructureOpen((v) => !v)} reg={restructuresReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('strategy.initiatives', { defaultValue: 'Initiatives' })} open={initiativeOpen} onToggle={() => setInitiativeOpen((v) => !v)} reg={initiativesReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('strategy.units', { defaultValue: 'Unit strategies' })} open={unitOpen} onToggle={() => setUnitOpen((v) => !v)} reg={unitsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('strategy.experiences', { defaultValue: 'Experience strategies' })} open={experienceOpen} onToggle={() => setExperienceOpen((v) => !v)} reg={experiencesReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('strategy.messages', { defaultValue: 'Messages' })} open={messageOpen} onToggle={() => setMessageOpen((v) => !v)} reg={messagesReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('strategy.models', { defaultValue: 'Business models' })} open={modelOpen} onToggle={() => setModelOpen((v) => !v)} reg={modelsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+    </>
   )
 }

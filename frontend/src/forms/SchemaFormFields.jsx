@@ -13,7 +13,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { domainsApi } from '../api/client'
 import SimpleStatusSelect from '../components/SimpleStatusSelect'
 import CurrencySelect from '../components/CurrencySelect'
 import LocaleSelect from '../components/LocaleSelect'
@@ -312,6 +314,23 @@ export default function SchemaFormFields({
             )
           }
 
+          if (field.refPackage && field.refResource) {
+            return (
+              <label key={field.name}>
+                {label}
+                {isRequired ? ' *' : ''}
+                <DomainNameSelect
+                  pkg={field.refPackage}
+                  resource={field.refResource}
+                  value={val ?? ''}
+                  disabled={disabled}
+                  required={isRequired}
+                  onChange={(id) => emitField(field.name, id ?? '')}
+                />
+              </label>
+            )
+          }
+
           return (
             <label key={field.name}>
               {label}
@@ -319,17 +338,8 @@ export default function SchemaFormFields({
               <input
                 {...common}
                 value={val ?? ''}
-                placeholder={
-                  field.refResource
-                    ? `${field.refPackage || ''}/${field.refResource} id`
-                    : 'id'
-                }
                 inputMode="numeric"
               />
-              <span className="muted" style={{ fontSize: '0.75rem', fontWeight: 500 }}>
-                {t('schemaForm.enterRelatedId')}
-                {field.refResource ? ` (${field.refResource})` : ''}
-              </span>
             </label>
           )
         }
@@ -362,6 +372,48 @@ export default function SchemaFormFields({
  * Schema API often returns label === property name ("name", "itemKind").
  * Prefer i18n; otherwise Title Case via humanizeLabel — never raw camelCase.
  */
+function DomainNameSelect({ pkg, resource, value, onChange, disabled, required }) {
+  const [rows, setRows] = useState([])
+  useEffect(() => {
+    let cancelled = false
+    domainsApi
+      .list(pkg, resource, { max: 100, sort: 'name', order: 'asc' })
+      .then((res) => {
+        if (cancelled) return
+        const list = Array.isArray(res?.items) ? res.items : Array.isArray(res) ? res : []
+        setRows(list)
+      })
+      .catch(() => {
+        if (!cancelled) setRows([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [pkg, resource])
+  const labelOf = (row) =>
+    row?.name ||
+    row?.outcome ||
+    (row?.sequenceNo != null
+      ? `${row.sequenceNo}${row.workCenter ? ` · ${row.workCenter}` : ''}`
+      : '') ||
+    (row?.id != null ? `#${row.id}` : '')
+  return (
+    <select
+      value={value ?? ''}
+      disabled={disabled}
+      required={!!required}
+      onChange={(e) => onChange(e.target.value)}
+    >
+      <option value="">—</option>
+      {rows.map((row) => (
+        <option key={row.id} value={row.id}>
+          {labelOf(row)}
+        </option>
+      ))}
+    </select>
+  )
+}
+
 export function schemaFieldLabel(t, field) {
   const name = field?.name || ''
   const raw = field?.label != null ? String(field.label).trim() : ''

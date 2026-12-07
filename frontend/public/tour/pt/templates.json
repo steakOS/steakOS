@@ -4,15 +4,15 @@
     {
       "title": "Escolha o porte inicial",
       "icon": "📏",
-      "text": "Temos pontos de partida prontos (modelos) para você não precisar construir tudo do zero.\n\n**Bronze**, **Silver** e **Gold** podem ser escolhidos. Gold é para testes de desenvolvimento e não é uma alegação de 99%. Você pode mudar o metal depois.",
+      "text": "Temos pontos de partida prontos (modelos) para você não precisar construir tudo do zero.\n\n**Bronze**, **Prata** e **Gold** podem ser escolhidos. Gold é para testes de desenvolvimento e não é uma alegação de 99%. Você pode mudar o metal depois.",
       "examples": [
-        "Uma equipe pequena com portfólio estabelecido (cerca de 5–20 pessoas) -> Bronze (início recomendado)",
-        "Uma empresa em crescimento, com mais locais e processos -> Silver",
+        "Uma equipe pequena (até cerca de 5 pessoas) -> Bronze (início recomendado)",
+        "Uma empresa em crescimento, com mais locais e processos -> Prata",
         "Uma empresa, uma contabilidade só, com listas de materiais produzidas, instaladas e de serviço -> Gold (testes de desenvolvimento)"
       ],
       "choices": [
-        "Modelo Bronze: equipe pequena com portfólio de produtos, cerca de 5–20 funcionários (recomendado)",
-        "Modelo Silver: empresa em crescimento, mais locais, até cerca de 100 funcionários",
+        "Modelo Bronze: equipe pequena, até cerca de 5 pessoas (recomendado)",
+        "Modelo Prata: empresa em crescimento, mais locais, até cerca de 100 funcionários",
         "Modelo Gold: testes de desenvolvimento — listas de materiais produzidas, instaladas e de serviço. Não é uma alegação de 99%"
       ],
       "contentchoice": [

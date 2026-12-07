@@ -80,7 +80,11 @@ class Customer implements NpubOwned, AccessControl, Classifiable, Attachable, Au
 		currencyCode nullable: false, blank: false, maxSize: 8
 		communicationLocale nullable: true, maxSize: 16
 		active nullable: true
-		parentCustomerId nullable: true
+		parentCustomerId nullable: true, validator: { Long val, obj ->
+			Long selfId = (obj as Customer).id
+			if (val != null && selfId != null && val == selfId) return ['self']
+			true
+		}
 	}
 
 	static mapping = {

@@ -647,7 +647,7 @@ GS-14 was checked and the development-testing label stays because WeChat is miss
 Stage, parent bill of materials, and level. A root is level 1. A child uses the same stage as its parent.
 
 ## Special situations
-WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane board is on Capability, Processes, above the process map. It groups the catalogue. It is not a 99% claim. On Gold, Capability also keeps registers for process measures and improvements, the KPI fabric, knowledge and taxonomy, change programs, the quality system, and EHS. Analytics shows the same KPI masters and analytics projects. These are lists you fill in. They do not calculate a score, and they are not a 99% claim. On Gold, Digital also keeps architecture principles and decisions on Systems, and change boards on Changes. A board decision does not approve the IT change. On Gold, Strategy topics also keep typed external factors, internal assessments, restructuring notes, initiative phases, unit and customer-experience strategies, and business models. A restructuring note does not open a second company or a second set of books. On Gold, Development also keeps stage gates, IP and regulatory records, a test market, warranty and recall policies, and a design-authority note. The project kind REGULATORY is on New. A policy does not open an after-sales claim or recall. The design-authority note does not change the bill of materials stage.
+WhatsApp is opt-in on Integrations for a Gold company and the token is stored encrypted. WeChat and a second set of books are not in this build. The specialist catalogue is on the Agents desk for Gold and the specialists are not running. The eight masters have screens on the existing desks for Gold companies. The three-lane board is on Capability, Processes, above the process map. It groups the catalogue. It is not a 99% claim. On Gold, Capability also keeps registers for process measures and improvements, the KPI fabric, knowledge and taxonomy, change programs, the quality system, and EHS. Analytics holds analytics projects and can open a KPI. The KPI master and its readings stay on Standards. These are lists you fill in. They do not calculate a score, and they are not a 99% claim. On Gold, Digital also keeps architecture principles and decisions on Systems, and change boards on Changes. A board decision does not approve the IT change. On Gold, Strategy topics also keep typed external factors, internal assessments, restructuring notes, initiative phases, unit and customer-experience strategies, messages, and business models. A restructuring note does not open a second company or a second set of books. On Gold, Development also keeps stage gates, IP and regulatory records, a test market, warranty and recall policies, and a design-authority note. The project kind REGULATORY is on New. A policy does not open an after-sales claim or recall. The design-authority note does not change the bill of materials stage.
 
 ## Related
 - Configuration wizard
@@ -767,7 +767,7 @@ DEMO companies do not publish. Without bot key, publish stays honest (`stubbed`)
              body: '''# Sales desk
 
 ## Process overview
-SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/reject → order → confirm. Confirming an order can create a draft invoice and connects downstream to **FIN_INVOICE_SETTLE**. Gold companies also get Market, Go to market, and Sales plan tabs on this desk.
+SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/reject → order → confirm. Confirming an order can create a draft invoice and connects downstream to **FIN_INVOICE_SETTLE**. Gold companies also get Market, Go to market, and Sales plan tabs on this desk. Customers may name a parent customer. A customer cannot be its own parent. go-to-Market holds modes, showrooms, and partners. CPQ holds a named configuration and a price note. It does not run a pricing-rules engine.
 
 ## Actions
 - **New** customer / quote / order — start the commercial path
@@ -898,7 +898,7 @@ Do not invent balances by hand — posting only through the ledger service. Bad 
              body: '''# Treasury hub
 
 ## Process overview
-Treasury positions and payables lean on **FIN_PAYABLE** (and related treasury position views). Tabs cover positions, payables, budgets, tax, payroll stub, control. Gold companies also get a Payment option tab on this desk. Dual fiat bank + Bitcoin wallet positions share one COA.
+Treasury positions and payables lean on **FIN_PAYABLE** (and related treasury position views). Tabs cover positions, payables, budgets, tax, payroll stub, control. Gold companies also get a Payment option tab on this desk, and a hedge list on Treasury. A hedge does not post a journal. Dual fiat bank + Bitcoin wallet positions share one COA. A depreciation amount on Fixed assets is a number you type. A tax filing is draft or filed and does not calculate tax. VAT stays on the Finance tax tab.
 
 ## Actions
 - Open section tabs on this hub
@@ -940,7 +940,7 @@ Bad or missing rules **block** settle/pay (`POSTING_RULES_*`) — no silent fall
              body: '''# Buyers Desk
 
 ## Process overview
-SYSTEM process **SCM_PO_FULFILL**: vendor → purchase order → send → confirm → receive (stock / Finance payable). Shop floor make-to-stock is a separate process on Shop Floor Control (**SCM_MAKE_TO_STOCK**). Gold companies also get Contract, Sourcing category, and Sourcing plan tabs on this desk.
+SYSTEM process **SCM_PO_FULFILL**: vendor → purchase order → send → confirm → receive (stock / Finance payable). Shop floor make-to-stock is a separate process on Shop Floor Control (**SCM_MAKE_TO_STOCK**). Gold companies also get Contract, Sourcing category, and Sourcing plan tabs on this desk. Advanced SCM lists SLA credits, installed configurations, and installed bills. A credit does not post to the ledger. An installed bill is stage IBOM on the bill that already exists. Buyers also lists distribution plans, warehouses, and last-mile shipments. None of them posts stock or calls a carrier.
 
 ## Actions
 - **New** vendor / product / service / PO — start procurement
@@ -963,7 +963,7 @@ Issued/confirmed POs show View only. Missing vendors or catalogue items block PO
              body: '''# Shop Floor Control
 
 ## Process overview
-SYSTEM process **SCM_MAKE_TO_STOCK**: product/BOM → production order → release → start → complete, with lot checks and inventory on-hand. Purchasing stays on Buyers (**SCM_PO_FULFILL**).
+SYSTEM process **SCM_MAKE_TO_STOCK**: product/BOM → production order → release → start → complete, with lot checks and inventory on-hand. Purchasing stays on Buyers (**SCM_PO_FULFILL**). A Gold company also lists demand, the master schedule, routings, steps, and MES reports here. A routing does not schedule a machine. An MES report does not run the plant. Demand does not post stock.
 
 ## Actions
 - **New** production order (or from sales demand where offered)
@@ -986,7 +986,7 @@ Detail pane stays empty until you select a row. Missing BOM or stock can block r
              body: '''# Delivery desk
 
 ## Process overview
-SYSTEM process **DEL_SERVICE_ORDER**: services & resources → service order (from sales or manual) → schedule → assign → start → complete.
+SYSTEM process **DEL_SERVICE_ORDER**: services & resources → service order (from sales or manual) → schedule → assign → start → complete. A Gold company also lists delivery runs and dispatches on this desk. A run does not replace the service order. A dispatch names resources on one row.
 
 ## Actions
 - **New** service / resource / service order
@@ -1008,7 +1008,7 @@ No free resource or unscheduled order blocks start. Sales-origin orders need a c
              body: '''# AfterSales desk
 
 ## Process overview
-SYSTEM processes **AS_INQUIRY** (customer questions/cases: start → resolve → close) and **AS_RMA** (returns). Claims may create Finance credit drafts; RMAs can post stock receipts. Tab-aware: Inquiry vs RMA use their own processCode. Gold companies also get a Satisfaction tab on this desk.
+SYSTEM processes **AS_INQUIRY** (customer questions/cases: start → resolve → close) and **AS_RMA** (returns). Claims may create Finance credit drafts; RMAs can post stock receipts. Tab-aware: Inquiry vs RMA use their own processCode. Gold companies also get tabs for field jobs, recalls, contact queues, and satisfaction. A field job does not dispatch a truck. A recall does not file a regulator’s report. A queue does not route the next call.
 
 ## Actions
 - **New** inquiry / warranty / claim / RMA
@@ -1041,7 +1041,7 @@ SYSTEM process **HR_CANDIDATE_HIRE**: candidates → advance stages → hire (cr
 Candidate stages and contact; HR file identity (sensitive fields may be encrypted); time and payroll period markers.
 
 ## Special situations
-Hire needs Users permission path for account creation. HR **See** is sensitive — grant only when needed. Detail pane empty until row select.
+Hire needs Users permission path for account creation. HR **See** is sensitive — grant only when needed. Detail pane empty until row select. A Gold company also has courses, training records, benefits, and workforce measures. A training record points at a course. A bitcoin benefit does not send coins and does not post payroll. A workforce measure is a number the company wrote down.
 
 ## Related
 - Users / invite · Roles
@@ -1063,6 +1063,9 @@ CI link to System; ticket subject/status; change record fields.
 
 ## Special situations
 Tickets here are **internal IT**, not AfterSales customer cases. Detail empty until row select. Agent-opened Finance policy tickets may appear as CHANGE-named items.
+
+## Gold registers
+On a Gold company, Systems also lists architecture principles and architecture decisions. Changes also lists change boards and board decisions. A decision does not draw the estate. A board decision does not change the IT change status. The approve action on the change stays.
 
 ## Related
 - Agents hub (AR_HITL_APPROVAL) when agents propose changes
@@ -1095,7 +1098,7 @@ Hostname/IP edits stay on the Digital desk when IT managed. Automatic depreciati
              body: '''# Strategy desk
 
 ## Process overview
-SYSTEM processes **STR_STRATEGY_ITEM** (strategy topics) and **STR_COMPETITOR_WATCH** (competitors). Attach Link/File/Content on either.
+SYSTEM processes **STR_STRATEGY_ITEM** (strategy topics) and **STR_COMPETITOR_WATCH** (competitors). Attach Link/File/Content on either. A Gold company also lists external factors, internal assessments, restructurings, initiatives, unit strategies, experience strategies, messages, and business models on Strategy topics. A score is what you type. A financial finding does not read the ledger. A unit name does not create a company. A restructuring note does not open a second set of books. An initiative does not start a project. A message is not sent. A business model does not run a change workflow.
 
 ## Actions
 - Tabs + **New** for competitors or strategy topics
@@ -1118,7 +1121,7 @@ Empty lists are fine for early companies — create the first competitor or topi
              body: '''# Development desk
 
 ## Process overview
-SYSTEM process **DEV_PROJECT_DELIVER**: development projects from create through delivery milestones on this desk.
+SYSTEM process **DEV_PROJECT_DELIVER**: development projects from create through delivery milestones on this desk. A Gold company also lists stage gates, IP and regulatory records, test markets, warranty policies, recall policies, and design authority here. A gate does not retire a catalogue item. A record does not file. A test market does not run a trial. A warranty policy does not open a claim. A recall policy does not open a recall. A design-authority row does not change the bill of materials stage.
 
 ## Actions
 - **New** development project
@@ -1207,7 +1210,7 @@ SYSTEM process **CAP_PROJECT** plus the process **catalogue** (SYSTEM / HUMAN / 
 Project portfolio fields; process kind/status (SYSTEM read-only seeds); quality, standards/KPIs, and change records as tabs provide.
 
 ## Special situations
-SYSTEM catalogue entries are read-only. Reseed from Settings or Capability → Reseed. Detail empty until row select. On Gold, the same tabs also hold process measures, the KPI fabric, knowledge and taxonomy, change programs, the quality system, and EHS. Analytics shows the same KPI masters. These lists do not calculate a score.
+SYSTEM catalogue entries are read-only. Reseed from Settings or Capability → Reseed. Detail empty until row select. On Gold, the same tabs also hold process measures, process improvements, the KPI fabric and its readings, knowledge and taxonomy, change programs, the quality system, and EHS. A measure does not calculate. A reading does not pull live desk counts. An analytics project does not run a model. A change program does not edit the process catalogue. A quality control does not inspect a lot. An EHS program is not a filing. A taxonomy term does not retag the content rails. Analytics holds projects and can open a KPI. The KPI master and its readings stay on Standards.
 
 ## Related
 - Process charts
@@ -1216,6 +1219,28 @@ SYSTEM catalogue entries are read-only. Reseed from Settings or Capability → R
 - [Onboarding tour](/tour/)
 '''],
 
+            [key: 'analytics.desk', title: 'Analytics', route: '/analytics', family: 'capability',
+             body: '''# Analytics
+
+## Process overview
+Monday pulse, the KPI catalogue, and receivables aging stay on this page. A Gold company also lists analytics projects here and can open a KPI. The KPI master and its readings stay on Standards. A project does not run a model.
+
+## Actions
+- Open a KPI from the KPI list. Add and edit KPIs and readings on Standards.
+- **New** on analytics projects
+- View, edit, and delete a project
+
+## Fields
+Name, hypothesis, model note, report note, and status Draft or Reported.
+
+## Special situations
+The Monday pulse tiles are unchanged. This page has no readings form.
+
+## Related
+- Standards (`/capability/standards`)
+- Capability hub
+- [Onboarding tour](/tour/)
+'''],
             [key: 'capability.standards', title: 'Standards & KPIs', route: '/capability/standards', family: 'capability',
              body: '''# Standards & KPIs
 
@@ -1233,7 +1258,7 @@ Capability **Standards** register (APQC 13.7 thin) for metrics and targets used 
 Name; description; metricCode; targetValue; unit; standardStatus (ACTIVE | INACTIVE).
 
 ## Special situations
-Empty list is fine until the first KPI is defined. Deactivated standards stay in history — they are not deleted. Domain list `/domains/capability/Standard` redirects create to this desk.
+Empty list is fine until the first KPI is defined. Deactivated standards stay in history — they are not deleted. Domain list `/domains/capability/Standard` redirects create to this desk. A Gold company also lists KPI rows and readings here. A reading chooses the KPI by name. It does not pull live desk counts.
 
 ## Related
 - Capability hub (CAP_PROJECT)
@@ -1255,7 +1280,7 @@ Learning aid for **SYSTEM** catalogue processes (**CAP_PROJECT** family / proces
 Process code, kind (SYSTEM/HUMAN/AGENTIC/OTHER), status (DRAFT/ACTIVE/RETIRED), Mermaid chart, step tips.
 
 ## Special situations
-Tips marked **planned / stub** are honest about unfinished depth. SYSTEM seeds are read-only; reseed from Settings or Capability.
+Tips marked **planned / stub** are honest about unfinished depth. SYSTEM seeds are read-only; reseed from Settings or Capability. A Gold company also lists process measures and improvements here. A measure does not calculate. The map and the three-lane board stay.
 
 ## Related
 - Capability hub
@@ -1930,11 +1955,13 @@ If a desk is missing from nav, check Roles **See** and company-enabled families.
     private static String normalizeLang(String hint) {
         if (!hint) return 'en'
         String h = hint.trim().toLowerCase()
-        if (h.startsWith('de')) return 'de'
-        if (h.startsWith('es')) return 'es'
         if (h.contains(',')) h = h.split(',')[0].trim()
         if (h.startsWith('de')) return 'de'
         if (h.startsWith('es')) return 'es'
+        if (h.startsWith('hi')) return 'hi'
+        if (h.startsWith('pt')) return 'pt'
+        if (h.startsWith('vi')) return 'vi'
+        if (h.startsWith('ja')) return 'ja'
         return 'en'
     }
 
@@ -2692,17 +2719,11 @@ Emitido/confirmado solo Ver.
         }
         if (!oc) return null
         String text = oc.bodyText
-        if (lang == 'de' && FEATURE_BODIES_DE[t.helpKey]) {
-            text = FEATURE_BODIES_DE[t.helpKey]
-        } else if (lang == 'es' && FEATURE_BODIES_ES[t.helpKey]) {
-            text = FEATURE_BODIES_ES[t.helpKey]
-        }
+        String bodyOverride = featureText(lang, t.helpKey, false)
+        if (bodyOverride) text = bodyOverride
         String title = oc.title
-        if (lang == 'de' && FEATURE_TITLES_DE[t.helpKey]) {
-            title = FEATURE_TITLES_DE[t.helpKey] as String
-        } else if (lang == 'es' && FEATURE_TITLES_ES[t.helpKey]) {
-            title = FEATURE_TITLES_ES[t.helpKey] as String
-        }
+        String titleOverride = featureText(lang, t.helpKey, true)
+        if (titleOverride) title = titleOverride
         [
                 id             : oc.id,
                 title          : title,
@@ -2743,6 +2764,7 @@ Emitido/confirmado solo Ver.
             'stakeholder.desk'   : 'Stakeholder-Desk',
             'capability.hub'     : 'Capability-Hub',
             'capability.standards': 'Standards / KPIs',
+            'analytics.desk'     : 'Analytik',
             'agents.hub'         : 'KI- / Agenten-Hub',
             'agents.aic'         : 'Agentic Intelligence Coordinator (AIC)',
             'finance.treasury'   : 'Treasury',
@@ -2778,6 +2800,7 @@ Emitido/confirmado solo Ver.
             'stakeholder.desk'   : 'Escritorio de stakeholders',
             'capability.hub'     : 'Hub de capacidades',
             'capability.standards': 'Estándares / KPI',
+            'analytics.desk'     : 'Analítica',
             'agents.hub'         : 'Hub de IA / agentes',
             'agents.aic'         : 'Coordinador de inteligencia agéntica (AIC)',
             'finance.treasury'   : 'Tesorería',
@@ -2803,7 +2826,7 @@ GS-14 wurde geprüft, und die Entwicklungstest-Kennzeichnung bleibt, weil WeChat
 Stufe, übergeordnete Stückliste und Ebene. Eine Wurzel ist Ebene 1. Ein Kind nutzt dieselbe Stufe wie die übergeordnete Liste.
 
 ## Besondere Situationen
-WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Sicht liegt unter Capability, Prozesse, über der Prozesslandkarte. Sie gruppiert den Katalog. Sie ist kein 99-%-Anspruch. Bei Gold führt Capability zusätzlich Register für Prozessmessungen und Verbesserungen, das KPI-Geflecht, Wissen und Taxonomie, Veränderungsprogramme, das Qualitätssystem und EHS. Analytics zeigt dieselben KPI-Stammdaten und Analyseprojekte. Das sind Listen zum Ausfüllen. Sie rechnen keinen Wert und sind kein 99-%-Anspruch. Bei Gold führt Digital zusätzlich Architekturprinzipien und Entscheidungen unter Systeme und Change-Boards unter Änderungen. Ein Board-Beschluss ändert den IT-Change nicht. Bei Gold führt Strategie unter Themen zusätzlich typisierte externe Faktoren, interne Bewertungen, Restrukturierungsnotizen, Initiativenphasen, Einheits- und Kundenerlebnisstrategien und Geschäftsmodelle. Eine Restrukturierungsnotiz eröffnet keine zweite Firma und keinen zweiten Satz Bücher. Bei Gold führt Entwicklung zusätzlich Stufenfreigaben, Schutzrechts- und Regulierungsnotizen, einen Testmarkt, Garantie- und Rückrufrichtlinien und eine Entwurfsbefugnis. Die Projektart REGULATORY steht unter Neu. Eine Richtlinie eröffnet keinen After-Sales-Anspruch und keinen Rückruf. Die Entwurfsbefugnis ändert die Stücklistenstufe nicht.
+WhatsApp ist auf Integrationen für eine Gold-Firma opt-in und das Token wird verschlüsselt gespeichert. WeChat und ein zweiter Satz Bücher sind nicht in diesem Stand. Der Spezialistenkatalog liegt auf dem Agenten-Desk für Gold und die Spezialisten laufen nicht. Die acht Stammdaten haben Bildschirme auf den bestehenden Desks für Gold-Firmen. Die Drei-Bahnen-Sicht liegt unter Capability, Prozesse, über der Prozesslandkarte. Sie gruppiert den Katalog. Sie ist kein 99-%-Anspruch. Bei Gold führt Capability zusätzlich Register für Prozessmessungen und Verbesserungen, das KPI-Geflecht, Wissen und Taxonomie, Veränderungsprogramme, das Qualitätssystem und EHS. Analytics hält Analyseprojekte und kann einen KPI öffnen. Der KPI-Stamm und seine Messwerte bleiben unter Standards. Das sind Listen zum Ausfüllen. Sie rechnen keinen Wert und sind kein 99-%-Anspruch. Bei Gold führt Digital zusätzlich Architekturprinzipien und Entscheidungen unter Systeme und Change-Boards unter Änderungen. Ein Board-Beschluss ändert den IT-Change nicht. Bei Gold führt Strategie unter Themen zusätzlich typisierte externe Faktoren, interne Bewertungen, Restrukturierungsnotizen, Initiativenphasen, Einheits- und Kundenerlebnisstrategien und Geschäftsmodelle. Eine Restrukturierungsnotiz eröffnet keine zweite Firma und keinen zweiten Satz Bücher. Bei Gold führt Entwicklung zusätzlich Stufenfreigaben, Schutzrechts- und Regulierungsnotizen, einen Testmarkt, Garantie- und Rückrufrichtlinien und eine Entwurfsbefugnis. Die Projektart REGULATORY steht unter Neu. Eine Richtlinie eröffnet keinen After-Sales-Anspruch und keinen Rückruf. Die Entwurfsbefugnis ändert die Stücklistenstufe nicht.
 
 ## Verwandt
 - Konfigurationsassistent
@@ -2854,7 +2877,7 @@ Fehlt ein Desk in der Nav: Rollen-**See** und freigeschaltete Familien prüfen.
             'sales.desk': '''# Innendienst
 
 ## Prozessüberblick
-SYSTEM-Prozess **SALES_QUOTE_TO_ORDER**: Kunde → Angebot → senden → annehmen/ablehnen → Auftrag → bestätigen. Verbindet sich mit **FIN_INVOICE_SETTLE**. Gold-Firmen sehen hier zusätzlich die Tabs Markt, Markteinführung und Vertriebsplan.
+SYSTEM-Prozess **SALES_QUOTE_TO_ORDER**: Kunde → Angebot → senden → annehmen/ablehnen → Auftrag → bestätigen. Verbindet sich mit **FIN_INVOICE_SETTLE**. Gold-Firmen sehen hier zusätzlich die Tabs Markt, Markteinführung und Vertriebsplan. Ein Kunde kann einen übergeordneten Kunden nennen. Ein Kunde kann nicht sein eigener Vorgänger sein. Markteinführung hält Modi, Showrooms und Partner. CPQ hält eine benannte Konfiguration und eine Preisnotiz. Es ist keine Preisregel-Maschine.
 
 ## Aktionen
 - **Neu** Kunde/Angebot/Auftrag
@@ -2875,7 +2898,7 @@ Office darf anlegen, aber kein Geld ausgleichen. Ohne Kunde kein Angebot.
             'scm.desk': '''# Einkaufs-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozess **SCM_PO_FULFILL**: Lieferant → Bestellung → senden → bestätigen → Wareneingang. Shopfloor separat (**SCM_MAKE_TO_STOCK**). Gold-Firmen sehen hier zusätzlich die Tabs Vertrag, Beschaffungskategorie und Beschaffungsplan.
+SYSTEM-Prozess **SCM_PO_FULFILL**: Lieferant → Bestellung → senden → bestätigen → Wareneingang. Shopfloor separat (**SCM_MAKE_TO_STOCK**). Gold-Firmen sehen hier zusätzlich die Tabs Vertrag, Beschaffungskategorie und Beschaffungsplan. Advanced SCM listet SLA-Gutschriften, installierte Konfigurationen und installierte Stücklisten. Eine Gutschrift bucht nicht ins Hauptbuch. Eine installierte Stückliste ist die Stufe IBOM der vorhandenen Stückliste. Einkauf listet auch Verteilpläne, Lager und die letzte Meile. Keines davon bucht Bestand oder ruft einen Spediteur.
 
 ## Aktionen
 - **Neu** Lieferant/Produkt/Service/Bestellung
@@ -2896,7 +2919,7 @@ Ausgestellte Bestellungen nur Ansehen. Fehlende Buchungsregeln blockieren Verbin
             'scm.shopfloor': '''# Shopfloor-Steuerung
 
 ## Prozessüberblick
-SYSTEM-Prozess **SCM_MAKE_TO_STOCK**: Produkt/BOM → Fertigungsauftrag → freigeben → starten → abschließen.
+SYSTEM-Prozess **SCM_MAKE_TO_STOCK**: Produkt/BOM → Fertigungsauftrag → freigeben → starten → abschließen. Eine Gold-Firma listet hier auch Bedarf, den Hauptplan, Routings, Schritte und MES-Meldungen. Ein Routing plant keine Maschine. Eine MES-Meldung betreibt das Werk nicht. Bedarf bucht keinen Bestand.
 
 ## Aktionen
 - Fertigungsauftrag neu / aus Bedarf
@@ -2917,7 +2940,7 @@ Detail erst nach Zeilenauswahl. Fehlende BOM/Bestand kann blockieren.
             'delivery.desk': '''# Delivery-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozess **DEL_SERVICE_ORDER**: Services/Ressourcen → Serviceauftrag → planen → zuweisen → starten → abschließen.
+SYSTEM-Prozess **DEL_SERVICE_ORDER**: Services/Ressourcen → Serviceauftrag → planen → zuweisen → starten → abschließen. Eine Gold-Firma listet hier auch Lieferläufe und Dispositionen. Ein Lauf ersetzt den Serviceauftrag nicht. Eine Disposition nennt die Ressourcen in einer Zeile.
 
 ## Aktionen
 - Neu Service/Ressource/Auftrag; planen, zuweisen, starten, abschließen
@@ -2936,7 +2959,7 @@ Ohne Ressource/Plan kein Start. Verkaufsaufträge brauchen Bestätigung upstream
             'aftersales.desk': '''# AfterSales-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozesse **AS_INQUIRY** und **AS_RMA**. Claims können Finanz-Gutschriften erzeugen; RMAs Wareneingang. Gold-Firmen sehen hier zusätzlich den Tab Zufriedenheit.
+SYSTEM-Prozesse **AS_INQUIRY** und **AS_RMA**. Claims können Finanz-Gutschriften erzeugen; RMAs Wareneingang. Gold-Firmen sehen zusätzlich Tabs für Außeneinsätze, Rückrufe, Kontaktwarteschlangen und Zufriedenheit. Ein Außeneinsatz schickt keinen Wagen. Ein Rückruf reicht keinen Behördenbericht ein. Eine Warteschlange leitet den nächsten Anruf nicht weiter.
 
 ## Aktionen
 - Neu Anfrage/Garantie/Claim/RMA; Status voranbringen
@@ -2965,7 +2988,7 @@ SYSTEM-Prozess **HR_CANDIDATE_HIRE**: Kandidaten → Stufen → Einstellung oder
 Kandidatenstufen; HR-Akte (sensible Felder ggf. verschlüsselt); Zeit/Payroll.
 
 ## Besondere Situationen
-Einstellung braucht Users-Pfad. HR-See nur bei Bedarf.
+Einstellung braucht Users-Pfad. HR-See nur bei Bedarf. Eine Gold-Firma hat zusätzlich Kurse, Schulungsnachweise, Leistungen und Personalmesswerte. Ein Nachweis zeigt auf einen Kurs. Eine Bitcoin-Leistung sendet keine Coins und bucht keine Lohnabrechnung. Ein Personalmesswert ist eine Zahl, die die Firma aufgeschrieben hat.
 
 ## Verwandt
 - Benutzer einladen · Rollen
@@ -2985,6 +3008,9 @@ CI-System-Link; Ticket-Betreff/Status; Change-Felder.
 
 ## Besondere Situationen
 Interne IT-Tickets — nicht AfterSales. Detail erst nach Auswahl.
+
+## Gold-Register
+In einer Gold-Firma listet Systeme auch Architekturprinzipien und Architekturentscheidungen. Änderungen listet auch Change-Boards und Board-Entscheidungen. Eine Entscheidung zeichnet die Landschaft nicht. Eine Board-Entscheidung ändert den Status der IT-Änderung nicht. Die Freigabe an der Änderung bleibt.
 
 ## Verwandt
 - Agenten-Hub · Integrationen
@@ -3012,7 +3038,7 @@ Hostname/IP nur am Digital-Desk. Automatische Abschreibung/Wartungsaufträge kom
             'strategy.desk': '''# Strategie-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozesse **STR_STRATEGY_ITEM** und **STR_COMPETITOR_WATCH**.
+SYSTEM-Prozesse **STR_STRATEGY_ITEM** und **STR_COMPETITOR_WATCH**. Eine Gold-Firma listet auf Strategiethemen zusätzlich externe Faktoren, interne Bewertungen, Umstrukturierungen, Initiativen, Einheitsstrategien, Erlebnisstrategien, Botschaften und Geschäftsmodelle. Eine Punktzahl ist, was Sie eintragen. Ein finanzieller Befund liest das Hauptbuch nicht. Ein Einheitsname legt keine Firma an. Eine Umstrukturierung öffnet keinen zweiten Buchungskreis. Eine Initiative startet kein Projekt. Eine Botschaft wird nicht gesendet. Ein Geschäftsmodell startet keinen Änderungsablauf.
 
 ## Aktionen
 - Tabs + Neu; Ansehen/Bearbeiten; Content-Leiste
@@ -3033,7 +3059,7 @@ Leere Listen sind früh ok. Keine Geldbewegung.
             'development.desk': '''# Development-Desk
 
 ## Prozessüberblick
-SYSTEM-Prozess **DEV_PROJECT_DELIVER**: Entwicklungsprojekte von der Anlage bis zum Abschluss.
+SYSTEM-Prozess **DEV_PROJECT_DELIVER**: Entwicklungsprojekte von der Anlage bis zum Abschluss. Eine Gold-Firma listet hier zusätzlich Stufentore, Schutzrechts- und Regulierungseinträge, Testmärkte, Garantierichtlinien, Rückrufrichtlinien und die Designverantwortung. Ein Tor setzt keinen Katalogartikel außer Kraft. Ein Eintrag reicht nichts ein. Ein Testmarkt führt keinen Versuch durch. Eine Garantierichtlinie öffnet keinen Claim. Eine Rückrufrichtlinie öffnet keinen Rückruf. Eine Designverantwortung ändert die Stufe der Stückliste nicht.
 
 ## Aktionen
 - Neu Projekt; Status voranbringen
@@ -3113,7 +3139,7 @@ Capability-**Standards**-Register (APQC 13.7 dünn) für Kennzahlen und Zielwert
 Name, Beschreibung, metricCode, targetValue, unit, standardStatus.
 
 ## Besondere Situationen
-Leere Liste ist ok. Deaktivierte Standards bleiben erhalten.
+Leere Liste ist ok. Deaktivierte Standards bleiben erhalten. Eine Gold-Firma listet hier zusätzlich KPI-Zeilen und Messwerte. Ein Messwert wählt den KPI nach Namen. Er liest keine Live-Zähler.
 
 ## Verwandt
 - Capability-Hub · Qualität
@@ -3132,7 +3158,7 @@ SYSTEM-Prozess **CAP_PROJECT** plus Prozesskatalog. Tabs: Portfolios, Programme,
 Projektfelder; Prozessart/Status; Qualitäts-/Change-Datensätze.
 
 ## Besondere Situationen
-SYSTEM nur lesen; Reseed unter Einstellungen/Capability.
+SYSTEM nur lesen; Reseed unter Einstellungen/Capability. Eine Gold-Firma listet hier zusätzlich Prozessmessungen, Prozessverbesserungen, das KPI-Geflecht und seine Messwerte, Wissen und Taxonomie, Veränderungsprogramme, das Qualitätssystem und EHS. Eine Messung rechnet nicht. Ein Messwert liest keine Live-Zähler. Ein Analyseprojekt startet kein Modell. Ein Veränderungsprogramm ändert den Prozesskatalog nicht. Eine Qualitätslenkung prüft kein Los. Ein EHS-Programm ist keine Einreichung. Ein Taxonomiebegriff verschlagwortet die Content-Leisten nicht. Analytics hält Projekte und kann einen KPI öffnen. Der KPI-Stamm und seine Messwerte bleiben unter Standards.
 
 ## Verwandt
 - Prozessdiagramme · Development-Desk
@@ -3194,7 +3220,7 @@ DEMO nur Mock-Settle. Fehlende Buchungsregeln blockieren (`POSTING_RULES_*`).
             'finance.treasury': '''# Treasury
 
 ## Prozessüberblick
-**FIN_PAYABLE** und Treasury-Positionen. Tabs: Positionen, Verbindlichkeiten, Budgets, Steuer, Payroll-Stub. Gold-Firmen sehen hier zusätzlich den Tab Zahlungsoption. Fiat-Bank + Bitcoin-Wallet, ein Kontenplan.
+**FIN_PAYABLE** und Treasury-Positionen. Tabs: Positionen, Verbindlichkeiten, Budgets, Steuer, Payroll-Stub. Gold-Firmen sehen hier zusätzlich den Tab Zahlungsoption und eine Hedge-Liste. Ein Hedge bucht kein Journal. Fiat-Bank + Bitcoin-Wallet, ein Kontenplan. Ein Abschreibungsbetrag unter Anlagevermögen ist eine Zahl, die Sie eintragen. Eine Steuererklärung ist Entwurf oder eingereicht und rechnet keine Steuer. Die Umsatzsteuer bleibt im Steuer-Tab der Finanzen.
 
 ## Aktionen
 - Abschnitt-Tabs; Verbindlichkeiten/Positionen bearbeiten
@@ -3704,7 +3730,7 @@ Lernhilfe für **SYSTEM**-Katalogprozesse (**CAP_PROJECT**-Familie / Prozesskata
 Prozesscode, Art (SYSTEM/HUMAN/AGENTIC/OTHER), Status (DRAFT/ACTIVE/RETIRED), Mermaid-Diagramm, Schritt-Tipps.
 
 ## Besondere Situationen
-Tipps mit **planned / stub** sind ehrlich über unfertige Tiefe. SYSTEM-Seeds sind schreibgeschützt; Reseed aus Einstellungen oder Capability.
+Tipps mit **planned / stub** sind ehrlich über unfertige Tiefe. SYSTEM-Seeds sind schreibgeschützt; Reseed aus Einstellungen oder Capability. Eine Gold-Firma listet hier zusätzlich Prozessmessungen und Verbesserungen. Eine Messung rechnet nicht. Die Karte und die Drei-Bahnen-Sicht bleiben.
 
 ## Verwandt
 - Capability-Hub
@@ -3840,6 +3866,27 @@ Kein E-Invoice-XML, keine digitale Signatur. Sprache friert nach Senden/Bestäti
 
 ## Verwandt
 - Partnersprache · Vertrieb · Rechnungen
+''',
+            'analytics.desk': '''# Analytik
+
+## Prozessüberblick
+Der Montagspuls, der KPI-Katalog und die Fälligkeit der Forderungen bleiben auf dieser Seite. Eine Gold-Firma listet hier zusätzlich Analyseprojekte und kann einen KPI öffnen. Der KPI-Stamm und seine Messwerte bleiben unter Standards. Ein Projekt startet kein Modell.
+
+## Aktionen
+- Einen KPI in der KPI-Liste öffnen. KPIs und Messwerte legen Sie unter Standards an und bearbeiten sie dort.
+- **Neu** bei Analyseprojekten
+- Ein Projekt ansehen, bearbeiten und löschen
+
+## Felder
+Name, Hypothese, Modellnotiz, Berichtnotiz und Status Entwurf oder Gemeldet.
+
+## Besondere Situationen
+Die Kacheln des Montagspulses bleiben unverändert. Diese Seite hat kein Formular für Messwerte.
+
+## Verwandt
+- Standards (`/capability/standards`)
+- Capability-Hub
+- [Onboarding-Tour](/tour/)
 '''
     ].asImmutable()
 
@@ -3861,7 +3908,7 @@ GS-14 se revisó y la etiqueta de pruebas de desarrollo se mantiene porque falta
 Etapa, lista padre y nivel. Una raíz es el nivel 1. Un hijo usa la misma etapa que su padre.
 
 ## Situaciones especiales
-WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles está en Capability, Procesos, encima del mapa de procesos. Agrupa el catálogo. No es una afirmación del 99%. En Gold, Capability también guarda registros de medidas y mejoras de proceso, el tejido de KPI, conocimiento y taxonomía, programas de cambio, el sistema de calidad y EHS. Analytics muestra los mismos maestros de KPI y los proyectos de analítica. Son listas que se rellenan. No calculan un valor y no son una afirmación del 99%. En Gold, Digital también guarda principios y decisiones de arquitectura en Sistemas, y comités de cambio en Cambios. Una decisión del comité no aprueba el cambio de TI. En Gold, los temas de Estrategia también guardan factores externos tipados, evaluaciones internas, notas de reestructuración, fases de iniciativa, estrategias de unidad y de experiencia del cliente, y modelos de negocio. Una nota de reestructuración no abre una segunda empresa ni un segundo juego de libros. En Gold, Desarrollo también guarda compuertas de etapa, registros de propiedad intelectual y regulatorios, un mercado de prueba, políticas de garantía y retirada, y una nota de autoridad de diseño. El tipo de proyecto REGULATORY está en Nuevo. Una política no abre un reclamo ni una retirada de posventa. La nota de autoridad no cambia la etapa de la lista de materiales.
+WhatsApp es opt-in en Integraciones para una empresa Gold y el token se guarda cifrado. WeChat y un segundo juego de libros no están en esta versión. El catálogo de especialistas está en el escritorio de Agentes para Gold y los especialistas no están en ejecución. Los ocho maestros tienen pantallas en los escritorios existentes para empresas Gold. El tablero de tres carriles está en Capability, Procesos, encima del mapa de procesos. Agrupa el catálogo. No es una afirmación del 99%. En Gold, Capability también guarda registros de medidas y mejoras de proceso, el tejido de KPI, conocimiento y taxonomía, programas de cambio, el sistema de calidad y EHS. Analytics guarda proyectos de analítica y puede abrir un KPI. El maestro de KPI y sus lecturas se quedan en Estándares. Son listas que se rellenan. No calculan un valor y no son una afirmación del 99%. En Gold, Digital también guarda principios y decisiones de arquitectura en Sistemas, y comités de cambio en Cambios. Una decisión del comité no aprueba el cambio de TI. En Gold, los temas de Estrategia también guardan factores externos tipados, evaluaciones internas, notas de reestructuración, fases de iniciativa, estrategias de unidad y de experiencia del cliente, y modelos de negocio. Una nota de reestructuración no abre una segunda empresa ni un segundo juego de libros. En Gold, Desarrollo también guarda compuertas de etapa, registros de propiedad intelectual y regulatorios, un mercado de prueba, políticas de garantía y retirada, y una nota de autoridad de diseño. El tipo de proyecto REGULATORY está en Nuevo. Una política no abre un reclamo ni una retirada de posventa. La nota de autoridad no cambia la etapa de la lista de materiales.
 
 ## Relacionado
 - Asistente de configuración
@@ -3910,7 +3957,7 @@ Si falta un escritorio en la nav: revisar **See** y familias habilitadas.
             'sales.desk': '''# Escritorio de ventas
 
 ## Resumen del proceso
-Proceso SYSTEM **SALES_QUOTE_TO_ORDER**: cliente → oferta → enviar → aceptar/rechazar → pedido → confirmar. Conecta con **FIN_INVOICE_SETTLE**. Las empresas Gold también ven aquí las pestañas Mercado, Salida al mercado y Plan de ventas.
+Proceso SYSTEM **SALES_QUOTE_TO_ORDER**: cliente → oferta → enviar → aceptar/rechazar → pedido → confirmar. Conecta con **FIN_INVOICE_SETTLE**. Las empresas Gold también ven aquí las pestañas Mercado, Salida al mercado y Plan de ventas. Un cliente puede nombrar un cliente padre. Un cliente no puede ser su propio padre. Salida al mercado guarda modos, salas de exposición y socios. CPQ guarda una configuración con nombre y una nota de precio. No es un motor de reglas de precio.
 
 ## Acciones
 - **Nuevo** cliente/oferta/pedido
@@ -3931,7 +3978,7 @@ Office puede crear pero no liquidar dinero. Sin cliente no hay oferta.
             'scm.desk': '''# Escritorio de compradores
 
 ## Resumen del proceso
-Proceso SYSTEM **SCM_PO_FULFILL**: proveedor → OC → enviar → confirmar → recibir. Taller aparte (**SCM_MAKE_TO_STOCK**). Las empresas Gold también ven aquí las pestañas Contrato, Categoría de abastecimiento y Plan de abastecimiento.
+Proceso SYSTEM **SCM_PO_FULFILL**: proveedor → OC → enviar → confirmar → recibir. Taller aparte (**SCM_MAKE_TO_STOCK**). Las empresas Gold también ven aquí las pestañas Contrato, Categoría de abastecimiento y Plan de abastecimiento. SCM avanzado lista créditos de SLA, configuraciones instaladas y listas instaladas. Un crédito no se contabiliza. Una lista instalada es la etapa IBOM de la lista que ya existe. Compradores también lista planes de distribución, almacenes y la última milla. Ninguno contabiliza stock ni llama a un transportista.
 
 ## Acciones
 - **Nuevo** proveedor/producto/servicio/OC
@@ -3952,7 +3999,7 @@ OC emitidas solo Ver. Reglas de asiento rotas bloquean payables.
             'scm.shopfloor': '''# Control de taller
 
 ## Resumen del proceso
-Proceso SYSTEM **SCM_MAKE_TO_STOCK**: producto/BOM → orden de producción → liberar → iniciar → completar.
+Proceso SYSTEM **SCM_MAKE_TO_STOCK**: producto/BOM → orden de producción → liberar → iniciar → completar. Una empresa Gold también lista aquí demanda, el plan maestro, rutas, pasos e informes MES. Una ruta no programa una máquina. Un informe MES no opera la planta. La demanda no contabiliza stock.
 
 ## Acciones
 - Nueva orden; seleccionar fila (detalle partido); liberar/iniciar/completar
@@ -3971,7 +4018,7 @@ Detalle solo tras seleccionar fila. BOM/stock faltante puede bloquear.
             'delivery.desk': '''# Escritorio de entrega
 
 ## Resumen del proceso
-Proceso SYSTEM **DEL_SERVICE_ORDER**: servicios/recursos → orden → planificar → asignar → iniciar → completar.
+Proceso SYSTEM **DEL_SERVICE_ORDER**: servicios/recursos → orden → planificar → asignar → iniciar → completar. Una empresa Gold también lista aquí corridas de entrega y despachos. Una corrida no sustituye la orden de servicio. Un despacho nombra los recursos en una fila.
 
 ## Acciones
 - Nuevo servicio/recurso/orden; planificar, asignar, iniciar, completar
@@ -3990,7 +4037,7 @@ Sin recurso/plan no se inicia. Pedidos de venta necesitan confirmación upstream
             'aftersales.desk': '''# Escritorio posventa
 
 ## Resumen del proceso
-Procesos SYSTEM **AS_INQUIRY** y **AS_RMA**. Claims pueden crear abonos; RMAs reciben stock. Las empresas Gold también ven aquí la pestaña Satisfacción.
+Procesos SYSTEM **AS_INQUIRY** y **AS_RMA**. Claims pueden crear abonos; RMAs reciben stock. Las empresas Gold también ven pestañas de trabajos de campo, retiros, colas de contacto y satisfacción. Un trabajo de campo no envía un vehículo. Un retiro no presenta un informe al regulador. Una cola no enruta la siguiente llamada.
 
 ## Acciones
 - Nueva consulta/garantía/claim/RMA; avanzar estado
@@ -4019,7 +4066,7 @@ Proceso SYSTEM **HR_CANDIDATE_HIRE**: candidatos → etapas → contratar o rech
 Etapas de candidato; expediente (campos sensibles); tiempo/nómina.
 
 ## Situaciones especiales
-Contratar necesita ruta Users. See de RR. HH. solo si hace falta.
+Contratar necesita ruta Users. See de RR. HH. solo si hace falta. Una empresa Gold también tiene cursos, registros de formación, beneficios y medidas de personal. Un registro apunta a un curso. Un beneficio en bitcoin no envía monedas y no contabiliza la nómina. Una medida de personal es un número que la empresa anotó.
 
 ## Relacionado
 - Invitar usuario · Roles
@@ -4039,6 +4086,9 @@ Enlace CI–sistema; asunto/estado del ticket; campos de cambio.
 
 ## Situaciones especiales
 Tickets de TI interna, no posventa. Detalle tras seleccionar fila.
+
+## Registros Gold
+En una empresa Gold, Sistemas también lista principios y decisiones de arquitectura. Cambios también lista juntas de cambio y sus decisiones. Una decisión no dibuja el entorno. Una decisión de la junta no cambia el estado del cambio de TI. La acción de aprobar el cambio sigue igual.
 
 ## Relacionado
 - Hub de agentes · Integraciones
@@ -4066,7 +4116,7 @@ Hostname/IP solo en Digital. Depreciación/OT automáticas llegan después.
             'strategy.desk': '''# Escritorio de estrategia
 
 ## Resumen del proceso
-Procesos SYSTEM **STR_STRATEGY_ITEM** y **STR_COMPETITOR_WATCH**.
+Procesos SYSTEM **STR_STRATEGY_ITEM** y **STR_COMPETITOR_WATCH**. Una empresa Gold también lista en Temas de estrategia factores externos, evaluaciones internas, reestructuraciones, iniciativas, estrategias de unidad, estrategias de experiencia, mensajes y modelos de negocio. Una puntuación es lo que usted escribe. Un hallazgo financiero no lee el libro mayor. Un nombre de unidad no crea una empresa. Una reestructuración no abre un segundo juego de libros. Una iniciativa no arranca un proyecto. Un mensaje no se envía. Un modelo de negocio no ejecuta un flujo de cambio.
 
 ## Acciones
 - Pestañas + Nuevo; ver/editar; barra de contenido
@@ -4087,7 +4137,7 @@ Listas vacías están bien al inicio. Sin movimiento de dinero.
             'development.desk': '''# Escritorio de desarrollo
 
 ## Resumen del proceso
-Proceso SYSTEM **DEV_PROJECT_DELIVER**: proyectos de desarrollo desde el alta hasta el cierre.
+Proceso SYSTEM **DEV_PROJECT_DELIVER**: proyectos de desarrollo desde el alta hasta el cierre. Una empresa Gold también lista aquí puertas de etapa, registros de propiedad intelectual y regulatorios, mercados de prueba, políticas de garantía, políticas de retiro y la autoridad de diseño. Una puerta no retira un artículo del catálogo. Un registro no presenta nada. Un mercado de prueba no ejecuta un ensayo. Una política de garantía no abre un claim. Una política de retiro no abre un retiro. Una fila de autoridad de diseño no cambia la etapa de la lista de materiales.
 
 ## Acciones
 - Nuevo proyecto; avanzar estado
@@ -4167,7 +4217,7 @@ Registro de **estándares** Capability (APQC 13.7 ligero) para métricas y objet
 Nombre, descripción, metricCode, targetValue, unit, standardStatus.
 
 ## Situaciones especiales
-Lista vacía está bien. Los desactivados se conservan.
+Lista vacía está bien. Los desactivados se conservan. Una empresa Gold también lista aquí filas de KPI y lecturas. Una lectura elige el KPI por nombre. No toma contadores en vivo.
 
 ## Relacionado
 - Hub de capacidades · Calidad
@@ -4186,7 +4236,7 @@ Proceso SYSTEM **CAP_PROJECT** más catálogo de procesos. Pestañas: portafolio
 Campos de proyecto; tipo/estado de proceso; calidad/cambios.
 
 ## Situaciones especiales
-SYSTEM solo lectura; reseed en Ajustes/Capability.
+SYSTEM solo lectura; reseed en Ajustes/Capability. Una empresa Gold también lista aquí medidas de proceso, mejoras, el tejido de KPI y sus lecturas, conocimiento y taxonomía, programas de cambio, el sistema de calidad y EHS. Una medida no calcula. Una lectura no toma contadores en vivo. Un proyecto de analítica no ejecuta un modelo. Un programa de cambio no edita el catálogo de procesos. Un control de calidad no inspecciona un lote. Un programa EHS no es una presentación. Un término de taxonomía no reetiqueta las barras de contenido. Analytics guarda proyectos y puede abrir un KPI. El maestro de KPI y sus lecturas se quedan en Estándares.
 
 ## Relacionado
 - Diagramas de proceso · Desarrollo
@@ -4248,7 +4298,7 @@ DEMO solo mock settle. Reglas de asiento rotas bloquean (`POSTING_RULES_*`).
             'finance.treasury': '''# Tesorería
 
 ## Resumen del proceso
-**FIN_PAYABLE** y posiciones de tesorería. Pestañas: posiciones, payables, presupuestos, impuestos, nómina stub. Las empresas Gold también ven aquí la pestaña Opción de pago. Banco fiat + monedero Bitcoin, un plan contable.
+**FIN_PAYABLE** y posiciones de tesorería. Pestañas: posiciones, payables, presupuestos, impuestos, nómina stub. Las empresas Gold también ven aquí la pestaña Opción de pago y una lista de coberturas. Una cobertura no contabiliza un asiento. Banco fiat + monedero Bitcoin, un plan contable. Un importe de amortización en Activos fijos es un número que usted escribe. Una declaración fiscal es borrador o presentada y no calcula el impuesto. El IVA sigue en la pestaña fiscal de Finanzas.
 
 ## Acciones
 - Pestañas; trabajar payables/posiciones
@@ -4725,7 +4775,7 @@ Ayuda de aprendizaje para procesos del catálogo **SYSTEM** (familia **CAP_PROJE
 Código de proceso, tipo (SYSTEM/HUMAN/AGENTIC/OTHER), estado (DRAFT/ACTIVE/RETIRED), diagrama Mermaid, consejos de paso.
 
 ## Situaciones especiales
-Consejos marcados **planned / stub** son honestos sobre profundidad incompleta. Las semillas SYSTEM son de solo lectura; reseed desde Configuración o Capability.
+Consejos marcados **planned / stub** son honestos sobre profundidad incompleta. Las semillas SYSTEM son de solo lectura; reseed desde Configuración o Capability. Una empresa Gold también lista aquí medidas y mejoras de proceso. Una medida no calcula. El mapa y el tablero de tres carriles se quedan.
 
 ## Relacionado
 - Hub de capacidades
@@ -4898,8 +4948,143 @@ No es XML de factura electrónica ni firma digital. El idioma se congela tras en
 
 ## Relacionado
 - Idioma de comunicación del socio · Escritorio de ventas · Facturas
+''',
+            'analytics.desk': '''# Analítica
+
+## Resumen del proceso
+El pulso del lunes, el catálogo de KPI y el vencimiento de cobros siguen en esta página. Una empresa Gold también lista aquí proyectos de analítica y puede abrir un KPI. El maestro de KPI y sus lecturas se quedan en Estándares. Un proyecto no ejecuta un modelo.
+
+## Acciones
+- Abra un KPI en la lista de KPI. Los KPI y las lecturas se crean y editan en Estándares.
+- **Nuevo** en proyectos de analítica
+- Ver, editar y eliminar un proyecto
+
+## Campos
+Nombre, hipótesis, nota del modelo, nota del informe y estado Borrador o Informado.
+
+## Situaciones especiales
+Las baldosas del pulso del lunes no cambian. Esta página no tiene un formulario de lecturas.
+
+## Relacionado
+- Estándares (`/capability/standards`)
+- Hub de capacidades
+- [Tour de incorporación](/tour/)
 '''
     ].asImmutable()
+
+    private static final Map FEATURE_TITLES_HI = ['analytics.desk': 'विश्लेषण'].asImmutable()
+    private static final Map FEATURE_TITLES_PT = ['analytics.desk': 'Análise'].asImmutable()
+    private static final Map FEATURE_TITLES_VI = ['analytics.desk': 'Phân tích'].asImmutable()
+    private static final Map FEATURE_TITLES_JA = ['analytics.desk': '分析'].asImmutable()
+
+    private static final Map FEATURE_BODIES_HI = [
+            'analytics.desk': '''# विश्लेषण
+
+## प्रक्रिया अवलोकन
+सोमवार की पल्स, KPI सूची और प्राप्य राशियों की आयु इसी पृष्ठ पर रहती है। एक Gold कंपनी यहाँ विश्लेषण परियोजनाएँ भी सूचीबद्ध करती है और एक KPI खोल सकती है। KPI मास्टर और उसके पाठ Standards पर रहते हैं। एक परियोजना कोई मॉडल नहीं चलाती।
+
+## क्रियाएँ
+- KPI सूची से एक KPI खोलें। KPI और पाठ Standards पर जोड़ें और संपादित करें।
+- विश्लेषण परियोजनाओं पर **नया**
+- एक परियोजना देखें, संपादित करें और हटाएँ
+
+## फ़ील्ड
+नाम, परिकल्पना, मॉडल नोट, रिपोर्ट नोट, और स्थिति ड्राफ्ट या रिपोर्टेड।
+
+## विशेष स्थितियाँ
+सोमवार की पल्स की टाइलें वही रहती हैं। इस पृष्ठ पर पाठों का फ़ॉर्म नहीं है।
+
+## संबंधित
+- Standards (`/capability/standards`)
+- क्षमता हब
+- [ऑनबोर्डिंग टूर](/tour/)
+'''
+    ].asImmutable()
+
+    private static final Map FEATURE_BODIES_PT = [
+            'analytics.desk': '''# Análise
+
+## Visão do processo
+O pulso de segunda, o catálogo de KPI e o vencimento de recebíveis permanecem nesta página. Uma empresa Gold também lista projetos de análise aqui e pode abrir um KPI. O mestre de KPI e as leituras ficam em Padrões. Um projeto não executa um modelo.
+
+## Ações
+- Abra um KPI na lista de KPI. KPIs e leituras são criados e editados em Padrões.
+- **Novo** nos projetos de análise
+- Ver, editar e excluir um projeto
+
+## Campos
+Nome, hipótese, nota do modelo, nota do relatório e estado Rascunho ou Reportado.
+
+## Situações especiais
+Os blocos do pulso de segunda permanecem. Esta página não tem formulário de leituras.
+
+## Relacionado
+- Padrões (`/capability/standards`)
+- Hub de capacidades
+- [Tour de integração](/tour/)
+'''
+    ].asImmutable()
+
+    private static final Map FEATURE_BODIES_VI = [
+            'analytics.desk': '''# Phân tích
+
+## Tổng quan quy trình
+Nhịp thứ Hai, danh mục KPI và tuổi nợ phải thu vẫn ở trang này. Công ty Gold cũng liệt kê dự án phân tích tại đây và có thể mở một KPI. Bản ghi KPI và các lần đọc nằm ở Tiêu chuẩn. Một dự án không chạy mô hình.
+
+## Thao tác
+- Mở một KPI từ danh sách KPI. Thêm và sửa KPI cùng lần đọc ở Tiêu chuẩn.
+- **Mới** trên dự án phân tích
+- Xem, sửa và xóa một dự án
+
+## Trường
+Tên, giả thuyết, ghi chú mô hình, ghi chú báo cáo, và trạng thái Nháp hoặc Đã báo cáo.
+
+## Tình huống đặc biệt
+Các ô nhịp thứ Hai không đổi. Trang này không có biểu mẫu lần đọc.
+
+## Liên quan
+- Tiêu chuẩn (`/capability/standards`)
+- Trung tâm năng lực
+- [Tour làm quen](/tour/)
+'''
+    ].asImmutable()
+
+    private static final Map FEATURE_BODIES_JA = [
+            'analytics.desk': '''# 分析
+
+## プロセスの概要
+月曜パルス、KPI カタログ、売掛の経過はこちらのページに残ります。Gold の会社は分析プロジェクトもここに一覧し、KPI を開けます。KPI の台帳とその記録は標準に置きます。プロジェクトはモデルを実行しません。
+
+## 操作
+- KPI 一覧から KPI を開きます。KPI と記録の追加と編集は標準で行います。
+- 分析プロジェクトの **新規**
+- プロジェクトの表示、編集、削除
+
+## 項目
+名前、仮説、モデルのメモ、報告のメモ、状態は下書きまたは報告済み。
+
+## 特別な状況
+月曜パルスのタイルはそのままです。このページに記録用のフォームはありません。
+
+## 関連
+- 標準 (`/capability/standards`)
+- ケイパビリティハブ
+- [導入ツアー](/tour/)
+'''
+    ].asImmutable()
+
+    private static String featureText(String lang, String helpKey, boolean title) {
+        Map table = null
+        if (lang == 'de') table = title ? FEATURE_TITLES_DE : FEATURE_BODIES_DE
+        else if (lang == 'es') table = title ? FEATURE_TITLES_ES : FEATURE_BODIES_ES
+        else if (lang == 'hi') table = title ? FEATURE_TITLES_HI : FEATURE_BODIES_HI
+        else if (lang == 'pt') table = title ? FEATURE_TITLES_PT : FEATURE_BODIES_PT
+        else if (lang == 'vi') table = title ? FEATURE_TITLES_VI : FEATURE_BODIES_VI
+        else if (lang == 'ja') table = title ? FEATURE_TITLES_JA : FEATURE_BODIES_JA
+        if (!table) return null
+        def value = table[helpKey]
+        return value ? value as String : null
+    }
 
     private static String humanize(String resource) {
         humanizeResource(resource, 'en')

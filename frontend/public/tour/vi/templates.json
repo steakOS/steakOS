@@ -6,12 +6,12 @@
       "icon": "📏",
       "text": "Đã có sẵn các điểm bắt đầu (mẫu) để bạn không phải dựng mọi thứ từ số không.\n\n**Đồng**, **Bạc** và **Vàng** đều chọn được. Vàng dùng để kiểm thử phát triển và không phải tuyên bố 99%. Bạn đổi kim loại sau cũng được.",
       "examples": [
-        "Nhóm nhỏ đã có danh mục sản phẩm (khoảng 5–20 người) -> Đồng (nên bắt đầu từ đây)",
+        "Nhóm nhỏ (tới khoảng 5 người) -> Đồng (nên bắt đầu từ đây)",
         "Công ty đang lớn, nhiều địa điểm và nhiều quy trình hơn -> Bạc",
         "Một công ty, một bộ sổ, với định mức đã sản xuất, đã lắp và đã bảo trì -> Vàng (kiểm thử phát triển)"
       ],
       "choices": [
-        "Mẫu Đồng: nhóm nhỏ có danh mục sản phẩm, khoảng 5–20 người (nên dùng)",
+        "Mẫu Đồng: nhóm nhỏ, tới khoảng 5 người (nên dùng)",
         "Mẫu Bạc: công ty đang lớn, nhiều địa điểm hơn, tới khoảng 100 người",
         "Mẫu Vàng: kiểm thử phát triển — định mức đã sản xuất, đã lắp và đã bảo trì. Không phải tuyên bố 99%"
       ],

@@ -1849,7 +1849,7 @@ export default function FinanceHub() {
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
 
-      {tab === 'treasury' ? <TreasuryHedgePanel /> : null}
+      {tab === 'treasury' && gold === true ? <TreasuryHedgePanel /> : null}
 
       <div className="toolbar" style={{ marginBottom: '0.75rem' }}>
         <button type="button" className="btn" onClick={loadTab} disabled={busy}>

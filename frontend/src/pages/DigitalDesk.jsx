@@ -29,6 +29,8 @@ import {
   Play,
 } from 'lucide-react'
 import { digitalApi, meApi } from '../api/client'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
+import { isGoldMetal } from '../utils/silverSurfaces'
 import ContentRail from '../components/ContentRail'
 import ContentChannelIcons from '../components/ContentChannelIcons'
 import ListPager from '../components/ListPager'
@@ -41,13 +43,27 @@ import { fetchContentMap } from '../utils/contentSummary'
 import ResponsiveDataList from '../components/ResponsiveDataList'
 import DeskNewFab from '../components/DeskNewFab'
 import DeskShell from '../components/desk/DeskShell'
-import { DigitalGoldPanels } from './DigitalGoldPanels'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import useDeskSelection, { scrollSelectedIntoView } from '../hooks/useDeskSelection'
 import useDeskMemory from '../hooks/useDeskMemory'
 import useDeskKeyboard from '../hooks/useDeskKeyboard'
 import useNarrowViewport from '../hooks/useNarrowViewport'
+
+function GoldListBlock({ title, open, onToggle, reg, newLabel, cancelLabel }) {
+  return (
+    <section style={{ marginBottom: '1.25rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <h2 className="section-label" style={{ margin: 0 }}>{title}</h2>
+        <button type="button" className="btn" onClick={onToggle}>
+          <Plus size={14} /> {open ? cancelLabel : newLabel}
+        </button>
+      </div>
+      {open ? <div style={{ marginTop: '0.75rem' }}>{reg.createPanel}</div> : null}
+      {reg.list}
+    </section>
+  )
+}
 
 const TAB_DEFS = [
   { id: 'systems', labelKey: 'digital.tabs.systems', icon: Server },
@@ -64,7 +80,7 @@ const TAB_DEFS = [
 export default function DigitalDesk() {
   const { t } = useTranslation(['desks', 'common', 'content'])
   const getBelowFieldsRef = useRef(null)
-  const { viewModal, ViewButton } = useRecordView({
+  const { viewModal, ViewButton, openView } = useRecordView({
     getBelowFields: (ctx) => getBelowFieldsRef.current?.(ctx) ?? null,
   })
   const narrow = useNarrowViewport()
@@ -129,6 +145,7 @@ export default function DigitalDesk() {
         if (cancelled) return
         const cid = me?.activeCompanyId ?? me?.activeCompany?.id
         if (cid != null && cid !== '') setCompanyId(String(cid))
+        setGold(isGoldMetal(me?.templateTier))
       })
       .catch(() => {})
     return () => {
@@ -176,6 +193,11 @@ export default function DigitalDesk() {
   const [pendingTicketContent, setPendingTicketContent] = useState([])
   const [error, setError] = useState(null)
   const [info, setInfo] = useState(null)
+  const [gold, setGold] = useState(false)
+  const [principleOpen, setPrincipleOpen] = useState(false)
+  const [decisionOpen, setDecisionOpen] = useState(false)
+  const [boardOpen, setBoardOpen] = useState(false)
+  const [boardDecisionOpen, setBoardDecisionOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(null)
 
@@ -1363,6 +1385,56 @@ export default function DigitalDesk() {
     </form>
   )
 
+  const goldOpts = {
+    openView,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    pageSize: 100,
+  }
+  const principlesReg = useGoldDomainRegister({
+    ...goldOpts,
+    pkg: 'digital',
+    resource: 'ArchitecturePrinciple',
+    enabled: gold && tab === 'systems',
+    empty: t('digital.emptyPrinciples', { defaultValue: 'No principles yet.' }),
+    secondaryOf: (row) => row.statement || '—',
+    secondaryLabel: t('digital.statement', { defaultValue: 'Statement' }),
+    onCreated: () => setPrincipleOpen(false),
+  })
+  const decisionsReg = useGoldDomainRegister({
+    ...goldOpts,
+    pkg: 'digital',
+    resource: 'ArchitectureDecision',
+    enabled: gold && tab === 'systems',
+    empty: t('digital.emptyDecisions', { defaultValue: 'No decisions yet.' }),
+    secondaryOf: (row) => row.decisionStatus || '—',
+    secondaryLabel: t('digital.status', { defaultValue: 'Status' }),
+    onCreated: () => setDecisionOpen(false),
+  })
+  const boardsReg = useGoldDomainRegister({
+    ...goldOpts,
+    pkg: 'digital',
+    resource: 'ChangeBoard',
+    enabled: gold && tab === 'changes',
+    empty: t('digital.emptyBoards', { defaultValue: 'No boards yet.' }),
+    secondaryOf: (row) => row.meetNote || '—',
+    secondaryLabel: t('digital.meets', { defaultValue: 'When it meets' }),
+    onCreated: () => setBoardOpen(false),
+  })
+  const boardDecisionsReg = useGoldDomainRegister({
+    ...goldOpts,
+    pkg: 'digital',
+    resource: 'ChangeBoardDecision',
+    enabled: gold && tab === 'changes',
+    empty: t('digital.emptyBoardDecisions', { defaultValue: 'No board decisions yet.' }),
+    sortField: 'id',
+    primaryOf: (row) => row.outcome || '—',
+    primaryLabel: t('digital.outcome', { defaultValue: 'Outcome' }),
+    secondaryOf: (row) => row.note || '—',
+    secondaryLabel: t('digital.note', { defaultValue: 'Note' }),
+    onCreated: () => setBoardDecisionOpen(false),
+  })
+
   const newPanel =
     tab === 'systems'
       ? sysCreatePanel
@@ -1380,7 +1452,26 @@ export default function DigitalDesk() {
 
   const systemsList = (
     <>
-      <DigitalGoldPanels which="systems" />
+      {gold ? (
+        <>
+          <GoldListBlock
+            title={t('digital.principles', { defaultValue: 'Architecture principles' })}
+            open={principleOpen}
+            onToggle={() => setPrincipleOpen((v) => !v)}
+            reg={principlesReg}
+            newLabel={t('actions.new', { ns: 'common', defaultValue: 'New' })}
+            cancelLabel={t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })}
+          />
+          <GoldListBlock
+            title={t('digital.decisions', { defaultValue: 'Architecture decisions' })}
+            open={decisionOpen}
+            onToggle={() => setDecisionOpen((v) => !v)}
+            reg={decisionsReg}
+            newLabel={t('actions.new', { ns: 'common', defaultValue: 'New' })}
+            cancelLabel={t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })}
+          />
+        </>
+      ) : null}
       <h2 className="section-label" style={{ marginTop: 0 }}>
         Systems ({sysPage.total || systems.length})
       </h2>
@@ -1732,7 +1823,26 @@ export default function DigitalDesk() {
 
   const changesList = (
     <>
-      <DigitalGoldPanels which="changes" />
+      {gold ? (
+        <>
+          <GoldListBlock
+            title={t('digital.boards', { defaultValue: 'Change boards' })}
+            open={boardOpen}
+            onToggle={() => setBoardOpen((v) => !v)}
+            reg={boardsReg}
+            newLabel={t('actions.new', { ns: 'common', defaultValue: 'New' })}
+            cancelLabel={t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })}
+          />
+          <GoldListBlock
+            title={t('digital.boardDecisions', { defaultValue: 'Board decisions' })}
+            open={boardDecisionOpen}
+            onToggle={() => setBoardDecisionOpen((v) => !v)}
+            reg={boardDecisionsReg}
+            newLabel={t('actions.new', { ns: 'common', defaultValue: 'New' })}
+            cancelLabel={t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })}
+          />
+        </>
+      ) : null}
       <h2 className="section-label" style={{ marginTop: 0 }}>
         Changes ({chgPage.total || changes.length})
       </h2>

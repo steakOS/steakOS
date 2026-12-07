@@ -29,6 +29,38 @@
         {
           "name": "StrategyItem",
           "path": "/domains/strategy/StrategyItem"
+        },
+        {
+          "name": "StrategicFactor",
+          "path": "/domains/strategy/StrategicFactor"
+        },
+        {
+          "name": "InternalAssessment",
+          "path": "/domains/strategy/InternalAssessment"
+        },
+        {
+          "name": "RestructureProject",
+          "path": "/domains/strategy/RestructureProject"
+        },
+        {
+          "name": "StrategicInitiative",
+          "path": "/domains/strategy/StrategicInitiative"
+        },
+        {
+          "name": "UnitStrategy",
+          "path": "/domains/strategy/UnitStrategy"
+        },
+        {
+          "name": "ExperienceStrategy",
+          "path": "/domains/strategy/ExperienceStrategy"
+        },
+        {
+          "name": "StrategyMessage",
+          "path": "/domains/strategy/StrategyMessage"
+        },
+        {
+          "name": "BusinessModel",
+          "path": "/domains/strategy/BusinessModel"
         }
       ],
       "navRole": "work",
@@ -49,6 +81,30 @@
         {
           "name": "DevelopmentProject",
           "path": "/domains/development/DevelopmentProject"
+        },
+        {
+          "name": "StageGate",
+          "path": "/domains/development/StageGate"
+        },
+        {
+          "name": "IpRecord",
+          "path": "/domains/development/IpRecord"
+        },
+        {
+          "name": "TestMarket",
+          "path": "/domains/development/TestMarket"
+        },
+        {
+          "name": "WarrantyPolicy",
+          "path": "/domains/development/WarrantyPolicy"
+        },
+        {
+          "name": "RecallPolicy",
+          "path": "/domains/development/RecallPolicy"
+        },
+        {
+          "name": "DesignAuthority",
+          "path": "/domains/development/DesignAuthority"
         }
       ],
       "navRole": "work",
@@ -69,6 +125,22 @@
         {
           "name": "Customer",
           "path": "/domains/sales/Customer"
+        },
+        {
+          "name": "SalesChannel",
+          "path": "/domains/sales/SalesChannel"
+        },
+        {
+          "name": "Storefront",
+          "path": "/domains/sales/Storefront"
+        },
+        {
+          "name": "SalesPartner",
+          "path": "/domains/sales/SalesPartner"
+        },
+        {
+          "name": "CpqConfiguration",
+          "path": "/domains/sales/CpqConfiguration"
         },
         {
           "name": "CustomerQuote",
@@ -211,6 +283,46 @@
         {
           "name": "StockMove",
           "path": "/domains/supplychain/StockMove"
+        },
+        {
+          "name": "SlaCredit",
+          "path": "/domains/supplychain/SlaCredit"
+        },
+        {
+          "name": "InstalledConfiguration",
+          "path": "/domains/supplychain/InstalledConfiguration"
+        },
+        {
+          "name": "ProductionRoute",
+          "path": "/domains/supplychain/ProductionRoute"
+        },
+        {
+          "name": "RouteStep",
+          "path": "/domains/supplychain/RouteStep"
+        },
+        {
+          "name": "MesReport",
+          "path": "/domains/supplychain/MesReport"
+        },
+        {
+          "name": "DemandPlan",
+          "path": "/domains/supplychain/DemandPlan"
+        },
+        {
+          "name": "MasterSchedule",
+          "path": "/domains/supplychain/MasterSchedule"
+        },
+        {
+          "name": "DistributionPlan",
+          "path": "/domains/supplychain/DistributionPlan"
+        },
+        {
+          "name": "WarehouseSite",
+          "path": "/domains/supplychain/WarehouseSite"
+        },
+        {
+          "name": "LastMileShipment",
+          "path": "/domains/supplychain/LastMileShipment"
         }
       ],
       "navRole": "work",
@@ -230,6 +342,14 @@
         {
           "name": "Resource",
           "path": "/domains/delivery/Resource"
+        },
+        {
+          "name": "DeliveryRun",
+          "path": "/domains/delivery/DeliveryRun"
+        },
+        {
+          "name": "ResourceDispatch",
+          "path": "/domains/delivery/ResourceDispatch"
         },
         {
           "name": "ServiceOrder",
@@ -255,8 +375,20 @@
           "path": "/domains/service/Claims"
         },
         {
+          "name": "ContactQueue",
+          "path": "/domains/service/ContactQueue"
+        },
+        {
+          "name": "FieldJob",
+          "path": "/domains/service/FieldJob"
+        },
+        {
           "name": "Inquiry",
           "path": "/domains/service/Inquiry"
+        },
+        {
+          "name": "ProductRecall",
+          "path": "/domains/service/ProductRecall"
         },
         {
           "name": "Rma",
@@ -316,6 +448,22 @@
         {
           "name": "TimeTrack",
           "path": "/domains/human/TimeTrack"
+        },
+        {
+          "name": "TrainingCourse",
+          "path": "/domains/human/TrainingCourse"
+        },
+        {
+          "name": "TrainingRecord",
+          "path": "/domains/human/TrainingRecord"
+        },
+        {
+          "name": "EmployeeBenefit",
+          "path": "/domains/human/EmployeeBenefit"
+        },
+        {
+          "name": "WorkforceMeasure",
+          "path": "/domains/human/WorkforceMeasure"
         }
       ],
       "navRole": "work",
@@ -382,6 +530,22 @@
         {
           "name": "System",
           "path": "/domains/digital/System"
+        },
+        {
+          "name": "ArchitecturePrinciple",
+          "path": "/domains/digital/ArchitecturePrinciple"
+        },
+        {
+          "name": "ArchitectureDecision",
+          "path": "/domains/digital/ArchitectureDecision"
+        },
+        {
+          "name": "ChangeBoard",
+          "path": "/domains/digital/ChangeBoard"
+        },
+        {
+          "name": "ChangeBoardDecision",
+          "path": "/domains/digital/ChangeBoardDecision"
         }
       ],
       "navRole": "work",
@@ -441,6 +605,22 @@
         {
           "name": "PaymentOption",
           "path": "/domains/finance/PaymentOption"
+        },
+        {
+          "name": "FixedAsset",
+          "path": "/domains/finance/FixedAsset"
+        },
+        {
+          "name": "DepreciationRun",
+          "path": "/domains/finance/DepreciationRun"
+        },
+        {
+          "name": "TaxFiling",
+          "path": "/domains/finance/TaxFiling"
+        },
+        {
+          "name": "TreasuryHedge",
+          "path": "/domains/finance/TreasuryHedge"
         },
         {
           "name": "PayrollItem",
@@ -538,7 +718,20 @@
         {
           "name": "Standard",
           "path": "/domains/capability/Standard"
-        }
+        },
+        { "name": "ProcessMeasure", "path": "/domains/capability/ProcessMeasure" },
+        { "name": "ProcessImprovement", "path": "/domains/capability/ProcessImprovement" },
+        { "name": "KpiDefinition", "path": "/domains/capability/KpiDefinition" },
+        { "name": "KpiReading", "path": "/domains/capability/KpiReading" },
+        { "name": "KnowledgeCapability", "path": "/domains/capability/KnowledgeCapability" },
+        { "name": "TaxonomyTerm", "path": "/domains/capability/TaxonomyTerm" },
+        { "name": "ChangeProgram", "path": "/domains/capability/ChangeProgram" },
+        { "name": "QualitySystem", "path": "/domains/capability/QualitySystem" },
+        { "name": "QualityControl", "path": "/domains/capability/QualityControl" },
+        { "name": "EhsStandard", "path": "/domains/capability/EhsStandard" },
+        { "name": "EhsProgram", "path": "/domains/capability/EhsProgram" },
+        { "name": "EhsCapability", "path": "/domains/capability/EhsCapability" },
+        { "name": "AnalyticsProject", "path": "/domains/capability/AnalyticsProject" }
       ],
       "navRole": "intelligence",
       "primary": true,

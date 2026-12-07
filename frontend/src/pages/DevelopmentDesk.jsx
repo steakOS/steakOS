@@ -509,6 +509,7 @@ export default function DevelopmentDesk() {
 
   const list = (
     <>
+      <DevelopmentGoldPanels />
       <ResponsiveDataList
         items={projects}
         empty="—"
@@ -597,8 +598,6 @@ export default function DevelopmentDesk() {
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
-
-      <DevelopmentGoldPanels />
 
       <div className="toolbar" style={{ marginBottom: '1.5rem' }}>
         <button type="button" className="btn" onClick={refresh} disabled={loading || !!busy}>

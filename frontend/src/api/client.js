@@ -296,6 +296,7 @@ export const domainsApi = {
     if (params.q) q.set('q', params.q)
     if (params.status) q.set('status', params.status)
     if (params.view) q.set('view', params.view)
+    if (params.bomStage) q.set('bomStage', params.bomStage)
     // L3 — parent FK filters for nested line tables (quoteId, salesOrderId, …)
     Object.keys(params).forEach((key) => {
       if (key.endsWith('Id') && key !== 'id' && params[key] != null && params[key] !== '') {

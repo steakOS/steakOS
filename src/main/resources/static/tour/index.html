@@ -75,7 +75,7 @@
         }
         .tour-title-row .tour-icon { font-size: 1.85rem; line-height: 1; }
         .tour-title-row .tour-title { font-size: 1.85rem; font-weight: 600; letter-spacing: -0.02em; }
-        .tour-examples { margin: 0 0 1.1rem; }
+        .tour-examples { margin: 1.15rem 0 0; }
         .tour-examples-label { margin-bottom: 0.45rem; letter-spacing: 0.08em; }
         .tour-examples-list { display: flex; flex-direction: column; gap: 0.45rem; }
         .tour-example { font-size: 1.2rem; line-height: 1.45; margin: 0; }
@@ -196,7 +196,16 @@
             },
             'Make your choice': { ja: '選択してください', hi: 'अपना विकल्प चुनें', pt: 'Faça a sua escolha', vi: 'Hãy chọn' },
             '📊 VISUAL OVERVIEW': { ja: '📊 概要', hi: '📊 दृश्य अवलोकन', pt: '📊 VISÃO GERAL', vi: '📊 TỔNG QUAN' },
-            'Failed to load ': { ja: '読み込めませんでした: ', hi: 'लोड नहीं हो सका: ', pt: 'Falha ao carregar: ', vi: 'Không tải được: ' }
+            'Failed to load ': { ja: '読み込めませんでした: ', hi: 'लोड नहीं हो सका: ', pt: 'Falha ao carregar: ', vi: 'Không tải được: ' },
+            'Tour complete': { ja: 'ツアー完了', hi: 'टूर पूरा', pt: 'Tour concluído', vi: 'Đã xong tour' },
+            'Continue in steakOS — the configuration wizard sets up your company. Your template choice (if any) is remembered for the wizard.': {
+                ja: 'steakOS に進みます。設定ウィザードが会社を用意します。選んだテンプレートはウィザードに残ります。',
+                hi: 'steakOS में आगे बढ़ें। कॉन्फ़िगरेशन विज़ार्ड आपकी कंपनी सेट करता है। चुना टेम्पलेट विज़ार्ड के लिए याद रहता है।',
+                pt: 'Continue no steakOS. O assistente de configuração prepara a sua empresa. A escolha do modelo fica guardada para o assistente.',
+                vi: 'Tiếp tục trong steakOS. Trình hướng dẫn cấu hình lập công ty của bạn. Lựa chọn mẫu được giữ cho trình hướng dẫn.'
+            },
+            'Open setup wizard': { ja: 'セットアップを開く', hi: 'सेटअप विज़ार्ड खोलें', pt: 'Abrir o assistente', vi: 'Mở trình hướng dẫn' },
+            'Go to dashboard': { ja: 'ダッシュボードへ', hi: 'डैशबोर्ड पर जाएँ', pt: 'Ir ao painel', vi: 'Mở bảng điều khiển' }
         };
 
         function tourChrome(en, de, es) {
@@ -310,7 +319,7 @@
 
             let examplesHtml = '';
             if (page.examples && page.examples.length > 0) {
-                // No bordered cards — examples sit above body text at a slightly larger size
+                // No bordered cards — examples follow the general statement, slightly larger
                 examplesHtml = `
                     <div class="tour-examples">
                         <div class="tour-examples-label text-amber-400 text-xs font-medium tracking-wide">${tourChrome('💡 EXAMPLES', '💡 BEISPIELE', '💡 EJEMPLOS')}</div>
@@ -370,13 +379,14 @@
                         <span class="tour-icon">${page.icon || '📍'}</span>
                         <span class="tour-title">${page.title}</span>
                     </div>
-                    ${examplesHtml}
                     <div class="tour-body text-zinc-300 whitespace-pre-line">${formatText(page.text || '')}</div>
+                    ${examplesHtml}
                     ${mermaidHtml}
                     ${choicesHtml}
                 </div>
             `;
             area.innerHTML = html;
+            setNextVisible(true);
 
             if (page.mermaid) {
                 mermaid.init(undefined, document.querySelectorAll('.mermaid'));
@@ -468,27 +478,38 @@
             });
         }
 
+        function setNextVisible(show) {
+            const nextBtn = document.querySelector('button[onclick="nextStep()"]');
+            if (nextBtn) nextBtn.hidden = !show;
+        }
+
         async function showTourFinished() {
             const showDash = await setupIsComplete();
             applyDashboardLinks(showDash);
+            const dashLabel = tourChrome('Go to dashboard', 'Zum Dashboard', 'Ir al panel');
             const dash = showDash
-                ? '<a href="/dashboard" data-dashboard-link class="px-6 py-2 border border-zinc-600 hover:bg-zinc-900 rounded-2xl font-medium text-sm">Go to dashboard</a>'
+                ? `<a href="/dashboard" data-dashboard-link class="px-6 py-2 border border-zinc-600 hover:bg-zinc-900 rounded-2xl font-medium text-sm">${dashLabel}</a>`
                 : '';
+            const title = tourChrome('Tour complete', 'Tour abgeschlossen', 'Tour terminado');
+            const body = tourChrome(
+                'Continue in steakOS — the configuration wizard sets up your company. Your template choice (if any) is remembered for the wizard.',
+                'Weiter in steakOS. Der Konfigurationsassistent legt Ihre Firma an. Ihre Vorlagenwahl wird für den Assistenten gespeichert.',
+                'Continúe en steakOS. El asistente de configuración prepara su empresa. La plantilla elegida queda guardada para el asistente.'
+            );
+            const setupLabel = tourChrome('Open setup wizard', 'Setup-Assistent öffnen', 'Abrir el asistente');
             const area = document.getElementById('content-area');
             area.innerHTML = `
                 <div class="text-center py-6">
                     <div class="text-4xl mb-3">🎉</div>
-                    <h2 class="heading text-2xl font-bold mb-2">Tour complete</h2>
-                    <p class="text-zinc-400 text-sm mb-5 max-w-xl mx-auto leading-snug">
-                        Continue in steakOS — the configuration wizard sets up your company.
-                        Your template choice (if any) is remembered for the wizard.
-                    </p>
+                    <h2 class="heading text-2xl font-bold mb-2">${title}</h2>
+                    <p class="text-zinc-400 text-sm mb-5 max-w-xl mx-auto leading-snug">${body}</p>
                     <div class="flex flex-wrap gap-3 justify-center">
-                        <a href="/setup" class="px-6 py-2 bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-2xl text-sm">Open setup wizard</a>
+                        <a href="/setup" class="px-6 py-2 bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-2xl text-sm">${setupLabel}</a>
                         ${dash}
                     </div>
                 </div>
             `;
+            setNextVisible(false);
         }
 
         function prevStep() {

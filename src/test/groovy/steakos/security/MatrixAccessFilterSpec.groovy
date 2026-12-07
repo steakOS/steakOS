@@ -60,6 +60,47 @@ class MatrixAccessFilterSpec extends Specification {
         1 * chain.doFilter(_, _)
     }
 
+    def "a fresh install still opens the wizard when setup status cannot be read"() {
+        given:
+        SecurityContextHolder.context.authentication = new UsernamePasswordAuthenticationToken(
+                'admin', null, [new SimpleGrantedAuthority('ROLE_ADMIN')])
+        def filter = new MatrixAccessFilter()
+        filter.authAccountService = Stub(AuthAccountService) {
+            findByUsername(_) >> null
+        }
+        filter.setupService = Stub(steakos.configuration.SetupService) {
+            statusMap(_) >> { throw new IllegalStateException('setup status unreadable') }
+        }
+        def request = new MockHttpServletRequest('GET', '/api/setup/status;jsessionid=abc')
+        def response = new MockHttpServletResponse()
+        def chain = Mock(FilterChain)
+
+        when:
+        filter.doFilter(request, response, chain)
+
+        then:
+        1 * chain.doFilter(_, _)
+    }
+
+    def "an anonymous authority is not a missing account"() {
+        given:
+        SecurityContextHolder.context.authentication = new UsernamePasswordAuthenticationToken(
+                'not-a-user', null, [new SimpleGrantedAuthority('ROLE_ANONYMOUS')])
+        def filter = new MatrixAccessFilter()
+        filter.authAccountService = Stub(AuthAccountService) {
+            findByUsername(_) >> null
+        }
+        def request = new MockHttpServletRequest('GET', '/api/setup/status')
+        def response = new MockHttpServletResponse()
+        def chain = Mock(FilterChain)
+
+        when:
+        filter.doFilter(request, response, chain)
+
+        then:
+        1 * chain.doFilter(_, _)
+    }
+
     def "a finished setup still rejects an account the filter cannot resolve"() {
         given:
         SecurityContextHolder.context.authentication = new UsernamePasswordAuthenticationToken(

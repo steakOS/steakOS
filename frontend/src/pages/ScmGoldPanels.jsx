@@ -1,93 +1,192 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The steakOS Authors
 import { useEffect, useState } from 'react'
-import { loadJson } from '../api/client'
-import AddForm from '../components/GoldAddForm'
+import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { Plus } from 'lucide-react'
+import { meApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
+import useRecordView from '../hooks/useRecordView'
+import DeskShell from '../components/desk/DeskShell'
 
-export function DeliveryGoldPanels() {
-  const [gold, setGold] = useState(false)
-  const [runs, setRuns] = useState([])
-  const [dispatches, setDispatches] = useState([])
-  useEffect(() => {
-    fetch('/api/health', { credentials: 'include' })
-      .then((r) => r.json())
-      .then((d) => setGold(d.tier === 'GOLD'))
-      .catch(() => setGold(false))
-  }, [])
-  const load = () => {
-    loadJson('/api/delivery/runs').then(setRuns).catch(() => {})
-    loadJson('/api/delivery/dispatches').then(setDispatches).catch(() => {})
-  }
-  useEffect(() => { if (gold) load() }, [gold])
-  if (!gold) return null
+const IBOM_LIST = { bomStage: 'IBOM' }
+const IBOM_DEFAULTS = { bomStage: 'IBOM', bomStatus: 'ACTIVE', structureLevel: 1 }
+const IBOM_HIDDEN = ['bomStage', 'bomStatus', 'structureLevel', 'description']
+
+function GoldListBlock({ title, open, onToggle, reg, newLabel, cancelLabel }) {
   return (
-    <section style={{ marginBottom: '1rem' }}>
-      <h2>Running the delivery system</h2>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'reference', label: 'Reference' }, { name: 'runState', label: 'RUNNING or STOPPED' }]}
-        onSubmit={async (values) => { await loadJson('/api/delivery/runs', { method: 'POST', body: values }); load() }}
-      />
-      <ul className="inv-list">
-        {runs.map((r) => <li key={r.id}>{r.name} · {r.runState}{r.reference ? ` · ${r.reference}` : ''}</li>)}
-      </ul>
-      <h2>Multi-resource dispatch</h2>
-      <p className="muted">Name every resource on one dispatch, separated by commas.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'resources', label: 'Resources' }]}
-        onSubmit={async (values) => { await loadJson('/api/delivery/dispatches', { method: 'POST', body: values }); load() }}
-      />
-      <ul className="inv-list">
-        {dispatches.map((r) => <li key={r.id}>{r.name} · {r.resources}</li>)}
-      </ul>
+    <section style={{ marginBottom: '1.25rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <h2 className="section-label" style={{ margin: 0 }}>{title}</h2>
+        <button type="button" className="btn" onClick={onToggle}>
+          <Plus size={14} /> {open ? cancelLabel : newLabel}
+        </button>
+      </div>
+      {open ? <div style={{ marginTop: '0.75rem' }}>{reg.createPanel}</div> : null}
+      {reg.list}
     </section>
   )
 }
 
-export default function AdvancedScmDesk() {
-  const [credits, setCredits] = useState([])
-  const [installed, setInstalled] = useState([])
-  const [iboms, setIboms] = useState([])
-  const [catalogue, setCatalogue] = useState([])
-  const load = () => {
-    loadJson('/api/scm/sla-credits').then(setCredits).catch(() => {})
-    loadJson('/api/scm/installed').then(setInstalled).catch(() => {})
-    loadJson('/api/scm/iboms').then(setIboms).catch(() => {})
-    loadJson('/api/catalogue/items').then((body) => {
-      setCatalogue(Array.isArray(body) ? body : (body?.items || body?.content || []))
-    }).catch(() => {})
-  }
-  useEffect(load, [])
+function useScmRecordView() {
+  const navigate = useNavigate()
+  return useRecordView({
+    onEdit: (pkg, resource, row) => {
+      if (row?.id != null) navigate(`/domains/${pkg}/${resource}/${row.id}`)
+    },
+  })
+}
+
+export function DeliveryGoldPanels() {
+  const { t } = useTranslation(['desks', 'common'])
+  const { viewModal, openView } = useScmRecordView()
+  const [gold, setGold] = useState(false)
+  const [runOpen, setRunOpen] = useState(false)
+  const [dispatchOpen, setDispatchOpen] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    meApi.get().then((me) => {
+      if (!cancelled) setGold(isGoldMetal(me?.templateTier))
+    }).catch(() => {
+      if (!cancelled) setGold(false)
+    })
+    return () => { cancelled = true }
+  }, [])
+  const opts = { openView, pageSize: 100 }
+  const runsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'delivery',
+    resource: 'DeliveryRun',
+    enabled: gold,
+    empty: t('delivery.emptyRuns', { defaultValue: 'No delivery runs yet.' }),
+    secondaryOf: (row) => [row.runState, row.reference].filter(Boolean).join(' · ') || '—',
+    secondaryLabel: t('delivery.runState', { defaultValue: 'State' }),
+    onCreated: () => setRunOpen(false),
+  })
+  const dispatchesReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'delivery',
+    resource: 'ResourceDispatch',
+    enabled: gold,
+    empty: t('delivery.emptyDispatches', { defaultValue: 'No dispatches yet.' }),
+    secondaryOf: (row) => row.resources || '—',
+    secondaryLabel: t('delivery.resources', { defaultValue: 'Resources' }),
+    onCreated: () => setDispatchOpen(false),
+  })
+  if (!gold) return null
+  const newLabel = t('actions.new', { ns: 'common', defaultValue: 'New' })
+  const cancelLabel = t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })
   return (
-    <div className="page">
-      <header className="page-head"><h1>Advanced SCM</h1></header>
-      <h2>SLA credits</h2>
-      <p className="muted">A credit note for a tier. It does not post to the ledger.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'tier', label: 'Tier' }, { name: 'creditAmount', label: 'Credit' }, { name: 'note', label: 'Note' }]}
-        onSubmit={async (values) => { await loadJson('/api/scm/sla-credits', { method: 'POST', body: values }); load() }}
+    <>
+      {viewModal}
+      <GoldListBlock
+        title={t('delivery.runs', { defaultValue: 'Delivery runs' })}
+        open={runOpen}
+        onToggle={() => setRunOpen((v) => !v)}
+        reg={runsReg}
+        newLabel={newLabel}
+        cancelLabel={cancelLabel}
       />
-      <ul className="inv-list">
-        {credits.map((r) => <li key={r.id}>{r.name}{r.tier ? ` · ${r.tier}` : ''}{r.creditAmount ? ` · ${r.creditAmount}` : ''}</li>)}
-      </ul>
-      <h2>Installed configuration</h2>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'site', label: 'Site' }, { name: 'note', label: 'Note' }, { name: 'bomId', label: 'Installed bill', options: iboms.map((b) => ({ value: b.id, label: b.name })) }]}
-        existing={installed}
-        onSubmit={async (values) => { await loadJson('/api/scm/installed', { method: 'POST', body: values }); load() }}
+      <GoldListBlock
+        title={t('delivery.dispatches', { defaultValue: 'Dispatches' })}
+        open={dispatchOpen}
+        onToggle={() => setDispatchOpen((v) => !v)}
+        reg={dispatchesReg}
+        newLabel={newLabel}
+        cancelLabel={cancelLabel}
       />
-      <ul className="inv-list">
-        {installed.map((r) => <li key={r.id}>{r.name}{r.site ? ` · ${r.site}` : ''}{r.bomId ? ` · iBOM ${r.bomId}` : ''}</li>)}
-      </ul>
-      <h2>Installed bill (iBOM)</h2>
-      <p className="muted">Starts an installed bill on the existing bill of materials. Pick the catalogue item by name. Level stays within the 12-level rule.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'catalogueItemId', label: 'Catalogue item', options: catalogue.map((c) => ({ value: c.id, label: c.name })) }]}
-        existing={iboms}
-        onSubmit={async (values) => { await loadJson('/api/scm/iboms', { method: 'POST', body: values }); load() }}
+    </>
+  )
+}
+
+export default function AdvancedScmDesk() {
+  const { t } = useTranslation(['desks', 'common'])
+  const { viewModal, openView } = useScmRecordView()
+  const [error, setError] = useState(null)
+  const [info, setInfo] = useState(null)
+  const [creditOpen, setCreditOpen] = useState(false)
+  const [installedOpen, setInstalledOpen] = useState(false)
+  const [ibomOpen, setIbomOpen] = useState(false)
+  const opts = {
+    openView,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    pageSize: 100,
+  }
+  const creditsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'supplychain',
+    resource: 'SlaCredit',
+    enabled: true,
+    empty: t('scm.emptyCredits', { defaultValue: 'No SLA credits yet.' }),
+    secondaryOf: (row) => [row.tier, row.creditAmount].filter(Boolean).join(' · ') || '—',
+    secondaryLabel: t('scm.credit', { defaultValue: 'Credit' }),
+    onCreated: () => setCreditOpen(false),
+  })
+  const installedReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'supplychain',
+    resource: 'InstalledConfiguration',
+    enabled: true,
+    empty: t('scm.emptyInstalled', { defaultValue: 'No installed configurations yet.' }),
+    secondaryOf: (row) => row.site || '—',
+    secondaryLabel: t('scm.site', { defaultValue: 'Site' }),
+    onCreated: () => setInstalledOpen(false),
+  })
+  const ibomReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'production',
+    resource: 'BillOfMaterials',
+    enabled: true,
+    empty: t('scm.emptyIboms', { defaultValue: 'No installed bills yet.' }),
+    secondaryOf: (row) => [row.bomStage, row.structureLevel != null ? `level ${row.structureLevel}` : null].filter(Boolean).join(' · ') || '—',
+    secondaryLabel: t('scm.stage', { defaultValue: 'Stage' }),
+    listParams: IBOM_LIST,
+    hiddenFields: IBOM_HIDDEN,
+    defaults: IBOM_DEFAULTS,
+    onCreated: () => setIbomOpen(false),
+  })
+  const newLabel = t('actions.new', { ns: 'common', defaultValue: 'New' })
+  const cancelLabel = t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })
+  return (
+    <>
+      {error ? <div className="banner-error">{error}</div> : null}
+      {info ? <div className="banner-info">{info}</div> : null}
+      {viewModal}
+      <DeskShell
+        layout="single"
+        title={t('features.advancedScmDesk', { ns: 'common', defaultValue: 'Advanced SCM' })}
+        helpContext={{ desk: 'scm' }}
+        list={(
+          <>
+            <GoldListBlock
+              title={t('scm.credits', { defaultValue: 'SLA credits' })}
+              open={creditOpen}
+              onToggle={() => setCreditOpen((v) => !v)}
+              reg={creditsReg}
+              newLabel={newLabel}
+              cancelLabel={cancelLabel}
+            />
+            <GoldListBlock
+              title={t('scm.installed', { defaultValue: 'Installed configuration' })}
+              open={installedOpen}
+              onToggle={() => setInstalledOpen((v) => !v)}
+              reg={installedReg}
+              newLabel={newLabel}
+              cancelLabel={cancelLabel}
+            />
+            <GoldListBlock
+              title={t('scm.iboms', { defaultValue: 'Installed bills' })}
+              open={ibomOpen}
+              onToggle={() => setIbomOpen((v) => !v)}
+              reg={ibomReg}
+              newLabel={newLabel}
+              cancelLabel={cancelLabel}
+            />
+          </>
+        )}
       />
-      <ul className="inv-list">
-        {iboms.map((r) => <li key={r.id}>{r.name} · {r.bomStage} · level {r.structureLevel}</li>)}
-      </ul>
-    </div>
+    </>
   )
 }

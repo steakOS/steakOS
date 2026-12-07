@@ -16,7 +16,7 @@ class StrategyMessage implements NpubOwned, AccessControl, Classifiable, Seriali
 		DomainTraitConstraints.applyAccessControl(delegate)
 		DomainTraitConstraints.applyClassifiable(delegate)
 		audience nullable: false, blank: false, maxSize: 32, inList: ['INTERNAL', 'EXTERNAL']
-		messageNote nullable: true, maxSize: 4000
+		messageNote nullable: false, blank: false, maxSize: 4000
 	}
 	static mapping = { messageNote type: 'text' }
 }

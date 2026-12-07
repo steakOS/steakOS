@@ -9,6 +9,9 @@
 
 const BUSINESS_KEYS = [
   'name',
+  'unitName',
+  'stageName',
+  'messageNote',
   'title',
   'subject',
   'label',

@@ -71,6 +71,7 @@ class DomainApiController {
                     sort     : params.sort,
                     order    : params.order,
                     npubOwner: npub,
+                    bomStage : params.bomStage,
             ]
             // L3 — parent FK for nested line lists (quoteId, salesOrderId, …)
             params.each { k, v ->

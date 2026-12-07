@@ -79,8 +79,11 @@ class SetupService {
         SetupState state = SetupState.findByNpubOwner(npub)
         if (state) return state
 
-        // Legacy golden installs: already have COA → treat as complete Iron
-        boolean legacy = Account.countByNpubOwner(npub) > 0
+        // Legacy golden installs already have a real company and a chart.
+        // A brand-new install also gets a placeholder company and a seeded chart at boot.
+        // That seed must not close the wizard, or the matrix answers "Not authorized"
+        // before an Admin account exists.
+        boolean legacy = operatorInstallAlreadyLive(npub)
         state = new SetupState(
                 npubOwner     : npub,
                 setupComplete : legacy,
@@ -949,6 +952,13 @@ class SetupService {
         String s = v.toString().trim()
         if (!s) return defaultValue
         return s.equalsIgnoreCase('true') || s == '1'
+    }
+
+    private boolean operatorInstallAlreadyLive(String npub) {
+        if (Account.countByNpubOwner(npub) < 1) return false
+        LegalEntity company = LegalEntity.findByNpubOwner(npub)
+        String name = company?.name?.trim()
+        return name && name != 'My Company'
     }
 
     private String resolveNpub(String npubOwner) {

@@ -1,124 +1,173 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The steakOS Authors
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { loadJson } from '../api/client'
+import { Plus } from 'lucide-react'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
+import useRecordView from '../hooks/useRecordView'
+import DeskShell from '../components/desk/DeskShell'
 
-function DeskFrame({ title, hint, children }) {
+function GoldListBlock({ title, open, onToggle, reg, newLabel, cancelLabel }) {
   return (
-    <div className="page">
-      <header className="page-head">
-        <h1>{title}</h1>
-      </header>
-      <p className="muted">{hint}</p>
-      {children}
-    </div>
+    <section style={{ marginBottom: '1.25rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <h2 className="section-label" style={{ margin: 0 }}>{title}</h2>
+        <button type="button" className="btn" onClick={onToggle}>
+          <Plus size={14} /> {open ? cancelLabel : newLabel}
+        </button>
+      </div>
+      {open ? <div style={{ marginTop: '0.75rem' }}>{reg.createPanel}</div> : null}
+      {reg.list}
+    </section>
   )
 }
 
-function AddForm({ fields, onSubmit }) {
-  const [values, setValues] = useState({})
-  const [err, setErr] = useState('')
-  return (
-    <form
-      onSubmit={async (e) => {
-        e.preventDefault()
-        setErr('')
-        try {
-          await onSubmit(values)
-          setValues({})
-        } catch (ex) {
-          setErr(ex.message || String(ex))
-        }
-      }}
-      style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '0.75rem 0' }}
-    >
-      {fields.map((f) => (
-        <input
-          key={f.name}
-          aria-label={f.label}
-          placeholder={f.label}
-          value={values[f.name] || ''}
-          onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
-        />
-      ))}
-      <button type="submit" className="btn btn-primary">Add</button>
-      {err ? <span className="banner-warn">{err}</span> : null}
-    </form>
-  )
+function useFinanceRecordView() {
+  const navigate = useNavigate()
+  return useRecordView({
+    onEdit: (pkg, resource, row) => {
+      if (row?.id != null) navigate(`/domains/${pkg}/${resource}/${row.id}`)
+    },
+  })
 }
 
 export function FixedAssetsDesk() {
-  const { t } = useTranslation('common')
-  const [assets, setAssets] = useState([])
-  const [runs, setRuns] = useState([])
-  const load = () => {
-    loadJson('/api/finance/fixed-assets').then(setAssets).catch(() => {})
-    loadJson('/api/finance/depreciation-runs').then(setRuns).catch(() => {})
+  const { t } = useTranslation(['desks', 'common'])
+  const { viewModal, openView } = useFinanceRecordView()
+  const [error, setError] = useState(null)
+  const [info, setInfo] = useState(null)
+  const [assetOpen, setAssetOpen] = useState(false)
+  const [runOpen, setRunOpen] = useState(false)
+  const opts = {
+    openView,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    pageSize: 100,
   }
-  useEffect(load, [])
-  const nameOf = (id) => assets.find((a) => String(a.id) === String(id))?.name || id
+  const assetsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'finance',
+    resource: 'FixedAsset',
+    enabled: true,
+    empty: t('finance.emptyAssets', { defaultValue: 'No assets yet.' }),
+    secondaryOf: (row) => [row.cost, row.usefulLifeMonths ? `${row.usefulLifeMonths}` : null].filter((v) => v != null && v !== '').join(' · ') || '—',
+    secondaryLabel: t('finance.assetCost', { defaultValue: 'Cost' }),
+    onCreated: () => setAssetOpen(false),
+  })
+  const runsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'finance',
+    resource: 'DepreciationRun',
+    enabled: true,
+    empty: t('finance.emptyRuns', { defaultValue: 'No depreciation runs yet.' }),
+    sortField: 'id',
+    primaryOf: (row) => row.period || '—',
+    primaryLabel: t('finance.period', { defaultValue: 'Period' }),
+    secondaryOf: (row) => (row.amount != null ? String(row.amount) : '—'),
+    secondaryLabel: t('finance.amount', { defaultValue: 'Amount' }),
+    onCreated: () => setRunOpen(false),
+  })
+  const newLabel = t('actions.new', { ns: 'common', defaultValue: 'New' })
+  const cancelLabel = t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })
   return (
-    <DeskFrame
-      title={t('features.fixedAssetsDesk', { defaultValue: 'Fixed assets' })}
-      hint="Name the asset, then record a depreciation run for a period. This does not calculate depreciation."
-    >
-      <h2>Assets</h2>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'cost', label: 'Cost' }, { name: 'usefulLifeMonths', label: 'Life in months' }]}
-        onSubmit={async (values) => { await loadJson('/api/finance/fixed-assets', { method: 'POST', body: values }); load() }}
+    <>
+      {error ? <div className="banner-error">{error}</div> : null}
+      {info ? <div className="banner-info">{info}</div> : null}
+      {viewModal}
+      <DeskShell
+        layout="single"
+        title={t('features.fixedAssetsDesk', { ns: 'common', defaultValue: 'Fixed assets' })}
+        helpContext={{ desk: 'fixedassets' }}
+        list={(
+          <>
+            <GoldListBlock
+              title={t('finance.assets', { defaultValue: 'Assets' })}
+              open={assetOpen}
+              onToggle={() => setAssetOpen((v) => !v)}
+              reg={assetsReg}
+              newLabel={newLabel}
+              cancelLabel={cancelLabel}
+            />
+            <GoldListBlock
+              title={t('finance.depreciationRuns', { defaultValue: 'Depreciation runs' })}
+              open={runOpen}
+              onToggle={() => setRunOpen((v) => !v)}
+              reg={runsReg}
+              newLabel={newLabel}
+              cancelLabel={cancelLabel}
+            />
+          </>
+        )}
       />
-      <ul className="inv-list">
-        {assets.map((a) => <li key={a.id}>{a.name}{a.cost != null ? ` · ${a.cost}` : ''}{a.usefulLifeMonths ? ` · ${a.usefulLifeMonths} months` : ''}</li>)}
-      </ul>
-      <h2>Depreciation runs</h2>
-      <AddForm
-        fields={[{ name: 'fixedAssetId', label: 'Asset id' }, { name: 'period', label: 'Period' }, { name: 'amount', label: 'Amount' }]}
-        onSubmit={async (values) => { await loadJson('/api/finance/depreciation-runs', { method: 'POST', body: values }); load() }}
-      />
-      <ul className="inv-list">
-        {runs.map((r) => <li key={r.id}>{nameOf(r.fixedAssetId)} · {r.period} · {r.amount}</li>)}
-      </ul>
-    </DeskFrame>
+    </>
   )
 }
 
 export function TaxDesk() {
-  const { t } = useTranslation('common')
-  const [rows, setRows] = useState([])
-  const load = () => loadJson('/api/finance/tax-filings').then(setRows).catch(() => {})
-  useEffect(load, [])
+  const { t } = useTranslation(['desks', 'common'])
+  const { viewModal, openView } = useFinanceRecordView()
+  const [error, setError] = useState(null)
+  const [info, setInfo] = useState(null)
+  const [open, setOpen] = useState(false)
+  const filingsReg = useGoldDomainRegister({
+    pkg: 'finance',
+    resource: 'TaxFiling',
+    enabled: true,
+    empty: t('finance.emptyFilings', { defaultValue: 'No filings yet.' }),
+    secondaryOf: (row) => [row.period, row.filingState].filter(Boolean).join(' · ') || '—',
+    secondaryLabel: t('finance.filingState', { defaultValue: 'State' }),
+    openView,
+    onError: (message) => setError(message),
+    onInfo: (message) => setInfo(message),
+    onCreated: () => setOpen(false),
+    pageSize: 100,
+  })
   return (
-    <DeskFrame
-      title={t('features.taxDesk', { defaultValue: 'Tax' })}
-      hint="A filing for a period. Draft or filed. This does not calculate tax. VAT stays on Finance."
-    >
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'period', label: 'Period' }, { name: 'filingState', label: 'DRAFT or FILED' }, { name: 'note', label: 'Note' }]}
-        onSubmit={async (values) => { await loadJson('/api/finance/tax-filings', { method: 'POST', body: values }); load() }}
+    <>
+      {error ? <div className="banner-error">{error}</div> : null}
+      {info ? <div className="banner-info">{info}</div> : null}
+      {viewModal}
+      <DeskShell
+        layout="single"
+        title={t('features.taxDesk', { ns: 'common', defaultValue: 'Tax' })}
+        helpContext={{ desk: 'tax' }}
+        newExpanded={open}
+        onToggleNew={() => setOpen((v) => !v)}
+        newLabel={t('finance.newFiling', { defaultValue: 'New filing' })}
+        newPanel={filingsReg.createPanel}
+        list={filingsReg.list}
       />
-      <ul className="inv-list">
-        {rows.map((r) => <li key={r.id}>{r.name} · {r.period} · {r.filingState}{r.note ? ` · ${r.note}` : ''}</li>)}
-      </ul>
-    </DeskFrame>
+    </>
   )
 }
 
 export function TreasuryHedgePanel() {
-  const [rows, setRows] = useState([])
-  const load = () => loadJson('/api/finance/hedges').then(setRows).catch(() => {})
-  useEffect(load, [])
+  const { t } = useTranslation(['desks', 'common'])
+  const { viewModal, openView } = useFinanceRecordView()
+  const [open, setOpen] = useState(false)
+  const hedgesReg = useGoldDomainRegister({
+    pkg: 'finance',
+    resource: 'TreasuryHedge',
+    enabled: true,
+    empty: t('finance.emptyHedges', { defaultValue: 'No hedges yet.' }),
+    secondaryOf: (row) => [row.instrument, row.notional].filter(Boolean).join(' · ') || '—',
+    secondaryLabel: t('finance.notional', { defaultValue: 'Notional' }),
+    openView,
+    onCreated: () => setOpen(false),
+    pageSize: 100,
+  })
   return (
-    <section style={{ margin: '0.5rem 0 1rem' }}>
-      <h2>Hedge treasury</h2>
-      <p className="muted">A hedge note next to the treasury accounts. Not a trading book.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'instrument', label: 'Instrument' }, { name: 'notional', label: 'Notional' }, { name: 'note', label: 'Note' }]}
-        onSubmit={async (values) => { await loadJson('/api/finance/hedges', { method: 'POST', body: values }); load() }}
+    <>
+      {viewModal}
+      <GoldListBlock
+        title={t('finance.hedges', { defaultValue: 'Hedges' })}
+        open={open}
+        onToggle={() => setOpen((v) => !v)}
+        reg={hedgesReg}
+        newLabel={t('actions.new', { ns: 'common', defaultValue: 'New' })}
+        cancelLabel={t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })}
       />
-      <ul className="inv-list">
-        {rows.map((r) => <li key={r.id}>{r.name}{r.instrument ? ` · ${r.instrument}` : ''}{r.notional ? ` · ${r.notional}` : ''}</li>)}
-      </ul>
-    </section>
+    </>
   )
 }

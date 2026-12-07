@@ -36,7 +36,17 @@ function rowsFromListResponse(res) {
   return []
 }
 
-function GoldDomainCreateForm({ pkg, resource, onDirtyChange, onCreated, onError }) {
+function GoldDomainCreateForm({
+  pkg,
+  resource,
+  onDirtyChange,
+  onCreated,
+  onError,
+  existingNames = [],
+  nameField = 'name',
+  hiddenFields = [],
+  defaults = {},
+}) {
   const { t } = useTranslation('common')
   const [schema, setSchema] = useState(null)
   const [schemaError, setSchemaError] = useState(null)
@@ -86,7 +96,10 @@ function GoldDomainCreateForm({ pkg, resource, onDirtyChange, onCreated, onError
     setError(null)
     setBusy(true)
     try {
-      const created = await domainsApi.create(pkg, resource, bodyFromSchemaForm(schema, form))
+      const created = await domainsApi.create(pkg, resource, {
+        ...bodyFromSchemaForm(schema, form),
+        ...defaults,
+      })
       onCreated?.(created)
     } catch (err) {
       const message = err.message || String(err)
@@ -110,10 +123,30 @@ function GoldDomainCreateForm({ pkg, resource, onDirtyChange, onCreated, onError
         </p>
       )}
       {schema ? (
-        <SchemaFormFields schema={schema} form={form} onChange={onChange} disabled={busy} />
+        <SchemaFormFields
+          schema={{
+            ...schema,
+            fields: (schema.fields || []).filter((f) => !hiddenFields.includes(f.name)),
+          }}
+          form={form}
+          onChange={onChange}
+          disabled={busy}
+        />
       ) : (
         <p className="muted">{t('actions.loading', { defaultValue: 'Loading…' })}</p>
       )}
+      {(() => {
+        const typed = String(form[nameField] || '').trim().toLowerCase()
+        if (!typed) return null
+        const reused = existingNames.some((n) => String(n || '').trim().toLowerCase() === typed)
+        return reused ? (
+          <p className="banner-warn" style={{ margin: 0 }}>
+            {t('fields.nameReuseWarn', {
+              defaultValue: 'A record with this name already exists. You can still save it.',
+            })}
+          </p>
+        ) : null
+      })()}
       <button type="submit" className="btn btn-primary" disabled={busy || !schema}>
         {t('actions.create', { defaultValue: 'Create' })}
       </button>
@@ -131,6 +164,16 @@ export function useGoldDomainRegister({
   enabled,
   empty,
   showDelete = true,
+  sortField = 'name',
+  pageSize = 25,
+  primaryOf,
+  secondaryOf: secondaryOfProp,
+  primaryLabel,
+  secondaryLabel,
+  nameField = 'name',
+  listParams = {},
+  hiddenFields = [],
+  defaults = {},
   openView,
   selectedId = null,
   onSelect = null,
@@ -142,8 +185,8 @@ export function useGoldDomainRegister({
   const navigate = useNavigate()
   const location = useLocation()
   const [items, setItems] = useState([])
-  const [page, setPage] = useState({ max: 25, offset: 0, total: 0 })
-  const [sort, setSort] = useState('name')
+  const [page, setPage] = useState({ max: pageSize, offset: 0, total: 0 })
+  const [sort, setSort] = useState(sortField)
   const [order, setOrder] = useState('asc')
   const [loading, setLoading] = useState(false)
   const [dirty, setDirty] = useState(false)
@@ -165,6 +208,7 @@ export function useGoldDomainRegister({
       offset: page.offset,
       sort,
       order,
+      ...listParams,
     })
     const list = rowsFromListResponse(res)
     setItems(list)
@@ -175,7 +219,7 @@ export function useGoldDomainRegister({
       total: res?.total ?? list.length,
     }))
     return list
-  }, [pkg, resource, page.max, page.offset, sort, order])
+  }, [pkg, resource, page.max, page.offset, sort, order, JSON.stringify(listParams || {})])
 
   useEffect(() => {
     if (!enabled) return undefined
@@ -213,10 +257,10 @@ export function useGoldDomainRegister({
   }, [enabled, onSelect, selectedId, pkg, resource])
 
   const onSortChange = useCallback(({ sort: s, order: o }) => {
-    setSort(s || 'name')
+    setSort(s || sortField)
     setOrder(o === 'desc' ? 'desc' : 'asc')
     setPage((pg) => ({ ...pg, offset: 0 }))
-  }, [])
+  }, [sortField])
 
   const onEdit = useCallback(
     (record) => {
@@ -230,7 +274,7 @@ export function useGoldDomainRegister({
   const onDelete = useCallback(
     async (record) => {
       const label =
-        record?.name || t('view.untitled', { defaultValue: 'this record' })
+        record?.[nameField] || record?.name || t('view.untitled', { defaultValue: 'this record' })
       if (!window.confirm(t('actions.confirmDelete', { label }))) return
       try {
         await domainsApi.remove(pkg, resource, record.id)
@@ -245,7 +289,7 @@ export function useGoldDomainRegister({
         onErrorRef.current?.(err.message || String(err))
       }
     },
-    [pkg, reload, resource, t],
+    [nameField, pkg, reload, resource, t],
   )
 
   const reset = useCallback(() => {
@@ -259,22 +303,25 @@ export function useGoldDomainRegister({
       setFormKey((k) => k + 1)
       onInfoRef.current?.(
         t('toast.namedCreated', {
-          name: created?.name || resource,
-          defaultValue: `Created ${created?.name || resource}`,
+          name: created?.[nameField] || created?.name || resource,
+          defaultValue: `Created ${created?.[nameField] || created?.name || resource}`,
         }),
       )
       await reload()
       onCreatedRef.current?.(created)
     },
-    [reload, resource, t],
+    [nameField, reload, resource, t],
   )
 
-  const secondaryOf = (row) => {
+  const secondaryOf = secondaryOfProp || ((row) => {
     if (row?.description) return row.description
     if (row?.rail) return row.rail
     if (row?.status) return row.status
     return '—'
-  }
+  })
+  const primaryText = primaryOf || ((row) => row.name || '—')
+  const nameHeader = primaryLabel || t('wb.name', { defaultValue: 'Name' })
+  const detailHeader = secondaryLabel || t('wb.description', { defaultValue: 'Description' })
 
   const list = (
     <>
@@ -289,7 +336,7 @@ export function useGoldDomainRegister({
           else openView?.(pkg, resource, row)
         }}
         fields={[
-          { id: 'name', primary: true, render: (row) => row.name || '—' },
+          { id: 'name', primary: true, render: (row) => primaryText(row) },
           { id: 'detail', secondary: true, render: (row) => secondaryOf(row) },
         ]}
         actions={(row) => (
@@ -346,15 +393,15 @@ export function useGoldDomainRegister({
             <thead>
               <tr>
                 <ListSortHeader
-                  field="name"
-                  label={t('wb.name', { defaultValue: 'Name' })}
+                  field={sortField}
+                  label={nameHeader}
                   sort={sort}
                   order={order}
-                  defaultSort="name"
+                  defaultSort={sortField}
                   defaultOrder="asc"
                   onSortChange={onSortChange}
                 />
-                <th>{t('wb.description', { defaultValue: 'Description' })}</th>
+                <th>{detailHeader}</th>
                 <th>{t('wb.action', { defaultValue: 'Action' })}</th>
               </tr>
             </thead>
@@ -378,7 +425,7 @@ export function useGoldDomainRegister({
                       else openView?.(pkg, resource, row)
                     }}
                   >
-                    <td>{row.name || '—'}</td>
+                    <td>{primaryText(row)}</td>
                     <td className="muted">{secondaryOf(row)}</td>
                     <td style={{ whiteSpace: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
                       <RowActionSlots
@@ -445,6 +492,10 @@ export function useGoldDomainRegister({
       onDirtyChange={onDirtyChange}
       onCreated={handleCreated}
       onError={onError}
+      existingNames={items.map((row) => row[nameField]).filter(Boolean)}
+      nameField={nameField}
+      hiddenFields={hiddenFields}
+      defaults={defaults}
     />
   )
 

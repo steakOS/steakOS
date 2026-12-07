@@ -12,7 +12,7 @@
       "canSkip": true
     },
     {
-      "title": "¿Cómo utiliza steakOS la IA: colmenas frente a agentes de IA?",
+      "title": "¿Cómo utiliza steakOS la IA?",
       "icon": "🐝",
       "text": "En steakOS utilizamos dos conceptos relacionados pero diferentes:\n\n• Una **Hive** es un grupo de agentes de IA que trabajan juntos en un área específica de su negocio (por ejemplo, Finanzas u Operaciones). Cada Hive tiene un **gerente agente** que coordina el equipo.\n\n• Los **Agentes de IA** son los especialistas individuales dentro de una colmena. Son expertos en tareas específicas (como contabilidad, envío de recordatorios o control de calidad).\n\nPiénselo así: una colmena es un pequeño equipo especializado. Los agentes de IA individuales son los miembros del equipo con habilidades específicas.",
       "examples": [

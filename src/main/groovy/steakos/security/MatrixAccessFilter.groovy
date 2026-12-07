@@ -31,7 +31,7 @@ class MatrixAccessFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         Authentication auth = SecurityContextHolder.context?.authentication
-        if (auth == null || !auth.authenticated || auth.principal == null || auth.principal == 'anonymousUser') {
+        if (isAnonymous(auth)) {
             filterChain.doFilter(request, response)
             return
         }
@@ -168,17 +168,45 @@ class MatrixAccessFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response)
     }
 
+    private static boolean isAnonymous(Authentication auth) {
+        if (auth == null || !auth.authenticated || auth.principal == null) return true
+        def principal = auth.principal
+        if (principal instanceof CharSequence && principal.toString().equalsIgnoreCase('anonymousUser')) {
+            return true
+        }
+        return auth.authorities?.any { it?.authority == 'ROLE_ANONYMOUS' }
+    }
+
     private boolean openWizardWrite(HttpServletRequest request) {
+        String path = apiPath(request)
+        if (!path.startsWith('/api/setup')) return false
+        if (setupService == null) return false
+        // A fresh install can fail to read setup status (no account yet, chart seed, encryption).
+        // A failed read of a GET used to fall through to "Not authorized" and block the wizard.
+        // The controller still checks the setup token and the login. Mutations stay gated.
+        // Only a positive finished setup stays gated.
+        try {
+            Map status = setupService.statusMap(null) as Map
+            if (status == null) return false
+            return status.setupComplete != true
+        } catch (Exception e) {
+            String method = (request.method ?: 'GET').toUpperCase()
+            boolean read = method == 'GET' || method == 'HEAD'
+            if (read) {
+                log.warn('setup status unreadable, allowing wizard read: {}', e.class.simpleName)
+            }
+            return read
+        }
+    }
+
+    private static String apiPath(HttpServletRequest request) {
         String path = request.requestURI ?: ''
         String ctx = request.contextPath ?: ''
         if (ctx && path.startsWith(ctx)) path = path.substring(ctx.length())
-        if (!path.startsWith('/api/setup')) return false
-        try {
-            Map status = setupService?.statusMap(null) as Map
-            return status != null && status.setupComplete != true
-        } catch (Exception ignored) {
-            return false
-        }
+        int semi = path.indexOf(';')
+        if (semi >= 0) path = path.substring(0, semi)
+        if (!path.startsWith('/')) path = '/' + path
+        return path
     }
 
     private User resolveUser(Authentication auth) {

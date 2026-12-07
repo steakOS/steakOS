@@ -1,121 +1,135 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The steakOS Authors
 import { useEffect, useState } from 'react'
-import { loadJson } from '../api/client'
+import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { Plus } from 'lucide-react'
+import { meApi } from '../api/client'
+import { isGoldMetal } from '../utils/silverSurfaces'
+import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
+import useRecordView from '../hooks/useRecordView'
 
-function AddForm({ fields, onSubmit }) {
-  const [values, setValues] = useState({})
-  const [err, setErr] = useState('')
+function GoldListBlock({ title, open, onToggle, reg, newLabel, cancelLabel }) {
   return (
-    <form
-      onSubmit={async (e) => {
-        e.preventDefault()
-        setErr('')
-        try {
-          await onSubmit(values)
-          setValues({})
-        } catch (ex) {
-          setErr(ex.message || String(ex))
-        }
-      }}
-      style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '0.5rem 0' }}
-    >
-      {fields.map((f) => (
-        <input
-          key={f.name}
-          aria-label={f.label}
-          placeholder={f.label}
-          value={values[f.name] || ''}
-          onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}
-        />
-      ))}
-      <button type="submit" className="btn btn-primary">Add</button>
-      {err ? <span className="banner-warn">{err}</span> : null}
-    </form>
+    <section style={{ marginBottom: '1.25rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <h2 className="section-label" style={{ margin: 0 }}>{title}</h2>
+        <button type="button" className="btn" onClick={onToggle}>
+          <Plus size={14} /> {open ? cancelLabel : newLabel}
+        </button>
+      </div>
+      {open ? <div style={{ marginTop: '0.75rem' }}>{reg.createPanel}</div> : null}
+      {reg.list}
+    </section>
   )
 }
 
-const PATHS = [
-  '/api/development/stage-gates',
-  '/api/development/ip-records',
-  '/api/development/test-markets',
-  '/api/development/warranty-policies',
-  '/api/development/recall-policies',
-  '/api/development/design-authorities',
-]
+function joined(row, fields) {
+  const parts = fields.map((key) => row?.[key]).filter((value) => value != null && String(value).trim() !== '')
+  return parts.length ? parts.join(' · ') : '—'
+}
 
 export function DevelopmentGoldPanels() {
+  const { t } = useTranslation(['desks', 'common'])
+  const navigate = useNavigate()
+  const { viewModal, openView } = useRecordView({
+    onEdit: (pkg, resource, row) => {
+      if (row?.id != null) navigate(`/domains/${pkg}/${resource}/${row.id}`)
+    },
+  })
   const [gold, setGold] = useState(false)
-  const [data, setData] = useState({})
+  const [gateOpen, setGateOpen] = useState(false)
+  const [recordOpen, setRecordOpen] = useState(false)
+  const [marketOpen, setMarketOpen] = useState(false)
+  const [warrantyOpen, setWarrantyOpen] = useState(false)
+  const [recallOpen, setRecallOpen] = useState(false)
+  const [authorityOpen, setAuthorityOpen] = useState(false)
   useEffect(() => {
-    fetch('/api/health', { credentials: 'include' })
-      .then((r) => r.json())
-      .then((d) => setGold(d.tier === 'GOLD'))
-      .catch(() => setGold(false))
-  }, [])
-  const load = () => {
-    Promise.all(PATHS.map((p) => loadJson(p).catch(() => []))).then((lists) => {
-      const next = {}
-      PATHS.forEach((p, i) => { next[p] = lists[i] })
-      setData(next)
+    let cancelled = false
+    meApi.get().then((me) => {
+      if (!cancelled) setGold(isGoldMetal(me?.templateTier))
+    }).catch(() => {
+      if (!cancelled) setGold(false)
     })
-  }
-  useEffect(() => { if (gold) load() }, [gold])
+    return () => { cancelled = true }
+  }, [])
+  const opts = { openView, pageSize: 100, defaults: { status: 'ACTIVE' } }
+  const gatesReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'development',
+    resource: 'StageGate',
+    enabled: gold,
+    empty: t('development.emptyGates', { defaultValue: 'No stage gates yet.' }),
+    secondaryOf: (row) => joined(row, ['gate', 'gateStatus']),
+    secondaryLabel: t('development.gate', { defaultValue: 'Gate' }),
+    onCreated: () => setGateOpen(false),
+  })
+  const recordsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'development',
+    resource: 'IpRecord',
+    enabled: gold,
+    empty: t('development.emptyRecords', { defaultValue: 'No IP or regulatory records yet.' }),
+    secondaryOf: (row) => row.recordKind || '—',
+    secondaryLabel: t('development.recordKind', { defaultValue: 'Kind' }),
+    onCreated: () => setRecordOpen(false),
+  })
+  const marketsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'development',
+    resource: 'TestMarket',
+    enabled: gold,
+    empty: t('development.emptyMarkets', { defaultValue: 'No test markets yet.' }),
+    secondaryOf: (row) => row.planNote || '—',
+    secondaryLabel: t('development.planNote', { defaultValue: 'Plan' }),
+    onCreated: () => setMarketOpen(false),
+  })
+  const warrantiesReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'development',
+    resource: 'WarrantyPolicy',
+    enabled: gold,
+    empty: t('development.emptyWarranties', { defaultValue: 'No warranty policies yet.' }),
+    secondaryOf: (row) => row.termsNote || '—',
+    secondaryLabel: t('development.termsNote', { defaultValue: 'Terms' }),
+    onCreated: () => setWarrantyOpen(false),
+  })
+  const recallsReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'development',
+    resource: 'RecallPolicy',
+    enabled: gold,
+    empty: t('development.emptyRecalls', { defaultValue: 'No recall policies yet.' }),
+    secondaryOf: (row) => row.strategyNote || '—',
+    secondaryLabel: t('development.strategyNote', { defaultValue: 'Strategy' }),
+    onCreated: () => setRecallOpen(false),
+  })
+  const authoritiesReg = useGoldDomainRegister({
+    ...opts,
+    pkg: 'development',
+    resource: 'DesignAuthority',
+    enabled: gold,
+    empty: t('development.emptyAuthorities', { defaultValue: 'No design authority rows yet.' }),
+    sortField: 'stageName',
+    nameField: 'stageName',
+    primaryOf: (row) => row.stageName || '—',
+    primaryLabel: t('development.stageName', { defaultValue: 'Stage' }),
+    secondaryOf: (row) => row.holder || '—',
+    secondaryLabel: t('development.holder', { defaultValue: 'Holder' }),
+    onCreated: () => setAuthorityOpen(false),
+  })
   if (!gold) return null
-  const list = (path) => data[path] || []
-  const post = (path) => async (values) => { await loadJson(path, { method: 'POST', body: values }); load() }
+  const newLabel = t('actions.new', { ns: 'common', defaultValue: 'New' })
+  const cancelLabel = t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })
   return (
-    <section style={{ marginBottom: '1rem' }}>
-      <h2>Stage gates</h2>
-      <p className="muted">Gate is IDEA, LAUNCH, or RETIRE. Status is OPEN or PASSED. The site note is text. A gate does not retire a catalogue item.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'gate', label: 'IDEA, LAUNCH, or RETIRE' }, { name: 'siteNote', label: 'Site' }, { name: 'gateStatus', label: 'OPEN or PASSED' }]}
-        onSubmit={post('/api/development/stage-gates')}
-      />
-      <ul className="inv-list">
-        {list('/api/development/stage-gates').map((r) => <li key={r.id}>{r.gate} · {r.name} · {r.gateStatus}</li>)}
-      </ul>
-      <h2>IP and regulatory records</h2>
-      <p className="muted">Kind is PATENT, COPYRIGHT, or REGULATORY. This does not file.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'recordKind', label: 'Kind' }, { name: 'citation', label: 'Citation' }, { name: 'reviewNote', label: 'Review' }]}
-        onSubmit={post('/api/development/ip-records')}
-      />
-      <ul className="inv-list">
-        {list('/api/development/ip-records').map((r) => <li key={r.id}>{r.recordKind} · {r.name}</li>)}
-      </ul>
-      <h2>Test market</h2>
-      <p className="muted">A plan and a result you type. This does not run a trial.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Name' }, { name: 'planNote', label: 'Plan' }, { name: 'resultNote', label: 'Result' }]}
-        onSubmit={post('/api/development/test-markets')}
-      />
-      <ul className="inv-list">
-        {list('/api/development/test-markets').map((r) => <li key={r.id}>{r.name}</li>)}
-      </ul>
-      <h2>Warranty and recall policy</h2>
-      <p className="muted">These are the definitions. A warranty claim and a recall stay on After-sales.</p>
-      <AddForm
-        fields={[{ name: 'name', label: 'Warranty policy' }, { name: 'termsNote', label: 'Terms' }]}
-        onSubmit={post('/api/development/warranty-policies')}
-      />
-      <AddForm
-        fields={[{ name: 'name', label: 'Recall policy' }, { name: 'strategyNote', label: 'Strategy' }]}
-        onSubmit={post('/api/development/recall-policies')}
-      />
-      <ul className="inv-list">
-        {list('/api/development/warranty-policies').map((r) => <li key={`w${r.id}`}>Warranty · {r.name}</li>)}
-        {list('/api/development/recall-policies').map((r) => <li key={`r${r.id}`}>Recall · {r.name}</li>)}
-      </ul>
-      <h2>Design authority</h2>
-      <p className="muted">Stage is ENGINEERING, QUOTE, SELL, PROCURE, MAKE, DELIVER, or SERVICE. This does not change the bill of materials stage.</p>
-      <AddForm
-        fields={[{ name: 'stageName', label: 'Stage' }, { name: 'holder', label: 'Holder' }, { name: 'handoffNote', label: 'Hand-off' }]}
-        onSubmit={post('/api/development/design-authorities')}
-      />
-      <ul className="inv-list">
-        {list('/api/development/design-authorities').map((r) => <li key={r.id}>{r.stageName} · {r.holder}</li>)}
-      </ul>
-    </section>
+    <>
+      {viewModal}
+      <GoldListBlock title={t('development.gates', { defaultValue: 'Stage gates' })} open={gateOpen} onToggle={() => setGateOpen((v) => !v)} reg={gatesReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('development.records', { defaultValue: 'IP and regulatory records' })} open={recordOpen} onToggle={() => setRecordOpen((v) => !v)} reg={recordsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('development.markets', { defaultValue: 'Test markets' })} open={marketOpen} onToggle={() => setMarketOpen((v) => !v)} reg={marketsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('development.warranties', { defaultValue: 'Warranty policies' })} open={warrantyOpen} onToggle={() => setWarrantyOpen((v) => !v)} reg={warrantiesReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('development.recalls', { defaultValue: 'Recall policies' })} open={recallOpen} onToggle={() => setRecallOpen((v) => !v)} reg={recallsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <GoldListBlock title={t('development.authorities', { defaultValue: 'Design authority' })} open={authorityOpen} onToggle={() => setAuthorityOpen((v) => !v)} reg={authoritiesReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+    </>
   )
 }

@@ -192,7 +192,7 @@ export default function RecordViewModal({
       setResolvedFkNames({})
       return undefined
     }
-    const pending = pendingFkResolves(record)
+    const pending = pendingFkResolves(record, resource)
     if (!pending.length) return undefined
     let cancelled = false
     Promise.all(
@@ -218,7 +218,7 @@ export default function RecordViewModal({
     return () => {
       cancelled = true
     }
-  }, [open, record])
+  }, [open, record, resource])
 
   const recordForFields = useMemo(
     () => ensureKnownFields(record, pkg, resource, { showAll: showAllFields }),

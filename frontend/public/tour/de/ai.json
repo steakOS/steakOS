@@ -12,7 +12,7 @@
       "canSkip": true
     },
     {
-      "title": "Wie steakOS KI nutzt: Hives vs. KI-Agenten",
+      "title": "Wie steakOS KI nutzt",
       "icon": "🐝",
       "text": "In steakOS nutzen wir zwei verwandte, aber unterschiedliche Konzepte:\n\n• Ein **Hive** ist eine Gruppe von KI-Agenten, die in einem bestimmten Geschäftsbereich zusammenarbeiten (z. B. Finanzen oder Operations). Jeder Hive hat einen **agentischen Manager**, der das Team koordiniert.\n\n• **KI-Agenten** sind die einzelnen Spezialisten in einem Hive. Sie sind Experten für enge Aufgaben (z. B. Buchhaltung, Erinnerungen senden oder Qualität prüfen).\n\nStellen Sie es sich so vor: Ein Hive ist ein kleines Spezialteam. Die einzelnen KI-Agenten sind die Teammitglieder mit klaren Fähigkeiten.",
       "examples": [

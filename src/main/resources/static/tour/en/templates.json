@@ -6,12 +6,12 @@
       "icon": "📏",
       "text": "We have ready-made starting points (templates) so you do not have to build everything from scratch.\n\n**Bronze**, **Silver**, and **Gold** can be selected. Gold is for development testing and is not a 99% claim. You can change the metal later.",
       "examples": [
-        "A small team with an established portfolio (about 5–20 people) -> Bronze (recommended start)",
+        "A small team (up to about 5 people) -> Bronze (recommended start)",
         "A growing company with more locations and processes -> Silver",
         "One company, one set of books, with produced, installed, and serviced bills of materials -> Gold (development testing)"
       ],
       "choices": [
-        "Bronze Template: Small team with product portfolio, roughly 5–20 employees (recommended)",
+        "Bronze Template: Small team, up to about 5 employees (recommended)",
         "Silver Template: Growing company, more locations, up to ~100 employees",
         "Gold Template: development testing — produced, installed, and serviced bills of materials. Not a 99% claim"
       ],

@@ -47,6 +47,19 @@ export const FK_RESOLVE_TARGETS = {
   serviceLevelId: { package: 'aftersales', resource: 'ServiceLevel' },
   hrFileId: { package: 'human', resource: 'HrFile' },
   resourceId: { package: 'delivery', resource: 'Resource' },
+  principleId: { package: 'digital', resource: 'ArchitecturePrinciple' },
+  boardId: { package: 'digital', resource: 'ChangeBoard' },
+  changeId: { package: 'digital', resource: 'ITChange' },
+  courseId: { package: 'human', resource: 'TrainingCourse' },
+  fixedAssetId: { package: 'finance', resource: 'FixedAsset' },
+  parentCustomerId: { package: 'sales', resource: 'Customer' },
+  routeId: { package: 'supplychain', resource: 'ProductionRoute' },
+  routeStepId: { package: 'supplychain', resource: 'RouteStep' },
+  kpiId: { package: 'capability', resource: 'KpiDefinition' },
+  standardId: { package: 'capability', resource: 'EhsStandard' },
+  'TaxonomyTerm.parentId': { package: 'capability', resource: 'TaxonomyTerm' },
+  'QualityControl.systemId': { package: 'capability', resource: 'QualitySystem' },
+  'EhsCapability.programId': { package: 'capability', resource: 'EhsProgram' },
 }
 
 /**
@@ -198,7 +211,7 @@ export function buildReferenceAwareViewEntries(record, rawEntries, opts = {}) {
  * @param {object|null|undefined} record
  * @returns {Array<{ key: string, id: string|number, package: string, resource: string }>}
  */
-export function pendingFkResolves(record) {
+export function pendingFkResolves(record, hostResource) {
   if (!record || typeof record !== 'object') return []
   const out = []
   for (const [key, value] of Object.entries(record)) {
@@ -206,7 +219,7 @@ export function pendingFkResolves(record) {
     const refId = referenceIdOf(value)
     if (refId == null || refId === '') continue
     if (resolveReferenceName(key, value, record, {})) continue
-    const target = FK_RESOLVE_TARGETS[key]
+    const target = (hostResource && FK_RESOLVE_TARGETS[`${hostResource}.${key}`]) || FK_RESOLVE_TARGETS[key]
     if (!target) continue
     out.push({ key, id: refId, package: target.package, resource: target.resource })
   }
