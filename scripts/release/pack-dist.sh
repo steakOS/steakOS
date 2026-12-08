@@ -136,6 +136,10 @@ if compgen -G "db/schema/steakOS-*.sql" >/dev/null; then
 else
   echo "warning: no db/schema/steakOS-*.sql — public install will refuse to start (ADR-058)" >&2
 fi
+if compgen -G "db/schema/upgrade-*.sql" >/dev/null; then
+  cp -a db/schema/upgrade-*.sql "$STAGE/db/schema/"
+  echo "    schema upgrade: $(ls -1 db/schema/upgrade-*.sql | xargs -n1 basename | paste -sd, -)"
+fi
 
 cat > "$STAGE/config/steakos.env.example" <<EOF
 # steakOS runtime environment (copy to steakos.env and edit)
