@@ -1,6 +1,6 @@
 {
   "steps": {
-    "tour": "Learn the concepts",
+    "tour": "Intro",
     "company": "Your company",
     "site": "Sites",
     "banking": "Banking",
@@ -15,11 +15,18 @@
     "ceoTotp": "CEO authenticator",
     "summary": "Review & finish"
   },
+  "launch": {
+    "phase2": "Phase 2 of 2 · Configuration",
+    "section": "Section",
+    "page": "Page",
+    "of": "of"
+  },
   "tour": {
-    "title": "Welcome — take the tour (optional)",
-    "body": "steakOS works best when you understand the big ideas first. The onboarding tour is a friendly walkthrough (processes, APQC, Bitcoin, Nostr, Bronze→Gold templates). Same origin as the app — no extra server.",
-    "tip": "If you pick a template in the tour, the wizard pre-selects it (localStorage handshake).",
-    "open": "Open onboarding tour"
+    "title": "Phase 1 was the intro",
+    "body": "The intro and this setup are one launch. The intro explains the ideas. This screen continues with your company.",
+    "tip": "A template chosen in the intro is already selected here.",
+    "open": "Back to the intro",
+    "skip": "Continue to company setup"
   },
   "company": {
     "title": "Your company",

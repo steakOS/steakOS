@@ -670,7 +670,6 @@
       },
       "closedBeta": "Beta kín",
       "closedBetaNote": "Đợt beta kín ({{version}}) — dựng trên 0.1.6 VÀNG; trung tâm Tích hợp, Mua hàng/Xưởng, Trợ giúp/Ctrl+K; chỉ mời theo NDA",
-      "ironNote": "Đồng, Bạc và Vàng đều mở để chọn kim loại. Vàng là bản xem trước alpha dành cho phát triển. Không dành cho phát hành rộng rãi.",
       "securityContact": "security@steakos.org",
       "securityReport": "Báo cáo lỗi bảo mật"
     },

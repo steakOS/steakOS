@@ -4,7 +4,7 @@
     {
       "title": "Escolha seu idioma",
       "icon": "🌍",
-      "text": "Escolha como o steakOS deve falar com você e formatar datas e dinheiro.\n\nVocê pode mudar isso depois em **Configurações**. A escolha fica salva no navegador e é aplicada à sua conta de usuário depois que você entrar.\n\n**Idiomas alfa:** inglês, alemão e espanhol.",
+      "text": "Escolha como o steakOS deve falar com você e formatar datas e dinheiro.\n\nVocê pode mudar isso depois em **Configurações**. A escolha fica salva no navegador e é aplicada à sua conta de usuário depois que você entrar.",
       "localePicker": true,
       "canSkip": false
     }

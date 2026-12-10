@@ -670,7 +670,6 @@
       },
       "closedBeta": "Geschlossene Beta",
       "closedBetaNote": "Geschlossene-Beta-Welle ({{version}}) — auf 0.1.6 GOLDEN; Integrationen, Einkauf/Shop Floor, Hilfe/Ctrl+K; nur NDA-Einladung",
-      "ironNote": "Bronze, Silver und Gold sind zur Metallauswahl offen. Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen Einsatz.",
       "securityContact": "security@steakos.org",
       "securityReport": "Sicherheitsproblem melden"
     },

@@ -4,7 +4,7 @@
     {
       "title": "Sprache wählen",
       "icon": "🌍",
-      "text": "Wählen Sie, wie steakOS mit Ihnen spricht und wie Daten und Beträge formatiert werden.\n\nSie können das später unter **Einstellungen** ändern. Die Wahl wird im Browser gespeichert und nach dem Login in Ihr Benutzerprofil übernommen.\n\n**Proof-Slice:** vorerst nur Englisch und Deutsch.",
+      "text": "Wählen Sie, wie steakOS mit Ihnen spricht und wie Daten und Beträge formatiert werden.\n\nSie können das später unter **Einstellungen** ändern. Die Wahl wird im Browser gespeichert und nach dem Login in Ihr Benutzerprofil übernommen.",
       "localePicker": true,
       "canSkip": false
     }

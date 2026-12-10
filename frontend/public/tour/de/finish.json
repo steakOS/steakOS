@@ -2,12 +2,12 @@
   "title": "Glückwunsch!",
   "pages": [
     {
-      "title": "Einführungstour abgeschlossen",
+      "title": "Einführung abgeschlossen",
       "icon": "🎉",
-      "text": "Glückwunsch! Sie haben die steakOS-Einführungstour abgeschlossen.\n\nSie kennen den Weg von Konzepten zum Alltag: Vorlagen (Bronze → Gold), KI-Helfer, Bitcoin, Nostr und die APQC-Prozesskarte.\n\n**Nächster Schritt:** den Konfigurationsassistenten in der App starten. Er stellt ein paar einfache Fragen, legt Ihre Firma an und schaltet die Desks für das gewählte Metall frei. Bronze, Silver und Gold sind wählbar. Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen Einsatz.\n\nNutzen Sie die Buttons unten — kein separater Trainingsserver nötig.",
+      "text": "Das war Phase 1, die Einführung.\n\nPhase 2 ist das Setup, auf dem nächsten Bildschirm in diesem Fenster. Dort folgen Firma, Metall und die ersten Anmeldungen.\n\nWeiter drücken.",
       "examples": [
-        "Weiter zum Setup-Assistenten in diesem Browser",
-        "Oder Dashboard öffnen, wenn Setup schon fertig ist"
+        "Weiter öffnet die Setup-Phase",
+        "Eine hier gewählte Vorlage ist dort schon ausgewählt"
       ],
       "canSkip": false
     }

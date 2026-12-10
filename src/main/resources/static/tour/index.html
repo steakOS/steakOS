@@ -9,63 +9,107 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        :root {
+            --steak-orange: #e85d04;
+            --steak-orange-soft: #f48c06;
+            --steak-ink: #1a1a1a;
+            --steak-muted: #5c5c5c;
+            --steak-border: #ebe4dc;
+            --radius: 14px;
+            --shadow: 0 8px 30px rgba(28, 25, 23, 0.06);
+        }
         html, body { height: 100%; }
         body {
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             margin: 0;
             min-height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(ellipse 70% 45% at 50% -8%, rgba(232, 160, 74, 0.10), transparent 60%),
-                #0c0b09;
+            color: #fafaf9;
+            background: linear-gradient(160deg, #1c1917 0%, #292524 40%, #1c1917 100%);
         }
-        .heading { font-family: 'Space Grotesk', sans-serif; }
-        .progress-bar { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-        .choice-card { transition: border-color 0.2s, background 0.2s; }
-        .choice-card:hover { border-color: #e8a04a; background: #221c14; }
-        .tour-shell {
+        .setup-wizard {
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            width: min(1040px, calc(100vw - 48px));
-            max-height: calc(100vh - 48px);
+        }
+        .setup-header, .setup-main, .setup-footer {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
             box-sizing: border-box;
-            padding: 28px 36px 20px;
-            background: #14120f;
-            border: 1px solid #322b22;
-            border-radius: 22px;
-            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
         }
-        .tour-header {
-            flex: 0 0 auto;
-            display: grid;
-            grid-template-columns: auto minmax(180px, 1fr) auto;
+        .setup-header { padding: 1.25rem 1.5rem 0.75rem; }
+        .setup-brand {
+            display: inline-flex;
             align-items: center;
-            gap: 22px;
-            margin-bottom: 18px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #2a241c;
+            gap: 0.55rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--steak-orange-soft);
         }
-        .tour-progress { min-width: 0; }
-        .tour-progress-track {
+        .setup-brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #0d1015;
+        }
+        .setup-meta { font-size: 0.9rem; color: #a8a29e; margin-top: 0.25rem; }
+        .setup-progress {
             height: 6px;
-            background: #2a241c;
-            border-radius: 999px;
+            background: #44403c;
+            border-radius: 99px;
+            margin-top: 0.75rem;
             overflow: hidden;
         }
-        .tour-progress-meta { margin-top: 6px; }
-        #content-area {
-            flex: 1 1 auto;
+        .setup-progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--steak-orange);
+            transition: width 0.25s ease;
+        }
+        .setup-main {
+            flex: 1;
+            padding: 1rem 1.5rem 1rem;
             min-height: 0;
+        }
+        .setup-card {
+            background: #fff;
+            color: var(--steak-ink);
+            border-radius: var(--radius);
+            padding: 1.5rem 1.6rem;
+            box-shadow: var(--shadow);
+            max-height: calc(100vh - 220px);
             overflow: auto;
         }
-        .tour-nav {
-            flex: 0 0 auto;
-            margin-top: 8px;
-            padding-top: 14px;
-            border-top: 1px solid #2a241c;
+        .setup-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem 1.5rem;
         }
+        .setup-footer-next { display: flex; align-items: center; gap: 0.5rem; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 0.45rem 0.95rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-family: inherit;
+        }
+        .btn-primary { background: var(--steak-orange); border-color: var(--steak-orange); color: #fff; }
+        .btn-primary:hover { background: #d00000; border-color: #d00000; }
+        .btn-ghost { background: transparent; border-color: transparent; color: #a8a29e; }
+        .btn-ghost:hover { color: #fafaf9; background: rgba(255,255,255,0.06); }
+        .btn[disabled] { opacity: 0.45; cursor: default; }
+        .choice-card { transition: border-color 0.2s, background 0.2s; }
+        .choice-card:hover { border-color: var(--steak-orange); background: #fff7ed; }
+        #content-area { min-height: 0; }
         .tour-page { margin-bottom: 0; }
         .tour-title-row {
             display: flex;
@@ -79,7 +123,11 @@
         .tour-examples-label { margin-bottom: 0.45rem; letter-spacing: 0.08em; }
         .tour-examples-list { display: flex; flex-direction: column; gap: 0.45rem; }
         .tour-example { font-size: 1.2rem; line-height: 1.45; margin: 0; }
-        .tour-body { font-size: 1.125rem; line-height: 1.6; margin: 0; max-width: 68ch; }
+        .tour-body { font-size: 1.05rem; line-height: 1.6; margin: 0; max-width: 68ch; color: var(--steak-muted); white-space: pre-line; }
+        .setup-tier-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin-top: 0.75rem; }
+        @media (min-width: 560px) { .setup-tier-grid { grid-template-columns: 1fr 1fr; } }
+        .tour-title { color: var(--steak-ink); }
+        .tour-example { color: var(--steak-ink); }
         .tour-section { margin-top: 1.15rem; }
         .tour-section-label { margin-bottom: 0.5rem; letter-spacing: 0.06em; }
         .mermaid { overflow-x: auto; }
@@ -89,59 +137,59 @@
             font-size: 1.1em;
             letter-spacing: 0.02em;
         }
+        .tour-select, .tour-diagram {
+            width: 100%;
+            max-width: 28rem;
+            margin-top: 0.3rem;
+            padding: 0.55rem 0.7rem;
+            border: 1px solid var(--steak-border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--steak-ink);
+            font: inherit;
+        }
+        .tour-diagram { max-width: none; padding: 0.75rem; overflow-x: auto; }
+        .tour-section-label, .tour-examples-label { color: #9a3412; font-size: 0.75rem; font-weight: 600; }
+        .choice-card {
+            background: #fafaf9;
+            color: var(--steak-ink);
+            border: 2px solid var(--steak-border);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
         @media (max-width: 800px) {
-            body { align-items: stretch; background: #0c0b09; }
-            .tour-shell {
-                width: 100%;
-                max-height: 100vh;
-                height: 100vh;
-                border: 0;
-                border-radius: 0;
-                box-shadow: none;
-                padding: 0.75rem 0.9rem;
-            }
-            .tour-header { grid-template-columns: 1fr; gap: 10px; }
+            .setup-card { max-height: none; }
             .tour-example { font-size: 1.05rem; }
             .tour-body { font-size: 1rem; }
             .tour-title-row .tour-title { font-size: 1.3rem; }
         }
     </style>
 </head>
-<body class="text-zinc-100">
-    <div class="tour-shell">
-        <div class="tour-header">
-            <div class="flex items-center gap-3">
-                <img src="/logo_small.png" alt="" width="40" height="40" class="rounded-xl object-cover" style="background:#0d1015" aria-hidden="true"/>
-                <div>
-                    <div class="heading text-xl font-bold leading-tight">steakOS</div>
-                    <div class="text-[11px] text-zinc-500 leading-tight">Onboarding tour</div>
-                </div>
+<body>
+    <div class="setup-wizard">
+        <header class="setup-header">
+            <div class="setup-brand">
+                <img src="/logo_small.png" alt="" width="36" height="36" aria-hidden="true"/>
+                <span>steakOS</span>
             </div>
-            <div class="tour-progress">
-                <div class="tour-progress-track">
-                    <div id="progress-bar" class="progress-bar h-full bg-amber-500 w-0"></div>
-                </div>
-                <div class="tour-progress-meta flex justify-between gap-3">
-                    <div id="progress-text" class="text-zinc-300 text-sm font-medium leading-tight">Section 1/11</div>
-                    <div id="section-detail" class="text-[12px] text-zinc-500 leading-tight text-right"></div>
-                </div>
+            <div class="setup-meta" id="progress-text">Phase 1 of 2 · Intro</div>
+            <div class="setup-progress">
+                <div id="progress-bar" class="setup-progress-bar"></div>
             </div>
-            <div class="flex items-center gap-2">
-                <a href="/setup" class="text-xs px-3 py-1.5 rounded-xl border border-zinc-700 hover:border-amber-500 text-zinc-300 hover:text-amber-400 whitespace-nowrap">Setup wizard</a>
-                <a href="/dashboard" data-dashboard-link hidden class="text-xs px-3 py-1.5 rounded-xl border border-zinc-700 hover:border-amber-500 text-zinc-300 hover:text-amber-400 whitespace-nowrap">App dashboard</a>
+        </header>
+        <main class="setup-main">
+            <section class="setup-card" id="content-area"></section>
+        </main>
+        <footer class="setup-footer">
+            <button type="button" id="btn-prev" onclick="prevStep()" class="btn btn-ghost">← Previous</button>
+            <div class="setup-footer-next">
+                <button type="button" onclick="skipSection()" id="btn-skip" class="btn btn-ghost" hidden>Skip this section</button>
+                <button type="button" id="btn-next" onclick="nextStep()" class="btn btn-primary">Next →</button>
             </div>
-        </div>
-
-        <div id="content-area"></div>
-
-        <!-- Navigation sits under the text, not at the bottom of the monitor -->
-        <div class="tour-nav flex justify-between items-center gap-3">
-            <button onclick="prevStep()" class="px-5 py-2 border border-zinc-700 hover:bg-zinc-900 rounded-2xl flex items-center gap-2 font-medium text-sm">← Previous</button>
-            <div class="flex items-center gap-2">
-                <button onclick="skipSection()" id="btn-skip" class="hidden px-4 py-2 border border-zinc-700 hover:bg-zinc-900 rounded-2xl font-medium text-sm">Skip this section</button>
-                <button onclick="nextStep()" class="px-6 py-2 bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-2xl flex items-center gap-2 text-sm">Next →</button>
-            </div>
-        </div>
+        </footer>
     </div>
 
     <script>
@@ -180,6 +228,8 @@
         // string so a missing translation falls back to English. de/es stay at the call site.
         const TOUR_CHROME_EXTRA = {
             'Next →': { ja: '次へ →', hi: 'आगे →', pt: 'Próximo →', vi: 'Tiếp →' },
+            'Continue →': { ja: '続ける →', hi: 'जारी रखें →', pt: 'Continuar →', vi: 'Tiếp tục →' },
+            'Phase 1 of 2 · Intro': { ja: 'フェーズ 1/2 · 紹介', hi: 'चरण 1 / 2 · परिचय', pt: 'Fase 1 de 2 · Introdução', vi: 'Giai đoạn 1/2 · Giới thiệu' },
             '← Previous': { ja: '← 前へ', hi: '← पिछला', pt: '← Anterior', vi: '← Trước' },
             'Skip this section': { ja: 'このセクションを飛ばす', hi: 'यह अनुभाग छोड़ें', pt: 'Pular esta seção', vi: 'Bỏ phần này' },
             'Section': { ja: 'セクション', hi: 'अनुभाग', pt: 'Seção', vi: 'Phần' },
@@ -264,11 +314,9 @@
                 currentTemplateName = "";
                 renderPage();
                 // chrome language
-                const nextBtn = document.querySelector('button[onclick="nextStep()"]');
-                const prevBtn = document.querySelector('button[onclick="prevStep()"]');
+                const prevBtn = document.getElementById('btn-prev');
                 const skipBtn = document.getElementById('btn-skip');
-                if (nextBtn) nextBtn.innerHTML = tourChrome('Next →', 'Weiter →', 'Siguiente →');
-                if (prevBtn) prevBtn.innerHTML = tourChrome('← Previous', '← Zurück', '← Anterior');
+                if (prevBtn) prevBtn.textContent = tourChrome('← Previous', '← Zurück', '← Anterior');
                 if (skipBtn) skipBtn.textContent = tourChrome('Skip this section', 'Abschnitt überspringen', 'Omitir esta sección');
             } catch (e) {
                 console.error('Failed to load', section.file, e);
@@ -293,7 +341,8 @@
             const pageOfMid = tourChrome('of', 'von', 'de');
             const templateWord = tourChrome('Template', 'Vorlage', 'Plantilla');
             document.getElementById('progress-bar').style.width = `${((currentSectionIndex + 1) / totalSections) * 100}%`;
-            document.getElementById('progress-text').textContent = `${sectionLabel} ${currentSectionIndex + 1}/${totalSections}`;
+            const phase = tourChrome('Phase 1 of 2 · Intro', 'Phase 1 von 2 · Einführung', 'Fase 1 de 2 · Introducción');
+            document.getElementById('progress-text').textContent = `${phase} · ${sectionLabel} ${currentSectionIndex + 1}/${totalSections}`;
 
             let detailText = "";
             if (isInTemplateMode && currentTemplateName) {
@@ -304,7 +353,16 @@
                 const total = currentSectionData.pages ? currentSectionData.pages.length : 1;
                 detailText = `${name} • ${pageOf} ${currentPage + 1} ${pageOfMid} ${total}`;
             }
-            document.getElementById('section-detail').textContent = detailText;
+            document.getElementById('progress-text').textContent += ` · ${detailText}`;
+            const nextBtn = document.getElementById('btn-next');
+            if (nextBtn) {
+                const handoff = currentSectionIndex >= sections.length - 1
+                    && !isInTemplateMode
+                    && currentPage >= ((currentSectionData.pages ? currentSectionData.pages.length : 1) - 1);
+                nextBtn.textContent = handoff
+                    ? tourChrome('Continue →', 'Weiter →', 'Continuar →')
+                    : tourChrome('Next →', 'Weiter →', 'Siguiente →');
+            }
         }
 
         function renderPage() {
@@ -322,10 +380,10 @@
                 // No bordered cards — examples follow the general statement, slightly larger
                 examplesHtml = `
                     <div class="tour-examples">
-                        <div class="tour-examples-label text-amber-400 text-xs font-medium tracking-wide">${tourChrome('💡 EXAMPLES', '💡 BEISPIELE', '💡 EJEMPLOS')}</div>
+                        <div class="tour-examples-label">${tourChrome('💡 EXAMPLES', '💡 BEISPIELE', '💡 EJEMPLOS')}</div>
                         <div class="tour-examples-list">
                             ${page.examples.map(ex => `
-                                <p class="tour-example text-zinc-100 font-medium whitespace-pre-line">${formatText(ex)}</p>
+                                <p class="tour-example">${formatText(ex)}</p>
                             `).join('')}
                         </div>
                     </div>
@@ -338,21 +396,21 @@
                 try { current = localStorage.getItem(LOCALE_KEY) || current; } catch (e) {}
                 choicesHtml = `
                     <div class="tour-section">
-                        <div class="tour-section-label text-amber-400 text-xs font-medium">${tourChrome('Choose locale', 'Locale wählen', 'Elegir idioma')}</div>
-                        <select id="tour-locale-select" class="w-full max-w-md bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-base"
+                        <div class="tour-section-label">${tourChrome('Choose locale', 'Locale wählen', 'Elegir idioma')}</div>
+                        <select id="tour-locale-select" class="tour-select"
                             onchange="onTourLocaleChange(this.value)">
                             ${LOCALE_OPTIONS.map(o => `<option value="${o.code}" ${o.code === current ? 'selected' : ''}>${o.label}</option>`).join('')}
                         </select>
-                        <p class="text-zinc-500 text-xs mt-2">${tourChrome('Stored in the browser and applied after login.', 'Wird im Browser gespeichert und nach dem Login übernommen.', 'Se guarda en el navegador y se aplica tras iniciar sesión.')}</p>
+                        <p class="setup-tip">${tourChrome('Stored in the browser and applied after login.', 'Wird im Browser gespeichert und nach dem Login übernommen.', 'Se guarda en el navegador y se aplica tras iniciar sesión.')}</p>
                     </div>
                 `;
             } else if (page.choices && page.choices.length > 0) {
                 choicesHtml = `
                     <div class="tour-section">
-                        <div class="tour-section-label text-amber-400 text-xs font-medium">${tourChrome('Make your choice', 'Treffen Sie Ihre Wahl', 'Elija una opción')}</div>
-                        <div class="grid md:grid-cols-2 gap-3">
+                        <div class="tour-section-label">${tourChrome('Make your choice', 'Treffen Sie Ihre Wahl', 'Elija una opción')}</div>
+                        <div class="setup-tier-grid">
                             ${page.choices.map((choice, i) => `
-                                <div onclick="makeChoice(${i})" class="choice-card cursor-pointer bg-zinc-900/80 p-4 rounded-2xl border border-zinc-700 text-sm leading-snug">
+                                <div onclick="makeChoice(${i})" class="choice-card">
                                     ${formatText(choice)}
                                 </div>
                             `).join('')}
@@ -365,8 +423,8 @@
             if (page.mermaid) {
                 mermaidHtml = `
                     <div class="tour-section">
-                        <div class="tour-section-label text-amber-400 text-xs font-medium">${tourChrome('📊 VISUAL OVERVIEW', '📊 ÜBERSICHT', '📊 RESUMEN VISUAL')}</div>
-                        <div class="mermaid bg-zinc-900 p-3 rounded-2xl border border-zinc-700 text-sm">
+                        <div class="tour-section-label">${tourChrome('📊 VISUAL OVERVIEW', '📊 ÜBERSICHT', '📊 RESUMEN VISUAL')}</div>
+                        <div class="mermaid tour-diagram">
                             ${page.mermaid}
                         </div>
                     </div>
@@ -379,7 +437,7 @@
                         <span class="tour-icon">${page.icon || '📍'}</span>
                         <span class="tour-title">${page.title}</span>
                     </div>
-                    <div class="tour-body text-zinc-300 whitespace-pre-line">${formatText(page.text || '')}</div>
+                    <div class="tour-body">${formatText(page.text || '')}</div>
                     ${examplesHtml}
                     ${mermaidHtml}
                     ${choicesHtml}
@@ -395,7 +453,9 @@
             updateProgress();
 
             const skipBtn = document.getElementById('btn-skip');
-            skipBtn.classList.toggle('hidden', !page.canSkip);
+            if (skipBtn) skipBtn.hidden = !page.canSkip;
+            const prevBtn = document.getElementById('btn-prev');
+            if (prevBtn) prevBtn.hidden = currentSectionIndex === 0 && currentPage === 0 && !isInTemplateMode;
         }
 
         async function onTourLocaleChange(code) {
@@ -457,8 +517,13 @@
                 currentSectionIndex++;
                 loadSection(currentSectionIndex);
             } else {
-                showTourFinished();
+                continueToSetup();
             }
+        }
+
+        function continueToSetup() {
+            try { sessionStorage.setItem('steakos.launchPhase', '2'); } catch (e) {}
+            window.location.assign('/setup?launch=2');
         }
 
         async function setupIsComplete() {
@@ -479,7 +544,7 @@
         }
 
         function setNextVisible(show) {
-            const nextBtn = document.querySelector('button[onclick="nextStep()"]');
+            const nextBtn = document.getElementById('btn-next');
             if (nextBtn) nextBtn.hidden = !show;
         }
 
@@ -539,12 +604,11 @@
 
         mermaid.initialize({ 
             startOnLoad: false,
-            theme: 'dark',
+            theme: 'neutral',
             securityLevel: 'strict'
         });
 
         loadSection(0);
-        setupIsComplete().then(applyDashboardLinks);
     </script>
 </body>
 </html>

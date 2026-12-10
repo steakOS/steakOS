@@ -131,12 +131,6 @@ export default function About() {
       <header className="page-header">
         <h1>{t('pages.about.title')}</h1>
         <p className="page-sub">{t('pages.about.subtitle')}</p>
-        <p className="muted" style={{ maxWidth: 42 + 'rem' }}>
-          {t('pages.about.ironNote', {
-            defaultValue:
-              'Bronze, Silver, and Gold are open for metal selection. Gold is an alpha development preview. It is not for general availability.',
-          })}
-        </p>
       </header>
 
       {loading && <p className="muted">{t('actions.loading')}</p>}

@@ -14,6 +14,7 @@
 // limitations under the License.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { meApi, nostrApi, setupApi } from '../api/client'
 import AuthAppGuide from '../components/AuthAppGuide'
@@ -192,6 +193,15 @@ function hasCelebrationFlag() {
 
 export default function SetupWizard() {
   const { t } = useTranslation(['setup', 'common'])
+  const [searchParams] = useSearchParams()
+  const launchFromTour = useMemo(() => {
+    if (searchParams.get('launch') === '2') return true
+    try {
+      return sessionStorage.getItem('steakos.launchPhase') === '2'
+    } catch {
+      return false
+    }
+  }, [searchParams])
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState(EMPTY)
   const [tiers, setTiers] = useState([])
@@ -209,6 +219,19 @@ export default function SetupWizard() {
   const [check, setCheck] = useState(null)
   /** 'wizard' | 'celebration' — celebration is post-complete, no further apply */
   const [phase, setPhase] = useState(() => (hasCelebrationFlag() ? 'celebration' : 'wizard'))
+  const skippedTourStep = useRef(false)
+
+  useEffect(() => {
+    if (searchParams.get('launch') === '2') {
+      try { sessionStorage.setItem('steakos.launchPhase', '2') } catch { /* private mode */ }
+    }
+  }, [searchParams])
+
+  useEffect(() => {
+    if (!launchFromTour || skippedTourStep.current) return
+    skippedTourStep.current = true
+    setStep((current) => (current === 0 ? 1 : current))
+  }, [launchFromTour])
 
   // AUTH02 — Admin + CEO passwords + TOTP in wizard
   const [meUser, setMeUser] = useState(null)
@@ -829,7 +852,13 @@ export default function SetupWizard() {
     }
   }
 
-  const goBack = () => setStep((s) => Math.max(0, s - 1))
+  const goBack = () => {
+    if (step <= 1 && launchFromTour) {
+      window.location.assign('/tour/index.html')
+      return
+    }
+    setStep((s) => Math.max(0, s - 1))
+  }
 
   /**
    * Apply + complete, then stay on a celebration screen.
@@ -1037,8 +1066,13 @@ export default function SetupWizard() {
           <span>{t('brand')}</span>
         </div>
         <div className="setup-meta">
-          {step + 1}/{STEP_IDS.length} · {t(`steps.${STEP_IDS[step]}`)}
-          {status?.templateTier ? ` · ${status.templateTier}` : ''}
+          {t('launch.phase2', { defaultValue: 'Phase 2 of 2 · Configuration' })}
+          {' · '}
+          {t('launch.section', { defaultValue: 'Section' })} {step + 1}/{STEP_IDS.length}
+          {' · '}
+          {t(`steps.${STEP_IDS[step]}`)}
+          {' • '}
+          {t('launch.page', { defaultValue: 'Page' })} 1 {t('launch.of', { defaultValue: 'of' })} 1
         </div>
         <div className="setup-progress">
           <div className="setup-progress-bar" style={{ width: `${progress}%` }} />
@@ -1089,9 +1123,12 @@ export default function SetupWizard() {
             <p>{t('tour.body')}</p>
             <p className="setup-tip">{t('tour.tip')}</p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-              <a className="btn btn-primary" href="/tour/index.html" target="_blank" rel="noreferrer">
+              <a className="btn btn-primary" href="/tour/index.html">
                 {t('tour.open')}
               </a>
+              <button type="button" className="btn" onClick={() => setStep(1)}>
+                {t('tour.skip', { defaultValue: 'Continue to company setup' })}
+              </button>
             </div>
           </section>
         )}

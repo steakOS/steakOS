@@ -4,7 +4,7 @@
     {
       "title": "Chọn ngôn ngữ của bạn",
       "icon": "🌍",
-      "text": "Chọn cách steakOS nói với bạn, và cách hiển thị ngày tháng cùng số tiền.\n\nBạn đổi lại sau trong **Cài đặt**. Lựa chọn này được lưu trong trình duyệt và áp dụng cho tài khoản sau khi đăng nhập.\n\n**Ngôn ngữ alpha:** tiếng Anh, tiếng Đức và tiếng Tây Ban Nha.",
+      "text": "Chọn cách steakOS nói với bạn, và cách hiển thị ngày tháng cùng số tiền.\n\nBạn đổi lại sau trong **Cài đặt**. Lựa chọn này được lưu trong trình duyệt và áp dụng cho tài khoản sau khi đăng nhập.",
       "localePicker": true,
       "canSkip": false
     }
