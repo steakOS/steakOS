@@ -205,6 +205,7 @@ export default function ScmDesk({ desk = 'buyers' }) {
   }, [])
 
   const [vendors, setVendors] = useState([])
+  const [partyCustomers, setPartyCustomers] = useState([])
   const [products, setProducts] = useState([])
   const [services, setServices] = useState([])
   const [pos, setPos] = useState([])
@@ -275,6 +276,24 @@ export default function ScmDesk({ desk = 'buyers' }) {
   const [prodOrder, setProdOrder] = useState('desc')
   const [lotSort, setLotSort] = useState('id')
   const [lotOrder, setLotOrder] = useState('desc')
+
+  useEffect(() => {
+    if (!isBuyers) return undefined
+    let cancelled = false
+    domainsApi
+      .list('sales', 'Customer', { max: 100 })
+      .then((data) => {
+        if (cancelled) return
+        const items = Array.isArray(data?.items) ? data.items : []
+        setPartyCustomers(items.filter((row) => row?.vendorRole === true))
+      })
+      .catch(() => {
+        if (!cancelled) setPartyCustomers([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [isBuyers])
 
   selectedPoRef.current = selectedPo
   poWarningsRef.current = poWarnings
@@ -2556,6 +2575,36 @@ export default function ScmDesk({ desk = 'buyers' }) {
           </>
         )}
       </div>
+
+      {isBuyers && (
+        <section className="card" style={{ marginBottom: '1rem' }}>
+          <h2 className="section-label" style={{ margin: 0 }}>
+            {t('partyLens.title', { ns: 'desks', defaultValue: 'Same party' })}
+          </h2>
+          {partyCustomers.length === 0 ? (
+            <p className="muted" style={{ margin: '0.5rem 0 0' }}>
+              {t('partyLens.empty', {
+                ns: 'desks',
+                defaultValue: 'No parties with this role yet. Set the role on the customer.',
+              })}
+            </p>
+          ) : (
+            <ul className="inv-list">
+              {partyCustomers.map((row) => (
+                <li key={row.id}>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => openView('sales', 'Customer', row)}
+                  >
+                    {row.name || '—'}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       <DeskShell
         // ADR-050 Wave C: shop floor needs persistent production/lot detail workspace.

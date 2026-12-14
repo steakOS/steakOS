@@ -759,6 +759,22 @@
     "plannedDepth": {
       "title": "Hinweise zur künftigen Roadmap:",
       "body": "Fähigkeiten, Regeln, erweitertes Gedächtnis und der spätere Marktplatz sind geplant, nicht verfügbar."
+    },
+    "switches": {
+      "title": "Automatisierungsschalter",
+      "hint": "Jeder Schalter ist aus, bis Sie ihn einschalten. Ein Agent entwirft dann einen Datensatz. Sie nehmen ihn auf diesem Desk und auf Platform an. Ausschalten stoppt neue Entwürfe. Angenommene Entwürfe bleiben. Annehmen bucht kein Geld. Eine Stakeholder-Nachricht wird beim Annehmen gesendet. Eine wöchentliche Analytics-Notiz wird nur gespeichert.",
+      "sales": "Vertrieb — Folgeangebot",
+      "finance": "Finanzen — Abgleichsentwurf",
+      "delivery": "Lieferung — Verzug auf der Sendung",
+      "buyers": "Einkauf — Nachbestellung für ein Teil an einem Standort",
+      "production": "Produktion — Fehlmenge und Nachbestellung",
+      "aftersales": "Kundendienst — Servicefall",
+      "quality": "Qualität — Eindämmung",
+      "strategy": "Strategie — einseitige Notiz",
+      "stakeholders": "Interessenten — Nachricht",
+      "analytics": "Analytik — Wochennotiz",
+      "on": "Ein",
+      "off": "Aus"
     }
   },
   "strategy": {

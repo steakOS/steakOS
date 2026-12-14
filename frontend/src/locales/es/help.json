@@ -20,5 +20,6 @@
   "desksTitle": "Listas y escritorios",
   "desksHint": "Abra un escritorio y Ayuda (?): resumen del proceso, acciones y campos. La pastilla verde Proceso abre el diagrama.",
   "unboundTitle": "Dominio no vinculado",
-  "unboundBody": "Este producto de datos es solo de referencia y para uso futuro. Actualmente no impulsa ninguna lógica de negocio en escritorios o procesos."
+  "unboundBody": "Este producto de datos es solo de referencia y para uso futuro. Actualmente no impulsa ninguna lógica de negocio en escritorios o procesos.",
+  "goldIntegration": "Integración Gold"
 }

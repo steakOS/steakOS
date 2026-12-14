@@ -11,6 +11,10 @@ class LastMileShipment implements NpubOwned, AccessControl, Classifiable, Serial
 	String name
 	String destination
 	String note
+	/** Own promise. Not copied from the order. */
+	Date promiseOnOrder
+	/** Filled later from proof of delivery or tracking. */
+	Date arrivalAt
 	static constraints = {
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
@@ -18,5 +22,7 @@ class LastMileShipment implements NpubOwned, AccessControl, Classifiable, Serial
 		name nullable: false, blank: false, maxSize: 255
 		destination nullable: true, maxSize: 255
 		note nullable: true, maxSize: 4000
+		promiseOnOrder nullable: true
+		arrivalAt nullable: true
 	}
 }

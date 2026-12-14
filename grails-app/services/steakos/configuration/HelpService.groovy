@@ -1818,6 +1818,24 @@ If a desk is missing from nav, check Roles **See** and company-enabled families.
             order++
             ensureBody(topic, s.body as String, true)
         }
+        ensureGoldTopic(order)
+    }
+
+    private void ensureGoldTopic(int order) {
+        String key = steakos.configuration.HelpGoldCopy.KEY
+        HelpTopic topic = HelpTopic.findByHelpKey(key)
+        if (!topic) {
+            topic = new HelpTopic(
+                    helpKey: key,
+                    title: steakos.configuration.HelpGoldCopy.title('en'),
+                    routePattern: '/help',
+                    family: 'core',
+                    sortOrder: order,
+                    systemDefault: Boolean.TRUE
+            )
+            topic.save(failOnError: true)
+        }
+        ensureBody(topic, steakos.configuration.HelpGoldCopy.body('en'), true)
     }
 
     /**
@@ -5207,6 +5225,11 @@ Các ô nhịp thứ Hai không đổi. Trang này không có biểu mẫu lần
     }
 
     private static String featureText(String lang, String helpKey, boolean title) {
+        if (helpKey == steakos.configuration.HelpGoldCopy.KEY) {
+            return title
+                    ? steakos.configuration.HelpGoldCopy.title(lang)
+                    : steakos.configuration.HelpGoldCopy.body(lang)
+        }
         Map table = null
         if (lang == 'de') table = title ? FEATURE_TITLES_DE : FEATURE_BODIES_DE
         else if (lang == 'es') table = title ? FEATURE_TITLES_ES : FEATURE_BODIES_ES

@@ -36,6 +36,8 @@ class AgentsApiController {
     AgMemoryService agMemoryService
     AgLinkService agLinkService
     SpecialistCatalogueService specialistCatalogueService
+    steakos.agents.DeskSwitchService deskSwitchService
+    DraftRecordService draftRecordService
     AicBridgeService aicBridgeService
     SpringSecurityService springSecurityService
     steakos.configuration.TenantNpubService tenantNpubService
@@ -71,6 +73,38 @@ class AgentsApiController {
 
     def aicAckToken() {
         wrap { String npub -> aicBridgeService.ackToken(npub) }
+    }
+
+    /** Company automation switches. Missing row is off. */
+    def switches() {
+        wrap { String npub -> [items: deskSwitchService.list(npub)] }
+    }
+
+    def switchSet() {
+        wrapBody { String npub, Map body ->
+            deskSwitchService.setEnabled(
+                    npub,
+                    body.desk as String,
+                    body.family as String,
+                    body.code as String,
+                    body.enabled == true || body.enabled == 'true'
+            )
+        }
+    }
+
+    /** Draft a quote when the sales switch is on. */
+    def draftQuote() {
+        wrap { String npub -> draftRecordService.draftQuote(npub) }
+    }
+
+    /** Draft a service case when the after-sales switch is on. */
+    def draftCase() {
+        wrap { String npub -> draftRecordService.draftCase(npub) }
+    }
+
+    /** Draft a reorder purchase when the buyers switch is on. */
+    def draftReorder() {
+        wrap { String npub -> draftRecordService.draftReorder(npub) }
     }
 
     /** GS-04 catalogue. No rows, no seed. */

@@ -60,6 +60,11 @@ class Customer implements NpubOwned, AccessControl, Classifiable, Attachable, Au
 	/** Parent account. Null when this customer is the top of its hierarchy. */
 	Long parentCustomerId
 
+	/** Stealth roles on the same party. Hidden below Gold. A lower-metal save omits them. */
+	Boolean vendorRole = Boolean.FALSE
+	Boolean employeeRole = Boolean.FALSE
+	Boolean stakeholderRole = Boolean.FALSE
+
 	static constraints = {
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
@@ -71,7 +76,10 @@ class Customer implements NpubOwned, AccessControl, Classifiable, Attachable, Au
 		name nullable: false, blank: false, maxSize: 255
 		description nullable: true, maxSize: 4000
 		customerKind nullable: false, blank: false, maxSize: 32,
-				inList: ['PERSON', 'ORGANIZATION']
+				validator: steakos.helper.TypeCodeCatalog.check('sales.customer.kind')
+		vendorRole nullable: true
+		employeeRole nullable: true
+		stakeholderRole nullable: true
 		email nullable: true, maxSize: 255
 		phone nullable: true, maxSize: 64
 		contactName nullable: true, maxSize: 255

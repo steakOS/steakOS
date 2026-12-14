@@ -16,7 +16,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Handshake, RefreshCw, Plus, Eye, Trash2 } from 'lucide-react'
-import { agentsApi, deliveryApi, meApi, stakeholderApi } from '../api/client'
+import { agentsApi, deliveryApi, domainsApi, meApi, stakeholderApi } from '../api/client'
 import useRecordView from '../hooks/useRecordView'
 import RowActionSlots from '../components/RowActionSlots'
 import DeskShell from '../components/desk/DeskShell'
@@ -151,6 +151,7 @@ export default function StakeholderDesk() {
   }, [])
 
   const [parties, setParties] = useState([])
+  const [partyCustomers, setPartyCustomers] = useState([])
   const [comms, setComms] = useState([])
   const [partyTotal, setPartyTotal] = useState(0)
   const [commsTotal, setCommsTotal] = useState(0)
@@ -193,6 +194,23 @@ export default function StakeholderDesk() {
         ),
       )
     })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    domainsApi
+      .list('sales', 'Customer', { max: 100 })
+      .then((data) => {
+        if (cancelled) return
+        const items = Array.isArray(data?.items) ? data.items : []
+        setPartyCustomers(items.filter((row) => row?.stakeholderRole === true))
+      })
+      .catch(() => {
+        if (!cancelled) setPartyCustomers([])
+      })
     return () => {
       cancelled = true
     }
@@ -1077,6 +1095,34 @@ export default function StakeholderDesk() {
           <RefreshCw size={16} /> {t('actions.refresh', { ns: 'common', defaultValue: 'Refresh' })}
         </button>
       </div>
+
+      <section className="card" style={{ marginBottom: '1rem' }}>
+        <h2 className="section-label" style={{ margin: 0 }}>
+          {t('partyLens.title', { ns: 'desks', defaultValue: 'Same party' })}
+        </h2>
+        {partyCustomers.length === 0 ? (
+          <p className="muted" style={{ margin: '0.5rem 0 0' }}>
+            {t('partyLens.empty', {
+              ns: 'desks',
+              defaultValue: 'No parties with this role yet. Set the role on the customer.',
+            })}
+          </p>
+        ) : (
+          <ul className="inv-list">
+            {partyCustomers.map((row) => (
+              <li key={row.id}>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => openView('sales', 'Customer', row)}
+                >
+                  {row.name || '—'}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       {!silverGate && (
         <>

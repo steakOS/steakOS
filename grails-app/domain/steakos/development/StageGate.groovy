@@ -14,6 +14,9 @@ class StageGate implements NpubOwned, AccessControl, Classifiable, Serializable 
 	String siteNote
 	/** OPEN | PASSED */
 	String gateStatus = 'OPEN'
+	Long standardId
+	Long quoteId
+	String authorityStage
 	static constraints = {
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
@@ -22,5 +25,8 @@ class StageGate implements NpubOwned, AccessControl, Classifiable, Serializable 
 		gate nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('development.gate')
 		siteNote nullable: true, maxSize: 255
 		gateStatus nullable: false, blank: false, maxSize: 32, inList: ['OPEN', 'PASSED']
+		standardId nullable: true
+		quoteId nullable: true
+		authorityStage nullable: true, maxSize: 32
 	}
 }

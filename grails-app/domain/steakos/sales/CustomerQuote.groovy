@@ -68,6 +68,9 @@ class CustomerQuote implements NpubOwned, AccessControl, Classifiable, Attachabl
 
 	Long resultingOrderId
 
+	String configurationNote
+	Long bomId
+
 	static hasMany = [lines: QuoteLine]
 
 	static constraints = {
@@ -97,10 +100,13 @@ class CustomerQuote implements NpubOwned, AccessControl, Classifiable, Attachabl
 		quoteStatus nullable: false, blank: false, maxSize: 32,
 				inList: ['DRAFT', 'SENT', 'ACCEPTED', 'REJECTED', 'EXPIRED']
 		resultingOrderId nullable: true
+		configurationNote nullable: true, maxSize: 4000
+		bomId nullable: true
 	}
 
 	static mapping = {
 		description type: 'text'
+		configurationNote type: 'text'
 		amountEur scale: 8
 		netAmountEur scale: 8
 		taxAmountEur scale: 8

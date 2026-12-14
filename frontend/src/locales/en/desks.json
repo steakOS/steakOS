@@ -673,6 +673,22 @@
       "specialists": "Specialists"
     },
     "catalogueNote": "These are templates. Promote adds a draft agent. It does not start the agent.",
+    "switches": {
+      "title": "Automation switches",
+      "hint": "Each switch is off until you turn it on. An agent then drafts a record. You accept it on this desk and on Platform. Turning a switch off stops new drafts. Accepted drafts stay. Accepting does not post money. A stakeholder message sends when you accept it. A weekly analytics note is only saved.",
+      "sales": "Sales — follow-up quote",
+      "finance": "Finance — match draft",
+      "delivery": "Delivery — delay on the shipment",
+      "buyers": "Buyers — reorder for a part at a site",
+      "production": "Production — shortage and reorder",
+      "aftersales": "After-sales — service case",
+      "quality": "Quality — containment",
+      "strategy": "Strategy — one-page brief",
+      "stakeholders": "Stakeholders — message",
+      "analytics": "Analytics — weekly note",
+      "on": "On",
+      "off": "Off"
+    },
     "promote": "Promote",
     "promoted": "Promoted",
     "families": {

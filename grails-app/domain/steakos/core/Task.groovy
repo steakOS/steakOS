@@ -58,6 +58,13 @@ class Task implements NpubOwned, AccessControl, Classifiable, Attachable, Serial
 	/** 1 = low · 2 = medium · 3 = high */
 	Integer importance = 2
 
+	/** Short subject token (PARTY, ORDER, STANDARD, QUOTE, CASE, or similar). */
+	String subjectKind
+	/** Id of the row named by subjectKind. */
+	Long subjectId
+	/** True when this task is the Platform accept-task for an agent draft. */
+	Boolean draftAccept = false
+
 	static constraints = {
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
@@ -72,6 +79,9 @@ class Task implements NpubOwned, AccessControl, Classifiable, Attachable, Serial
 		deadlineAt nullable: true
 		urgency nullable: false, min: 1, max: 3
 		importance nullable: false, min: 1, max: 3
+		subjectKind nullable: true, maxSize: 40
+		subjectId nullable: true
+		draftAccept nullable: true
 	}
 
 	static mapping = {

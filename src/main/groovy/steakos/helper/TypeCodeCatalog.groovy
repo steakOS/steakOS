@@ -7,6 +7,7 @@ import steakos.capability.ChangeProgram
 import steakos.development.DesignAuthority
 import steakos.development.IpRecord
 import steakos.development.StageGate
+import steakos.sales.Customer
 import steakos.sales.SalesChannel
 import steakos.strategy.InternalAssessment
 import steakos.strategy.RestructureProject
@@ -46,6 +47,9 @@ class TypeCodeCatalog {
                      'MAKE': 'Make', 'DELIVER': 'Deliver', 'SERVICE': 'Service']),
             family('capability.change.phase', 'Change phase', 'Change', 'phase', [[Change, 'phase'], [ChangeProgram, 'phase']],
                     ['PLAN': 'Plan', 'DESIGN': 'Design', 'IMPLEMENT': 'Implement', 'SUSTAIN': 'Sustain']),
+            // Customer.customerKind still uses inList PERSON|ORGANIZATION. This row does not change that.
+            family('sales.customer.kind', 'Customer kind', 'Customer', 'customerKind', [[Customer, 'customerKind']],
+                    ['PERSON': 'Person', 'ORGANIZATION': 'Organization', 'HOUSEHOLD': 'Household']),
     ].asImmutable()
 
     static Map family(String id, String label, String typeName, String field, List uses, Map<String, String> codes) {

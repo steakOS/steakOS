@@ -1,4 +1,4 @@
-SMB R2.0 V0.3.8
+SMB R2.0 V0.3.9
 
 # steakOS
 
@@ -122,6 +122,8 @@ winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 **V0.3.7** A new Windows install can finish the admin password and authenticator steps. The installer adds the missing user column after the schema pack. The authenticator reloads the account before it saves. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 **V0.3.8** A new installation loads a schema that matches this version. An older database receives the missing tables and columns, including type codes, the customer parent, and address roles. Gold features are an alpha development preview. Gold level is not yet for general availability.
+
+**V0.3.9** A customer can also be a vendor, an employee, or a stakeholder. Buyers, People, and Stakeholders can open that same customer. A quote can hold a configuration note and a bill pointer. Invoices, assets, initiatives, and gates can point at related records. Agent drafts for a quote, a case, or a reorder run only when that company switch is on. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 ---
 

@@ -1273,3 +1273,54 @@ ALTER TABLE public."user" ADD COLUMN IF NOT EXISTS last_totp_step bigint;
 CREATE UNIQUE INDEX IF NOT EXISTS simple_type_npub_family_code_uk ON public.simple_type (npub_owner, family, code);
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO steakos;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO steakos;
+
+ALTER TABLE public.task ADD COLUMN IF NOT EXISTS subject_kind character varying(40);
+ALTER TABLE public.task ADD COLUMN IF NOT EXISTS subject_id bigint;
+ALTER TABLE public.task ADD COLUMN IF NOT EXISTS draft_accept boolean;
+
+CREATE TABLE IF NOT EXISTS public.desk_switch (
+    id bigserial PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 0,
+    npub_owner character varying(200) NOT NULL,
+    desk character varying(40) NOT NULL,
+    family character varying(80),
+    code character varying(40),
+    enabled boolean NOT NULL DEFAULT false
+);
+CREATE UNIQUE INDEX IF NOT EXISTS desk_switch_npub_desk_family_code_uk
+    ON public.desk_switch (npub_owner, desk, family, code);
+
+-- last_mile_shipment has no timestamp columns; promise_on_order stays date.
+ALTER TABLE public.last_mile_shipment ADD COLUMN IF NOT EXISTS promise_on_order date;
+ALTER TABLE public.last_mile_shipment ADD COLUMN IF NOT EXISTS arrival_at timestamp without time zone;
+
+ALTER TABLE public.customer ADD COLUMN IF NOT EXISTS vendor_role boolean;
+ALTER TABLE public.customer ADD COLUMN IF NOT EXISTS employee_role boolean;
+ALTER TABLE public.customer ADD COLUMN IF NOT EXISTS stakeholder_role boolean;
+
+ALTER TABLE public.customer_quote ADD COLUMN IF NOT EXISTS configuration_note text;
+ALTER TABLE public.customer_quote ADD COLUMN IF NOT EXISTS bom_id bigint;
+ALTER TABLE public.invoice ADD COLUMN IF NOT EXISTS order_id bigint;
+ALTER TABLE public.invoice ADD COLUMN IF NOT EXISTS shipment_id bigint;
+ALTER TABLE public.invoice ADD COLUMN IF NOT EXISTS tax_treatment_code character varying(32);
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'fixed_asset') THEN
+        ALTER TABLE public.fixed_asset ADD COLUMN IF NOT EXISTS bom_line_id bigint;
+        ALTER TABLE public.fixed_asset ADD COLUMN IF NOT EXISTS site_id bigint;
+    END IF;
+    IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'strategic_initiative') THEN
+        ALTER TABLE public.strategic_initiative ADD COLUMN IF NOT EXISTS standard_id bigint;
+        ALTER TABLE public.strategic_initiative ADD COLUMN IF NOT EXISTS project_id bigint;
+        ALTER TABLE public.strategic_initiative ADD COLUMN IF NOT EXISTS channel_id bigint;
+    END IF;
+    IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'stage_gate') THEN
+        ALTER TABLE public.stage_gate ADD COLUMN IF NOT EXISTS standard_id bigint;
+        ALTER TABLE public.stage_gate ADD COLUMN IF NOT EXISTS quote_id bigint;
+        ALTER TABLE public.stage_gate ADD COLUMN IF NOT EXISTS authority_stage character varying(32);
+    END IF;
+END $$;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO steakos;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO steakos;

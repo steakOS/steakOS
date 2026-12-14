@@ -12,6 +12,9 @@ class StrategicInitiative implements NpubOwned, AccessControl, Classifiable, Ser
 	/** SELECT RANK MEASURE REVIEW REFINE */
 	String phase = 'SELECT'
 	String note
+	Long standardId
+	Long projectId
+	Long channelId
 	static constraints = {
 		DomainTraitConstraints.applyNpubOwned(delegate)
 		DomainTraitConstraints.applyAccessControl(delegate)
@@ -19,6 +22,9 @@ class StrategicInitiative implements NpubOwned, AccessControl, Classifiable, Ser
 		name nullable: false, blank: false, maxSize: 255
 		phase nullable: false, blank: false, maxSize: 32, validator: steakos.helper.TypeCodeCatalog.check('strategy.initiative.phase')
 		note nullable: true, maxSize: 4000
+		standardId nullable: true
+		projectId nullable: true
+		channelId nullable: true
 	}
 	static mapping = { note type: 'text' }
 }

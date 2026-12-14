@@ -20,5 +20,6 @@
   "desksTitle": "Listen & Desks",
   "desksHint": "Öffnen Sie einen Desk und Hilfe (?): Prozessüberblick, Aktionen und Felder. Die grüne Prozess-Pille öffnet das Prozessdiagramm.",
   "unboundTitle": "Ungebundenes Datenprodukt",
-  "unboundBody": "Dieses Datenprodukt dient nur als Referenz und für künftige Nutzung. Es steuert derzeit keine Geschäftslogik auf Desks oder in Prozessen."
+  "unboundBody": "Dieses Datenprodukt dient nur als Referenz und für künftige Nutzung. Es steuert derzeit keine Geschäftslogik auf Desks oder in Prozessen.",
+  "goldIntegration": "Gold-Integration"
 }

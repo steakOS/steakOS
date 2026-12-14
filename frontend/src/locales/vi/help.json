@@ -20,5 +20,6 @@
   "desksTitle": "Danh sách và bàn",
   "desksHint": "Mở một bàn và dùng Trợ giúp (?) để xem tổng quan quy trình, thao tác và trường. Viên Quy trình màu xanh mở sơ đồ quy trình.",
   "unboundTitle": "Miền chưa gắn",
-  "unboundBody": "Sản phẩm dữ liệu này chỉ để tham chiếu và dùng sau. Hiện nó không điều khiển logic nghiệp vụ nào trên bàn hay quy trình."
+  "unboundBody": "Sản phẩm dữ liệu này chỉ để tham chiếu và dùng sau. Hiện nó không điều khiển logic nghiệp vụ nào trên bàn hay quy trình.",
+  "goldIntegration": "Tích hợp Gold"
 }

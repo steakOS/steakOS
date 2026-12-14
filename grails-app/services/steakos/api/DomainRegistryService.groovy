@@ -73,6 +73,7 @@ class DomainRegistryService {
             'accountType', 'accountSubType', 'parentCode',
             'period', 'functionalCurrency', 'sourceType', 'sourceId', 'eventId', 'memo',
             'invoiceNumber', 'customerName', 'customerContact', 'invoiceStatus', 'referenceText',
+            'taxTreatmentCode',
             'rail', 'paymentStatus', 'externalTxId', 'paymentUri', 'qrPayload',
             'estimatedSettle', 'externalInvoiceId', 'accountKind', 'externalRef',
             'vendorName', 'payableStatus', 'accountCode',
@@ -116,7 +117,7 @@ class DomainRegistryService {
             'factorType', 'score', 'unitName', 'assessmentKind', 'finding', 'dealKind', 'impactNote',
             'phase', 'strategyNote', 'competencyNote', 'promiseNote', 'audience', 'messageNote',
             'variantNote', 'governanceNote', 'modelStatus',
-            'gate', 'siteNote', 'gateStatus', 'recordKind', 'citation', 'reviewNote',
+            'gate', 'siteNote', 'gateStatus', 'authorityStage', 'recordKind', 'citation', 'reviewNote',
             'planNote', 'resultNote', 'termsNote', 'stageName', 'holder', 'handoffNote',
             'processName', 'measureName', 'processNote', 'target', 'benchmarkNote', 'readingValue',
             'hypothesis', 'modelNote', 'reportNote', 'gapNote', 'systemOfRecord',
@@ -153,7 +154,9 @@ class DomainRegistryService {
             // digital Gold registers
             'principleId', 'boardId', 'changeId', 'courseId', 'fixedAssetId', 'parentCustomerId',
             'routeId', 'routeStepId',
-            'kpiId', 'standardRefId', 'parentId', 'standardId', 'programId', 'ownerId'
+            'kpiId', 'standardRefId', 'parentId', 'standardId', 'programId', 'ownerId',
+            // nullable gold pointers (omit-if-absent; not goldOnly)
+            'orderId', 'shipmentId', 'bomLineId', 'siteId', 'channelId', 'quoteId'
     ].asImmutable()
 
     private static final List INTEGER_FIELDS = [
@@ -215,6 +218,7 @@ class DomainRegistryService {
             'scheduledAt', 'startedAt',
             // core Task schedule
             'startAt', 'endAt', 'deadlineAt',
+            'promiseOnOrder', 'arrivalAt',
             // sales Advanced CRM opportunity
             'expectedCloseDate'
     ].asImmutable()
@@ -224,7 +228,8 @@ class DomainRegistryService {
             'isService', 'trackLots', 'itManaged',
             'financialDepreciation', 'requiresMaintenance',
             'canBeSold', 'canBeBought',
-            'roleBilling', 'roleDelivery', 'roleRegistered'
+            'roleBilling', 'roleDelivery', 'roleRegistered',
+            'vendorRole', 'employeeRole', 'stakeholderRole'
     ].asImmutable()
 
     Class resolve(String pkg, String resource) {
@@ -880,6 +885,12 @@ class DomainRegistryService {
         if (domainClass?.simpleName == 'Customer') {
             fields.each { Map f ->
                 if (f.name == 'parentCustomerId') f.label = 'Parent customer'
+                if (f.name in ['vendorRole', 'employeeRole', 'stakeholderRole']) {
+                    f.goldOnly = true
+                    if (f.name == 'vendorRole') f.label = 'Also a vendor'
+                    if (f.name == 'employeeRole') f.label = 'Also an employee'
+                    if (f.name == 'stakeholderRole') f.label = 'Also a stakeholder'
+                }
             }
         }
         if (domainClass?.simpleName == 'BillOfMaterials') {

@@ -76,6 +76,7 @@ import useDeskSelection, { scrollSelectedIntoView } from '../hooks/useDeskSelect
 import useDeskMemory from '../hooks/useDeskMemory'
 import useDeskKeyboard from '../hooks/useDeskKeyboard'
 import TaskAssigneeSelect from '../components/TaskAssigneeSelect'
+import QuoteConfigBlock from '../components/QuoteConfigBlock'
 import {
   assigneePairForBody,
   buildAssigneeOptions,
@@ -879,6 +880,8 @@ export default function SalesDesk() {
           quoteForm.currencyCode !== 'EUR' ||
           quoteForm.assigneeHumanNpub ||
           quoteForm.assigneeAgentId ||
+          String(quoteForm.configurationNote || '').trim() ||
+          (quoteForm.bomId != null && quoteForm.bomId !== '') ||
           pendingQuoteContent.length ||
           linesDirty(quoteLines, DEFAULT_QUOTE_LINES),
       )
@@ -1151,6 +1154,21 @@ export default function SalesDesk() {
         currencyCode: quoteForm.currencyCode || undefined,
         lines,
         ...assigneePairForBody(quoteForm),
+      }
+      if (
+        Object.prototype.hasOwnProperty.call(quoteForm, 'configurationNote') &&
+        quoteForm.configurationNote != null &&
+        String(quoteForm.configurationNote).trim() !== ''
+      ) {
+        body.configurationNote = String(quoteForm.configurationNote).trim()
+      }
+      if (
+        Object.prototype.hasOwnProperty.call(quoteForm, 'bomId') &&
+        quoteForm.bomId !== '' &&
+        quoteForm.bomId != null
+      ) {
+        const bomNum = Number(quoteForm.bomId)
+        if (Number.isFinite(bomNum)) body.bomId = bomNum
       }
       const q = await salesApi.quotes.create(body)
       setQuoteWarnings(Array.isArray(q?.warnings) ? q.warnings : [])
@@ -1482,6 +1500,10 @@ export default function SalesDesk() {
         }
         disabled={!!busy}
         defaultToMe={false}
+      />
+      <QuoteConfigBlock
+        form={quoteForm}
+        onChange={(patch) => setQuoteForm((f) => ({ ...f, ...patch }))}
       />
       {quoteWarnings?.length > 0 && (
         <div className="banner-info" role="status">

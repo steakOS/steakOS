@@ -20,5 +20,6 @@
   "desksTitle": "Lists & desks",
   "desksHint": "Open a desk and use Help (?) for process overview, actions, and fields. The green Process pill opens the process diagram.",
   "unboundTitle": "Unbound domain",
-  "unboundBody": "This data product is for reference and future use only. It does not currently drive any business logic on desks or processes."
+  "unboundBody": "This data product is for reference and future use only. It does not currently drive any business logic on desks or processes.",
+  "goldIntegration": "Gold integration"
 }

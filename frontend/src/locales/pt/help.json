@@ -20,5 +20,6 @@
   "desksTitle": "Listas e mesas",
   "desksHint": "Abra uma mesa e use Ajuda (?) para a visão do processo, as ações e os campos. A pílula verde Processo abre o diagrama do processo.",
   "unboundTitle": "Domínio não vinculado",
-  "unboundBody": "Este produto de dados é apenas para referência e uso futuro. Hoje ele não aciona nenhuma lógica de negócio nas mesas ou nos processos."
+  "unboundBody": "Este produto de dados é apenas para referência e uso futuro. Hoje ele não aciona nenhuma lógica de negócio nas mesas ou nos processos.",
+  "goldIntegration": "Integração Gold"
 }

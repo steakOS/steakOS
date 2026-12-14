@@ -757,6 +757,22 @@
     "plannedDepth": {
       "title": "Notas do roteiro futuro:",
       "body": "As habilidades, as regras, a memória avançada e o mercado posterior estão planejados, não disponíveis."
+    },
+    "switches": {
+      "title": "Interruptores de automatização",
+      "hint": "Cada interruptor fica desligado até o ligar. Um agente redige então um registo. Aceita-o nesta secretária e em Platform. Desligar pára rascunhos novos. Rascunhos aceites ficam. Aceitar não lança dinheiro. Uma mensagem a um interessado é enviada ao aceitar. A nota semanal de analítica só é guardada.",
+      "sales": "Vendas — cotação de seguimento",
+      "finance": "Finanças — rascunho de correspondência",
+      "delivery": "Entrega — atraso na expedição",
+      "buyers": "Compras — reposição de uma peça num local",
+      "production": "Produção — falta e reposição",
+      "aftersales": "Pós-venda — caso de serviço",
+      "quality": "Qualidade — contenção",
+      "strategy": "Estratégia — nota de uma página",
+      "stakeholders": "Interessados — mensagem",
+      "analytics": "Analítica — nota semanal",
+      "on": "Ligado",
+      "off": "Desligado"
     }
   },
   "strategy": {

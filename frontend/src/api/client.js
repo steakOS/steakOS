@@ -1760,6 +1760,8 @@ export const agentsApi = {
       api(`/api/agents/agents/${id}/activate`, { method: 'POST', body: {} }),
     pause: (id) => api(`/api/agents/agents/${id}/pause`, { method: 'POST', body: {} }),
     retire: (id) => api(`/api/agents/agents/${id}/retire`, { method: 'POST', body: {} }),
+    switches: () => api('/api/agents/switches'),
+    setSwitch: (body) => api('/api/agents/switches', { method: 'POST', body }),
   },
   hives: {
     list: (params = {}) => {

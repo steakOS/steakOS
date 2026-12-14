@@ -34,7 +34,7 @@ import {
   Gift,
   BarChart3,
 } from 'lucide-react'
-import { hrApi, meApi } from '../api/client'
+import { hrApi, meApi, domainsApi } from '../api/client'
 import { isGoldMetal } from '../utils/silverSurfaces'
 import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
@@ -231,6 +231,7 @@ export default function HrDesk() {
   }, [])
 
   const [files, setFiles] = useState([])
+  const [partyCustomers, setPartyCustomers] = useState([])
   const [candidates, setCandidates] = useState([])
   const [timeEntries, setTimeEntries] = useState([])
   const [payrolls, setPayrolls] = useState([])
@@ -266,6 +267,23 @@ export default function HrDesk() {
   const [policyOrder, setPolicyOrder] = useState('asc')
   const [partySort, setPartySort] = useState('id')
   const [partyOrder, setPartyOrder] = useState('desc')
+
+  useEffect(() => {
+    let cancelled = false
+    domainsApi
+      .list('sales', 'Customer', { max: 100 })
+      .then((data) => {
+        if (cancelled) return
+        const items = Array.isArray(data?.items) ? data.items : []
+        setPartyCustomers(items.filter((row) => row?.employeeRole === true))
+      })
+      .catch(() => {
+        if (!cancelled) setPartyCustomers([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const FILE_SORT_MENU = useMemo(
     () => [
@@ -2559,6 +2577,34 @@ export default function HrDesk() {
           Finance payroll →
         </Link>
       </div>
+
+      <section className="card" style={{ marginBottom: '1rem' }}>
+        <h2 className="section-label" style={{ margin: 0 }}>
+          {t('partyLens.title', { ns: 'desks', defaultValue: 'Same party' })}
+        </h2>
+        {partyCustomers.length === 0 ? (
+          <p className="muted" style={{ margin: '0.5rem 0 0' }}>
+            {t('partyLens.empty', {
+              ns: 'desks',
+              defaultValue: 'No parties with this role yet. Set the role on the customer.',
+            })}
+          </p>
+        ) : (
+          <ul className="inv-list">
+            {partyCustomers.map((row) => (
+              <li key={row.id}>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => openView('sales', 'Customer', row)}
+                >
+                  {row.name || '—'}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <DeskShell
         // ADR-050 Wave D: split for process detail (candidates/payroll/time); col2 gated by hasSelection.

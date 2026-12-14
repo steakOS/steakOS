@@ -770,6 +770,11 @@ class UrlMappings {
         "/api/agents/aic/chat"(controller: 'agentsApi', action: 'aicChat', method: 'POST')
         "/api/agents/aic/token-ack"(controller: 'agentsApi', action: 'aicAckToken', method: 'POST')
         "/api/agents/aic"(controller: 'agentsApi', action: 'aicStatus', method: 'GET')
+        "/api/agents/switches"(controller: 'agentsApi', action: 'switches', method: 'GET')
+        "/api/agents/switches"(controller: 'agentsApi', action: 'switchSet', method: 'POST')
+        "/api/agents/drafts/quote"(controller: 'agentsApi', action: 'draftQuote', method: 'POST')
+        "/api/agents/drafts/case"(controller: 'agentsApi', action: 'draftCase', method: 'POST')
+        "/api/agents/drafts/reorder"(controller: 'agentsApi', action: 'draftReorder', method: 'POST')
         "/api/agents/specialists/$code/promote"(controller: 'agentsApi', action: 'promoteSpecialist', method: 'POST')
         "/api/agents/specialists"(controller: 'agentsApi', action: 'specialists', method: 'GET')
         "/api/agents/agents"(controller: 'agentsApi') {

@@ -627,7 +627,8 @@ export default function DomainForm() {
         if (body.listPriceEur != null && body.listPrice == null) body.listPrice = body.listPriceEur
       }
     } else if (useSchemaForm && schema) {
-      body = bodyFromSchemaForm(schema, form)
+      const saveSchema = gold ? schema : { ...schema, fields: (schema.fields || []).filter((f) => !f.goldOnly) }
+      body = bodyFromSchemaForm(saveSchema, form)
     } else if (isTask) {
       body = {
         name: form.name,
@@ -1055,7 +1056,7 @@ export default function DomainForm() {
           </p>
         )}
         {useSchemaForm && schema && !schemaError && (
-          <SchemaFormFields schema={schema} form={form} onChange={onChange} />
+          <SchemaFormFields schema={gold ? schema : { ...schema, fields: (schema.fields || []).filter((f) => !f.goldOnly) }} form={form} onChange={onChange} />
         )}
         {useSchemaForm && !schema && !schemaError && (
           <p className="muted">{t('actions.loading', { ns: 'common' })}</p>

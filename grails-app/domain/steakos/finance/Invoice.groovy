@@ -92,6 +92,15 @@ class Invoice implements NpubOwned, AccessControl, Classifiable, Attachable,
 	/** ACCRUAL invoice.issue journal (Dr AR / Cr Revenue). Null on CASH. */
 	Long issueJournalEntryId
 
+	/** Loose pointer to a sales order. Nullable. */
+	Long orderId
+
+	/** Loose pointer to a shipment. Nullable. */
+	Long shipmentId
+
+	/** Tax treatment code. Nullable. */
+	String taxTreatmentCode
+
 	static hasMany = [paymentOptions: PaymentOption, payments: Payment]
 
 	static constraints = {
@@ -126,6 +135,9 @@ class Invoice implements NpubOwned, AccessControl, Classifiable, Attachable,
 		settledAt nullable: true
 		referenceText nullable: true, maxSize: 2000
 		issueJournalEntryId nullable: true
+		orderId nullable: true
+		shipmentId nullable: true
+		taxTreatmentCode nullable: true, maxSize: 32
 	}
 
 	static mapping = {

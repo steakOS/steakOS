@@ -759,6 +759,22 @@
     "plannedDepth": {
       "title": "Notas de la hoja de ruta futura:",
       "body": "Las destrezas, las reglas, la memoria avanzada y el mercado posterior están planificados, no disponibles."
+    },
+    "switches": {
+      "title": "Interruptores de automatización",
+      "hint": "Cada interruptor está apagado hasta que usted lo enciende. Un agente redacta entonces un registro. Usted lo acepta en este escritorio y en Platform. Apagarlo detiene borradores nuevos. Los borradores aceptados permanecen. Aceptar no contabiliza dinero. Un mensaje a un interesado se envía al aceptarlo. La nota semanal de analítica solo se guarda.",
+      "sales": "Ventas — presupuesto de seguimiento",
+      "finance": "Finanzas — borrador de cruce",
+      "delivery": "Entrega — retraso en el envío",
+      "buyers": "Compras — reposición de una pieza en un sitio",
+      "production": "Producción — falta y reposición",
+      "aftersales": "Posventa — caso de servicio",
+      "quality": "Calidad — contención",
+      "strategy": "Estrategia — nota de una página",
+      "stakeholders": "Interesados — mensaje",
+      "analytics": "Analítica — nota semanal",
+      "on": "Encendido",
+      "off": "Apagado"
     }
   },
   "strategy": {

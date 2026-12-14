@@ -52,6 +52,7 @@ import ListSortHeader from '../components/ListSortHeader'
 import DeskShell from '../components/desk/DeskShell'
 import DeskNewFab from '../components/DeskNewFab'
 import ConfirmDialog from '../components/ConfirmDialog'
+import DeskSwitchBoard from '../components/DeskSwitchBoard'
 import useDeskKeyboard from '../hooks/useDeskKeyboard'
 import useNarrowViewport from '../hooks/useNarrowViewport'
 import useDeskMemory from '../hooks/useDeskMemory'
@@ -2303,6 +2304,7 @@ export default function AgentHub() {
         </p>
       )}
 
+      {gold && tab === 'agents' && <DeskSwitchBoard />}
       {(tab === 'agents' || tab === 'hitl') && (
         <div className="banner-info" role="status" style={{ marginBottom: '0.75rem' }}>
           <strong>

@@ -757,6 +757,22 @@
     "plannedDepth": {
       "title": "Ghi chú lộ trình tương lai:",
       "body": "Kỹ năng, quy tắc, bộ nhớ nâng cao và sàn giai đoạn sau là phần dự kiến, chưa có."
+    },
+    "switches": {
+      "title": "Công tắc tự động",
+      "hint": "Mỗi công tắc tắt cho đến khi bạn bật. Tác nhân soạn một bản ghi. Bạn chấp nhận trên bàn này và trên Platform. Tắt thì dừng bản nháp mới. Bản nháp đã chấp nhận vẫn còn. Chấp nhận không ghi sổ tiền. Tin nhắn cho bên liên quan được gửi khi chấp nhận. Ghi chú phân tích tuần chỉ được lưu.",
+      "sales": "Bán hàng — báo giá tiếp theo",
+      "finance": "Tài chính — bản nháp đối soát",
+      "delivery": "Giao hàng — trễ trên lô hàng",
+      "buyers": "Mua hàng — đặt lại một phần tại một nơi",
+      "production": "Sản xuất — thiếu và đặt lại",
+      "aftersales": "Hậu mãi — vụ dịch vụ",
+      "quality": "Chất lượng — khoanh vùng",
+      "strategy": "Chiến lược — ghi chú một trang",
+      "stakeholders": "Bên liên quan — tin nhắn",
+      "analytics": "Phân tích — ghi chú tuần",
+      "on": "Bật",
+      "off": "Tắt"
     }
   },
   "strategy": {
