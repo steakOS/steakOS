@@ -16,6 +16,7 @@
 package steakos.finance
 
 import grails.gorm.transactions.Transactional
+import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 
 /**
@@ -25,6 +26,7 @@ import groovy.util.logging.Slf4j
  * Missing / invalid rules block the money action (D8) — no hardcoded account fallback.
  */
 @Slf4j
+@CompileStatic
 class PostingEngineService {
 
     static final String EVENT_INVOICE_SETTLE = 'invoice.settle'
