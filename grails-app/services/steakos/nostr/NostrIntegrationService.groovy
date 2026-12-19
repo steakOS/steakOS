@@ -16,6 +16,8 @@
 package steakos.nostr
 
 import grails.gorm.transactions.Transactional
+import groovy.transform.CompileDynamic
+import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 import steakos.FieldEncryptionService
 import steakos.User
@@ -27,6 +29,7 @@ import steakos.configuration.LegalEntity
  * Levels: DEFERRED (0) | LOGIN_AUDIT (1) | LOGIN_AUDIT_NOTIFY (2).
  */
 @Slf4j
+@CompileStatic
 @Transactional
 class NostrIntegrationService {
 
@@ -360,6 +363,8 @@ class NostrIntegrationService {
         companyConfigService.put(npub, KEY_NUDGE, level == LEVEL_DEFERRED ? 'true' : 'false', CAT, 'boolean')
     }
 
+    /** GORM dynamic finder LegalEntity.findByNpubOwner. */
+    @CompileDynamic
     private boolean isDemo(String npub) {
         LegalEntity le = LegalEntity.findByNpubOwner(npub)
         return le != null && le.isDemo()
