@@ -16,6 +16,8 @@
 package steakos.payments
 
 import grails.gorm.transactions.Transactional
+import groovy.transform.CompileDynamic
+import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 import org.springframework.core.env.Environment
 import steakos.FieldEncryptionService
@@ -29,6 +31,7 @@ import steakos.configuration.LegalEntity
  * OI-BTC01: live BTCPay only when integration level is BTCPAY.
  */
 @Slf4j
+@CompileStatic
 @Transactional
 class PaymentSettingsService {
 
@@ -221,7 +224,11 @@ class PaymentSettingsService {
         return true
     }
 
-    /** True when the tenant npub belongs to a DEMO LegalEntity (or known showcase npub). */
+    /**
+     * True when the tenant npub belongs to a DEMO LegalEntity (or known showcase npub).
+     * GORM dynamic finder LegalEntity.findByNpubOwner.
+     */
+    @CompileDynamic
     boolean isDemoCompany(String npubOwner) {
         String npub = requireNpub(npubOwner)
         // Known showcase tenants — defend against stale kind=LIVE rows (OI-F01 / L5)
