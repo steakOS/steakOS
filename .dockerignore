@@ -1,0 +1,14 @@
+.git
+.github
+.gradle
+build
+dist
+docs
+node_modules
+**/.env
+**/.env.*
+.env*
+**/__pycache__
+**/*.py[cod]
+*.iml
+.idea
