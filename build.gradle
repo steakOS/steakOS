@@ -16,9 +16,9 @@
 buildscript {
     repositories {
         mavenCentral()
-        maven {
-            url = 'https://repo.grails.org/grails/restricted'
-        }
+        // publish-plugin:2.0.0 (grails-gradle-plugins → grails-publish) is not on Maven Central.
+        // The Gradle Plugin Portal serves it. repo.grails.org/grails/restricted is not required.
+        gradlePluginPortal()
     }
     dependencies {
         classpath platform("org.apache.grails:grails-bom:$grailsVersion")
@@ -42,9 +42,7 @@ apply plugin:"org.apache.grails.gradle.grails-gsp"
 
 repositories {
     mavenCentral()
-    maven {
-        url = 'https://repo.grails.org/grails/restricted'
-    }
+    gradlePluginPortal()
 }
 
 dependencies {
@@ -101,13 +99,17 @@ dependencies {
     testImplementation "org.apache.grails:grails-testing-support-web"
 }
 
-compileJava.options.release = 17
+// Java and Groovy bytecode both target 21 (installer, Docker, and README).
+compileJava.options.release = 21
 
-// GroovyCompile runs in a forked worker; give it enough heap on small machines
+// One GroovyCompile block. A second block used to override this heap to 1536m.
+// GroovyCompile runs in a forked worker; give it enough heap on small machines.
 tasks.withType(GroovyCompile).configureEach {
+    options.release = 21
     groovyOptions.fork = true
-    // Cap below earlyoom 10%-avail threshold on 8Gi lab hosts (2g workers get SIGTERM).
-    groovyOptions.forkOptions.memoryMaximumSize = '768m'
+    // 768m OOMs (Java heap space) on compileGroovy. Stay under the earlyoom
+    // 10%-avail threshold on 8Gi lab hosts (2g workers get SIGTERM).
+    groovyOptions.forkOptions.memoryMaximumSize = '1536m'
 }
 
 tasks.withType(Test).configureEach {
@@ -119,6 +121,13 @@ tasks.named('integrationTest').configure {
     systemProperty 'grails.env', 'test'
     // Failures should be visible; suite is opt-in (not part of check unless requested)
     outputs.upToDateWhen { false }
+}
+// Grails registers integrationTest on check. Drop that edge so `check` stays unit tests.
+tasks.named('check').configure {
+    dependsOn.removeAll { dep ->
+        def label = dep instanceof Task ? dep.name : dep.toString()
+        label.contains('integrationTest')
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -150,11 +159,6 @@ tasks.named('bootRun').configure {
             logger.lifecycle("Optional APM enabled → UI http://127.0.0.1:4000  (agent ${glowrootJar})")
         }
     }
-}
-
-tasks.withType(GroovyCompile).configureEach {
-    groovyOptions.fork = true
-    groovyOptions.forkOptions.memoryMaximumSize = '1536m'
 }
 
 // OI-V01 — embed build.version + build.time; keep Implementation-Version = project.version on bootJar

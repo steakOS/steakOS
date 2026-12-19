@@ -1,8 +1,25 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 The steakOS Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 /**
  * Structural key parity: EN vs target locale JSON trees.
- * Usage: node scripts/locale-parity.mjs --lang=es
+ * Usage: node scripts/locale-parity.mjs
+ *        node scripts/locale-parity.mjs --lang=es
  *        node scripts/locale-parity.mjs --lang=de --paths=src/locales
+ * With no --lang, every locale directory next to the base (en) is checked.
  */
 import fs from 'fs'
 import path from 'path'
@@ -41,23 +58,27 @@ function listJson(dir) {
   return fs.readdirSync(dir).filter((n) => n.endsWith('.json')).sort()
 }
 
-function main() {
-  const opts = parseArgs(process.argv.slice(2))
-  if (!opts.lang) {
-    console.error('Usage: node scripts/locale-parity.mjs --lang=es')
-    process.exit(1)
-  }
+function localeNames(root, base) {
+  const dir = path.join(FRONTEND_ROOT, root)
+  if (!fs.existsSync(dir)) return []
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name !== base)
+    .map((d) => d.name)
+    .sort()
+}
 
+function checkLang(opts, lang) {
   let drift = 0
   for (const root of opts.paths) {
     const baseDir = path.join(FRONTEND_ROOT, root, opts.base)
-    const langDir = path.join(FRONTEND_ROOT, root, opts.lang)
+    const langDir = path.join(FRONTEND_ROOT, root, lang)
     const baseFiles = listJson(baseDir)
     const langFiles = new Set(listJson(langDir))
 
     for (const name of baseFiles) {
       if (!langFiles.has(name)) {
-        console.error(`MISSING FILE ${root}/${opts.lang}/${name}`)
+        console.error(`MISSING FILE ${root}/${lang}/${name}`)
         drift++
         continue
       }
@@ -73,22 +94,45 @@ function main() {
         extra.slice(0, 8).forEach((k) => console.error(`  + ${k}`))
         drift += missing.length + extra.length
       } else {
-        console.log(`OK ${name} (${ke.size} keys)`)
+        console.log(`OK ${lang} ${name} (${ke.size} keys)`)
       }
     }
     for (const name of langFiles) {
       if (!baseFiles.includes(name)) {
-        console.error(`EXTRA FILE ${root}/${opts.lang}/${name}`)
+        console.error(`EXTRA FILE ${root}/${lang}/${name}`)
         drift++
       }
     }
+  }
+
+  return drift
+}
+
+function main() {
+  const opts = parseArgs(process.argv.slice(2))
+  const langs = opts.lang ? [opts.lang] : []
+  if (!langs.length) {
+    const seen = new Set()
+    for (const root of opts.paths) {
+      for (const name of localeNames(root, opts.base)) seen.add(name)
+    }
+    langs.push(...[...seen].sort())
+  }
+  if (!langs.length) {
+    console.error('Usage: node scripts/locale-parity.mjs [--lang=es]')
+    process.exit(1)
+  }
+
+  let drift = 0
+  for (const lang of langs) {
+    drift += checkLang(opts, lang)
   }
 
   if (drift) {
     console.error(`PARITY FAIL drift=${drift}`)
     process.exit(1)
   }
-  console.log(`PARITY OK lang=${opts.lang}`)
+  console.log(`PARITY OK lang=${langs.join(',')}`)
 }
 
 main()
