@@ -16,6 +16,8 @@
 package steakos.payments
 
 import grails.gorm.transactions.Transactional
+import groovy.transform.CompileDynamic
+import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 import steakos.finance.FinanceRevenueService
 import steakos.finance.Invoice
@@ -26,6 +28,7 @@ import steakos.finance.PaymentOption
  * Inbound → verify → re-fetch (BTCPay) → FinanceRevenueService.recordSettlement.
  */
 @Slf4j
+@CompileStatic
 class PaymentSettlementService {
 
     FinanceRevenueService financeRevenueService
@@ -169,7 +172,9 @@ class PaymentSettlementService {
 
     /**
      * Create inbound rail object for an issued invoice; updates PaymentOption URIs/external ids.
+     * Dynamic finders Invoice.findByIdAndNpubOwner and PaymentOption.findByInvoiceAndRail.
      */
+    @CompileDynamic
     @Transactional
     Map createInboundForInvoice(String npubOwner, Long invoiceId, Map fields = [:]) {
         String npub = requireNpub(npubOwner)
@@ -258,6 +263,8 @@ class PaymentSettlementService {
         settleInboundEvent(npub, event)
     }
 
+    /** GORM dynamic finder PaymentOption.findByNpubOwnerAndExternalInvoiceId. */
+    @CompileDynamic
     private Long findInvoiceIdByExternal(String npub, String externalId) {
         if (!externalId) return null
         PaymentOption opt = PaymentOption.findByNpubOwnerAndExternalInvoiceId(npub, externalId)
