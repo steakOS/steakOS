@@ -31,6 +31,55 @@ class SecretsStartupGuardSpec extends Specification {
         ProductionSecrets.problems(good, goodSalt, good, good).isEmpty()
     }
 
+    def "production startup fails when a secret is missing, short, or a dev default"() {
+        when:
+        new SecretsStartupGuard().postProcessEnvironment(envWith(null, goodSalt, good, good), null)
+
+        then:
+        thrown(IllegalStateException)
+
+        when:
+        new SecretsStartupGuard().postProcessEnvironment(envWith('short-secret', goodSalt, good, good), null)
+
+        then:
+        thrown(IllegalStateException)
+
+        when:
+        new SecretsStartupGuard().postProcessEnvironment(envWith(
+                'steakos-dev-only-change-me!!', 'a1b2c3d4e5f60718', 'steakos',
+                'dev-remember-me-key-not-for-production-use!!'), null)
+
+        then:
+        thrown(IllegalStateException)
+    }
+
+    def "production startup accepts strong unique secrets"() {
+        when:
+        new SecretsStartupGuard().postProcessEnvironment(envWith(good, goodSalt, good, good), null)
+
+        then:
+        notThrown(IllegalStateException)
+    }
+
+    def "a non-production environment does not refuse weak secrets"() {
+        when:
+        new SecretsStartupGuard().postProcessEnvironment(envWith(null, null, null, null, ['development']), null)
+
+        then:
+        notThrown(IllegalStateException)
+    }
+
+    private org.springframework.core.env.ConfigurableEnvironment envWith(
+            String password, String salt, String db, String remember, List<String> profiles = ['production']) {
+        def env = Stub(org.springframework.core.env.ConfigurableEnvironment)
+        env.activeProfiles >> (profiles as String[])
+        env.getProperty('steakos.encryption.password') >> password
+        env.getProperty('steakos.encryption.salt') >> salt
+        env.getProperty('dataSource.password') >> db
+        env.getProperty('steakos.security.rememberMeKey') >> remember
+        env
+    }
+
     private static String good = '0123456789abcdef0123456789abcdef'
     private static String goodSalt = '0123456789abcdef0123456789abcdef'
 }

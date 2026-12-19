@@ -41,10 +41,23 @@ final class BtcpayUrlValidator {
             throw new PaymentProviderException('btcpay.baseUrl must be http or https', 'CONFIG')
         }
         String host = uri.host
+        int port = uri.port
+        String path = uri.path ?: ''
         if (!host) {
-            throw new PaymentProviderException('btcpay.baseUrl missing host', 'CONFIG')
+            Map recovered = underscoreAuthority(uri.schemeSpecificPart)
+            if (!recovered) {
+                throw new PaymentProviderException('btcpay.baseUrl missing host', 'CONFIG')
+            }
+            host = recovered.host
+            port = recovered.port as int
+            path = recovered.path ?: ''
         }
         boolean listed = internalHosts?.any { String allowed -> allowed?.equalsIgnoreCase(host) }
+        // Java's URI leaves the host empty when the name contains '_'. That form is a
+        // Docker Compose name. Accept it only from the explicit allowlist.
+        if (host.contains('_') && !listed) {
+            throw new PaymentProviderException('btcpay.baseUrl host not allowed', 'SSRF')
+        }
         if (!listed) {
             if (scheme != 'https') {
                 throw new PaymentProviderException('btcpay.baseUrl must use https', 'CONFIG')
@@ -53,15 +66,14 @@ final class BtcpayUrlValidator {
                 throw new PaymentProviderException('btcpay.baseUrl host not allowed', 'SSRF')
             }
         }
-        String path = uri.path ?: ''
         if (path.endsWith('/')) {
             path = path.length() > 1 ? path[0..-2] : ''
         }
         String base = "${scheme}://${host}"
-        if (uri.port > 0) {
-            boolean defaultPort = (scheme == 'https' && uri.port == 443) || (scheme == 'http' && uri.port == 80)
-            if (!defaultPort || rawContainsExplicitPort(raw, uri.port)) {
-                base += ":${uri.port}"
+        if (port > 0) {
+            boolean defaultPort = (scheme == 'https' && port == 443) || (scheme == 'http' && port == 80)
+            if (!defaultPort || rawContainsExplicitPort(raw, port)) {
+                base += ":${port}"
             }
         }
         base += path
@@ -71,6 +83,27 @@ final class BtcpayUrlValidator {
     /** Test hook. Production uses DNS. */
     static Closure<List<InetAddress>> addressResolver = { String host ->
         InetAddress.getAllByName(host).toList()
+    }
+
+    /**
+     * Docker Compose service names may contain '_', which {@link URI#getHost()} drops.
+     * Returns null unless the authority is exactly that kind of hostname.
+     */
+    private static Map underscoreAuthority(String schemeSpecificPart) {
+        if (!schemeSpecificPart?.startsWith('//')) {
+            return null
+        }
+        String rest = schemeSpecificPart.substring(2)
+        def match = rest =~ /^([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)(?::(\d{1,5}))?(\/[^?#]*)?$/
+        if (!match.matches()) {
+            return null
+        }
+        String host = match.group(1)
+        if (!host.contains('_')) {
+            return null
+        }
+        int port = match.group(2) ? Integer.parseInt(match.group(2)) : -1
+        return [host: host, port: port, path: match.group(3) ?: '']
     }
 
     private static boolean rawContainsExplicitPort(String raw, int port) {

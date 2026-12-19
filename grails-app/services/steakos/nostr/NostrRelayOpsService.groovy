@@ -27,6 +27,7 @@ import groovy.util.logging.Slf4j
 class NostrRelayOpsService {
 
     NostrIntegrationService nostrIntegrationService
+    def grailsApplication
 
     /** Project root (grails-app/../..). */
     private File repoRoot() {
@@ -75,13 +76,44 @@ class NostrRelayOpsService {
 
     /**
      * Production does not download or compile a relay unless the operator opts in.
+     * {@code steakos.relay.selfInstall} applies only outside production.
+     * {@code STEAKOS_RELAY_SELF_INSTALL=true} or {@code 1} is the production opt-in.
      */
     private boolean selfInstallAllowed() {
-        String flag = System.getenv('STEAKOS_RELAY_SELF_INSTALL')?.trim()
+        return allowSelfInstall(
+                System.getenv('STEAKOS_RELAY_SELF_INSTALL'),
+                configuredSelfInstall(),
+                steakos.security.ProductionSecrets.productionFlag()
+        )
+    }
+
+    static boolean allowSelfInstall(String envFlag, Boolean configured, boolean production) {
+        String flag = envFlag?.trim()
         if (flag) {
             return flag == 'true' || flag == '1'
         }
-        return !steakos.security.ProductionSecrets.productionFlag()
+        if (production) {
+            return false
+        }
+        if (configured != null) {
+            return configured.booleanValue()
+        }
+        return true
+    }
+
+    private Boolean configuredSelfInstall() {
+        def value = grailsApplication?.config?.steakos?.relay?.selfInstall
+        if (value == null) {
+            return null
+        }
+        if (value instanceof Boolean) {
+            return value
+        }
+        String text = value.toString().trim()
+        if (!text) {
+            return null
+        }
+        return text == 'true' || text == '1'
     }
 
     /**

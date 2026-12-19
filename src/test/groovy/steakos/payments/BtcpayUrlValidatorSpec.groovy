@@ -45,6 +45,22 @@ class BtcpayUrlValidatorSpec extends Specification {
                 'http://btcpay.internal:23000'
     }
 
+    def "allows an underscore Docker hostname only when it is allowlisted"() {
+        expect:
+        BtcpayUrlValidator.validateAndNormalize(
+                'http://btcpayserver_server_1:49392',
+                ['BTCPayServer_Server_1']) == 'http://btcpayserver_server_1:49392'
+    }
+
+    def "rejects an underscore hostname that is not allowlisted"() {
+        when:
+        BtcpayUrlValidator.validateAndNormalize('https://btcpayserver_server_1', ['other.host'])
+
+        then:
+        def e = thrown(PaymentProviderException)
+        e.code == 'SSRF'
+    }
+
     def "rejects a name that resolves to a private address"() {
         given:
         BtcpayUrlValidator.addressResolver = { String host ->

@@ -78,7 +78,8 @@ grails.plugin.springsecurity.controllerAnnotations.staticRules = [
 	[pattern: '/api/auth/nostr/**', access: ['permitAll']],
 	[pattern: '/api/finance/treasury/webhook/btcpay', access: ['permitAll']],
 	[pattern: '/api/**',         access: ['IS_AUTHENTICATED_REMEMBERED']],
-	// Homepage requires login
+	// Homepage requires login once setup is complete.
+	// Before that, FirstRunEntryFilter sends GET / and /index to /tour/ (or /setup).
 	[pattern: '/',               access: ['IS_AUTHENTICATED_REMEMBERED']],
 	[pattern: '/index',          access: ['IS_AUTHENTICATED_REMEMBERED']],
 	[pattern: '/index.gsp',      access: ['IS_AUTHENTICATED_REMEMBERED']],

@@ -76,7 +76,9 @@ steakos:
         wipe:
             enabled: false
     relay:
-        selfInstall: false
+        # Off unless an environment block or STEAKOS_RELAY_SELF_INSTALL says otherwise.
+        # Production ignores this flag. Set STEAKOS_RELAY_SELF_INSTALL=true to opt in.
+        selfInstall: ${STEAKOS_RELAY_SELF_INSTALL:false}
     frontend:
         url: ${STEAKOS_FRONTEND_URL:http://localhost:9001}
     # Product release stamp — docs/versions/VERSIONS.md (V1–V7)
@@ -201,7 +203,7 @@ environments:
                 wipe:
                     enabled: true
             relay:
-                selfInstall: true
+                selfInstall: ${STEAKOS_RELAY_SELF_INSTALL:true}
         dataSource:
             dbCreate: update
             password: ${STEAKOS_DB_PASSWORD:steakos}
@@ -222,7 +224,7 @@ environments:
                 wipe:
                     enabled: true
             relay:
-                selfInstall: true
+                selfInstall: ${STEAKOS_RELAY_SELF_INSTALL:true}
         dataSource:
             dbCreate: update
             password: ${STEAKOS_DB_PASSWORD:steakos}
@@ -245,7 +247,7 @@ environments:
                 wipe:
                     enabled: ${STEAKOS_MAINTENANCE_WIPE:false}
             relay:
-                selfInstall: false
+                selfInstall: ${STEAKOS_RELAY_SELF_INSTALL:false}
         dataSource:
             dbCreate: none
             jmxExport: false
