@@ -265,7 +265,7 @@ export default function ScmDesk({ desk = 'buyers' }) {
   const [lotPage, setLotPage] = useState({ max: 25, offset: 0, total: 0 })
   const [goodsPage, setGoodsPage] = useState({ max: 25, offset: 0, total: 0 })
   const [servicesPage, setServicesPage] = useState({ max: 25, offset: 0, total: 0 })
-  const [vendorOptions, setVendorOptions] = useState([])
+  const [_vendorOptions, setVendorOptions] = useState([])
   /** Picker options for PO/lot/production forms (not paged main list). */
   const [productOptions, setProductOptions] = useState([])
   const [poSort, setPoSort] = useState('id')

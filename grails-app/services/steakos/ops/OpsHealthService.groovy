@@ -31,12 +31,17 @@ class OpsHealthService {
 
     /** Liveness: process is up. No dependency waits. */
     Map liveness() {
+        livenessBody(versionStamp(), configuredTier(), ManagementFactoryUptime.uptimeMs())
+    }
+
+    /** Public /api/health body. No database and no secrets. */
+    static Map livenessBody(String version, String tier, long uptimeMs) {
         [
             status : 'UP',
-            version: versionStamp(),
-            tier   : configuredTier(),
+            version: version,
+            tier   : tier,
             checks : [
-                process: [status: 'UP', uptimeMs: ManagementFactoryUptime.uptimeMs()],
+                process: [status: 'UP', uptimeMs: uptimeMs],
             ],
         ]
     }

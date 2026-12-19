@@ -7,14 +7,13 @@
  *   STEAKOS_E2E_USER=admin STEAKOS_E2E_PASSWORD=… npm run test:e2e
  */
 import { test, expect } from '@playwright/test'
-
-const USER = process.env.STEAKOS_E2E_USER || 'admin'
-const PASS = process.env.STEAKOS_E2E_PASSWORD || 'Schn1tz3l3ck3$'
+import { e2eCredentials } from './env.js'
 
 async function login(page) {
+  const { username, password } = e2eCredentials()
   await page.goto('/login/auth', { waitUntil: 'domcontentloaded' })
-  await page.locator('#username, input[name="username"]').first().fill(USER)
-  await page.locator('#password, input[name="password"]').first().fill(PASS)
+  await page.locator('#username, input[name="username"]').first().fill(username)
+  await page.locator('#password, input[name="password"]').first().fill(password)
   await page.locator('#submit, button[type="submit"]').first().click()
   await page.waitForURL(/\/(dashboard|work|sales|app)/, { timeout: 45_000 })
 }
@@ -74,7 +73,6 @@ test.describe('Nielsen DeskShell smoke', () => {
     await page.goto('/sales?tab=quotes', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('.desk-shell')).toBeVisible({ timeout: 30_000 })
     // Full create form should not dominate cold open
-    const createExpanded = page.locator('#desk-create, .desk-shell-create')
     const collapsed = page.locator('.desk-new-collapsed')
     if (await collapsed.count()) {
       await expect(collapsed.first()).toBeVisible()

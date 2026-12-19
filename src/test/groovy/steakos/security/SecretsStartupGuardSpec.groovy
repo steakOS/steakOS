@@ -53,6 +53,22 @@ class SecretsStartupGuardSpec extends Specification {
         thrown(IllegalStateException)
     }
 
+    def "a salt that is not hex fails"() {
+        expect:
+        !ProductionSecrets.problems(good, 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', good, good).isEmpty()
+    }
+
+    def "the startup refusal does not echo the secret"() {
+        when:
+        new SecretsStartupGuard().postProcessEnvironment(envWith(
+                'steakos-dev-only-change-me!!', goodSalt, good, good), null)
+
+        then:
+        def e = thrown(IllegalStateException)
+        !e.message.contains('steakos-dev-only')
+        e.message.contains('STEAKOS_FIELD_ENCRYPTION_PASSWORD')
+    }
+
     def "production startup accepts strong unique secrets"() {
         when:
         new SecretsStartupGuard().postProcessEnvironment(envWith(good, goodSalt, good, good), null)

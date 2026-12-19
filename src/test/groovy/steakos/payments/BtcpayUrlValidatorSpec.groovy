@@ -75,6 +75,32 @@ class BtcpayUrlValidatorSpec extends Specification {
         e.code == 'SSRF'
     }
 
+    def "rejects a blank address"() {
+        when:
+        BtcpayUrlValidator.validateAndNormalize('  ')
+
+        then:
+        def e = thrown(PaymentProviderException)
+        e.code == 'CONFIG'
+    }
+
+    def "rejects a non-allowlisted underscore host before DNS"() {
+        given:
+        boolean lookedUp = false
+        BtcpayUrlValidator.addressResolver = { String host ->
+            lookedUp = true
+            [InetAddress.getByAddress(host, [1, 2, 3, 4] as byte[])]
+        }
+
+        when:
+        BtcpayUrlValidator.validateAndNormalize('https://not_on_the_list')
+
+        then:
+        def e = thrown(PaymentProviderException)
+        e.code == 'SSRF'
+        !lookedUp
+    }
+
     def "rejects non-http schemes"() {
         when:
         BtcpayUrlValidator.validateAndNormalize('ftp://pay.example.com')

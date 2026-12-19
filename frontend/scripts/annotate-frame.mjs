@@ -128,7 +128,6 @@ export function annotateFrame(rawPath, outPath, { step, title, hint, cx = 720, c
 
 function annotateWithCaptionComposite(rawPath, outPath, { step, title, hint, cx, cy, bx, by, bubbleW }) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'steakos-ann-'))
-  const bar = path.join(tmp, 'bar.png')
   const bub = path.join(tmp, 'bub.png')
   const base = path.join(tmp, 'base.png')
 

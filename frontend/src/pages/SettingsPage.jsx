@@ -29,8 +29,6 @@ import { defaultDesks, optionalFor, spineFor } from '../config/deskCatalog'
 import { isGoldMetal } from '../utils/silverSurfaces'
 import WhatsAppNotifyBlock from '../components/WhatsAppNotifyBlock'
 
-const L2_WARN_DISMISS_KEY = 'steakos.btcLevel2WarnDismissed'
-
 /**
  * System → Settings: locale, company, demos, currencies, tax, desks, setup status.
  */
@@ -47,12 +45,7 @@ export default function SettingsPage() {
   const [companyBusy, setCompanyBusy] = useState(false)
   const [companyMsg, setCompanyMsg] = useState(null)
   const [seedMsg, setSeedMsg] = useState(null)
-  const [agentTokens, setAgentTokens] = useState([])
-  const [agentUsername, setAgentUsername] = useState('HiveA:bookkeeper')
-  const [agentLabel, setAgentLabel] = useState('olympus primary')
-  const [agentHost, setAgentHost] = useState('olympus')
-  const [mintedToken, setMintedToken] = useState(null)
-  const [agentMsg, setAgentMsg] = useState(null)
+  const [_agentTokens, setAgentTokens] = useState([])
   const [isAdmin, setIsAdmin] = useState(false)
   const [deskSelection, setDeskSelection] = useState(null)
   const [deskBusy, setDeskBusy] = useState(false)
@@ -67,24 +60,14 @@ export default function SettingsPage() {
   const [defaultTaxCode, setDefaultTaxCode] = useState('')
   const [taxMsg, setTaxMsg] = useState(null)
   const [taxBusy, setTaxBusy] = useState(false)
-  const [btcLevel, setBtcLevel] = useState(null)
-  const [btcMsg, setBtcMsg] = useState(null)
-  const [btcBusy, setBtcBusy] = useState(false)
-  const [btcForm, setBtcForm] = useState({
+  const [_btcLevel, setBtcLevel] = useState(null)
+  const [_btcForm, setBtcForm] = useState({
     level: 'DEFERRED',
     receiveAddress: '',
     receiveAddressLabel: '',
     ceoTrainingAck: false,
     confirmDowngrade: false,
   })
-  const [l2WarnDismissed, setL2WarnDismissed] = useState(() => {
-    try {
-      return sessionStorage.getItem(L2_WARN_DISMISS_KEY) === '1'
-    } catch {
-      return false
-    }
-  })
-
   const loadCurrencies = async () => {
     try {
       const [cat, iu] = await Promise.all([currenciesApi.list(), currenciesApi.inUse()])

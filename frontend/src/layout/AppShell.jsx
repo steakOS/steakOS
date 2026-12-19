@@ -38,7 +38,7 @@ import {
   Bot,
 } from 'lucide-react'
 import { domainGroups } from '../config/domainRegistry'
-import { deskAllowed, deskForPath, PACKAGE_DESK } from '../config/deskCatalog'
+import { deskAllowed, PACKAGE_DESK } from '../config/deskCatalog'
 import { setupApi, versionApi, meApi, agentsApi } from '../api/client'
 import HelpDrawer from '../components/HelpDrawer'
 import CommandPalette from '../components/CommandPalette'

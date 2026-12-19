@@ -42,7 +42,6 @@ import PendingContentComposer, {
 } from '../components/PendingContentComposer'
 import MoneyHint from '../components/MoneyHint'
 import TaskAssigneeSelect from '../components/TaskAssigneeSelect'
-import { humanizeLabel } from '../utils/humanize'
 import { domainGroupLabel, domainResourceLabel } from '../utils/domainLabels'
 import { isContentCompanionHost } from '../utils/contentCompanion'
 

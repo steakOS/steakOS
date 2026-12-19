@@ -457,12 +457,6 @@ export default function AfterSalesDesk() {
   const resetQueues = queuesReg.reset
   const resetSatisfaction = satisfactionReg.reset
 
-  const customerLabel = (c) => {
-    if (!c) return '—'
-    const kind = c.customerKind ? ` (${c.customerKind})` : ''
-    return `${c.name}${kind}`
-  }
-
   const customerNameById = (id) => {
     if (id == null || id === '') return null
     const c =
@@ -1331,8 +1325,6 @@ export default function AfterSalesDesk() {
     if (tab === 'satisfaction') return t('aftersales.newSatisfaction')
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
-
-  const hasSelection = false
 
   const helpContext = useMemo(() => {
     const processCode = tab === 'rmas' ? 'AS_RMA' : 'AS_INQUIRY'

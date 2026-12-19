@@ -426,16 +426,6 @@ export default function DomainList() {
     [pkg, resource, sort, order, onSortChange],
   )
 
-  const deskOpenHref = useCallback(
-    (rowId) =>
-      deskHref({
-        deskPath,
-        defaultTab,
-        id: rowId,
-      }),
-    [deskPath, defaultTab],
-  )
-
   const deskNewHref = useMemo(
     () =>
       deskHref({
@@ -449,11 +439,6 @@ export default function DomainList() {
   const deskTabHref = useMemo(
     () => deskHref({ deskPath, defaultTab }),
     [deskPath, defaultTab],
-  )
-
-  const domainFormHref = useCallback(
-    (rowId) => `/domains/${pkg}/${resource}/${rowId}${listQuerySuffix}`,
-    [pkg, resource, listQuerySuffix],
   )
 
   const domainNewHref = useMemo(

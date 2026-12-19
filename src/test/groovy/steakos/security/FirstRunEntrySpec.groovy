@@ -39,6 +39,12 @@ class FirstRunEntrySpec extends Specification {
         FirstRunEntry.redirectPath('GET', '/index', true, false) == null
     }
 
+    def 'a query string on the homepage still goes to the tour'() {
+        expect:
+        FirstRunEntry.redirectPath('GET', '/?next=/admin', false, true) == '/tour/'
+        FirstRunEntry.redirectPath('GET', '/index?x=1', false, true) == '/tour/'
+    }
+
     def 'other paths and methods are not redirected'() {
         expect:
         FirstRunEntry.redirectPath('POST', '/', false, true) == null

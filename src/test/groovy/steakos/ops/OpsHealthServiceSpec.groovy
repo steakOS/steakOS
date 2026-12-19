@@ -15,4 +15,17 @@ class OpsHealthServiceSpec extends Specification {
         OpsHealthService.resolveReportedTier(null, null, '') == TemplateTiers.BRONZE
         OpsHealthService.resolveReportedTier('', '', 'silver') == TemplateTiers.SILVER
     }
+
+    def "api health body is up and does not carry a secret"() {
+        when:
+        Map body = OpsHealthService.livenessBody('unknown', 'BRONZE', 12L)
+
+        then:
+        body.status == 'UP'
+        body.version == 'unknown'
+        body.tier == 'BRONZE'
+        body.checks.process.status == 'UP'
+        body.checks.process.uptimeMs == 12L
+        !body.keySet().any { String.valueOf(it).toLowerCase().contains('password') }
+    }
 }

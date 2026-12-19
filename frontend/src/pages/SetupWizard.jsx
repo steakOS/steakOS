@@ -427,29 +427,6 @@ export default function SetupWizard() {
     load()
   }, [load])
 
-  // Family sets aligned to TemplateTiers / PLUGINS.md §8 (operator ladder)
-  const defaultFamiliesByTier = useMemo(
-    () => ({
-      BRONZE: [
-        'core', 'sales', 'scm', 'finance', 'delivery', 'aftersales', 'capability', 'agents',
-        'human', 'digital',
-        'strategy', 'development', 'asset',
-      ],
-      SILVER: [
-        'core', 'sales', 'scm', 'finance', 'delivery', 'aftersales', 'capability', 'agents',
-        'human', 'digital',
-        'strategy', 'development', 'asset',
-        'grrc', 'stakeholder',
-      ],
-      GOLD: [
-        'core', 'sales', 'scm', 'delivery', 'aftersales', 'human', 'digital',
-        'finance', 'capability', 'agents',
-        'strategy', 'development', 'asset', 'grrc', 'stakeholder',
-      ],
-    }),
-    [],
-  )
-
   const chosenDesks = useMemo(() => {
     if (Array.isArray(draft.enabledDesks) && draft.enabledDesks.length) {
       const allowed = new Set(defaultDesks(draft.templateTier))
