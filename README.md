@@ -1,4 +1,4 @@
-SMB R2.0 V0.3.9
+SMB R2.0 V0.3.10
 
 # steakOS
 
@@ -124,6 +124,8 @@ winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 **V0.3.8** A new installation loads a schema that matches this version. An older database receives the missing tables and columns, including type codes, the customer parent, and address roles. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 **V0.3.9** A customer can also be a vendor, an employee, or a stakeholder. Buyers, People, and Stakeholders can open that same customer. A quote can hold a configuration note and a bill pointer. Invoices, assets, initiatives, and gates can point at related records. Agent drafts for a quote, a case, or a reorder run only when that company switch is on. Gold features are an alpha development preview. Gold level is not yet for general availability.
+
+**V0.3.10** The program is built with Java 21. Before setup is finished, the home page opens the tour. A payment server name that contains an underscore is accepted only when it is on the allowlist. The books, payments, sign-in, and Nostr code are checked when the program is compiled. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 ---
 
