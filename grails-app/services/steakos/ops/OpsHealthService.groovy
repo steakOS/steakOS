@@ -12,6 +12,7 @@ import steakos.configuration.TemplateTiers
 import steakos.version.ProductVersionService
 
 import javax.sql.DataSource
+import org.flywaydb.core.Flyway
 import java.nio.file.FileStore
 import java.nio.file.Files
 import java.nio.file.Path
@@ -28,6 +29,7 @@ class OpsHealthService {
     DataSource dataSource
     ProductVersionService productVersionService
     def grailsApplication
+    Flyway flyway
 
     /** Liveness: process is up. No dependency waits. */
     Map liveness() {
@@ -54,7 +56,7 @@ class OpsHealthService {
         Map checks = [:]
         checks.postgres = checkPostgres()
         checks.disk = checkDisk()
-        checks.migrations = [status: 'UP', note: 'Flyway/GORM assumed applied at boot']
+        checks.migrations = checkMigrations()
         checks.btcpay = stubDep('btcpay', 'steakos.observability.health.btcpay')
         checks.nostrRelay = stubDep('nostrRelay', 'steakos.observability.health.nostrRelay')
         checks.backup = stubBackup()
@@ -68,6 +70,29 @@ class OpsHealthService {
             tier   : configuredTier(),
             checks : checks,
         ]
+    }
+
+    /**
+     * Same keys as before (status, note). The note names the applied Flyway version
+     * when the bean is present. A missing bean keeps the previous note.
+     */
+    private Map checkMigrations() {
+        if (flyway == null) {
+            return [status: 'UP', note: 'Flyway/GORM assumed applied at boot']
+        }
+        try {
+            def info = flyway.info()
+            String at = info.current()?.version?.toString() ?: 'none'
+            int pending = info.pending()?.length ?: 0
+            boolean failed = info.all()?.any { String.valueOf(it.state).contains('FAILED') }
+            if (failed) {
+                return [status: 'DOWN', note: "Flyway failed at ${at}; ${pending} pending"]
+            }
+            return [status: 'UP', note: "Flyway ${at} applied; ${pending} pending"]
+        } catch (Exception e) {
+            log.warn('health migrations: {}', e.message)
+            return [status: 'UP', note: 'Flyway info unavailable']
+        }
     }
 
     private Map checkPostgres() {
