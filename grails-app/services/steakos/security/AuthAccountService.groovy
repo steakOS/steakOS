@@ -5,6 +5,8 @@ package steakos.security
 
 import grails.gorm.transactions.Transactional
 import grails.plugin.springsecurity.SpringSecurityService
+import groovy.transform.CompileDynamic
+import groovy.transform.CompileStatic
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import groovy.util.logging.Slf4j
@@ -18,6 +20,7 @@ import steakos.configuration.UserCompanyMembership
  * AUTH01–04 account helpers: TOTP enrol, users for CEO, roles.
  */
 @Slf4j
+@CompileStatic
 @Transactional
 class AuthAccountService {
 
@@ -30,6 +33,8 @@ class AuthAccountService {
     SpringSecurityService springSecurityService
     steakos.configuration.CompanyContextService companyContextService
 
+    /** GORM dynamic finder Role.findByAuthority. */
+    @CompileDynamic
     Role ensureRole(String authority) {
         Role r = Role.findByAuthority(authority)
         if (!r) {
@@ -38,10 +43,14 @@ class AuthAccountService {
         r
     }
 
+    /** GORM dynamic finder User.findByUsername. */
+    @CompileDynamic
     User findByUsername(String username) {
         User.findByUsername(username?.trim())
     }
 
+    /** GORM dynamic finder User.findByNpub. */
+    @CompileDynamic
     User findByNpub(String npub) {
         if (!npub?.trim()) return null
         User.findByNpub(npub.trim())
@@ -125,6 +134,8 @@ class AuthAccountService {
         return false
     }
 
+    /** SpringSecurityService.passwordEncoder is untyped; encode is duck-typed. */
+    @CompileDynamic
     private List<String> hashRecoveryCodes(List<String> codes) {
         def encoder = springSecurityService?.passwordEncoder
         codes.collect { String plain ->
@@ -132,6 +143,8 @@ class AuthAccountService {
         }
     }
 
+    /** SpringSecurityService.passwordEncoder is untyped; matches is duck-typed. */
+    @CompileDynamic
     private boolean consumeRecoveryCode(User user, String code) {
         if (!user.totpRecoveryCodes || !code) return false
         String normalized = code.trim()
@@ -164,6 +177,8 @@ class AuthAccountService {
         user.save(failOnError: true, flush: true)
     }
 
+    /** GORM dynamic finders User.findByUsername and UserRole.findByUserAndRole. */
+    @CompileDynamic
     User createOrUpdateUser(String username, String password, List<String> authorities, String displayName = null) {
         String u = username?.trim()?.toLowerCase()
         if (!u || !password) {
@@ -242,8 +257,10 @@ class AuthAccountService {
     /**
      * Permanently delete every login with {@code enabled=false}.
      * Clears user_role, company memberships, and agent API tokens first.
+     * GORM dynamic finder User.findAllByEnabled.
      * @param skipUserId optional current principal — never delete yourself even if disabled
      */
+    @CompileDynamic
     Map deleteDisabledUsers(Long skipUserId = null) {
         List<User> victims = User.findAllByEnabled(false, [sort: 'username']) as List<User>
         List<Map> deleted = []
