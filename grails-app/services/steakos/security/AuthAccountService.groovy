@@ -61,9 +61,10 @@ class AuthAccountService {
         if (!id) {
             throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
         }
-        // The wizard loads the user, then saves it in a later call. A stale version
-        // makes "update user where id=? and version=?" match 0 rows.
-        User.withNewTransaction {
+        // The wizard and the security context already hold this user. Saving a copy
+        // in a new transaction, then flushing the old copy, matches 0 rows.
+        detachUser(user)
+        Map result = User.withNewTransaction {
             User managed = User.get(id)
             if (!managed) {
                 throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
@@ -81,6 +82,8 @@ class AuthAccountService {
                     username : managed.username
             ]
         }
+        detachUser(user)
+        result
     }
 
     Map confirmTotpEnrol(User user, String code) {
@@ -88,7 +91,8 @@ class AuthAccountService {
         if (!id) {
             throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
         }
-        User.withNewTransaction {
+        detachUser(user)
+        Map result = User.withNewTransaction {
             User managed = User.get(id)
             if (!managed) {
                 throw new IllegalArgumentException('Create the account (save passwords) before setting up the authenticator')
@@ -105,6 +109,23 @@ class AuthAccountService {
             managed.totpRecoveryCodes = JsonOutput.toJson(hashRecoveryCodes(codes))
             managed.save(failOnError: true, flush: true)
             [ok: true, recoveryCodes: codes]
+        }
+        detachUser(user)
+        result
+    }
+
+    /** Drop a stale user so the outer request does not write it again. */
+    private static void detachUser(User user) {
+        if (!user) return
+        try {
+            user.discard()
+        } catch (ignored) {
+        }
+        try {
+            User.withSession { session ->
+                if (session.contains(user)) session.evict(user)
+            }
+        } catch (ignored) {
         }
     }
 

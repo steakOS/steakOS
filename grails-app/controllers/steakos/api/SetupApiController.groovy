@@ -546,12 +546,14 @@ class SetupApiController {
         try {
             Map body = (request.JSON as Map) ?: [:]
             User target = setupOperator(body.username as String)
-            Map result = authAccountService.confirmTotpEnrol(target, body.code as String)
+            String username = target.username
             Collection auths = target.authorities*.authority ?: []
+            target.discard()
+            Map result = authAccountService.confirmTotpEnrol(target, body.code as String)
             boolean setupAdmin = auths.contains('ROLE_ADMIN') && !auths.contains('ROLE_CEO')
-            if (setupAdmin || target.username == 'admin') {
+            if (setupAdmin || username == 'admin') {
                 try {
-                    springSecurityService?.reauthenticate(target.username)
+                    springSecurityService?.reauthenticate(username)
                 } catch (ignored) {
                 }
                 session?.setAttribute(steakos.security.TotpGateFilter.SESSION_TOTP_OK, Boolean.TRUE)
