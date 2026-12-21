@@ -18,7 +18,6 @@ import { Link, Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { setupApi, capabilityApi, meApi, authApi } from '../api/client'
 import { allowsSilverSurfaces, normalizeMetalTier } from '../utils/silverSurfaces'
-import WhatsAppNotifyBlock from '../components/WhatsAppNotifyBlock'
 
 /**
  * System → Configuration (danger zone).
@@ -497,20 +496,6 @@ export default function ConfigurationPage() {
             </p>
           )}
         </div>
-      )}
-
-      {currentTier === 'GOLD' && (
-        <WhatsAppNotifyBlock
-          messaging={status?.messaging}
-          onSaved={(st) => {
-            if (!st) return
-            setStatus(st)
-            setMessagingDraft({
-              emailEnabled: !!st.messaging?.emailEnabled,
-              telegramEnabled: !!st.messaging?.telegramEnabled,
-            })
-          }}
-        />
       )}
 
       <div className="card" style={{ marginTop: 16 }}>

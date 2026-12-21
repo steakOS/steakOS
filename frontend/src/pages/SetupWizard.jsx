@@ -219,6 +219,7 @@ export default function SetupWizard() {
   const [check, setCheck] = useState(null)
   /** 'wizard' | 'celebration' — celebration is post-complete, no further apply */
   const [phase, setPhase] = useState(() => (hasCelebrationFlag() ? 'celebration' : 'wizard'))
+  const [hermesPrompt, setHermesPrompt] = useState('')
   const skippedTourStep = useRef(false)
 
   useEffect(() => {
@@ -391,6 +392,9 @@ export default function SetupWizard() {
           merged.hrPrivacyAcknowledged = !!(
             merged.hrPrivacyAcknowledged || prev.hrPrivacyAcknowledged
           )
+          if (st.hermesAgentAi != null && merged.hermesAgentAi == null) {
+            merged.hermesAgentAi = !!st.hermesAgentAi
+          }
           return merged
         })
       } else {
@@ -404,6 +408,7 @@ export default function SetupWizard() {
               ...defaultMessagingFlags(),
               ...(st.messaging && typeof st.messaging === 'object' ? st.messaging : {}),
             },
+            hermesAgentAi: !!st.hermesAgentAi,
           }
         })
       }
@@ -915,16 +920,18 @@ export default function SetupWizard() {
           : applyTierUpper === 'SILVER' || applyTierUpper === 'IRON'
             ? { sales: 'ADVANCED', finance: 'ADVANCED' }
             : defaultPluginDepthForTier(applyTier)
-      await setupApi.apply({
+      const applied = await setupApi.apply({
         ...draft,
         templateTier: applyTier,
         enabledDesks: chosenDesks,
         enabledFamilies: familiesFromDesks(chosenDesks),
         pluginDepth: applyDepth,
         messaging,
+        hermesAgentAi: !!draft.hermesAgentAi,
         seedCoa: draft.seedCoa,
         accountingMode: draft.accountingMode || 'CASH',
       })
+      if (applied?.result?.hermes?.prompt) setHermesPrompt(applied.result.hermes.prompt)
       const report = await setupApi.check()
       setCheck(report)
       const done = await setupApi.complete({ seedDemo: draft.seedDemo !== false })
@@ -1021,6 +1028,15 @@ export default function SetupWizard() {
               </dl>
             </div>
 
+            {hermesPrompt ? (
+              <div style={{ textAlign: 'left', marginTop: '1rem' }}>
+                <p>
+                  Paste this into Hermes on this machine, or on another machine that can reach steakOS.
+                  The token is shown once.
+                </p>
+                <textarea readOnly className="mono" value={hermesPrompt} rows={12} style={{ width: '100%' }} />
+              </div>
+            ) : null}
             <p className="setup-finale-cta-copy">
               {t('celebration.ctaCopy', { defaultValue: 'Fire up the grill.' })}
             </p>
@@ -2077,6 +2093,30 @@ export default function SetupWizard() {
                   'Create demo companies (Orange Steak House, Heard & Cook Architects, 21 Toys Co. — separate from your live company)',
               })}
             </label>
+            <label className="setup-check">
+              <input
+                type="checkbox"
+                checked={!!draft.hermesAgentAi}
+                onChange={(e) => patch({ hermesAgentAi: e.target.checked })}
+              />
+              Hermes Agent AI is used
+            </label>
+            {draft.hermesAgentAi ? (
+              <div className="muted" style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>
+                <p>
+                  Install Hermes on this machine, or on another machine that can reach this steakOS.
+                  Finish setup to receive a one-time prompt. Paste that prompt into Hermes. It creates
+                  a bot named BBQbot unless you rename it, asks which channel to use, and stores the
+                  Coordinator token.
+                </p>
+                <p>After steakOS is up:</p>
+                <ol>
+                  <li>Say hello to the bot on the channel you chose.</li>
+                  <li>Ask something only steakOS knows, such as how many customers are open.</li>
+                  <li>Open the Coordinator window and send a line. The same bot answers there.</li>
+                </ol>
+              </div>
+            ) : null}
             {needsHrPrivacyAck && (
               <div className="setup-privacy-box" style={{ marginTop: '1.25rem', padding: '0.85rem', border: '1px solid var(--border, #ccc)', borderRadius: 8 }}>
                 <h2 style={{ fontSize: '1rem', marginTop: 0 }}>
@@ -2486,6 +2526,8 @@ export default function SetupWizard() {
                   </dd>
                 </>
               )}
+              <dt>Hermes Agent AI is used</dt>
+              <dd>{draft.hermesAgentAi ? t('yes', { ns: 'common' }) : t('no', { ns: 'common' })}</dd>
               <dt>{t('books.title', { defaultValue: 'Finance books' })}</dt>
               <dd>
                 {(draft.accountingMode || 'CASH') === 'ACCRUAL'
@@ -2494,6 +2536,15 @@ export default function SetupWizard() {
                 {' · COA '}
                 {draft.seedCoa ? t('yes', { ns: 'common' }) : t('no', { ns: 'common' })}
               </dd>
+              {draft.hermesAgentAi ? (
+                <>
+                  <dt>Hermes test</dt>
+                  <dd>
+                    After steakOS is up: say hello on the channel, ask how many customers are open,
+                    then send a line in the Coordinator window.
+                  </dd>
+                </>
+              ) : null}
               <dt>Accounts</dt>
               <dd>
                 {draft.adminUsername || 'admin'}

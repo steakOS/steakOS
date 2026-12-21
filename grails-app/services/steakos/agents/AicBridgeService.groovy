@@ -18,9 +18,14 @@ import steakos.core.Task
 class AicBridgeService {
 
     static final String AGENT_KEY = 'aic'
+    static final String CATCH_ALL_KEY = 'catch-all'
     static final String SCREEN_NAME = 'Coordinator'
+    static final String FOLLOW = 'Anything else?'
+    static final String CONFIGURE = 'Hermes is not connected. Configure the Hermes agent connection on Integrations first, then send this again.'
+    static final String OFFER = 'This needs more time than a reply. May I add it to the task list? Reply yes to add it.'
     static final String KEY_BASE_URL = 'hermes.baseUrl'
     static final String KEY_LIVE = 'hermes.live'
+    static final String KEY_AGENT_AI = 'hermes.agentAi'
     static final String KEY_DISPATCHES = 'aic.dispatches'
     static final String KEY_CHAT = 'aic.chat'
     static final String KEY_PENDING = 'aic.pending'
@@ -83,6 +88,10 @@ class AicBridgeService {
     CompanyConfigService companyConfigService
     AgAgentService agAgentService
     AgentTokenService agentTokenService
+    AgenticTaskPulseService agenticTaskPulseService
+
+    private final Map<String, Long> probeAt = Collections.synchronizedMap([:])
+    private final Map<String, Boolean> probeOk = Collections.synchronizedMap([:])
 
     static boolean coordinatorKey(String agentKey) {
         AGENT_KEY.equalsIgnoreCase(agentKey?.toString()?.trim())
@@ -166,8 +175,146 @@ class AicBridgeService {
                 bestScore = score
             }
         }
-        if (requireMatch && bestScore <= 0) return null
+        if (requireMatch && bestScore <= 0) {
+            return pool.find { CATCH_ALL_KEY.equalsIgnoreCase(it.agentKey?.toString()) }
+        }
         best
+    }
+
+    /** A direction to the Coordinator itself, not a specialist. */
+    static boolean wakeCommand(String text) {
+        List<String> tokens = words(text)
+        tokens.contains('wake') || tokens.contains('aufwachen') || tokens.contains('wach')
+    }
+
+    /** The person is finished with this turn. */
+    static boolean doneChatting(String text) {
+        String t = text?.trim()?.toLowerCase(java.util.Locale.ROOT)
+        t in ["that's all", 'thats all', 'nothing else', 'all good', "that's it", 'thats it']
+    }
+
+    /**
+     * Prompt the person pastes into Hermes. The token is null when it must not be shown again.
+     * Includes the poll loop: Hermes must keep calling the inbox or the chat window waits forever.
+     */
+    static String hermesPrompt(String address, String token, String botName = 'BBQbot') {
+        String bot = botName?.trim() ?: 'BBQbot'
+        String site = address?.trim() ?: 'http://127.0.0.1:6060'
+        String bearer = token?.trim() ?: '<Coordinator token>'
+        String secret = token?.trim()
+                ? "Coordinator token: ${token.trim()}"
+                : 'A Coordinator token already exists and is not shown again. Ask for a new prompt if Hermes does not have it.'
+        """You are setting up Hermes for steakOS.
+
+steakOS address: ${site}
+${secret}
+
+Install Hermes on this same machine, or on another machine that can reach ${site}. On this machine Hermes may call http://127.0.0.1:6060 instead. The Hermes API port is not the chat. steakOS does not push chat lines to you.
+
+Do these four things, in order:
+1. Create a bot for steakOS. The default name is ${bot}. If I rename it in this prompt, use that name.
+2. Ask me which chat channel to use. Telegram and WhatsApp are examples. Use my answer.
+3. Create a Hermes profile named ${bot} and a chatbot on that channel so I can talk to Hermes directly.
+4. Store the Coordinator token on that profile and start a poll that never stops. Every 15 seconds run this and nothing else until the next tick:
+
+   curl -sS -H "Authorization: Bearer ${bearer}" ${site}/api/agent/aic/inbox
+
+   The JSON is {"lines":[...]}. Each line has "text". Fetching the inbox takes those lines. Do not fetch twice for the same turn.
+   If lines is empty, stay quiet. Do not send a message to the channel and do not post a reply.
+   If lines is not empty, answer each text. Use the active steakOS agents when the work needs them. Answer in the thread when you can. Create a steakOS task only when I ask for a record, a person must approve, or the work will still be going after this reply.
+   Post one reply per line. The text is only the words the person should read. Do not include the Hermes banner, box drawing, resume command, session id, title, duration, or message count. Then:
+
+   curl -sS -X POST -H "Authorization: Bearer ${bearer}" -H "Content-Type: application/json" -d '{"text":"<your reply>"}' ${site}/api/agent/aic/reply
+
+   Keep this poll running after setup. A cron or a loop every 15 seconds is required. Without it the steakOS chat stays on "Waiting for Hermes."
+"""
+    }
+
+    /**
+     * Keep the words Hermes spoke. Drop the CLI card, the echoed query, startup, and reasoning panels.
+     */
+    static String plainHermesReply(String raw) {
+        if (!raw?.trim()) return ''
+        List<String> kept = []
+        boolean resume = false
+        boolean query = false
+        boolean inboxEcho = false
+        boolean skipPanel = false
+        raw.readLines().each { String line ->
+            String trimmed = line?.trim() ?: ''
+            if (!trimmed) {
+                if (query) query = false
+                if (!skipPanel && kept && kept.last()) kept << ''
+                return
+            }
+            if (trimmed.toLowerCase().startsWith('query:')) {
+                query = true
+                return
+            }
+            if (query) return
+            if (trimmed.equalsIgnoreCase('Inbox line:')) {
+                inboxEcho = true
+                return
+            }
+            if (inboxEcho) {
+                inboxEcho = false
+                return
+            }
+            if (trimmed.toLowerCase().startsWith('initializing agent')) return
+            if (trimmed.toLowerCase().startsWith('resume this session')) {
+                resume = true
+                return
+            }
+            if (resume) {
+                if (trimmed.startsWith('hermes ') || trimmed.startsWith('hermes\t')) return
+                resume = false
+            }
+            if (trimmed ==~ /(?i)(Session|Title|Duration|Messages):\s+.*/) return
+            boolean border = trimmed ==~ /.*[┌┐└┘╭╮╰╯├┤┬┴┼│┃║─━═].*/
+            boolean panelTitle = trimmed ==~ /(?i).*(Reasoning|Tool|Executing|Command|Running).*/
+            if (border && panelTitle) {
+                skipPanel = true
+                return
+            }
+            if (skipPanel) {
+                if (border && trimmed ==~ /[└╰].*[┘╯]/) skipPanel = false
+                return
+            }
+            if (border && (trimmed ==~ /[┌╭└╰].*[┐╮┘╯]/ || trimmed.replaceAll(/[\u2500-\u257F\u2580-\u259F│┃║╭╮╰╯┌┐└┘─━═\s]/, '').isEmpty())) {
+                return
+            }
+            String withoutFrame = trimmed.replaceAll(/[\u2500-\u257F\u2580-\u259F│┃║╭╮╰╯┌┐└┘─━═\s]+/, '')
+            if (!withoutFrame) return
+            if (withoutFrame.equalsIgnoreCase('Hermes') || withoutFrame == '☤Hermes') return
+            String inner = line.replaceAll(/^[\s│┃║]+/, '').replaceAll(/[\s│┃║]+$/, '').trim()
+            if (!inner) return
+            if (inner.replaceAll(/[\u2500-\u257F─━═\-]+/, '').trim().isEmpty()) return
+            kept << inner
+        }
+        kept.join('\n').replaceAll(/\n{3,}/, '\n\n').trim()
+    }
+
+    private static List<Map> forDisplay(List<Map> log) {
+        if (!log) return []
+        log.collect { Map line ->
+            if (line?.role == 'coordinator' && line.text) {
+                Map copy = new LinkedHashMap(line)
+                String plain = plainHermesReply(line.text.toString())
+                if (!plain) return null
+                copy.text = plain
+                return copy
+            }
+            line
+        }.findAll { it }
+    }
+
+    static String closeLoop(String reply) {
+        String text = reply?.toString()?.trim() ?: ''
+        if (!text) return FOLLOW
+        if (text.endsWith(FOLLOW)) return text
+        if (text == CONFIGURE || text == OFFER) return text
+        if (text.startsWith('This would delete or pay.')) return text
+        return text + '\n\n' + FOLLOW
     }
 
     /**
@@ -230,14 +377,75 @@ class AicBridgeService {
         status(npub)
     }
 
+    boolean agentAi(String npub) {
+        companyConfigService?.getBoolean(npub, KEY_AGENT_AI, false)
+    }
+
+    /**
+     * Turn the company switch on or off. Turning on always mints a new Coordinator token
+     * when {@code rotate} is true, and returns the prompt that contains it.
+     */
+    Map setAgentAi(String npub, boolean on, boolean rotate, String address, String actor) {
+        if (!on) {
+            companyConfigService.put(npub, KEY_AGENT_AI, 'false', 'hermes', 'boolean')
+            return [agentAi: false, prompt: null, address: address]
+        }
+        companyConfigService.put(npub, KEY_AGENT_AI, 'true', 'hermes', 'boolean')
+        Agent aic = ensureActive(npub)
+        String token = null
+        if (rotate || !coordinatorTokenPresent()) {
+            revokeCoordinatorTokens()
+            Map minted = agentTokenService?.mintForCoordinator(aic?.id, npub, actor ?: 'admin')
+            token = minted?.token?.toString()
+        }
+        [
+                agentAi   : true,
+                prompt    : hermesPrompt(address, token),
+                address   : address,
+                tokenShown: token != null,
+        ]
+    }
+
+    /** User lines Hermes has not taken yet. */
+    Map inbox(String npub) {
+        requireAgentAi(npub)
+        List<Map> log = chatLog(npub)
+        List<Map> pending = log.findAll { it.role == 'user' && it.taken == false && it.text }
+        pending.each { Map line -> line.taken = true }
+        if (pending) {
+            companyConfigService.putJson(npub, KEY_CHAT, log.takeRight(CAP), 'hermes')
+        }
+        [lines: pending.collect { [text: it.text, at: it.at] }]
+    }
+
+    /** Hermes posts one reply into the same thread. */
+    Map postReply(String npub, String text) {
+        requireAgentAi(npub)
+        String said = plainHermesReply(text?.toString())
+        if (!said) throw new IllegalArgumentException('reply text is required')
+        appendChat(npub, said)
+        [ok: true]
+    }
+
     Map status(String npub) {
+        if (!agentAi(npub)) {
+            return [
+                    agentAi : false,
+                    live    : false,
+                    fullName: 'agentic intelligence coordinator (AIC)',
+                    name    : SCREEN_NAME,
+                    agentKey: AGENT_KEY,
+                    busy    : [],
+                    idle    : [],
+                    chat    : [],
+            ]
+        }
         expireReads(npub)
         releaseWaiting(npub)
         snapshot(npub)
     }
 
     private Map snapshot(String npub) {
-        ensureLive(npub)
         boolean live = companyConfigService.getBoolean(npub, KEY_LIVE, false)
         String url = companyConfigService.getString(npub, KEY_BASE_URL, null)
         Agent aic = Agent.findByNpubOwnerAndAgentKey(npub, AGENT_KEY)
@@ -253,6 +461,7 @@ class AicBridgeService {
         Map split = splitRoster(agents, openIds)
         touchSeen(npub)
         [
+                agentAi : true,
                 live    : live,
                 baseUrl : url,
                 fullName: 'agentic intelligence coordinator (AIC)',
@@ -261,8 +470,7 @@ class AicBridgeService {
                 agent   : aic ? agAgentService.toMap(aic) : null,
                 busy    : decorate(npub, split.busy as List<Map>),
                 idle    : decorate(npub, split.idle as List<Map>),
-                chat        : chatLog(npub),
-                hermesToken : companyConfigService.getString(npub, KEY_TOKEN_ONCE, null),
+                chat        : forDisplay(chatLog(npub)),
         ]
     }
 
@@ -283,12 +491,20 @@ class AicBridgeService {
         if (aic?.agentStatus != 'ACTIVE') {
             aic = ensureActive(npub)
         }
-        if (!aic?.id || !agentTokenService) return
-        if (companyConfigService.getString(npub, KEY_TOKEN_ONCE, null)) return
-        if (coordinatorTokenPresent()) return
-        Map minted = agentTokenService.mintForCoordinator(aic.id, npub, 'aic')
-        if (minted?.token) {
-            companyConfigService.put(npub, KEY_TOKEN_ONCE, minted.token.toString(), 'hermes', 'string')
+    }
+
+    private void requireAgentAi(String npub) {
+        if (!agentAi(npub)) {
+            throw new IllegalStateException('Hermes Agent AI is used is off')
+        }
+    }
+
+    private void revokeCoordinatorTokens() {
+        steakos.User user = steakos.User.findByUsername('coordinator:aic')
+        if (!user) return
+        steakos.agent.AgentApiToken.findAllByUserAndRevoked(user, Boolean.FALSE).each { steakos.agent.AgentApiToken row ->
+            row.revoked = Boolean.TRUE
+            row.save(failOnError: true, flush: true)
         }
     }
 
@@ -306,19 +522,64 @@ class AicBridgeService {
         user && steakos.agent.AgentApiToken.countByUserAndRevoked(user, Boolean.FALSE) > 0
     }
 
+    /**
+     * Hermes can take work when the local gateway process is running,
+     * or when the saved box address answers.
+     */
+    boolean backendReady(String npub) {
+        if (gatewayProcessOpen()) return true
+        // Hermes on another machine calls steakOS. A recent agent-token use is that path.
+        if (inboundHermesSeen()) return true
+        String url = companyConfigService?.getString(npub, KEY_BASE_URL, null)
+        if (!normalizeUrl(url)) return false
+        long now = System.currentTimeMillis()
+        Long at = probeAt[npub]
+        if (at != null && now - at < 15_000L) return probeOk[npub] == Boolean.TRUE
+        boolean ok = probe(url)
+        probeAt[npub] = now
+        probeOk[npub] = ok
+        return ok
+    }
+
+    /** A live agent token used in the last 12 hours means Hermes reached steakOS. */
+    private static boolean inboundHermesSeen() {
+        Date since = new Date(System.currentTimeMillis() - 12L * 60L * 60L * 1000L)
+        Number n = steakos.agent.AgentApiToken.createCriteria().count {
+            eq('revoked', Boolean.FALSE)
+            isNotNull('lastUsed')
+            ge('lastUsed', since)
+        } as Number
+        (n ?: 0) > 0
+    }
+
+    /** Local Hermes process. Telegram is a channel, not the backend. */
+    static boolean gatewayProcessOpen() {
+        Map state = gatewayState()
+        if (!state) return false
+        if (state.gateway_state?.toString() != 'running') return false
+        def pid = state.pid
+        if (pid != null && !new File("/proc/${pid}").isDirectory()) return false
+        true
+    }
+
     /** Local Hermes gateway file. Telegram must be connected and the process still there. */
     static boolean gatewayOpen() {
+        Map state = gatewayState()
+        if (!state || state.gateway_state?.toString() != 'running') return false
+        def pid = state.pid
+        if (pid != null && !new File("/proc/${pid}").isDirectory()) return false
+        Map telegram = (state.platforms as Map)?.telegram as Map
+        telegram?.state?.toString() == 'connected'
+    }
+
+    private static Map gatewayState() {
         File file = new File(System.getProperty('user.home'), '.hermes/gateway_state.json')
-        if (!file.isFile()) return false
+        if (!file.isFile()) return null
         try {
-            Map state = new groovy.json.JsonSlurper().parse(file) as Map
-            if (state.gateway_state?.toString() != 'running') return false
-            def pid = state.pid
-            if (pid != null && !new File("/proc/${pid}").isDirectory()) return false
-            Map telegram = (state.platforms as Map)?.telegram as Map
-            return telegram?.state?.toString() == 'connected'
+            Object parsed = new groovy.json.JsonSlurper().parse(file)
+            return parsed instanceof Map ? (parsed as Map) : null
         } catch (Exception ignored) {
-            return false
+            return null
         }
     }
 
@@ -380,60 +641,47 @@ class AicBridgeService {
     }
 
     Map greet(String npub) {
-        appendChat(npub, readiness(npub))
-        snapshot(npub)
+        status(npub)
     }
 
+    /** Store the person's line for Hermes. No keyword answer. */
     Map chat(String npub, String text, String aboutAgentKey) {
+        requireAgentAi(npub)
         String said = text?.toString()?.trim()
         if (!said) throw new IllegalArgumentException('Say something to the Coordinator')
-        if (retryCommand(said)) {
-            return speak(npub, said, [reply: readiness(npub), taskId: null, dispatchId: null])
+        List<Map> log = chatLog(npub)
+        log << [role: 'user', text: said, taken: false, at: new Date().time]
+        companyConfigService.putJson(npub, KEY_CHAT, log.takeRight(CAP), 'hermes')
+        [
+                waiting: true,
+                reply  : null,
+                chat   : log.takeRight(CAP),
+        ]
+    }
+
+    /** Drop the visible thread so the next line starts a new chat. */
+    Map clearChat(String npub) {
+        requireAgentAi(npub)
+        companyConfigService.putJson(npub, KEY_CHAT, [], 'hermes')
+        [ok: true, chat: []]
+    }
+
+    private Map tryImmediate(String npub, String said) {
+        Map view = status(npub)
+        Map chosen = choose(view.idle as List<Map>, said, true)
+        if (!chosen || CATCH_ALL_KEY.equalsIgnoreCase(chosen.agentKey?.toString())) return null
+        String dispatchId = enqueue(npub, null, said, chosen, 'read')
+        String pushed = push(npub, [
+                kind      : 'read',
+                text      : said,
+                dispatchId: dispatchId,
+                agentKey  : chosen.agentKey,
+        ])
+        if (!pushed) {
+            saveDispatches(npub, openDispatches(npub).findAll { it.id?.toString() != dispatchId })
+            return null
         }
-        Map pending = companyConfigService.getJson(npub, KEY_PENDING, null) as Map
-        if (pending?.text) {
-            if (affirms(said)) {
-                companyConfigService.putJson(npub, KEY_PENDING, null, 'hermes')
-                return speak(npub, said, handoff(npub, pending.text.toString(), true))
-            }
-            if (declines(said)) {
-                companyConfigService.putJson(npub, KEY_PENDING, null, 'hermes')
-                return speak(npub, said, [reply: 'Left it.', taskId: null, dispatchId: null])
-            }
-        }
-        if (needsConfirm(said)) {
-            companyConfigService.putJson(npub, KEY_PENDING, [text: said, at: new Date().time], 'hermes')
-            return speak(npub, said, [reply: 'This would delete or pay. Reply yes to open the task.', taskId: null, dispatchId: null])
-        }
-        companyConfigService.putJson(npub, KEY_PENDING, null, 'hermes')
-        if (!mutating(said) && tableCountQuestion(said)) {
-            long n = tableCount()
-            return speak(npub, said, [
-                    reply     : "There are ${n} tables in the steakOS database.",
-                    taskId    : null,
-                    dispatchId: null,
-            ])
-        }
-        String countKind = mutating(said) ? null : taskCountKind(said)
-        if (countKind) {
-            boolean doneOnly = countKind == 'done'
-            long n = Task.createCriteria().count {
-                eq('npubOwner', npub)
-                if (doneOnly) {
-                    eq('status', 'DONE')
-                } else {
-                    or {
-                        isNull('status')
-                        ne('status', 'DONE')
-                    }
-                }
-            } as long
-            String reply = doneOnly
-                    ? "There are ${n} tasks in status DONE."
-                    : "There are ${n} tasks not in status DONE."
-            return speak(npub, said, [reply: reply, taskId: null, dispatchId: null])
-        }
-        return speak(npub, said, handoff(npub, said, mutating(said)))
+        [reply: pushed, dispatchId: dispatchId]
     }
 
     private Map handoff(String npub, String said, boolean change) {
@@ -441,10 +689,10 @@ class AicBridgeService {
         if (!view.live) {
             return [reply: 'The Coordinator is not live.', taskId: null, dispatchId: null]
         }
-        Map chosen = choose(view.idle as List<Map>, said, !change)
+        Map chosen = choose(view.idle as List<Map>, said, true)
         if (!chosen) {
             if (!change) {
-                return [reply: 'No specialist matches this question.', taskId: null, dispatchId: null]
+                return [reply: OFFER, taskId: null, dispatchId: null]
             }
             String id = hold(npub, said, 'change')
             return [reply: "I'll send this when an agent is free.", taskId: null, dispatchId: id]
@@ -573,7 +821,7 @@ class AicBridgeService {
 
     /** An agent returns a read-only answer. The Coordinator places it in the chat. */
     Map deliver(String npub, String dispatchId, String answer) {
-        String said = answer?.toString()?.trim()
+        String said = plainHermesReply(answer?.toString())
         if (!dispatchId || !said) throw new IllegalArgumentException('dispatch and answer are required')
         List<Map> rows = openDispatches(npub)
         Map hit = rows.find { it.id?.toString() == dispatchId }
@@ -582,7 +830,7 @@ class AicBridgeService {
             saveDispatches(npub, rows)
         }
         List<Map> log = chatLog(npub)
-        log << [role: 'coordinator', text: said, dispatchId: dispatchId, at: new Date().time]
+        log << [role: 'coordinator', text: closeLoop(said), dispatchId: dispatchId, at: new Date().time]
         companyConfigService.putJson(npub, KEY_CHAT, log.takeRight(CAP), 'hermes')
         [ok: true, chat: log.takeRight(CAP)]
     }
@@ -628,6 +876,28 @@ class AicBridgeService {
         ]
         saveDispatches(npub, rows)
         id
+    }
+
+    Agent ensureCatchAll(String npub) {
+        if (!npub || !agAgentService) return null
+        Agent existing = Agent.findByNpubOwnerAndAgentKey(npub, CATCH_ALL_KEY)
+        if (!existing) {
+            return agAgentService.create(npub, [
+                    name        : 'Catch-all',
+                    agentKey    : CATCH_ALL_KEY,
+                    runtimeKind : 'HERMES',
+                    agentStatus : 'ACTIVE',
+                    description : 'Takes questions and directions that no other agent matches.',
+                    taskContext : 'Unmatched questions and directions.',
+                    soul        : 'Picks up leftover work. Does not settle money.',
+            ])
+        }
+        if (existing.agentStatus != 'ACTIVE') {
+            existing.agentStatus = 'ACTIVE'
+            existing.status = 'ACTIVE'
+            existing.save(failOnError: true, flush: true)
+        }
+        existing
     }
 
     private Agent ensureActive(String npub) {

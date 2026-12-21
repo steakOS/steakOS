@@ -49,6 +49,7 @@ class TwentyOneToysSeedService {
     SalesOrderService salesOrderService
     ScmPurchaseService scmPurchaseService
     SalesCrmService salesCrmService
+    DemoGoldPlayService demoGoldPlayService
 
     @Transactional
     Map ensureAndSeed() {
@@ -76,6 +77,7 @@ class TwentyOneToysSeedService {
                     npubOwner: npub,
                     companyId: company.id,
                     skipped  : true,
+                    goldPlay : playGold(npub),
                     message  : '21 Toys Co. seed already present',
             ]
         }
@@ -193,6 +195,7 @@ class TwentyOneToysSeedService {
         log.info('21 Toys Co. seed applied for {}', npub)
         [
                 npubOwner   : npub,
+                goldPlay    : playGold(npub),
                 companyId   : company.id,
                 siteId      : hq?.id,
                 skipped     : false,
@@ -247,6 +250,15 @@ class TwentyOneToysSeedService {
      * Idempotent commercial story pack — keyed by document / opportunity name.
      * GOODS catalogue lines only; currency USD; DRAFT/SENT (no settle).
      */
+    private Map playGold(String npub) {
+        try {
+            return demoGoldPlayService?.ensure(npub, 'toys')
+        } catch (Exception e) {
+            log.warn('21 Toys gold play skipped: {}', e.message)
+            return [skipped: true, message: e.message]
+        }
+    }
+
     private Map seedStoryRecords(String npub, Map customers, Map vendors) {
         CatalogueItem plushSku = cat(npub, '21T-PLUSH-SAT')
         CatalogueItem blockSku = cat(npub, '21T-BLOCK-21')

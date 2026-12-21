@@ -75,7 +75,7 @@ final class ApiPermissionMapper {
             return [kind: KIND_SYSTEM, systemKey: 'agents', verb: verb]
         }
         // Agent gateway L1 propose — authenticated; gateway + HITL enforce posture
-        if (p.startsWith('/api/agent/proposals')) {
+        if (p.startsWith('/api/agent/proposals') || p.startsWith('/api/agent/aic/')) {
             return [kind: KIND_ALLOW]
         }
 

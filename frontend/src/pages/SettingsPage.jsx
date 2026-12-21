@@ -26,8 +26,6 @@ import {
 import { useLocaleBootstrap } from '../hooks/useLocaleBootstrap'
 import DeskChoice from '../components/DeskChoice'
 import { defaultDesks, optionalFor, spineFor } from '../config/deskCatalog'
-import { isGoldMetal } from '../utils/silverSurfaces'
-import WhatsAppNotifyBlock from '../components/WhatsAppNotifyBlock'
 
 /**
  * System → Settings: locale, company, demos, currencies, tax, desks, setup status.
@@ -855,23 +853,10 @@ export default function SettingsPage() {
               {status.messaging?.telegramEnabled
                 ? t('pages.settings.on', { defaultValue: 'On' })
                 : t('pages.settings.off', { defaultValue: 'Off' })}
-              {isGoldMetal(status.templateTier) && (
-                <>
-                  {' · '}
-                  {t('pages.settings.whatsappShort', { defaultValue: 'WhatsApp' })}:{' '}
-                  {status.messaging?.whatsappEnabled
-                    ? t('pages.settings.on', { defaultValue: 'On' })
-                    : t('pages.settings.off', { defaultValue: 'Off' })}
-                </>
-              )}
             </dd>
           </dl>
         )}
       </div>
-
-      {isGoldMetal(status?.templateTier) && (
-        <WhatsAppNotifyBlock messaging={status.messaging} onSaved={(st) => st && setStatus(st)} />
-      )}
     </div>
   )
 }

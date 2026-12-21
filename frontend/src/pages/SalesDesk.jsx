@@ -318,11 +318,21 @@ export default function SalesDesk() {
 
   useEffect(() => {
     if (gold !== true) return
-    setCustomerForm((form) => (
-      Object.prototype.hasOwnProperty.call(form, 'parentCustomerId')
-        ? form
-        : { ...form, parentCustomerId: '' }
-    ))
+    setCustomerForm((form) => {
+      const next = { ...form }
+      let changed = false
+      if (!Object.prototype.hasOwnProperty.call(next, 'parentCustomerId')) {
+        next.parentCustomerId = ''
+        changed = true
+      }
+      for (const key of ['vendorRole', 'employeeRole', 'stakeholderRole']) {
+        if (!Object.prototype.hasOwnProperty.call(next, key)) {
+          next[key] = false
+          changed = true
+        }
+      }
+      return changed ? next : form
+    })
   }, [gold])
   const [productForm, setProductForm] = useState(() => productMasterSpec.empty())
   const [svcForm, setSvcForm] = useState(() => serviceMasterSpec.empty())

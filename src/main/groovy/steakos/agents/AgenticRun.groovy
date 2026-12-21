@@ -12,10 +12,19 @@ final class AgenticRun {
     static final String STUCK = 'AI:stuck'
     static final String PICKED = 'AI:new'
 
+    /** Agent rows still waiting for a run. Waiting-go stays with the person. */
+    static final List<String> AI_CONTINUE = [
+            'AI:new', 'AI:conceptualizing', 'AI:analyzing', 'AI:fixing', 'AI:stuck',
+    ].asImmutable()
+
     private AgenticRun() {}
 
     static boolean pickup(String status) {
         status != null && DevelopmentModeService.AGENT_PICKUP_STATUSES.contains(status.toString().trim())
+    }
+
+    static boolean continueAi(String status) {
+        status != null && AI_CONTINUE.contains(status.toString().trim())
     }
 
     /** min:sec, at least 0:00. */

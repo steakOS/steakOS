@@ -71,6 +71,25 @@ class AgentsApiController {
         }
     }
 
+    def aicClear() {
+        wrapBody { String npub, Map body ->
+            aicBridgeService.clearChat(npub)
+        }
+    }
+
+    /** Human Admin turns Hermes Agent AI on or off. On + rotate mints a prompt. */
+    def aicAgentAi() {
+        if (request.getAttribute('steakos.agentUsername')) {
+            render(status: 403, text: ([error: 'Agents cannot change Hermes Agent AI', code: 'AGENT_AI_DENIED'] as JSON))
+            return
+        }
+        wrapBody { String npub, Map body ->
+            boolean on = body.enabled == true || body.enabled?.toString() == 'true'
+            boolean rotate = body.rotate == true || body.rotate?.toString() == 'true'
+            aicBridgeService.setAgentAi(npub, on, rotate, publicApiBase(), currentActor())
+        }
+    }
+
     def aicAckToken() {
         wrap { String npub -> aicBridgeService.ackToken(npub) }
     }
@@ -399,5 +418,21 @@ class AgentsApiController {
 
     private String resolveNpub(Object source) {
         tenantNpubService.resolve(session, source)
+    }
+
+    private String currentActor() {
+        def user = springSecurityService?.currentUser
+        user?.username ?: 'admin'
+    }
+
+    private String publicApiBase() {
+        String host = request?.serverName ?: '127.0.0.1'
+        int port = 6060
+        try {
+            def configured = grailsApplication?.config?.getProperty('server.port', Integer, 6060)
+            if (configured) port = configured as int
+        } catch (ignored) {
+        }
+        "http://${host}:${port}"
     }
 }

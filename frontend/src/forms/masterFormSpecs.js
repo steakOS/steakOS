@@ -76,6 +76,9 @@ const customerSpec = {
     communicationLocale: '',
     active: true,
     parentCustomerId: '',
+    vendorRole: false,
+    employeeRole: false,
+    stakeholderRole: false,
     assigneeHumanNpub: '',
     assigneeAgentId: '',
   }),
@@ -110,6 +113,9 @@ const customerSpec = {
       type: 'customer',
       goldOnly: true,
     },
+    { name: 'vendorRole', label: 'Also a vendor', type: 'checkbox', goldOnly: true },
+    { name: 'employeeRole', label: 'Also an employee', type: 'checkbox', goldOnly: true },
+    { name: 'stakeholderRole', label: 'Also a stakeholder', type: 'checkbox', goldOnly: true },
   ],
   toBody: (f) => {
     const body = {
@@ -130,6 +136,9 @@ const customerSpec = {
       const raw = f.parentCustomerId
       body.parentCustomerId = raw === '' || raw == null ? null : raw
     }
+    for (const key of ['vendorRole', 'employeeRole', 'stakeholderRole']) {
+      if (Object.prototype.hasOwnProperty.call(f, key)) body[key] = f[key] === true
+    }
     return body
   },
   fromRow: (row, empty) => ({
@@ -148,6 +157,9 @@ const customerSpec = {
       row.parentCustomerId != null && row.parentCustomerId !== ''
         ? String(row.parentCustomerId)
         : '',
+    vendorRole: row.vendorRole === true,
+    employeeRole: row.employeeRole === true,
+    stakeholderRole: row.stakeholderRole === true,
     ...assigneePairFromRow(row),
   }),
   listColumns: [

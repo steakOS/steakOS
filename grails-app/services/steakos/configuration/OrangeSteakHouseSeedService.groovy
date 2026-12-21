@@ -47,6 +47,7 @@ class OrangeSteakHouseSeedService {
     SalesOrderService salesOrderService
     SalesCrmService salesCrmService
     ScmPurchaseService scmPurchaseService
+    DemoGoldPlayService demoGoldPlayService
 
     @Transactional
     Map ensureAndSeed() {
@@ -74,10 +75,12 @@ class OrangeSteakHouseSeedService {
             wipeDemoData(npub)
         } else if (Customer.findByNpubOwnerAndName(npub, MARKER_CUSTOMER)
                 && CustomerQuote.findByNpubOwnerAndName(npub, MARKER_STORY_QUOTE)) {
+            Map gold = playGold(npub)
             return [
                     npubOwner: npub,
                     companyId: demo.id,
                     skipped  : true,
+                    goldPlay : gold,
                     message  : 'Orange Steak House seed already present',
             ]
         }
@@ -311,6 +314,7 @@ class OrangeSteakHouseSeedService {
                 'Dispatch confirmed next Thursday: 40 covers, same ribeye set, salad optional.')
 
         [
+                goldPlay     : playGold(npub),
                 quotes       : countByNames(CustomerQuote, npub, [
                         MARKER_STORY_QUOTE,
                         'OSH: Corporate wine pairing package',
@@ -342,6 +346,15 @@ class OrangeSteakHouseSeedService {
                         'OSH: Call — next Thursday ×40',
                 ]),
         ]
+    }
+
+    private Map playGold(String npub) {
+        try {
+            return demoGoldPlayService?.ensure(npub, 'steakhouse')
+        } catch (Exception e) {
+            log.warn('Orange Steak House gold play skipped: {}', e.message)
+            return [skipped: true, message: e.message]
+        }
     }
 
     private static int countByNames(Class domain, String npub, List<String> names) {

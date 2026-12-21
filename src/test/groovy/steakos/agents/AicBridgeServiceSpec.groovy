@@ -69,6 +69,53 @@ class AicBridgeServiceSpec extends Specification {
         AicBridgeService.choose([
                 [id: 9L, agentKey: 'compliance-audit', name: 'Compliance & Audit', taskContext: 'Rule checking and audit signals'],
         ], 'how many tasks not in status done exist right now?', true) == null
+        AicBridgeService.choose([
+                [id: 4L, agentKey: 'sales-quote-clerk', name: 'Quote clerk', taskContext: 'Drafts quote lines'],
+                [id: 5L, agentKey: 'catch-all', name: 'Catch-all', taskContext: 'Unmatched questions and directions.'],
+        ], 'wake up', true).agentKey == 'catch-all'
+    }
+
+    def "a finished answer keeps the thread open"() {
+        expect:
+        AicBridgeService.wakeCommand('wake up')
+        AicBridgeService.wakeCommand('please wake the coordinator')
+        !AicBridgeService.wakeCommand('how many tables exist')
+        AicBridgeService.doneChatting("That's all")
+        !AicBridgeService.doneChatting('yes')
+        AicBridgeService.closeLoop('The books are balanced.').endsWith(AicBridgeService.FOLLOW)
+        AicBridgeService.closeLoop(AicBridgeService.CONFIGURE) == AicBridgeService.CONFIGURE
+        AicBridgeService.closeLoop(AicBridgeService.OFFER) == AicBridgeService.OFFER
+        String prompt = AicBridgeService.hermesPrompt('http://asterix.local:6060', 'sos_test')
+        prompt.contains('http://asterix.local:6060')
+        prompt.contains('sos_test')
+        prompt.contains('BBQbot')
+        prompt.contains('/api/agent/aic/inbox')
+        prompt.contains('/api/agent/aic/reply')
+        prompt.contains('Every 15 seconds')
+        prompt.contains('Waiting for Hermes.')
+        AicBridgeService.plainHermesReply('''╭─ ☤ Hermes ───────────────────────────────────────────────────────────────────╮
+Hi. Coordinator here. What do you need?
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Resume this session with:
+  hermes --resume 20261221_005805_14e17d -p steakos
+  hermes -c "Friendly greeting #2" -p steakos
+
+Session:        20261221_005805_14e17d
+Title:          Friendly greeting #2
+Duration:       4s
+Messages:       2 (1 user, 0 tool calls)''') == 'Hi. Coordinator here. What do you need?'
+        AicBridgeService.plainHermesReply('''Query: You are the steakOS Coordinator inbox worker. Answer this one inbox line.
+Use live steakOS agents only if the work needs them.
+
+Inbox line:
+what time is it?
+Initializing agent...
+
+┌─ Reasoning ──────────────────────────────────────────────────────────────────┐
+I will answer the inbox line about the current time.
+└──────────────────────────────────────────────────────────────────────────────┘
+It is 00:58.''') == 'It is 00:58.'
     }
 
     def "triage follows the language of the message"() {

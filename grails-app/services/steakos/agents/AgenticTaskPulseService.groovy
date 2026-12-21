@@ -61,6 +61,23 @@ class AgenticTaskPulseService {
     }
 
     void pulse() {
+        List<Task> loose = Task.createCriteria().list {
+            isNull('assigneeAgentId')
+            inList('status', AgenticRun.AI_CONTINUE)
+            maxResults(30)
+        } as List<Task>
+        loose.each { Task task ->
+            try {
+                if (!aicBridgeService?.backendReady(task.npubOwner)) return
+                Agent catchAll = aicBridgeService.ensureCatchAll(task.npubOwner)
+                if (!catchAll?.id) return
+                task.assigneeAgentId = catchAll.id
+                task.save(failOnError: true, flush: true)
+                pickup(task)
+            } catch (Exception e) {
+                log.warn('catch-all {}: {}', task?.id, e.message)
+            }
+        }
         List<Task> due = Task.createCriteria().list {
             isNotNull('assigneeAgentId')
             inList('status', DevelopmentModeServicePickup.statuses())
@@ -83,8 +100,17 @@ class AgenticTaskPulseService {
         }
     }
 
+    /** Run open agent work for one company. Chat calls this when Hermes is up. */
+    void nudge(String npub) {
+        if (!npub || !aicBridgeService?.backendReady(npub)) return
+        pulse()
+    }
+
     void pickup(Task task) {
-        if (!AgenticRun.pickup(task?.status) || task.assigneeAgentId == null) return
+        boolean human = AgenticRun.pickup(task?.status)
+        boolean ai = AgenticRun.continueAi(task?.status)
+        if ((!human && !ai) || task?.assigneeAgentId == null) return
+        if (aicBridgeService != null && !aicBridgeService.backendReady(task.npubOwner)) return
         Agent agent = Agent.get(task.assigneeAgentId)
         if (!agent || AicBridgeService.coordinatorKey(agent.agentKey)) return
         long startedAt = System.currentTimeMillis()
@@ -109,10 +135,6 @@ class AgenticTaskPulseService {
                 agentKey   : agent.agentKey,
                 agentName  : agent.name,
         ])
-        if (!AicBridgeService.gatewayOpen()) {
-            finish(task, 'Hermes gateway is not connected.', true, 'Hermes gateway is not connected.', [], startedAt)
-            return
-        }
         Map parsed = parseReply(reply)
         if (parsed) {
             finish(task,
@@ -171,7 +193,7 @@ class AgenticTaskPulseService {
         long at = seen?.isLong() ? seen.toLong() : 0L
         if (System.currentTimeMillis() - at > CHAT_FRESH_MS) return
         aicBridgeService?.appendChat(task.npubOwner,
-                "Task ${task.id} is ${task.status}. ${summary ?: ''}".trim())
+                AicBridgeService.closeLoop("Task ${task.id} is ${task.status}. ${summary ?: ''}".trim()))
     }
 
     private String priorNotes(Task task) {
@@ -198,6 +220,6 @@ class AgenticTaskPulseService {
 /** Keeps the pickup list next to the pulse without a circular import in the criteria. */
 class DevelopmentModeServicePickup {
     static List<String> statuses() {
-        steakos.configuration.DevelopmentModeService.AGENT_PICKUP_STATUSES
+        steakos.configuration.DevelopmentModeService.AGENT_PICKUP_STATUSES + AgenticRun.AI_CONTINUE
     }
 }

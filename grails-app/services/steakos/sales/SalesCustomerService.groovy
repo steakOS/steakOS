@@ -53,6 +53,9 @@ class SalesCustomerService {
                 communicationLocale  : locale,
                 active               : fields.containsKey('active') ? fields.active as Boolean : Boolean.TRUE,
                 parentCustomerId     : parentId(null, fields.parentCustomerId, npub),
+                vendorRole           : roleFlag(fields, 'vendorRole'),
+                employeeRole         : roleFlag(fields, 'employeeRole'),
+                stakeholderRole      : roleFlag(fields, 'stakeholderRole'),
                 status               : (fields.status ?: 'ACTIVE') as String,
                 *: AssignableSupport.initialPair(fields)
         )
@@ -82,6 +85,9 @@ class SalesCustomerService {
         if (fields.containsKey('parentCustomerId')) {
             c.parentCustomerId = parentId(c.id, fields.parentCustomerId, npubOwner)
         }
+        if (fields.containsKey('vendorRole')) c.vendorRole = roleFlag(fields, 'vendorRole')
+        if (fields.containsKey('employeeRole')) c.employeeRole = roleFlag(fields, 'employeeRole')
+        if (fields.containsKey('stakeholderRole')) c.stakeholderRole = roleFlag(fields, 'stakeholderRole')
         AssignableSupport.apply(c, fields)
         c.save(failOnError: true, flush: true)
         return c
@@ -130,6 +136,12 @@ class SalesCustomerService {
         [items: items, total: total?.intValue() ?: 0]
     }
 
+    private static Boolean roleFlag(Map fields, String key) {
+        if (!fields?.containsKey(key)) return Boolean.FALSE
+        def raw = fields[key]
+        raw == true || raw?.toString()?.equalsIgnoreCase('true')
+    }
+
     private Long parentId(Long selfId, Object raw, String npub) {
         if (raw == null || raw.toString().trim() == '') return null
         Long id = raw as Long
@@ -159,6 +171,9 @@ class SalesCustomerService {
                 communicationLocale : c.communicationLocale,
                 active              : c.active,
                 parentCustomerId    : c.parentCustomerId,
+                vendorRole          : c.vendorRole == Boolean.TRUE,
+                employeeRole        : c.employeeRole == Boolean.TRUE,
+                stakeholderRole     : c.stakeholderRole == Boolean.TRUE,
                 status              : c.status,
                 npubOwner           : c.npubOwner,
                 *: AssignableSupport.toMapFragment(c)

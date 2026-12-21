@@ -36,6 +36,8 @@ class AgentGatewayApiController {
             aicMirror    : 'GET',
             aicAck       : 'POST',
             aicDeliver   : 'POST',
+            aicInbox     : 'GET',
+            aicReply     : 'POST',
             aicRun       : 'POST',
             l0Summary    : 'GET',
             capabilities : 'GET',
@@ -73,6 +75,17 @@ class AgentGatewayApiController {
                 stuck,
                 body.issues as String,
                 urls) as JSON)
+    }
+
+    /** GET /api/agent/aic/inbox — user lines the messenger has not handed to Hermes yet. */
+    def aicInbox() {
+        render(aicBridgeService.inbox(companyNpub()) as JSON)
+    }
+
+    /** POST /api/agent/aic/reply — Hermes writes one line back into the thread. */
+    def aicReply() {
+        Map body = (request.JSON instanceof Map) ? (request.JSON as Map) : [:]
+        render(aicBridgeService.postReply(companyNpub(), body.text as String) as JSON)
     }
 
     /** POST /api/agent/aic/results — the worker's read-only answer, placed in the chat by the Coordinator. */
@@ -139,6 +152,15 @@ class AgentGatewayApiController {
         } catch (IllegalArgumentException | IllegalStateException e) {
             render(status: 400, text: ([error: e.message, code: 'PROPOSAL_FAILED'] as JSON))
         }
+    }
+
+    /** Company the token acts for. A user:admin token uses the company that turned Hermes on. */
+    private String companyNpub() {
+        String linked = linkedTenant()
+        if (linked?.startsWith('npub')) return linked
+        def rows = steakos.configuration.CompanySetting.findAllBySettingKey(AicBridgeService.KEY_AGENT_AI)
+        def on = rows?.find { it.settingValue?.toString()?.equalsIgnoreCase('true') }
+        on?.npubOwner?.toString() ?: linked
     }
 
     private String linkedTenant() {

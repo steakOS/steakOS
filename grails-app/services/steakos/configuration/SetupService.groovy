@@ -128,6 +128,7 @@ class SetupService {
                 // Silver config (exposed even while Silver card locked — for future wizard)
                 pluginDepth    : readPluginDepth(npub, tier),
                 messaging      : readMessagingFlags(npub),
+                hermesAgentAi  : companyConfigService.getBoolean(npub, 'hermes.agentAi', false),
                 tiers          : TemplateTiers.catalog(),
                 npubOwner      : npub,
                 // Bronze BR-R6 — privacy ack when HR (human) is in pack

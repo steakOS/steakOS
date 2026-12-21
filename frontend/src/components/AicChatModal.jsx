@@ -30,7 +30,7 @@ export default function AicChatModal({ open, onMinimize }) {
         })
     }
     agentsApi
-      .aicGreet()
+      .aic()
       .then((next) => {
         if (!stop) setView(next)
       })
@@ -55,8 +55,8 @@ export default function AicChatModal({ open, onMinimize }) {
   const busyN = Array.isArray(view?.busy) ? view.busy.length : 0
   const activeN = busyN + (Array.isArray(view?.idle) ? view.idle.length : 0)
 
-  const send = async () => {
-    const line = text.trim()
+  const send = async (raw) => {
+    const line = (raw ?? text).trim()
     if (!line || sending) return
     setSending(true)
     setErr('')
@@ -70,6 +70,27 @@ export default function AicChatModal({ open, onMinimize }) {
       setSending(false)
     }
   }
+
+  const clear = async () => {
+    if (sending) return
+    setSending(true)
+    setErr('')
+    setView((prev) => ({ ...(prev || {}), chat: [] }))
+    try {
+      const res = await agentsApi.aicClear()
+      setView((prev) => ({ ...(prev || {}), chat: res.chat || [] }))
+    } catch (e) {
+      setErr(e.message || String(e))
+    } finally {
+      setSending(false)
+    }
+  }
+
+  const lines = view?.chat || []
+  const waiting = lines.length > 0 && lines[lines.length - 1].role === 'user'
+  const last = [...lines].reverse().find((line) => line.role !== 'user')
+  const lastText = last?.text || ''
+  const askYes = /May I add it to the task list|Reply yes to open the task/i.test(lastText)
 
   return (
     <div
@@ -97,13 +118,37 @@ export default function AicChatModal({ open, onMinimize }) {
           className="mono"
           style={{
             fontSize: 12,
-            padding: '2px 8px',
+            height: 20,
+            boxSizing: 'border-box',
+            display: 'inline-flex',
+            alignItems: 'center',
+            padding: '0 8px',
             borderRadius: 999,
             background: 'var(--surface-2, #f3f4f6)',
           }}
         >
           {`busy:${busyN}/${activeN}`}
         </span>
+        <button
+          type="button"
+          className="mono"
+          onClick={clear}
+          disabled={sending}
+          style={{
+            fontSize: 12,
+            height: 20,
+            boxSizing: 'border-box',
+            display: 'inline-flex',
+            alignItems: 'center',
+            padding: '0 8px',
+            borderRadius: 999,
+            border: 'none',
+            background: 'var(--surface-2, #f3f4f6)',
+            cursor: sending ? 'default' : 'pointer',
+          }}
+        >
+          {t('shell.aicClear', { defaultValue: 'Clear' })}
+        </button>
         <span style={{ flex: 1 }} />
         <button
           type="button"
@@ -114,23 +159,10 @@ export default function AicChatModal({ open, onMinimize }) {
           <Minus size={16} />
         </button>
       </div>
-      {view?.hermesToken ? (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            agentsApi.aicAckToken().then(() => setView((prev) => ({ ...(prev || {}), hermesToken: null })))
-          }}
-          style={{ display: 'flex', gap: 8, padding: '0.45rem 0.75rem', borderBottom: '1px solid var(--line, #e5e7eb)' }}
-        >
-          <input readOnly className="mono" value={view.hermesToken} aria-label="Hermes token" onFocus={(e) => e.target.select()} style={{ flex: 1 }} />
-          <button type="submit" className="btn btn-ghost">
-            {t('shell.aicHideToken', { defaultValue: 'Hide' })}
-          </button>
-        </form>
-      ) : null}
       <div ref={scroller} style={{ flex: 1, overflowY: 'auto', padding: '0.75rem' }}>
-        {(view?.chat || []).map((line, i) => {
+        {lines.map((line, i) => {
           const mine = line.role === 'user'
+          const when = line.at ? new Date(line.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
           return (
             <div
               key={`${line.at}-${i}`}
@@ -144,17 +176,54 @@ export default function AicChatModal({ open, onMinimize }) {
                 style={{
                   maxWidth: '85%',
                   padding: '0.4rem 0.65rem',
-                  borderRadius: 12,
-                  background: mine ? 'var(--surface-2, #eef2ff)' : 'var(--surface-2, #f3f4f6)',
+                  borderRadius: mine ? '12px 12px 4px 12px' : '12px 12px 12px 4px',
+                  background: mine ? '#d9fdd3' : '#fff',
+                  border: mine ? 'none' : '1px solid var(--line, #e5e7eb)',
                   whiteSpace: 'pre-wrap',
+                  overflowWrap: 'anywhere',
+                  wordBreak: 'break-word',
                 }}
               >
+                {mine ? null : (
+                  <div style={{ fontSize: 11, fontWeight: 600, marginBottom: 2 }}>
+                    {t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+                  </div>
+                )}
                 {line.text}
+                {when ? (
+                  <div style={{ fontSize: 10, opacity: 0.65, textAlign: 'right', marginTop: 2 }}>{when}</div>
+                ) : null}
               </div>
             </div>
           )
         })}
+        {waiting ? (
+          <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: 8 }}>
+            <div
+              style={{
+                maxWidth: '85%',
+                padding: '0.4rem 0.65rem',
+                borderRadius: '12px 12px 12px 4px',
+                background: '#fff',
+                border: '1px solid var(--line, #e5e7eb)',
+                color: '#6b7280',
+              }}
+            >
+              Waiting for Hermes.
+            </div>
+          </div>
+        ) : null}
       </div>
+      {askYes ? (
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '0 0.75rem 0.35rem' }}>
+          <button type="button" className="btn btn-ghost" disabled={sending} onClick={() => send('yes')}>
+            {t('shell.aicYes', { defaultValue: 'Yes' })}
+          </button>
+          <button type="button" className="btn btn-ghost" disabled={sending} onClick={() => send('no')}>
+            {t('shell.aicNo', { defaultValue: 'No' })}
+          </button>
+        </div>
+      ) : null}
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -165,8 +234,9 @@ export default function AicChatModal({ open, onMinimize }) {
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
+          placeholder={t('shell.aicCompose', { defaultValue: 'Message' })}
           aria-label={t('shell.aicCompose', { defaultValue: 'Message the Coordinator' })}
-          style={{ flex: 1 }}
+          style={{ flex: 1, borderRadius: 18, padding: '0.45rem 0.75rem' }}
         />
         <button type="submit" className="btn btn-primary" disabled={sending}>
           {t('shell.aicSend', { defaultValue: 'Send' })}

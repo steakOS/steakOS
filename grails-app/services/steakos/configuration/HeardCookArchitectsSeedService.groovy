@@ -48,6 +48,7 @@ class HeardCookArchitectsSeedService {
     SalesQuoteService salesQuoteService
     SalesOrderService salesOrderService
     ScmPurchaseService scmPurchaseService
+    DemoGoldPlayService demoGoldPlayService
     SalesCrmService salesCrmService
 
     @Transactional
@@ -84,6 +85,7 @@ class HeardCookArchitectsSeedService {
                     npubOwner: npub,
                     companyId: company.id,
                     skipped  : true,
+                    goldPlay : playGold(npub),
                     message  : 'Heard & Cook seed already present (including story records)',
             ]
         }
@@ -210,6 +212,7 @@ class HeardCookArchitectsSeedService {
         log.info('Heard & Cook seed applied for {} (story={})', npub, story)
         [
                 npubOwner  : npub,
+                goldPlay   : playGold(npub),
                 companyId  : company.id,
                 siteId     : hq?.id,
                 skipped    : false,
@@ -235,6 +238,15 @@ class HeardCookArchitectsSeedService {
     /**
      * Idempotent commercial story docs keyed by document {@code name}. USD only; DRAFT/SENT preferred.
      */
+    private Map playGold(String npub) {
+        try {
+            return demoGoldPlayService?.ensure(npub, 'architects')
+        } catch (Exception e) {
+            log.warn('Heard & Cook gold play skipped: {}', e.message)
+            return [skipped: true, message: e.message]
+        }
+    }
+
     private Map seedStoryRecords(String npub, Map actors) {
         try {
             companyCurrencyService?.ensureInUse(npub, 'USD')

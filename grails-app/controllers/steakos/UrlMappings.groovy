@@ -207,6 +207,8 @@ class UrlMappings {
         "/api/agent/users"(controller: 'agentTokenApi', action: 'ensure', method: 'POST')
         // ADR-037 P1–P3 agent gateway
         "/api/agent/aic/mirror"(controller: 'agentGatewayApi', action: 'aicMirror', method: 'GET')
+        "/api/agent/aic/inbox"(controller: 'agentGatewayApi', action: 'aicInbox', method: 'GET')
+        "/api/agent/aic/reply"(controller: 'agentGatewayApi', action: 'aicReply', method: 'POST')
         "/api/agent/aic/dispatches/$id/ack"(controller: 'agentGatewayApi', action: 'aicAck', method: 'POST')
         "/api/agent/aic/results"(controller: 'agentGatewayApi', action: 'aicDeliver', method: 'POST')
         "/api/agent/aic/runs"(controller: 'agentGatewayApi', action: 'aicRun', method: 'POST')
@@ -768,6 +770,8 @@ class UrlMappings {
         "/api/agents/aic/disconnect"(controller: 'agentsApi', action: 'aicDisconnect', method: 'POST')
         "/api/agents/aic/greet"(controller: 'agentsApi', action: 'aicGreet', method: 'POST')
         "/api/agents/aic/chat"(controller: 'agentsApi', action: 'aicChat', method: 'POST')
+        "/api/agents/aic/clear"(controller: 'agentsApi', action: 'aicClear', method: 'POST')
+        "/api/agents/aic/agent-ai"(controller: 'agentsApi', action: 'aicAgentAi', method: 'POST')
         "/api/agents/aic/token-ack"(controller: 'agentsApi', action: 'aicAckToken', method: 'POST')
         "/api/agents/aic"(controller: 'agentsApi', action: 'aicStatus', method: 'GET')
         "/api/agents/switches"(controller: 'agentsApi', action: 'switches', method: 'GET')

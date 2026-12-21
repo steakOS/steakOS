@@ -117,6 +117,67 @@ function HermesBoxConnect() {
   )
 }
 
+function HermesAgentAiSwitch() {
+  const [on, setOn] = useState(false)
+  const [prompt, setPrompt] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+
+  useEffect(() => {
+    let stop = false
+    agentsApi
+      .aic()
+      .then((view) => {
+        if (!stop) setOn(!!view?.agentAi)
+      })
+      .catch(() => {})
+    return () => {
+      stop = true
+    }
+  }, [])
+
+  const save = async (enabled, rotate) => {
+    setBusy(true)
+    setErr('')
+    try {
+      const res = await agentsApi.aicAgentAi(enabled, rotate)
+      setOn(!!res?.agentAi)
+      setPrompt(res?.prompt || '')
+    } catch (e) {
+      setErr(e.message || String(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div style={{ marginBottom: 16 }}>
+      <label className="setup-check">
+        <input
+          type="checkbox"
+          checked={on}
+          disabled={busy}
+          onChange={(e) => save(e.target.checked, e.target.checked)}
+        />
+        Hermes Agent AI is used
+      </label>
+      <p className="muted" style={{ margin: '0.35rem 0' }}>
+        Off hides the Coordinator chat. On mints a one-time prompt for Hermes. Install Hermes on
+        this machine or another machine that can reach steakOS, then paste the prompt there.
+      </p>
+      {on ? (
+        <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => save(true, true)}>
+          Mint a new token
+        </button>
+      ) : null}
+      {prompt ? (
+        <textarea readOnly className="mono" value={prompt} rows={12} style={{ width: '100%', marginTop: 8 }} />
+      ) : null}
+      {err ? <p className="banner-warn">{err}</p> : null}
+    </div>
+  )
+}
+
 /**
  * System → Integrations — Nostr, Bitcoin receive level, messaging stubs, Hermes agent tokens.
  */
@@ -702,6 +763,7 @@ export default function IntegrationsPage() {
       <div className="card" style={{ marginTop: 16 }}>
         <h2>{t('pages.settings.hermesTitle')}</h2>
         <p className="page-sub">{t('pages.settings.hermesBlurb')}</p>
+        <HermesAgentAiSwitch />
         <HermesBoxConnect />
         <div className="banner-info" role="status" style={{ marginBottom: 12 }}>
           <strong>

@@ -421,20 +421,24 @@ export default function AppShell() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [aicOpen, setAicOpen] = useState(false)
   const [aicBusy, setAicBusy] = useState(0)
+  const [hermesAgentAi, setHermesAgentAi] = useState(false)
   useEffect(() => {
     let stop = false
     const tick = () => {
       agentsApi
         .aic()
         .then((view) => {
-          if (!stop) setAicBusy(Array.isArray(view?.busy) ? view.busy.length : 0)
+          if (stop) return
+          setHermesAgentAi(!!view?.agentAi)
+          setAicBusy(Array.isArray(view?.busy) ? view.busy.length : 0)
+          if (!view?.agentAi) setAicOpen(false)
         })
         .catch(() => {
           if (!stop) setAicBusy(0)
         })
     }
     tick()
-    const id = setInterval(tick, 30000)
+    const id = setInterval(tick, 5000)
     return () => {
       stop = true
       clearInterval(id)
@@ -962,17 +966,19 @@ export default function AppShell() {
               </span>
             </div>
           </div>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            title={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
-            aria-label={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
-            onClick={() => setAicOpen((open) => !open)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
-          >
-            <Bot size={16} aria-hidden="true" />
-            {aicBusy > 0 ? <span className="mono">{aicBusy}</span> : null}
-          </button>
+          {hermesAgentAi ? (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              title={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+              aria-label={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+              onClick={() => setAicOpen((open) => !open)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+            >
+              <Bot size={16} aria-hidden="true" />
+              {aicBusy > 0 ? <span className="mono">{aicBusy}</span> : null}
+            </button>
+          ) : null}
           <GlobalSearch narrow={narrow} />
           <div className="topbar-actions">
             <button

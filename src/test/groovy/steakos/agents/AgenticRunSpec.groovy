@@ -14,6 +14,11 @@ class AgenticRunSpec extends Specification {
         !AgenticRun.pickup('AI:new')
         !AgenticRun.pickup('DONE')
         !AgenticRun.pickup(null)
+        AgenticRun.continueAi('AI:new')
+        AgenticRun.continueAi('AI:stuck')
+        !AgenticRun.continueAi('AI:waiting-go')
+        !AgenticRun.continueAi('AI:done')
+        !AgenticRun.continueAi('OPEN')
     }
 
     def "duration is min:sec"() {

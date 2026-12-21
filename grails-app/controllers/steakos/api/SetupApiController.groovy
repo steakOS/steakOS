@@ -109,6 +109,7 @@ class SetupApiController {
     ] as Set
 
     SetupService setupService
+    steakos.agents.AicBridgeService aicBridgeService
     steakos.security.SetupTokenService setupTokenService
     steakos.security.AuthAccountService authAccountService
     DemoSeedService demoSeedService
@@ -161,6 +162,9 @@ class SetupApiController {
             Map body = (request.JSON as Map) ?: [:]
             Map draft = (body.draft as Map) ?: body
             Map result = setupService.apply(resolveNpub(body), draft, currentUsername())
+            boolean wantHermes = draft.hermesAgentAi == true || draft.hermesAgentAi?.toString() == 'true'
+            result.hermes = aicBridgeService.setAgentAi(
+                    resolveNpub(body), wantHermes, wantHermes, publicApiBase(), currentUsername())
             render([ok: true, result: result, status: setupService.statusMap(resolveNpub(body))] as JSON)
         } catch (IllegalStateException e) {
             // Only "already complete" — do not match "completing" / "incomplete" substrings.
@@ -668,6 +672,17 @@ class SetupApiController {
         User u = springSecurityService?.currentUser as User
         if (u?.npub) return u.npub
         return 'user:admin'
+    }
+
+    private String publicApiBase() {
+        String host = request?.serverName ?: '127.0.0.1'
+        int port = 6060
+        try {
+            def configured = grailsApplication?.config?.getProperty('server.port', Integer, 6060)
+            if (configured) port = configured as int
+        } catch (ignored) {
+        }
+        "http://${host}:${port}"
     }
 
     private String currentUsername() {

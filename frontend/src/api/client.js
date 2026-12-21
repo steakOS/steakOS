@@ -1734,6 +1734,9 @@ export const agentsApi = {
   aicDisconnect: () => api('/api/agents/aic/disconnect', { method: 'POST', body: {} }),
   aicChat: (text, aboutAgentKey) =>
     api('/api/agents/aic/chat', { method: 'POST', body: { text, aboutAgentKey: aboutAgentKey || null } }),
+  aicClear: () => api('/api/agents/aic/clear', { method: 'POST', body: {} }),
+  aicAgentAi: (enabled, rotate = false) =>
+    api('/api/agents/aic/agent-ai', { method: 'POST', body: { enabled, rotate } }),
   aicAckToken: () => api('/api/agents/aic/token-ack', { method: 'POST', body: {} }),
   specialists: () => api('/api/agents/specialists'),
   promoteSpecialist: (code) =>
