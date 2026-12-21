@@ -133,13 +133,19 @@ function Test-IsAdmin {
 function Get-JavaMajor {
     # java -version writes to stderr. Under ErrorActionPreference=Stop that
     # becomes a terminating error and looks like "Java not found" (major 0).
+    # _JAVA_OPTIONS prints "Picked up ..." before the version line. Read every line.
     $old = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $out = & cmd.exe /d /c "java -version 2>&1"
-        $line = @($out) | Select-Object -First 1 | Out-String
-        if ($line -match 'version "1\.(\d+)') { return [int]$Matches[1] }
-        if ($line -match 'version "(\d+)') { return [int]$Matches[1] }
+        $out = @(& cmd.exe /d /c "java -version 2>&1")
+        foreach ($item in $out) {
+            $line = "$item".Trim()
+            if (-not $line) { continue }
+            if ($line -match '^(?i)Picked up ') { continue }
+            if ($line -match 'version "1\.(\d+)') { return [int]$Matches[1] }
+            if ($line -match 'version "(\d+)') { return [int]$Matches[1] }
+            if ($line -match '(?i)^openjdk\s+(\d+)') { return [int]$Matches[1] }
+        }
     } catch { }
     finally {
         $ErrorActionPreference = $old
@@ -200,7 +206,10 @@ function Install-Java21 {
     if ($code -ne 0) {
         Die "winget could not install Temurin 21 (exit $code). The Microsoft Store source often fails certificate checks. Retry with: winget install -e --id EclipseAdoptium.Temurin.21.JDK --source winget"
     }
-    # Refresh PATH for current session (common Adoptium location)
+    # winget updates Machine PATH. This process keeps the old PATH until we reload it.
+    $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    if ($machinePath -or $userPath) { $env:Path = "$machinePath;$userPath" }
     $candidates = @(
         "${env:ProgramFiles}\Eclipse Adoptium\jdk-21*\bin",
         "${env:ProgramFiles}\Microsoft\jdk-21*\bin"

@@ -51,16 +51,22 @@ function Assert-Java {
     }
     $old = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    $line = (& cmd.exe /d /c "java -version 2>&1" | Select-Object -First 1 | Out-String).Trim()
+    $lines = @(& cmd.exe /d /c "java -version 2>&1")
     $ErrorActionPreference = $old
-    if ($line -notmatch 'version "1\.(\d+)|version "(\d+)') {
-        throw "Java 21+ required (could not read version: $line)"
-    }
     $major = 0
-    if ($line -match 'version "1\.(\d+)') { $major = [int]$Matches[1] }
-    elseif ($line -match 'version "(\d+)') { $major = [int]$Matches[1] }
+    $shown = ''
+    foreach ($item in $lines) {
+        $line = "$item".Trim()
+        if (-not $line) { continue }
+        if ($line -match '^(?i)Picked up ') { continue }
+        if (-not $shown) { $shown = $line }
+        if ($line -match 'version "1\.(\d+)') { $major = [int]$Matches[1]; break }
+        if ($line -match 'version "(\d+)') { $major = [int]$Matches[1]; break }
+        if ($line -match '(?i)^openjdk\s+(\d+)') { $major = [int]$Matches[1]; break }
+    }
+    if ($major -eq 0) { throw "Java 21+ required (could not read version: $shown)" }
     if ($major -lt 21) { throw "Java 21+ required (found $major)" }
-    Write-Info "Java: $line"
+    Write-Info "Java: $shown"
 }
 
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("steakos-install-" + [guid]::NewGuid().ToString('N'))
