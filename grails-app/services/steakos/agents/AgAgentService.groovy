@@ -258,6 +258,12 @@ Coordination: may work with Conductor and other BCR lane agents; distribute slic
         ])
     }
 
+    /** The chat window is not an agent. Never list it, or the leftover catch-all row. */
+    static boolean isChatShell(Agent agent) {
+        String key = agent?.agentKey?.toString()?.trim()?.toLowerCase()
+        key == 'aic' || key == 'catch-all'
+    }
+
     /** True when this agent is the lab Coder (hide unless developmentMode). */
     boolean isCoderAgent(Agent a) {
         a != null && a.agentKey == DevelopmentModeService.CODER_AGENT_KEY
@@ -303,13 +309,14 @@ Coordination: may work with Conductor and other BCR lane agents; distribute slic
             if (agentStatus) eq('agentStatus', agentStatus)
         } as Number
         int total = totalN?.intValue() ?: 0
-        if (hideCoder) {
-            int before = items.size()
-            items = items.findAll { !isCoderAgent(it) }
-            int removed = before - items.size()
-            if (removed > 0) total = Math.max(0, total - removed)
-            if (items.size() > max) items = items.take(max)
+        int before = items.size()
+        items = items.findAll { agent ->
+            if (hideCoder && isCoderAgent(agent)) return false
+            !isChatShell(agent)
         }
+        int removed = before - items.size()
+        if (removed > 0) total = Math.max(0, total - removed)
+        if (items.size() > max) items = items.take(max)
         return [items: items, total: total, sort: so.sort, order: so.order]
     }
 
@@ -318,6 +325,7 @@ Coordination: may work with Conductor and other BCR lane agents; distribute slic
         String npub = requireNpub(npubOwner)
         loadHive(hiveId, npub)
         Agent.findAllByNpubOwnerAndHiveId(npub, hiveId, [sort: 'name', order: 'asc'])
+                .findAll { !isChatShell(it) }
     }
 
     Map toMap(Agent a) {

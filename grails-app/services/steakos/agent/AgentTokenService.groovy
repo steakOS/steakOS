@@ -164,7 +164,7 @@ class AgentTokenService {
         AgentApiToken row = new AgentApiToken(
                 tokenPrefix     : prefix,
                 tokenHash       : hash,
-                label           : 'Coordinator',
+                label           : 'Chat',
                 user            : agentUser,
                 linkedTenantKey : tenant,
                 hostLabel       : 'hermes',

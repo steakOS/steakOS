@@ -2107,13 +2107,13 @@ export default function SetupWizard() {
                   Install Hermes on this machine, or on another machine that can reach this steakOS.
                   Finish setup to receive a one-time prompt. Paste that prompt into Hermes. It creates
                   a bot named BBQbot unless you rename it, asks which channel to use, and stores the
-                  Coordinator token.
+                  chat token.
                 </p>
                 <p>After steakOS is up:</p>
                 <ol>
                   <li>Say hello to the bot on the channel you chose.</li>
                   <li>Ask something only steakOS knows, such as how many customers are open.</li>
-                  <li>Open the Coordinator window and send a line. The same bot answers there.</li>
+                  <li>Open the chat window and send a line. The same bot answers there.</li>
                 </ol>
               </div>
             ) : null}
@@ -2541,7 +2541,7 @@ export default function SetupWizard() {
                   <dt>Hermes test</dt>
                   <dd>
                     After steakOS is up: say hello on the channel, ask how many customers are open,
-                    then send a line in the Coordinator window.
+                    then send a line in the chat window.
                   </dd>
                 </>
               ) : null}

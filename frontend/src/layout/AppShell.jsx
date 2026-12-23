@@ -421,7 +421,7 @@ export default function AppShell() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [aicOpen, setAicOpen] = useState(false)
   const [aicBusy, setAicBusy] = useState(0)
-  const [hermesAgentAi, setHermesAgentAi] = useState(false)
+  const [hermesAgentAi, setHermesAgentAi] = useState(null)
   useEffect(() => {
     let stop = false
     const tick = () => {
@@ -566,8 +566,11 @@ export default function AppShell() {
       // Legacy fallback before permissions load
       groups = groups.filter((g) => g.package !== 'agents')
     }
+    if (hermesAgentAi === false) {
+      groups = groups.filter((g) => g.package !== 'agents')
+    }
     return groups
-  }, [primaryGroups, enabledFamilies, enabledDesks, permissions, elevated])
+  }, [primaryGroups, enabledFamilies, enabledDesks, permissions, elevated, hermesAgentAi])
 
   useEffect(() => {
     if (!enabledDesks || !enabledDesks.length) return
@@ -581,6 +584,14 @@ export default function AppShell() {
       },
     })
   }, [location.pathname, enabledDesks, isAdmin, isCeo, navigate])
+
+  useEffect(() => {
+    if (hermesAgentAi !== false) return
+    const path = location.pathname || ''
+    if (path === '/agents' || path.startsWith('/agents/') || path.startsWith('/domains/agents/')) {
+      navigate('/dashboard', { replace: true })
+    }
+  }, [hermesAgentAi, location.pathname, navigate])
 
   const sysLinks = useMemo(() => {
     const sys = permissions?.system
@@ -970,8 +981,8 @@ export default function AppShell() {
             <button
               type="button"
               className="btn btn-ghost"
-              title={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
-              aria-label={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+              title={t('shell.aicTitle', { defaultValue: 'Chat' })}
+              aria-label={t('shell.aicTitle', { defaultValue: 'Chat' })}
               onClick={() => setAicOpen((open) => !open)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
             >

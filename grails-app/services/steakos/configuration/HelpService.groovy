@@ -1311,22 +1311,18 @@ A specialist is a template. Promote on the Specialists tab creates a draft agent
 - Digital desk (agent-opened IT tickets)
 - [Onboarding tour](/tour/)
 '''],
-            [key: 'agents.aic', title: 'Agentic intelligence coordinator (AIC)', route: '/agents', family: 'agents',
-             body: '''# Agentic intelligence coordinator (AIC)
+            [key: 'agents.aic', title: 'Chat window', route: '/system/integrations', family: 'agents',
+             body: '''# Chat window
 
-Also called **Coordinator**.
+This is not an agent. It does not appear on the Agents desk and it cannot be assigned a task.
 
-## When it starts
-The Coordinator starts when a Hermes box is connected live under System → Integrations. A saved address alone does not start it. Disconnecting the box pauses it. It is not part of Seed 5 core agents.
+## When it shows
+Turn on **Hermes Agent AI is used** under System → Integrations. The robot button appears and the Agents menus appear. Turn it off and both stay hidden. Agents are not enabled while the switch is off.
 
 ## What it does
-It routes a task you assigned to a listed agent, and it follows up. It does not take the work, settle money, or mark a task done. steakOS is the record of active agents and hives. Hermes mirrors that record.
-
-## Where you see it
-A robot pill to the left of search opens the chat. Busy and idle agents are listed there. Minimize returns the chat to the pill. The Coordinator is on the Agents desk and is not in the task assignee list.
+You type. Hermes answers in the same window. Clear starts a new chat. The window does not settle money or mark a task done.
 
 ## Related
-- AI / Agentic hub
 - Hermes agent (API tokens)
 '''],
             [key: 'agents.activate', title: 'Hermes agent (API tokens)', route: '/system/integrations', family: 'agents',
@@ -2787,7 +2783,7 @@ Emitido/confirmado solo Ver.
             'capability.standards': 'Standards / KPIs',
             'analytics.desk'     : 'Analytik',
             'agents.hub'         : 'KI- / Agenten-Hub',
-            'agents.aic'         : 'Agentic Intelligence Coordinator (AIC)',
+            'agents.aic'         : 'Chatfenster',
             'finance.treasury'   : 'Treasury',
             'finance.invoices'   : 'Rechnungen',
             'help.gold.devTesting': 'Gold Alpha',
@@ -2823,7 +2819,7 @@ Emitido/confirmado solo Ver.
             'capability.standards': 'Estándares / KPI',
             'analytics.desk'     : 'Analítica',
             'agents.hub'         : 'Hub de IA / agentes',
-            'agents.aic'         : 'Coordinador de inteligencia agéntica (AIC)',
+            'agents.aic'         : 'Ventana de chat',
             'finance.treasury'   : 'Tesorería',
             'finance.invoices'   : 'Facturas',
             'help.gold.devTesting': 'Gold alfa',
@@ -3185,18 +3181,15 @@ SYSTEM nur lesen; Reseed unter Einstellungen/Capability. Eine Gold-Firma listet 
 - Prozessdiagramme · Development-Desk
 - [Onboarding-Tour](/tour/)
 ''',
-            'agents.aic': '''# Agentic Intelligence Coordinator (AIC)
+            'agents.aic': '''# Chatfenster
 
-Auch **Coordinator**.
+Das ist kein Agent. Es steht nicht auf dem Agenten-Desk und bekommt keine Aufgabe.
 
-## Wann er startet
-Der Coordinator startet, wenn eine Hermes-Box unter System → Integrationen live verbunden ist. Eine gespeicherte Adresse allein startet ihn nicht. Trennen pausiert ihn. Er gehört nicht zu Seed 5 core agents.
+## Wann es erscheint
+Schalten Sie **Hermes Agent AI is used** unter System → Integrationen ein. Der Roboter-Knopf und die Agenten-Menüs erscheinen. Ausgeschaltet bleiben beide verborgen. Agenten werden nicht eingeschaltet, solange der Schalter aus ist.
 
-## Was er tut
-Er leitet eine Aufgabe an den genannten Agenten weiter und hakt nach. Er übernimmt die Arbeit nicht, zahlt nicht und setzt keine Aufgabe auf erledigt. steakOS ist die Liste der aktiven Agenten und Hives. Hermes spiegelt diese Liste.
-
-## Wo Sie ihn sehen
-Eine Roboter-Pille links neben der Suche öffnet den Chat. Beschäftigte und freie Agenten stehen dort. Minimieren legt den Chat auf die Pille zurück. Der Coordinator steht auf dem Agenten-Desk und nicht in der Aufgaben-Zuweisung.
+## Was es tut
+Sie schreiben. Hermes antwortet im selben Fenster. Clear startet einen neuen Chat. Das Fenster zahlt nicht und setzt keine Aufgabe auf erledigt.
 ''',
             'agents.hub': '''# KI- / Agenten-Hub
 
@@ -4266,18 +4259,15 @@ SYSTEM solo lectura; reseed en Ajustes/Capability. Una empresa Gold también lis
 - Diagramas de proceso · Desarrollo
 - [Tour de incorporación](/tour/)
 ''',
-            'agents.aic': '''# Coordinador de inteligencia agéntica (AIC)
+            'agents.aic': '''# Ventana de chat
 
-También **Coordinator**.
+No es un agente. No aparece en el escritorio de Agentes y no recibe tareas.
 
-## Cuándo empieza
-El Coordinator empieza cuando una caja Hermes está conectada en vivo en Sistema → Integraciones. Una dirección guardada no basta. Desconectar lo pausa. No forma parte de Seed 5 core agents.
+## Cuándo se muestra
+Active **Hermes Agent AI is used** en Sistema → Integraciones. Aparecen el botón del robot y los menús de Agentes. Si lo apaga, ambos quedan ocultos. Los agentes no se activan mientras el interruptor está apagado.
 
 ## Qué hace
-Enruta la tarea que usted asignó a un agente de la lista y hace el seguimiento. No hace el trabajo, no paga y no marca la tarea como hecha. steakOS es el registro de agentes y colmenas activos. Hermes refleja ese registro.
-
-## Dónde se ve
-Una pastilla con un robot a la izquierda de la búsqueda abre el chat. Ahí están los agentes ocupados y los libres. Minimizar devuelve el chat a la pastilla. El Coordinator está en el escritorio de Agentes y no en la lista de asignación.
+Usted escribe. Hermes responde en la misma ventana. Clear empieza un chat nuevo. La ventana no paga ni marca una tarea como hecha.
 ''',
             'agents.hub': '''# Hub de IA / agentes
 

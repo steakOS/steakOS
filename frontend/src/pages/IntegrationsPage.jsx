@@ -50,7 +50,7 @@ function HermesBoxConnect() {
       <p style={{ margin: '0.35rem 0' }}>
         {t('shell.aicConnectBlurb', {
           defaultValue:
-            'The Coordinator starts when this Hermes box answers. A saved address alone does not start it. Disconnecting pauses the Coordinator.',
+            'The chat window starts when this Hermes box answers. A saved address alone does not start it. Disconnecting pauses the chat.',
         })}
       </p>
       <label style={{ display: 'block' }}>
@@ -76,9 +76,9 @@ function HermesBoxConnect() {
               setLive(!!view?.connected || !!view?.live)
               setMsg(
                 view?.connected || view?.live
-                  ? t('shell.aicLive', { defaultValue: 'Coordinator is live.' })
+                  ? t('shell.aicLive', { defaultValue: 'Chat is live.' })
                   : t('shell.aicNotLive', {
-                      defaultValue: 'The box did not answer. The Coordinator stays off.',
+                      defaultValue: 'The box did not answer. Chat stays off.',
                     }),
               )
             } catch (e) {
@@ -100,7 +100,7 @@ function HermesBoxConnect() {
             try {
               await agentsApi.aicDisconnect()
               setLive(false)
-              setMsg(t('shell.aicPaused', { defaultValue: 'Coordinator paused.' }))
+              setMsg(t('shell.aicPaused', { defaultValue: 'Chat paused.' }))
             } catch (e) {
               setErr(e.message || String(e))
             } finally {
@@ -162,7 +162,7 @@ function HermesAgentAiSwitch() {
         Hermes Agent AI is used
       </label>
       <p className="muted" style={{ margin: '0.35rem 0' }}>
-        Off hides the Coordinator chat. On mints a one-time prompt for Hermes. Install Hermes on
+        Off hides the chat window and the Agents menus. On mints a one-time prompt for Hermes. Install Hermes on
         this machine or another machine that can reach steakOS, then paste the prompt there.
       </p>
       {on ? (

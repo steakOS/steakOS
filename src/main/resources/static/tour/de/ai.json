@@ -2,12 +2,12 @@
   "title": "KI-Unterstützung – Die Hives",
   "pages": [
     {
-      "title": "Agentic Intelligence Coordinator (AIC)",
+      "title": "Chatfenster",
       "icon": "🤖",
-      "text": "Der agentic intelligence coordinator (AIC), auch Coordinator, erscheint, wenn eine Hermes-Box live mit steakOS verbunden ist.\n\nSie weisen die Arbeit weiter einem genannten Agenten zu, zum Beispiel dem Angebotssachbearbeiter. Der Coordinator leitet nur weiter und hakt nach. Er erledigt die Aufgabe nicht.\n\nEine Roboter-Pille links neben der Suche öffnet den Chat mit dem Coordinator. Beschäftigte und freie Agenten stehen dort. Minimieren legt den Chat auf die Pille zurück.\n\nsteakOS ist die Liste der aktiven Agenten und Hives. Hermes spiegelt diese Liste.",
+      "text": "Das Chatfenster ist kein Agent. Es erscheint nur, wenn Hermes Agent AI is used unter Integrationen eingeschaltet ist.\n\nSie schreiben. Hermes antwortet dort. Clear startet einen neuen Chat. Das Fenster übernimmt die Arbeit nicht.\n\nSolange der Schalter aus ist, bleiben der Roboter-Knopf und die Agenten-Menüs verborgen. Agenten werden nicht eingeschaltet.",
       "examples": [
-        "Verbinden Sie die Hermes-Box unter Integrationen. Die Zeile Coordinator erscheint auf dem Agenten-Desk.",
-        "Weisen Sie das Angebot dem genannten Agenten zu. Die Aufgabe zeigt Weitergeleitet. Der Coordinator schreibt das Angebot nicht."
+        "Schalten Sie Hermes Agent AI is used unter Integrationen ein. Der Chat-Knopf erscheint.",
+        "Stellen Sie eine Frage im Chatfenster. Hermes antwortet. Der Chat ist keine Zeile auf dem Agenten-Desk."
       ],
       "canSkip": true
     },

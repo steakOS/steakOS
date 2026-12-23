@@ -359,7 +359,8 @@ class DomainRegistryService {
                         }
                     }
                 } as Number
-                return listEnvelope(items, total?.intValue() ?: 0, so)
+                Map cleaned = withoutChatShell(domainClass, items, total?.intValue() ?: 0)
+                return listEnvelope(cleaned.items, cleaned.total as int, so)
             } catch (IllegalArgumentException ex) {
                 throw ex
             } catch (Exception ex) {
@@ -381,12 +382,27 @@ class DomainRegistryService {
                         eqBomStage(delegate, domainClass, filters)
                     } as Number
                     : domainClass.countByNpubOwner(activeNpub) as Number
-            return listEnvelope(items ?: [], total?.intValue() ?: 0, so)
+            Map cleanedScoped = withoutChatShell(domainClass, items ?: [], total?.intValue() ?: 0)
+            return listEnvelope(cleanedScoped.items, cleanedScoped.total as int, so)
         }
         List items = domainClass.createCriteria().list(max: limit, offset: off) {
             applyListOrders(delegate, so)
         } as List
-        listEnvelope(items ?: [], (domainClass.count() ?: 0) as int, so)
+        Map cleanedOpen = withoutChatShell(domainClass, items ?: [], (domainClass.count() ?: 0) as int)
+        listEnvelope(cleanedOpen.items, cleanedOpen.total as int, so)
+    }
+
+    /** The chat window is not an agent row. */
+    private static Map withoutChatShell(Class domainClass, List items, int total) {
+        if (domainClass != steakos.agents.Agent) {
+            return [items: items, total: total]
+        }
+        List kept = (items ?: []).findAll { row ->
+            String key = row?.agentKey?.toString()?.trim()?.toLowerCase()
+            key != 'aic' && key != 'catch-all'
+        }
+        int removed = (items?.size() ?: 0) - kept.size()
+        [items: kept, total: Math.max(0, total - removed)]
     }
 
     private static void eqBomStage(Object builder, Class domainClass, Map filters) {

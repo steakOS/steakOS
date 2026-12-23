@@ -127,7 +127,7 @@ winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 
 **V0.3.10** The program is built with Java 21. Before setup is finished, the home page opens the tour. A payment server name that contains an underscore is accepted only when it is on the allowlist. The books, payments, sign-in, and Nostr code are checked when the program is compiled. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
-**V0.3.12** The Coordinator chat is a messenger for Hermes. It is hidden until **Hermes Agent AI is used** is turned on. The window shows only Hermes's answer, and Clear starts a new chat. WhatsApp settings live only under Integrations. The three demo companies carry Gold play records and notes on their rails. Gold features are an alpha development preview. Gold level is not yet for general availability.
+**V0.3.12** The chat window is a messenger for Hermes. It is not an agent. It is hidden until **Hermes Agent AI is used** is turned on. While that switch is off, the Agents menus stay hidden. The window shows only Hermes's answer, and Clear starts a new chat. WhatsApp settings live only under Integrations. The three demo companies carry Gold play records and notes on their rails. Gold features are an alpha development preview. Gold level is not yet for general availability.
 
 ---
 

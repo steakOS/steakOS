@@ -19,7 +19,7 @@ class AicBridgeService {
 
     static final String AGENT_KEY = 'aic'
     static final String CATCH_ALL_KEY = 'catch-all'
-    static final String SCREEN_NAME = 'Coordinator'
+    static final String SCREEN_NAME = 'Chat'
     static final String FOLLOW = 'Anything else?'
     static final String CONFIGURE = 'Hermes is not connected. Configure the Hermes agent connection on Integrations first, then send this again.'
     static final String OFFER = 'This needs more time than a reply. May I add it to the task list? Reply yes to add it.'
@@ -200,10 +200,10 @@ class AicBridgeService {
     static String hermesPrompt(String address, String token, String botName = 'BBQbot') {
         String bot = botName?.trim() ?: 'BBQbot'
         String site = address?.trim() ?: 'http://127.0.0.1:6060'
-        String bearer = token?.trim() ?: '<Coordinator token>'
+        String bearer = token?.trim() ?: '<chat token>'
         String secret = token?.trim()
-                ? "Coordinator token: ${token.trim()}"
-                : 'A Coordinator token already exists and is not shown again. Ask for a new prompt if Hermes does not have it.'
+                ? "Chat token: ${token.trim()}"
+                : 'A chat token already exists and is not shown again. Ask for a new prompt if Hermes does not have it.'
         """You are setting up Hermes for steakOS.
 
 steakOS address: ${site}

@@ -6,7 +6,7 @@ import { Bot, Minus } from 'lucide-react'
 import { agentsApi } from '../api/client'
 
 /**
- * Chat with the Coordinator. Older lines scroll off the top. The headline pill is busy/active.
+ * Chat window. Older lines scroll off the top. The headline pill is busy/active.
  */
 export default function AicChatModal({ open, onMinimize }) {
   const { t } = useTranslation('common')
@@ -95,7 +95,7 @@ export default function AicChatModal({ open, onMinimize }) {
   return (
     <div
       role="dialog"
-      aria-label={t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+      aria-label={t('shell.aicTitle', { defaultValue: 'Chat' })}
       style={{
         position: 'fixed',
         top: 64,
@@ -113,7 +113,7 @@ export default function AicChatModal({ open, onMinimize }) {
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0.65rem 0.75rem', borderBottom: '1px solid var(--line, #e5e7eb)' }}>
         <Bot size={18} aria-hidden="true" />
-        <strong>{t('shell.aicTitle', { defaultValue: 'Coordinator' })}</strong>
+        <strong>{t('shell.aicTitle', { defaultValue: 'Chat' })}</strong>
         <span
           className="mono"
           style={{
@@ -186,7 +186,7 @@ export default function AicChatModal({ open, onMinimize }) {
               >
                 {mine ? null : (
                   <div style={{ fontSize: 11, fontWeight: 600, marginBottom: 2 }}>
-                    {t('shell.aicTitle', { defaultValue: 'Coordinator' })}
+                    {t('shell.aicTitle', { defaultValue: 'Chat' })}
                   </div>
                 )}
                 {line.text}
@@ -235,7 +235,7 @@ export default function AicChatModal({ open, onMinimize }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={t('shell.aicCompose', { defaultValue: 'Message' })}
-          aria-label={t('shell.aicCompose', { defaultValue: 'Message the Coordinator' })}
+          aria-label={t('shell.aicCompose', { defaultValue: 'Message' })}
           style={{ flex: 1, borderRadius: 18, padding: '0.45rem 0.75rem' }}
         />
         <button type="submit" className="btn btn-primary" disabled={sending}>

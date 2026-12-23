@@ -121,12 +121,6 @@ class AuthAccountService {
             user.discard()
         } catch (ignored) {
         }
-        try {
-            User.withSession { session ->
-                if (session.contains(user)) session.evict(user)
-            }
-        } catch (ignored) {
-        }
     }
 
     boolean verifyTotpOrRecovery(User user, String code) {
