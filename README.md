@@ -101,38 +101,6 @@ winget uninstall -e --id EclipseAdoptium.Temurin.21.JDK
 
 ---
 
-## steakOS Version History
-
-**V0.2.17** is a security release. If you already run steakOS, upgrade to this version or a newer one as soon as you can. Sign-in attempts are limited. The company Nostr signing key belongs in `STEAKOS_BOT_NSEC` or `config/bot-nsec`, not in the database. User secret keys are not stored.
-
-**V0.3.0** opens Gold as an alpha development preview. Desks stay the Silver set. You can record produced, installed, and serviced bills of materials, each up to 12 levels. WhatsApp, WeChat, and a list of 100 specialists are not in this version.
-
-**V0.3.1** lets a Gold company promote a specialist template into a draft agent. The specialist list is still not a set of running agents.
-
-**V0.3.2** adds a Strategy sample on the existing Strategy desk, and Hindi, Portuguese, Vietnamese, and Japanese. A country flag to the left of the currency pill sets the language. Switzerland is German. India is Hindi. Brazil and Portugal are Portuguese.
-
-**V0.3.3** keeps the Small & Mid-Size Business line and release 2. The software version continues from 0.3.2. It does not start again at 0.1.0. Gold is an alpha development preview.
-
-**V0.3.4** Capability shows the catalogue on three lanes. The specialist catalogue adds Generalists. Gold is an alpha development preview.
-
-**V0.3.5** The new Gold registers sit on the existing desks as lists, with selects, Help, and translations. Gold is an alpha development preview.
-
-**V0.3.6** A consolidated customer, a bill of material, a standard, a quality record, and an org change each stay one object. A higher metal (meaning a potentially larger company) adds fields on that object. Customers and vendors can hold several addresses. Gold kind lists use company type codes. Gold features are an alpha development preview.
-
-**V0.3.7** A new Windows install can finish the admin password and authenticator steps. The installer adds the missing user column after the schema pack. The authenticator reloads the account before it saves. Gold features are an alpha development preview.
-
-**V0.3.8** A new installation loads a schema that matches this version. An older database receives the missing tables and columns, including type codes, the customer parent, and address roles. Gold features are an alpha development preview.
-
-**V0.3.9** A customer can also be a vendor, an employee, or a stakeholder. Buyers, People, and Stakeholders can open that same customer. A quote can hold a configuration note and a bill pointer. Invoices, assets, initiatives, and gates can point at related records. Agent drafts for a quote, a case, or a reorder run only when that company switch is on. Gold features are an alpha development preview.
-
-**V0.3.10** The program is built with Java 21. Before setup is finished, the home page opens the tour. A payment server name that contains an underscore is accepted only when it is on the allowlist. The books, payments, sign-in, and Nostr code are checked when the program is compiled. Gold features are an alpha development preview.
-
-**V0.3.12** The chat window is a messenger for Hermes. It is not an agent. It is hidden until **Hermes Agent AI is used** is turned on. While that switch is off, the Agents menus stay hidden. The window shows only Hermes's answer, and Clear starts a new chat. WhatsApp settings live only under Integrations. The three demo companies carry Gold play records and notes on their rails. Gold features are an alpha development preview.
-
-**V0.3.13** is the golden X-mas release. The tour and the setup wizard call the Gold template a public preview. About shows Bronze, Silver, and Gold together, and the line GoldenV0.3.13.
-
----
-
 ## What steakOS is
 
 **steakOS** is free open-source business software for farms, workshops, kitchens, and shops. You install it on a laptop, shop PC, or small server you own. Your customer list, prices, and books stay in **your** database.
@@ -408,6 +376,12 @@ Day to day, use **http://localhost:9001**. It talks to the engine on port 6060 f
 **Change the default learning password** before real customer data. Never publish passwords into chat, email, or Git.
 
 Packaging: [`deploy/`](deploy/).
+
+---
+
+## steakOS Version History
+
+please see releases for official releases
 
 ---
 
