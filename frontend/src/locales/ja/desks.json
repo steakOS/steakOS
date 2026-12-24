@@ -76,15 +76,6 @@
     "servicesCount": "サービス（{{count}}）",
     "sku": "SKU",
     "viewReferenceHint": "発注を選択 — 関連項目は 名前（一意ID）と表示",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "demandPlans": "需要計画と資材計画は予定であり、利用できません。",
-      "masterSchedule": "基準生産計画は予定であり、利用できません。",
-      "distribution": "流通計画は予定であり、利用できません。",
-      "multiWarehouse": "複数倉庫は予定であり、利用できません。",
-      "lastMile": "最終区間は予定であり、利用できません。",
-      "routing": "工順は予定であり、利用できません。"
-    },
     "credits": "SLA クレジット",
     "installed": "設置済み構成",
     "iboms": "設置済み部品表",
@@ -156,13 +147,6 @@
     "assignEmployee": "従業員を割り当て",
     "noAssignee": "— なし —",
     "emptyAssignees": "在籍の従業員がいません — 先に人事で人を追加してください。",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "running": "配送システムの運用は予定であり、利用できません。",
-      "dispatch": "複数リソースの配車は予定であり、利用できません。",
-      "sla": "SLAエンジンとクレジットは予定であり、利用できません。",
-      "installed": "このデスク上の設置構成の深さは予定であり、利用できません。"
-    },
     "runs": "配送運行",
     "dispatches": "配車",
     "emptyRuns": "配送運行はまだありません。",
@@ -235,12 +219,6 @@
     "coverLabel": "任意の補償ラベル",
     "productIdOptional": "任意のSCM製品ID",
     "rmaNoStock": "RMAを確定しました（在庫なし — 製品IDを設定）",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "fieldJobs": "現場作業は予定であり、利用できません。",
-      "recalls": "リコールは予定であり、利用できません。",
-      "contactQueues": "連絡キューは予定であり、利用できません。"
-    },
     "emptyFieldJobs": "フィールド作業はまだありません。",
     "emptyRecalls": "リコールはまだありません。",
     "emptyQueues": "連絡待ち行列はまだありません。",
@@ -297,12 +275,6 @@
     "createPolicy": "方針を作成",
     "newParty": "関係者アクセス",
     "createParty": "関係者アクセスを作成",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "training": "研修は予定であり、利用できません。",
-      "benefits": "福利厚生は予定であり、利用できません。",
-      "workforceAnalytics": "要員分析は予定であり、利用できません。"
-    },
     "emptyCourses": "コースはまだありません。",
     "emptyTraining": "研修記録はまだありません。",
     "emptyBenefits": "給付はまだありません。",
@@ -558,12 +530,6 @@
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "請求書PDFをダウンロード",
     "paidTotal": "支払合計: {{amount}} EUR",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "fixedAssets": "固定資産は予定であり、利用できません。",
-      "taxFilings": "税務申告は予定であり、利用できません。",
-      "hedgeTreasury": "ヘッジ資金管理は予定であり、利用できません。"
-    },
     "assets": "資産",
     "depreciationRuns": "減価償却の実行",
     "hedges": "ヘッジ",
@@ -754,10 +720,6 @@
     "activateStepSmoke": "動作確認の読み取り: /api/agent/me",
     "hitlPanelTitle": "人が介在（HITL）",
     "hitlPanelHint": "Hermes エージェントとデスクからの保留中の提案です。下で承認または却下します。",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "body": "技能、規則、高度な記憶、および後段の市場は予定であり、利用できません。"
-    },
     "switches": {
       "title": "自動化スイッチ",
       "hint": "各スイッチはオンにするまでオフです。エージェントは記録の下書きを作ります。このデスクと Platform で承認します。オフにすると新しい下書きは止まります。承認済みは残ります。承認ではお金は転記されません。利害関係者へのメッセージは承認すると送信されます。週次の分析メモは保存されるだけです。",
@@ -863,10 +825,6 @@
     "createAsset": "資産を作成",
     "tabs": {
       "assets": "資産"
-    },
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "body": "施設戦略、ワークスペースと施設の運営、資本建設プログラム、複数拠点の予防保全、完全な耐用期限、および廃止プロジェクト種別は予定であり、利用できません。"
     }
   },
   "banking": {
@@ -925,11 +883,7 @@
     "fieldKind": "種別",
     "fieldStatus": "ステータス",
     "fieldEffectiveFrom": "発効日",
-    "deleted": "{{name}} を削除しました",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "body": "企業のリスク選好、コンプライアンス評価、完全な是正、レジリエンス試験、証拠パック、および企業のエージェント方針監査は予定であり、利用できません。"
-    }
+    "deleted": "{{name}} を削除しました"
   },
   "stakeholder": {
     "title": "ステークホルダー",
@@ -974,11 +928,7 @@
     "fieldDirection": "方向",
     "fieldOccurredAt": "発生日時",
     "fieldSummary": "要約",
-    "deleted": "{{name}} を削除しました",
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "body": "投資家・貸手との関係、政府・業界との関係、取締役会資料、法務一式、紛争、条項パック、および広報プログラム全体は予定であり、利用できません。"
-    }
+    "deleted": "{{name}} を削除しました"
   },
   "pricing": {
     "title": "価格表",
@@ -1165,14 +1115,6 @@
     "silverRequired": "3点照合にはシルバーパック（または Iron 評価）が必要です。設定で会社テンプレートを上げ、財務上級を使ってください。"
   },
   "sales": {
-    "plannedDepth": {
-      "title": "今後のロードマップメモ:",
-      "accountHierarchy": "アカウント階層は予定であり、利用できません。",
-      "modes": "フィールド、デジタル、店舗の各モードは予定であり、利用できません。",
-      "showroom": "ショールームは予定であり、利用できません。",
-      "cpq": "構成・価格・見積は予定であり、利用できません。",
-      "partnerNetworks": "パートナー網は予定であり、利用できません。"
-    },
     "emptyCustomers": "顧客はまだいません。",
     "newCustomer": "新しい顧客",
     "modes": "モード",

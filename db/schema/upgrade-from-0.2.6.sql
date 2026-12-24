@@ -1246,6 +1246,9 @@ BEGIN
         ALTER TABLE public.workforce_measure ADD CONSTRAINT workforce_measure_pkey PRIMARY KEY (id);
     END IF;
 END $$;
+-- A Standards-desk reading names a Standard. The old kpi_id parent may be empty.
+ALTER TABLE public.kpi_reading ADD COLUMN IF NOT EXISTS standard_ref_id bigint;
+ALTER TABLE public.kpi_reading ALTER COLUMN kpi_id DROP NOT NULL;
 ALTER TABLE public.address ADD COLUMN IF NOT EXISTS owner_kind character varying(16);
 ALTER TABLE public.address ADD COLUMN IF NOT EXISTS owner_id bigint;
 ALTER TABLE public.address ADD COLUMN IF NOT EXISTS role_billing boolean;

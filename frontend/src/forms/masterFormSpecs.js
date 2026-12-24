@@ -384,7 +384,7 @@ const resourceSpec = {
       label: 'Kind',
       type: 'select',
       required: true,
-      options: ['HUMAN', 'AGENT', 'OTHER'].map((k) => ({ value: k, label: k })),
+      options: [{ value: 'HUMAN', label: 'Person (employment file)' }],
     },
     {
       name: 'capacityHours',

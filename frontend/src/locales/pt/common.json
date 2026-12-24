@@ -219,7 +219,7 @@
   "desk": {
     "new": "Novo",
     "emptyTitle": "Selecione uma linha",
-    "emptyBody": "Em mesas divididas, escolha uma linha para abrir o painel de detalhe. Mesas de uma coluna abrem Ver/Editar em janelas.",
+    "emptyBody": "Escolha uma linha para abrir o registo numa janela.",
     "closeSheet": "Fechar detalhe",
     "discardCreateTitle": "Descartar o formulário de criação?",
     "discardCreateBody": "Há alterações não salvas no formulário de criação. Descartá-las?",
@@ -605,7 +605,7 @@
       "goldenCodeNote": "GOLDEN CODE ({{version}}) — Bronze aberto + Estratégia/Desenvolvimento/Ativos de nível de entrada; polimento de confiança; FOSS Apache-2.0",
       "goldenWhole": "Corte golden do projeto inteiro (V0.1.2)",
       "goldenFinance": "Primeiro corte golden do FinanceBasics (F-S0–F-S7)",
-      "goldenTrunkNote": "{{version}} — tronco golden. Observabilidade L1–L2: /api/health + ready públicos, Prometheus /api/ops/metrics, Uptime Kuma + Grafana no Umbrel.",
+      "goldenTrunkNote": "GoldenV0.3.13 — golden X-mas release. Gold template is not a public preview",
       "productLine": "Linha de produto",
       "productLineNames": {
         "SBM": "Modelo de pequena empresa (SBM)",

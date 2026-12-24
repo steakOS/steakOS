@@ -103,7 +103,7 @@ Metric / KPI master data for the Capability **Standards** desk (`/capability/sta
 
 ## Actions
 - Create/edit on Capability → Standards
-- Toggle ACTIVE / INACTIVE on the detail pane
+- Toggle ACTIVE / INACTIVE in the record window
 
 ## Fields
 name, description, metricCode, targetValue, unit, standardStatus.
@@ -621,7 +621,7 @@ Administrative first-run setup — not a desk SYSTEM processCode. Walks Tour →
 Company/legal entity, site, banking, Bitcoin level, and template tier. Primary value rail (books currency) is chosen separately from Bitcoin receive level.
 
 ## Special situations
-Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle. Incomplete wizard blocks normal desk use. Bronze, Silver, and Gold can be selected. Gold is an alpha development preview. It is not for general availability. It includes produced, installed, and serviced bills of materials, up to 12 levels.
+Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle. Incomplete wizard blocks normal desk use. Bronze, Silver, and Gold can be selected. Gold is a public preview. It includes produced, installed, and serviced bills of materials, up to 12 levels.
 
 ## Related
 - Integrations hub · Bitcoin integration level
@@ -633,7 +633,7 @@ Admin **Settings** can reset setup for demos. DEMO companies stay on mock settle
              body: '''# Gold alpha
 
 ## Process overview
-Gold is an alpha development preview. It is not for general availability. Desks stay the Silver set. One company, one set of books.
+Gold is a public preview. Desks stay the Silver set. One company, one set of books.
 
 WeChat is not in this build, and the security checklist still has gaps.
 
@@ -782,6 +782,19 @@ SYSTEM process **SALES_QUOTE_TO_ORDER**: customer → quote → send → accept/
 
 ## Special situations
 Role **See / Work** on Sales required. Office can create quotes but cannot settle money. Empty customer list blocks quoting until you create or import a customer.
+
+## Partners
+One person or one company is one party. steakOS keeps that party on the customer. You do not type the same name into a second address book for each job they do.
+
+On a Gold company the customer form has three checks:
+
+- **Also a vendor.** You buy from this party as well as sell to them. Purchase orders still start from the vendor list on Buyers. The check records that this customer is that same party.
+- **Also an employee.** This party also works here. Hiring, time, and pay stay on the People desk. The check does not open a personnel file and does not run payroll.
+- **Also a stakeholder.** This party also belongs on the stakeholder register. Messages stay on the Stakeholders desk. The check does not send a message.
+
+Bronze and Silver hide the three checks. A save on those metals leaves a check that was already stored. When the company moves to Gold, the same customer row shows the checks.
+
+Open the customer on Sales to set the roles. Use Buyers for purchasing, People for employment, and Stakeholders for outside communications.
 
 ## Related
 - Invoices (FIN_INVOICE_SETTLE)
@@ -954,6 +967,19 @@ Vendor contact, taxId, currency, active. PO header + lines (catalogue, qty, pric
 ## Special situations
 Issued/confirmed POs show View only. Missing vendors or catalogue items block PO create. Finance payable hand-off needs posting rules healthy.
 
+## Partners
+One person or one company is one party. steakOS keeps that party on the customer. You do not type the same name into a second address book for each job they do.
+
+On a Gold company the customer form has three checks:
+
+- **Also a vendor.** You buy from this party as well as sell to them. Purchase orders still start from the vendor list on Buyers. The check records that this customer is that same party.
+- **Also an employee.** This party also works here. Hiring, time, and pay stay on the People desk. The check does not open a personnel file and does not run payroll.
+- **Also a stakeholder.** This party also belongs on the stakeholder register. Messages stay on the Stakeholders desk. The check does not send a message.
+
+Bronze and Silver hide the three checks. A save on those metals leaves a check that was already stored. When the company moves to Gold, the same customer row shows the checks.
+
+Open the customer on Sales to set the roles. Use Buyers for purchasing, People for employment, and Stakeholders for outside communications.
+
 ## Related
 - Shop Floor Control (SCM_MAKE_TO_STOCK)
 - Treasury / payables (FIN_PAYABLE)
@@ -967,7 +993,7 @@ SYSTEM process **SCM_MAKE_TO_STOCK**: product/BOM → production order → relea
 
 ## Actions
 - **New** production order (or from sales demand where offered)
-- Select a row — open detail (split layout)
+- Select a row — the order opens in a window
 - Release / start / complete and lot / quality actions on the detail
 - Green **Process** pill — opens SCM_MAKE_TO_STOCK
 
@@ -975,7 +1001,7 @@ SYSTEM process **SCM_MAKE_TO_STOCK**: product/BOM → production order → relea
 Product/BOM reference, qty, status, lot/check fields, on-hand inventory views.
 
 ## Special situations
-Detail pane stays empty until you select a row. Missing BOM or stock can block release/complete. Role Work on production/SCM required.
+The order stays closed until you select a row. Missing BOM or stock can block release/complete. Role Work on production/SCM required.
 
 ## Related
 - Buyers Desk (SCM_PO_FULFILL)
@@ -986,18 +1012,18 @@ Detail pane stays empty until you select a row. Missing BOM or stock can block r
              body: '''# Delivery desk
 
 ## Process overview
-SYSTEM process **DEL_SERVICE_ORDER**: services & resources → service order (from sales or manual) → schedule → assign → start → complete. A Gold company also lists delivery runs and dispatches on this desk. A run does not replace the service order. A dispatch names resources on one row.
+SYSTEM process **DEL_SERVICE_ORDER**: services and people → service order (from sales or manual) → schedule → assign → start → complete. People on this desk are the same employment files as People → Files. Agents stay on the Agents desk. A Gold company also lists delivery runs and dispatches on this desk. A run does not replace the service order.
 
 ## Actions
-- **New** service / resource / service order
-- Row View / Edit; schedule, assign, start, complete on the process path
+- **New** service / employment file / service order
+- Row View; schedule, assign, start, complete on the process path
 - Green **Process** pill — opens DEL_SERVICE_ORDER
 
 ## Fields
-Service and resource masters; order schedule window, assigned resource, status.
+Service master; employment file (name, user, kind, status); order schedule window, assigned person, status.
 
 ## Special situations
-No free resource or unscheduled order blocks start. Sales-origin orders need a confirmed sales order upstream.
+No active employment file or unscheduled order blocks start. Sales-origin orders need a confirmed sales order upstream.
 
 ## Related
 - Sales desk (SALES_QUOTE_TO_ORDER)
@@ -1042,6 +1068,19 @@ Candidate stages and contact; HR file identity (sensitive fields may be encrypte
 
 ## Special situations
 Hire needs Users permission path for account creation. HR **See** is sensitive — grant only when needed. Detail pane empty until row select. A Gold company also has courses, training records, benefits, and workforce measures. A training record points at a course. A bitcoin benefit does not send coins and does not post payroll. A workforce measure is a number the company wrote down.
+
+## Partners
+One person or one company is one party. steakOS keeps that party on the customer. You do not type the same name into a second address book for each job they do.
+
+On a Gold company the customer form has three checks:
+
+- **Also a vendor.** You buy from this party as well as sell to them. Purchase orders still start from the vendor list on Buyers. The check records that this customer is that same party.
+- **Also an employee.** This party also works here. Hiring, time, and pay stay on the People desk. The check does not open a personnel file and does not run payroll.
+- **Also a stakeholder.** This party also belongs on the stakeholder register. Messages stay on the Stakeholders desk. The check does not send a message.
+
+Bronze and Silver hide the three checks. A save on those metals leaves a check that was already stored. When the company moves to Gold, the same customer row shows the checks.
+
+Open the customer on Sales to set the roles. Use Buyers for purchasing, People for employment, and Stakeholders for outside communications.
 
 ## Related
 - Users / invite · Roles
@@ -1190,6 +1229,19 @@ SYSTEM process **STK_PARTY_ENGAGE**: register external parties (active → watch
 ## Special situations
 Requires **Silver** (or higher). Communications need an existing party. Ethics notes are operator guidance — not a legal archive.
 
+## Partners
+One person or one company is one party. steakOS keeps that party on the customer. You do not type the same name into a second address book for each job they do.
+
+On a Gold company the customer form has three checks:
+
+- **Also a vendor.** You buy from this party as well as sell to them. Purchase orders still start from the vendor list on Buyers. The check records that this customer is that same party.
+- **Also an employee.** This party also works here. Hiring, time, and pay stay on the People desk. The check does not open a personnel file and does not run payroll.
+- **Also a stakeholder.** This party also belongs on the stakeholder register. Messages stay on the Stakeholders desk. The check does not send a message.
+
+Bronze and Silver hide the three checks. A save on those metals leaves a check that was already stored. When the company moves to Gold, the same customer row shows the checks.
+
+Open the customer on Sales to set the roles. Use Buyers for purchasing, People for employment, and Stakeholders for outside communications.
+
 ## Related
 - Governance desk (GRC_RISK_TREAT / GRC_COMPLIANCE_ITEM)
 - [Onboarding tour](/tour/)
@@ -1249,7 +1301,7 @@ Capability **Standards** register (APQC 13.7 thin) for metrics and targets used 
 
 ## Actions
 - **New** — create a standard / KPI (name, metric code, target, unit)
-- Row **View / Edit** — inspect; detail pane saves field updates
+- Row **View / Edit** — inspect and save field updates in a window
 - **Activate / Deactivate** — toggle ACTIVE ↔ INACTIVE
 - Green **Process** pill — CAP_PROJECT (hub default)
 - Content rail — attach notes/files on the selected standard
@@ -1290,7 +1342,7 @@ Tips marked **planned / stub** are honest about unfinished depth. SYSTEM seeds a
              body: '''# AI / Agentic resources
 
 ## Process overview
-SYSTEM process **AR_HITL_APPROVAL** for human-in-the-loop approvals. Hub also covers Agents, Hives, and Memory. Closed beta claims **Agent Basics** only — not Agent Pro.
+SYSTEM process **AR_HITL_APPROVAL** for human-in-the-loop approvals. The hub covers Agents, Hives, Memory, Specialists, and Automation.
 
 ## Actions
 - On Agents, open New and press **Seed 5 core agents**. Running it again does not create duplicates. Activate / pause / retire
@@ -1305,6 +1357,9 @@ Agent identity/status; hive membership; HITL proposal payload; memory entries.
 The five are APQC Navigator, Compliance & Audit, Reporting & Insight, Bitcoin/Nostr Integration, and Optimization Suggester. They are created active. They are registry rows, not running runtimes, and they are not the Gold specialist catalogue. When development mode is on, the same action also adds Coder. A hive is not seeded. A hive is a team of two to four agents for one area, with a hive master. The five agents do not need a hive. After they exist, you may create one hive, choose one agent as master, and leave the hive in draft until you mean to activate it. Do not create a hive for every area yet. Agents use the API (not the browser). They do **not** settle or pay money by default — humans keep money risk. Detail empty until row select.
 
 A specialist is a template. Promote on the Specialists tab creates a draft agent from that template. Running Promote again does not create a duplicate. The agent is not running and is not in a hive until you add it yourself. The five core agents are still seeded separately with Seed 5 core agents.
+
+## Activate an agent
+Mint a token under **System → Integrations → Hermes agents**. Paste that token into the operator-owned agent host. Prove a read with `GET /api/agent/me`. The agent may propose work. A person approves or rejects the proposal on **HITL**. Agents do not settle money.
 
 ## Related
 - Hermes agent (API tokens) · Integrations hub
@@ -2102,7 +2157,7 @@ Metric / KPI master data for the Capability **Standards** desk (`/capability/sta
 
 ## Actions
 - Create/edit on Capability → Standards
-- Toggle ACTIVE / INACTIVE on the detail pane
+- Toggle ACTIVE / INACTIVE in the record window
 
 ## Fields
 name, description, metricCode, targetValue, unit, standardStatus.
@@ -2245,7 +2300,7 @@ Metric / KPI master data for the Capability **Standards** desk (`/capability/sta
 
 ## Actions
 - Create/edit on Capability → Standards
-- Toggle ACTIVE / INACTIVE on the detail pane
+- Toggle ACTIVE / INACTIVE in the record window
 
 ## Fields
 name, description, metricCode, targetValue, unit, standardStatus.
@@ -2831,10 +2886,10 @@ Emitido/confirmado solo Ver.
 ## Prozessüberblick
 Gold in 0.3.0 ist offen, damit eine Firma es ausprobieren kann. Es ist nicht das fertige Gold-Paket. Die Desks bleiben die Silver-Desks. Eine Firma, ein Satz Bücher.
 
-Gold ist eine Alpha-Vorschau für die Entwicklung und nicht für den allgemeinen Einsatz. WeChat ist nicht in diesem Stand, und die Sicherheitscheckliste hat noch Lücken.
+Gold ist eine öffentliche Vorschau. WeChat ist nicht in diesem Stand, und die Sicherheitscheckliste hat noch Lücken.
 
 ## Aktionen
-- **Gold** im Einrichtungsassistenten wählen, oder unter Einstellungen **Gold (Alpha-Vorschau) wählen**
+- **Gold** im Einrichtungsassistenten wählen, oder unter Einstellungen **Gold (öffentliche Vorschau) wählen**
 - Eine Stückliste öffnen. Produziert (pBOM) gilt auf jedem Metall. Installiert (iBOM) und Service (sBOM) erscheinen, wenn die Firma Gold ist
 - Eine übergeordnete Stückliste setzen, um eine Ebene tiefer zu gehen, bis 12
 - `GET /api/setup/gold-coverage` lesen, um zu sehen, was diese Vorschau enthält
@@ -2908,6 +2963,19 @@ Kunde (Art, Kontakt, Währung, taxId; auf Gold ein übergeordneter Kunde); Angeb
 ## Besondere Situationen
 Office darf anlegen, aber kein Geld ausgleichen. Ohne Kunde kein Angebot.
 
+## Partner
+Eine Person oder eine Firma ist eine Partei. steakOS hält diese Partei am Kunden. Der Name wird nicht für jede Rolle ein zweites Mal in ein Adressbuch geschrieben.
+
+Auf Gold hat das Kundenformular drei Häkchen:
+
+- **Auch Lieferant.** Sie kaufen bei dieser Partei und verkaufen an sie. Bestellungen starten weiter in der Lieferantenliste auf Einkauf. Das Häkchen sagt, dass dieser Kunde dieselbe Partei ist.
+- **Auch Mitarbeiter.** Diese Partei arbeitet auch hier. Einstellung, Zeit und Lohn bleiben auf dem HR-Desk. Das Häkchen legt keine Personalakte an und führt keine Abrechnung aus.
+- **Auch Stakeholder.** Diese Partei gehört auch ins Stakeholder-Register. Nachrichten bleiben auf dem Stakeholder-Desk. Das Häkchen sendet keine Nachricht.
+
+Bronze und Silber blenden die drei Häkchen aus. Ein Speichern dort lässt ein schon gesetztes Häkchen stehen. Wechselt die Firma auf Gold, zeigt dieselbe Kundenzeile die Häkchen.
+
+Die Rollen setzen Sie am Kunden im Vertrieb. Einkauf ist für den Einkauf, HR für die Beschäftigung, Stakeholder für die Kommunikation nach außen.
+
 ## Verwandt
 - Rechnungen (FIN_INVOICE_SETTLE) · Delivery (DEL_SERVICE_ORDER)
 - [Onboarding-Tour](/tour/)
@@ -2928,6 +2996,19 @@ Lieferant Kontakt/Währung; Bestellkopf und Positionen.
 
 ## Besondere Situationen
 Ausgestellte Bestellungen nur Ansehen. Fehlende Buchungsregeln blockieren Verbindlichkeiten.
+
+## Partner
+Eine Person oder eine Firma ist eine Partei. steakOS hält diese Partei am Kunden. Der Name wird nicht für jede Rolle ein zweites Mal in ein Adressbuch geschrieben.
+
+Auf Gold hat das Kundenformular drei Häkchen:
+
+- **Auch Lieferant.** Sie kaufen bei dieser Partei und verkaufen an sie. Bestellungen starten weiter in der Lieferantenliste auf Einkauf. Das Häkchen sagt, dass dieser Kunde dieselbe Partei ist.
+- **Auch Mitarbeiter.** Diese Partei arbeitet auch hier. Einstellung, Zeit und Lohn bleiben auf dem HR-Desk. Das Häkchen legt keine Personalakte an und führt keine Abrechnung aus.
+- **Auch Stakeholder.** Diese Partei gehört auch ins Stakeholder-Register. Nachrichten bleiben auf dem Stakeholder-Desk. Das Häkchen sendet keine Nachricht.
+
+Bronze und Silber blenden die drei Häkchen aus. Ein Speichern dort lässt ein schon gesetztes Häkchen stehen. Wechselt die Firma auf Gold, zeigt dieselbe Kundenzeile die Häkchen.
+
+Die Rollen setzen Sie am Kunden im Vertrieb. Einkauf ist für den Einkauf, HR für die Beschäftigung, Stakeholder für die Kommunikation nach außen.
 
 ## Verwandt
 - Shopfloor (SCM_MAKE_TO_STOCK) · Treasury (FIN_PAYABLE)
@@ -3006,6 +3087,19 @@ Kandidatenstufen; HR-Akte (sensible Felder ggf. verschlüsselt); Zeit/Payroll.
 
 ## Besondere Situationen
 Einstellung braucht Users-Pfad. HR-See nur bei Bedarf. Eine Gold-Firma hat zusätzlich Kurse, Schulungsnachweise, Leistungen und Personalmesswerte. Ein Nachweis zeigt auf einen Kurs. Eine Bitcoin-Leistung sendet keine Coins und bucht keine Lohnabrechnung. Ein Personalmesswert ist eine Zahl, die die Firma aufgeschrieben hat.
+
+## Partner
+Eine Person oder eine Firma ist eine Partei. steakOS hält diese Partei am Kunden. Der Name wird nicht für jede Rolle ein zweites Mal in ein Adressbuch geschrieben.
+
+Auf Gold hat das Kundenformular drei Häkchen:
+
+- **Auch Lieferant.** Sie kaufen bei dieser Partei und verkaufen an sie. Bestellungen starten weiter in der Lieferantenliste auf Einkauf. Das Häkchen sagt, dass dieser Kunde dieselbe Partei ist.
+- **Auch Mitarbeiter.** Diese Partei arbeitet auch hier. Einstellung, Zeit und Lohn bleiben auf dem HR-Desk. Das Häkchen legt keine Personalakte an und führt keine Abrechnung aus.
+- **Auch Stakeholder.** Diese Partei gehört auch ins Stakeholder-Register. Nachrichten bleiben auf dem Stakeholder-Desk. Das Häkchen sendet keine Nachricht.
+
+Bronze und Silber blenden die drei Häkchen aus. Ein Speichern dort lässt ein schon gesetztes Häkchen stehen. Wechselt die Firma auf Gold, zeigt dieselbe Kundenzeile die Häkchen.
+
+Die Rollen setzen Sie am Kunden im Vertrieb. Einkauf ist für den Einkauf, HR für die Beschäftigung, Stakeholder für die Kommunikation nach außen.
 
 ## Verwandt
 - Benutzer einladen · Rollen
@@ -3135,6 +3229,19 @@ Partei: Name, Art, Status, Kontakt, Ethiknotiz, Beschreibung. Kommunikation: Par
 ## Besondere Situationen
 Erfordert **Silver**. Kommunikation braucht eine bestehende Partei. Ethiknotizen sind Operator-Hinweise — kein Rechtsarchiv.
 
+## Partner
+Eine Person oder eine Firma ist eine Partei. steakOS hält diese Partei am Kunden. Der Name wird nicht für jede Rolle ein zweites Mal in ein Adressbuch geschrieben.
+
+Auf Gold hat das Kundenformular drei Häkchen:
+
+- **Auch Lieferant.** Sie kaufen bei dieser Partei und verkaufen an sie. Bestellungen starten weiter in der Lieferantenliste auf Einkauf. Das Häkchen sagt, dass dieser Kunde dieselbe Partei ist.
+- **Auch Mitarbeiter.** Diese Partei arbeitet auch hier. Einstellung, Zeit und Lohn bleiben auf dem HR-Desk. Das Häkchen legt keine Personalakte an und führt keine Abrechnung aus.
+- **Auch Stakeholder.** Diese Partei gehört auch ins Stakeholder-Register. Nachrichten bleiben auf dem Stakeholder-Desk. Das Häkchen sendet keine Nachricht.
+
+Bronze und Silber blenden die drei Häkchen aus. Ein Speichern dort lässt ein schon gesetztes Häkchen stehen. Wechselt die Firma auf Gold, zeigt dieselbe Kundenzeile die Häkchen.
+
+Die Rollen setzen Sie am Kunden im Vertrieb. Einkauf ist für den Einkauf, HR für die Beschäftigung, Stakeholder für die Kommunikation nach außen.
+
 ## Verwandt
 - Governance-Desk (GRC_RISK_TREAT / GRC_COMPLIANCE_ITEM)
 - [Onboarding-Tour](/tour/)
@@ -3194,7 +3301,7 @@ Sie schreiben. Hermes antwortet im selben Fenster. Clear startet einen neuen Cha
             'agents.hub': '''# KI- / Agenten-Hub
 
 ## Prozessüberblick
-SYSTEM-Prozess **AR_HITL_APPROVAL**. Agents, Hives, Memory. Closed Beta: nur Agent Basics.
+SYSTEM-Prozess **AR_HITL_APPROVAL**. Der Hub umfasst Agents, Hives, Memory, Spezialisten und Automation.
 
 ## Aktionen
 - Auf Agents **Neu** öffnen und **Seed 5 core agents** drücken. Erneutes Ausführen erzeugt keine Duplikate. Aktivieren; HITL freigeben/ablehnen
@@ -3207,6 +3314,9 @@ Agent-Status; Hive; HITL-Vorschlag; Memory.
 Die fünf sind APQC Navigator, Compliance & Audit, Reporting & Insight, Bitcoin/Nostr Integration und Optimization Suggester. Sie werden aktiv angelegt. Es sind Registry-Zeilen, keine laufenden Runtimes, und sie sind nicht der Gold-Spezialistenkatalog. Wenn der Development-Modus an ist, legt dieselbe Aktion auch Coder an. Ein Hive wird nicht geseedet. Ein Hive ist ein Team von zwei bis vier Agenten für einen Bereich, mit einem Hive-Master. Die fünf Agenten brauchen kein Hive. Danach darf ein Hive angelegt werden, ein Agent als Master gewählt und das Hive im Entwurf gelassen werden, bis es aktiviert werden soll. Noch kein Hive für jeden Bereich anlegen. Agenten zahlen/settlen nicht standardmäßig. Detail erst nach Auswahl.
 
 Ein Spezialist ist eine Vorlage. Übernehmen auf dem Tab Spezialisten legt aus dieser Vorlage einen Agenten im Entwurf an. Erneutes Übernehmen erzeugt kein Duplikat. Der Agent läuft nicht und ist in keinem Hive, bis Sie ihn selbst hinzufügen. Die fünf Kernagenten werden weiterhin getrennt mit Seed 5 core agents angelegt.
+
+## Agent aktivieren
+Ein Token entsteht unter **System → Integrationen → Hermes-Agenten**. Das Token gehört in den Agent-Host des Betreibers. Ein Lese-Test ist `GET /api/agent/me`. Der Agent darf Arbeit vorschlagen. Eine Person nimmt den Vorschlag auf **HITL** an oder lehnt ihn ab. Agenten gleichen kein Geld aus.
 
 ## Verwandt
 - Hermes-Tokens · Integrationen · Digital-Desk
@@ -3563,7 +3673,7 @@ Administratives Erst-Setup — kein Desk-SYSTEM-processCode. Ablauf: Tour → Fi
 Firma/Rechtsträger, Standort, Banking, Bitcoin-Stufe und Vorlagen-Tier. Primärschiene (Bücherwährung) ist getrennt von der Bitcoin-Empfangsstufe.
 
 ## Besondere Situationen
-Admin kann Setup unter **Einstellungen** für Demos zurücksetzen. DEMO-Firmen bleiben auf Mock-Settle. Unvollständiger Assistent blockiert normalen Desk-Betrieb. Bronze, Silver und Gold sind wählbar. Gold ist eine Alpha-Vorschau und nicht für den allgemeinen Einsatz: Stücklisten für Produktion, Installation und Service, bis zu 12 Ebenen.
+Admin kann Setup unter **Einstellungen** für Demos zurücksetzen. DEMO-Firmen bleiben auf Mock-Settle. Unvollständiger Assistent blockiert normalen Desk-Betrieb. Bronze, Silver und Gold sind wählbar. Gold ist eine öffentliche Vorschau: Stücklisten für Produktion, Installation und Service, bis zu 12 Ebenen.
 
 ## Verwandt
 - Integrationen · Bitcoin-Integrationsstufe
@@ -3911,12 +4021,12 @@ Die Kacheln des Montagspulses bleiben unverändert. Diese Seite hat kein Formula
             'help.gold.devTesting': '''# Gold alfa
 
 ## Resumen del proceso
-Gold es una vista previa alfa de desarrollo. No está disponible de forma general. Los escritorios siguen siendo los de Plata. Una empresa, un juego de libros.
+Oro es una vista previa pública. Los escritorios siguen siendo los de Plata. Una empresa, un juego de libros.
 
 WeChat no está en esta versión, y la lista de comprobación de seguridad todavía tiene huecos.
 
 ## Acciones
-- Elegir **Gold** en el asistente, o **Seleccionar Gold (vista previa alfa)** en Configuración
+- Elegir **Gold** en el asistente, o **Seleccionar Gold (vista previa pública)** en Configuración
 - Abrir una lista de materiales. Producida (pBOM) es la etapa en todo metal. Instalada (iBOM) y de servicio (sBOM) aparecen cuando la empresa es Gold
 - Añadir una lista padre para bajar un nivel, hasta 12
 - Leer `GET /api/setup/gold-coverage` para ver qué incluye esta vista previa
@@ -3988,6 +4098,19 @@ Cliente (tipo, contacto, moneda, taxId; en Gold un cliente padre); oferta/pedido
 ## Situaciones especiales
 Office puede crear pero no liquidar dinero. Sin cliente no hay oferta.
 
+## Socios
+Una persona o una empresa es una sola parte. steakOS guarda esa parte en el cliente. No se vuelve a escribir el mismo nombre en otra agenda por cada papel que cumple.
+
+En Gold el formulario del cliente tiene tres casillas:
+
+- **También proveedor.** Compra a esta parte y también le vende. Los pedidos de compra siguen naciendo en la lista de proveedores de Compradores. La casilla dice que este cliente es esa misma parte.
+- **También empleado.** Esta parte también trabaja aquí. La contratación, el tiempo y la nómina siguen en RR. HH. La casilla no abre un expediente ni ejecuta la nómina.
+- **También stakeholder.** Esta parte también entra en el registro de stakeholders. Los mensajes siguen en ese escritorio. La casilla no envía un mensaje.
+
+Bronze y Silver ocultan las tres casillas. Un guardado ahí deja quieta una casilla que ya estaba marcada. Al pasar la empresa a Gold, la misma ficha de cliente muestra las casillas.
+
+Las marcas se ponen en el cliente, en Ventas. Compradores es para comprar, RR. HH. para el empleo, y Stakeholders para la comunicación externa.
+
 ## Relacionado
 - Facturas (FIN_INVOICE_SETTLE) · Entrega (DEL_SERVICE_ORDER)
 - [Tour de incorporación](/tour/)
@@ -4008,6 +4131,19 @@ Proveedor contacto/moneda; cabecera y líneas de OC.
 
 ## Situaciones especiales
 OC emitidas solo Ver. Reglas de asiento rotas bloquean payables.
+
+## Socios
+Una persona o una empresa es una sola parte. steakOS guarda esa parte en el cliente. No se vuelve a escribir el mismo nombre en otra agenda por cada papel que cumple.
+
+En Gold el formulario del cliente tiene tres casillas:
+
+- **También proveedor.** Compra a esta parte y también le vende. Los pedidos de compra siguen naciendo en la lista de proveedores de Compradores. La casilla dice que este cliente es esa misma parte.
+- **También empleado.** Esta parte también trabaja aquí. La contratación, el tiempo y la nómina siguen en RR. HH. La casilla no abre un expediente ni ejecuta la nómina.
+- **También stakeholder.** Esta parte también entra en el registro de stakeholders. Los mensajes siguen en ese escritorio. La casilla no envía un mensaje.
+
+Bronze y Silver ocultan las tres casillas. Un guardado ahí deja quieta una casilla que ya estaba marcada. Al pasar la empresa a Gold, la misma ficha de cliente muestra las casillas.
+
+Las marcas se ponen en el cliente, en Ventas. Compradores es para comprar, RR. HH. para el empleo, y Stakeholders para la comunicación externa.
 
 ## Relacionado
 - Taller (SCM_MAKE_TO_STOCK) · Tesorería (FIN_PAYABLE)
@@ -4084,6 +4220,19 @@ Etapas de candidato; expediente (campos sensibles); tiempo/nómina.
 
 ## Situaciones especiales
 Contratar necesita ruta Users. See de RR. HH. solo si hace falta. Una empresa Gold también tiene cursos, registros de formación, beneficios y medidas de personal. Un registro apunta a un curso. Un beneficio en bitcoin no envía monedas y no contabiliza la nómina. Una medida de personal es un número que la empresa anotó.
+
+## Socios
+Una persona o una empresa es una sola parte. steakOS guarda esa parte en el cliente. No se vuelve a escribir el mismo nombre en otra agenda por cada papel que cumple.
+
+En Gold el formulario del cliente tiene tres casillas:
+
+- **También proveedor.** Compra a esta parte y también le vende. Los pedidos de compra siguen naciendo en la lista de proveedores de Compradores. La casilla dice que este cliente es esa misma parte.
+- **También empleado.** Esta parte también trabaja aquí. La contratación, el tiempo y la nómina siguen en RR. HH. La casilla no abre un expediente ni ejecuta la nómina.
+- **También stakeholder.** Esta parte también entra en el registro de stakeholders. Los mensajes siguen en ese escritorio. La casilla no envía un mensaje.
+
+Bronze y Silver ocultan las tres casillas. Un guardado ahí deja quieta una casilla que ya estaba marcada. Al pasar la empresa a Gold, la misma ficha de cliente muestra las casillas.
+
+Las marcas se ponen en el cliente, en Ventas. Compradores es para comprar, RR. HH. para el empleo, y Stakeholders para la comunicación externa.
 
 ## Relacionado
 - Invitar usuario · Roles
@@ -4213,6 +4362,19 @@ Parte: nombre, tipo, estado, contacto, nota ética, descripción. Comunicación:
 ## Situaciones especiales
 Requiere **Silver**. Las comunicaciones necesitan una parte existente. Las notas éticas son orientación del operador — no un archivo legal.
 
+## Socios
+Una persona o una empresa es una sola parte. steakOS guarda esa parte en el cliente. No se vuelve a escribir el mismo nombre en otra agenda por cada papel que cumple.
+
+En Gold el formulario del cliente tiene tres casillas:
+
+- **También proveedor.** Compra a esta parte y también le vende. Los pedidos de compra siguen naciendo en la lista de proveedores de Compradores. La casilla dice que este cliente es esa misma parte.
+- **También empleado.** Esta parte también trabaja aquí. La contratación, el tiempo y la nómina siguen en RR. HH. La casilla no abre un expediente ni ejecuta la nómina.
+- **También stakeholder.** Esta parte también entra en el registro de stakeholders. Los mensajes siguen en ese escritorio. La casilla no envía un mensaje.
+
+Bronze y Silver ocultan las tres casillas. Un guardado ahí deja quieta una casilla que ya estaba marcada. Al pasar la empresa a Gold, la misma ficha de cliente muestra las casillas.
+
+Las marcas se ponen en el cliente, en Ventas. Compradores es para comprar, RR. HH. para el empleo, y Stakeholders para la comunicación externa.
+
 ## Relacionado
 - Escritorio de gobernanza (GRC_RISK_TREAT / GRC_COMPLIANCE_ITEM)
 - [Tour de incorporación](/tour/)
@@ -4272,7 +4434,7 @@ Usted escribe. Hermes responde en la misma ventana. Clear empieza un chat nuevo.
             'agents.hub': '''# Hub de IA / agentes
 
 ## Resumen del proceso
-Proceso SYSTEM **AR_HITL_APPROVAL**. Agents, Hives, Memory. Closed beta: solo Agent Basics.
+Proceso SYSTEM **AR_HITL_APPROVAL**. El hub cubre Agents, Hives, Memory, Especialistas y Automatización.
 
 ## Acciones
 - En Agents, abrir Nuevo y pulsar **Seed 5 core agents**. Ejecutarlo de nuevo no crea duplicados. Activar; aprobar/rechazar HITL
@@ -4285,6 +4447,9 @@ Estado del agente; hive; propuesta HITL; memoria.
 Los cinco son APQC Navigator, Compliance & Audit, Reporting & Insight, Bitcoin/Nostr Integration y Optimization Suggester. Se crean activos. Son filas de registro, no runtimes en ejecución, y no son el catálogo de especialistas Gold. Con el modo de desarrollo activado, la misma acción también añade Coder. Un hive no se siembra. Un hive es un equipo de dos a cuatro agentes para un área, con un hive master. Los cinco agentes no necesitan un hive. Cuando existan, se puede crear un hive, elegir un agente como master y dejar el hive en borrador hasta activarlo. No crear todavía un hive para cada área. Los agentes no liquidan/pagan por defecto. Detalle tras seleccionar fila.
 
 Un especialista es una plantilla. Promover en la pestaña Especialistas crea un agente en borrador a partir de esa plantilla. Volver a promover no crea un duplicado. El agente no está en ejecución y no está en un hive hasta que usted lo añada. Los cinco agentes principales se siguen sembrando aparte con Seed 5 core agents.
+
+## Activar un agente
+El token se crea en **Sistema → Integraciones → Agentes Hermes**. Ese token va al host del operador. La prueba de lectura es `GET /api/agent/me`. El agente puede proponer trabajo. Una persona acepta o rechaza la propuesta en **HITL**. Los agentes no liquidan dinero.
 
 ## Relacionado
 - Tokens Hermes · Integraciones · Digital
@@ -4589,7 +4754,7 @@ Configuración administrativa inicial — sin processCode SYSTEM de escritorio. 
 Empresa/entidad legal, sitio, banca, nivel Bitcoin y nivel de plantilla. El rail primario (moneda de libros) se elige aparte del nivel de recepción Bitcoin.
 
 ## Situaciones especiales
-Admin puede restablecer el setup en **Configuración** para demos. Empresas DEMO se quedan en settle mock. Un asistente incompleto bloquea el uso normal de escritorios. Bronce, Plata y Oro son seleccionables. Oro es para vista previa alfa de desarrollo: listas de materiales de producción, instalación y servicio, hasta 12 niveles.
+Admin puede restablecer el setup en **Configuración** para demos. Empresas DEMO se quedan en settle mock. Un asistente incompleto bloquea el uso normal de escritorios. Bronce, Plata y Oro son seleccionables. Oro es una vista previa pública: listas de materiales de producción, instalación y servicio, hasta 12 niveles.
 
 ## Relacionado
 - Integraciones · Nivel de integración Bitcoin

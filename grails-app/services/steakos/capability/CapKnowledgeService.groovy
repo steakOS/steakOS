@@ -52,7 +52,7 @@ class CapKnowledgeService {
             Long pid = longOrNull(fields.parentId)
             if (pid) {
                 if (pid == id) throw new IllegalArgumentException('parentId cannot be self')
-                load(pid, npubOwner)
+                assertNoCycle(pid, id, npubOwner)
             }
             ka.parentId = pid
         }
@@ -114,6 +114,16 @@ class CapKnowledgeService {
                 areaStatus: ka.areaStatus,
                 npubOwner : ka.npubOwner
         ]
+    }
+
+    private void assertNoCycle(Long parentId, Long selfId, String npubOwner) {
+        Long cursor = parentId
+        int guard = 0
+        while (cursor) {
+            if (cursor == selfId) throw new IllegalArgumentException('parent would create a cycle')
+            if (++guard > 64) throw new IllegalArgumentException('parent chain is too deep')
+            cursor = load(cursor, npubOwner).parentId
+        }
     }
 
     private KnowledgeArea load(Long id, String npubOwner) {

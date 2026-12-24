@@ -13,12 +13,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useEffect } from 'react'
 import { Plus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 /**
- * Shared master–detail desk chrome (ADR-047 / Nielsen WP-0).
- * Callers own data; this only lays out list | detail with progressive create.
+ * Desk chrome (ADR-047 / ADR-050, V0.3.13).
+ * The list is always one column. A selected record opens in a window.
+ * `detailPresentation="stack"` puts a report (trial balance, budget overview)
+ * under the list instead of in a window. `layout="split"` is ignored.
  */
 export default function DeskShell({
   title,
@@ -41,15 +44,17 @@ export default function DeskShell({
   processSlot,
   helpContext,
   className = '',
-  narrowSheetOpen = false,
+  narrowSheetOpen: _narrowSheetOpen = false,
   onCloseSheet,
-  /** 'split' = list|detail (default). 'single' = full-width list + modals (Buyers). */
-  layout = 'split',
+  /** Ignored. Side-by-side list|detail is a legacy layout as of V0.3.13. */
+  layout: _layout = 'single',
+  /** 'modal' opens detail in a window when a row is selected. 'stack' renders it under the list. */
+  detailPresentation = 'modal',
 }) {
   const { t } = useTranslation(['common', 'desks'])
-  const single = layout === 'single'
-  // Never paint an empty white detail column — only mount col2 when a row is selected
-  // (Buyers layout=single never shows col2). emptyTitle/emptyBody kept for API compat.
+  const stack = detailPresentation === 'stack'
+  const showModal = !stack && Boolean(detail) && Boolean(hasSelection)
+  const showStack = stack && Boolean(detail)
 
   const createLabel =
     newLabel ||
@@ -66,11 +71,17 @@ export default function DeskShell({
   }
 
   const showTabs = Array.isArray(tabs) && tabs.length > 0
-  const showCol2 = !single && Boolean(hasSelection)
-  const sheetOpen = showCol2 && Boolean(narrowSheetOpen)
-  const fullWidthList = single || !showCol2
   const showTabRow =
     showTabs || typeof onToggleNew === 'function' || Boolean(processSlot)
+
+  useEffect(() => {
+    if (!showModal) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onCloseSheet?.()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showModal, onCloseSheet])
 
   return (
     <div className={`desk-shell-root ${className}`.trim()} {...helpAttrs}>
@@ -118,9 +129,7 @@ export default function DeskShell({
         </header>
       )}
 
-      <div
-        className={`desk-shell${fullWidthList ? ' desk-shell--single' : ''}${sheetOpen ? ' desk-shell-sheet-open' : ''}`}
-      >
+      <div className="desk-shell desk-shell--single">
         <div className="desk-shell-col1">
           {typeof onToggleNew === 'function' && newExpanded && (
             <div className="desk-new-expanded card" id="desk-create">
@@ -144,36 +153,49 @@ export default function DeskShell({
           {toolbar && <div className="desk-shell-toolbar toolbar">{toolbar}</div>}
 
           <div className="desk-shell-list">{list}</div>
-        </div>
 
-        {showCol2 && (
-          <div
-            className={`desk-shell-col2${sheetOpen ? ' desk-shell-sheet' : ''}`}
-            aria-hidden={false}
-          >
-            {sheetOpen && (
-              <div className="desk-shell-sheet-bar">
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={onCloseSheet}
-                  aria-label={t('desk.closeSheet', { ns: 'common', defaultValue: 'Close detail' })}
-                >
-                  <X size={16} aria-hidden />{' '}
-                  {t('actions.close', { ns: 'common', defaultValue: 'Close' })}
-                </button>
-              </div>
-            )}
-
-            <div className="desk-shell-detail">
+          {showStack && (
+            <div className="desk-detail-stack">
               {detail}
-              {detailFooter && (
-                <footer className="desk-detail-footer">{detailFooter}</footer>
-              )}
+              {detailFooter && <footer className="desk-detail-footer">{detailFooter}</footer>}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {showModal && (
+        <div
+          className="error-dialog-backdrop content-view-backdrop"
+          role="presentation"
+          onClick={() => onCloseSheet?.()}
+        >
+          <div
+            className="content-view-dialog record-view-dialog desk-detail-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('desk.recordWindow', { ns: 'common', defaultValue: 'Record' })}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <header className="content-view-header record-view-top">
+              <span className="record-view-crumb">
+                {t('desk.recordWindow', { ns: 'common', defaultValue: 'Record' })}
+              </span>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => onCloseSheet?.()}
+                aria-label={t('actions.close', { ns: 'common', defaultValue: 'Close' })}
+              >
+                <X size={16} aria-hidden />
+              </button>
+            </header>
+            <div className="content-view-body desk-shell-detail">
+              {detail}
+              {detailFooter && <footer className="desk-detail-footer">{detailFooter}</footer>}
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 }

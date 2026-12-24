@@ -332,6 +332,7 @@ class DomainRegistryService {
                     if (scoped) {
                         eq('npubOwner', activeNpub)
                     }
+                    employmentFilesOnly(delegate, domainClass)
                     eqBomStage(delegate, domainClass, filters)
                     assocFilters.each { String assoc, Long id ->
                         eq("${assoc}.id", id)
@@ -348,6 +349,7 @@ class DomainRegistryService {
                     if (scoped) {
                         eq('npubOwner', activeNpub)
                     }
+                    employmentFilesOnly(delegate, domainClass)
                     eqBomStage(delegate, domainClass, filters)
                     assocFilters.each { String assoc, Long id ->
                         eq("${assoc}.id", id)
@@ -373,12 +375,14 @@ class DomainRegistryService {
         if (scoped) {
             List items = domainClass.createCriteria().list(max: limit, offset: off) {
                 eq('npubOwner', activeNpub)
+                employmentFilesOnly(delegate, domainClass)
                 eqBomStage(delegate, domainClass, filters)
                 applyListOrders(delegate, so)
             } as List
-            Number total = filters?.bomStage
+            Number total = (filters?.bomStage || domainClass == steakos.delivery.Resource)
                     ? domainClass.createCriteria().count {
                         eq('npubOwner', activeNpub)
+                        employmentFilesOnly(delegate, domainClass)
                         eqBomStage(delegate, domainClass, filters)
                     } as Number
                     : domainClass.countByNpubOwner(activeNpub) as Number
@@ -386,10 +390,18 @@ class DomainRegistryService {
             return listEnvelope(cleanedScoped.items, cleanedScoped.total as int, so)
         }
         List items = domainClass.createCriteria().list(max: limit, offset: off) {
+            employmentFilesOnly(delegate, domainClass)
             applyListOrders(delegate, so)
         } as List
         Map cleanedOpen = withoutChatShell(domainClass, items ?: [], (domainClass.count() ?: 0) as int)
         listEnvelope(cleanedOpen.items, cleanedOpen.total as int, so)
+    }
+
+    /** Delivery people are employment files. Agent and other capacity rows stay out of the list. */
+    private static void employmentFilesOnly(Object criteria, Class domainClass) {
+        if (domainClass != steakos.delivery.Resource) return
+        criteria.eq('resourceKind', 'HUMAN')
+        criteria.isNotNull('hrFileId')
     }
 
     /** The chat window is not an agent row. */
@@ -1228,6 +1240,16 @@ class DomainRegistryService {
                 def inv = instance['invoice']
                 m.invoiceId = inv.id
                 m.invoiceNumber = inv.invoiceNumber
+            } catch (ignored) {
+            }
+        }
+        if (instance instanceof steakos.delivery.ServiceOrder) {
+            try {
+                def person = instance.resource
+                if (person) {
+                    m.resourceId = person.id
+                    m.resourceName = person.name
+                }
             } catch (ignored) {
             }
         }

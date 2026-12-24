@@ -183,16 +183,16 @@
   },
   "template": {
     "title": "Choose your starting size",
-    "blurb": "Bronze, Silver, and Gold are open for selection. Gold is an alpha development preview. It is not for general availability.",
+    "blurb": "Bronze, Silver, and Gold are open for selection. Gold is a public preview.",
     "bronzeBlurb": "Team pack — recommended start",
     "silverBlurb": "Growing company — Advanced sales/finance, Governance, Stakeholder, optional email/Telegram (off by default).",
-    "goldBlurb": "Alpha — a development preview, not for general availability. Produced, installed, and serviced bills of materials.",
+    "goldBlurb": "Public preview. Produced, installed, and serviced bills of materials.",
     "available": "Open for selection",
-    "comingSoon": "Coming soon",
+    "comingSoon": "Not open",
     "previewOnly": "Preview only",
-    "ladderNote": "Bronze, Silver, and Gold are selectable. Gold is an alpha development preview. It is not for general availability.",
-    "notAvailable": "Not productized yet — not open for metal selection",
-    "silverLockedHint": "Not open yet. When productized: Sales/Finance Advanced, Governance + Stakeholder desks, optional email/Telegram (off by default)."
+    "ladderNote": "Bronze, Silver, and Gold are selectable. Gold is a public preview.",
+    "notAvailable": "Not open for selection",
+    "silverLockedHint": "Not open for selection."
   },
   "families": {
     "title": "What you will use",

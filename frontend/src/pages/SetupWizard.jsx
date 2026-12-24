@@ -26,6 +26,7 @@ import {
   optionalFor,
   spineFor,
 } from '../config/deskCatalog'
+import { countTaxonomyNodes, knowledgeTaxonomyTree } from '../nav/menuTaxonomy'
 import { validateBtcReceiveAddress } from '../util/btcAddress'
 import { companyNameSpecialCharWarn } from '../util/companyNameWarn'
 import { mainEmailFormatWarn } from '../util/mainEmailFormatWarn'
@@ -928,6 +929,15 @@ export default function SetupWizard() {
         pluginDepth: applyDepth,
         messaging,
         hermesAgentAi: !!draft.hermesAgentAi,
+        seedKnowledgeTaxonomy: !!draft.seedKnowledgeTaxonomy,
+        knowledgeTaxonomy: draft.seedKnowledgeTaxonomy
+          ? knowledgeTaxonomyTree({
+              tier: applyTier,
+              desks: chosenDesks,
+              hermesAgentAi: !!draft.hermesAgentAi,
+              t,
+            })
+          : [],
         seedCoa: draft.seedCoa,
         accountingMode: draft.accountingMode || 'CASH',
       })
@@ -1959,7 +1969,7 @@ export default function SetupWizard() {
                     title={
                       locked
                         ? t('template.notAvailable', {
-                            defaultValue: 'Not productized yet — not open for metal selection',
+                            defaultValue: 'Not open for selection',
                           })
                         : undefined
                     }
@@ -1973,7 +1983,7 @@ export default function SetupWizard() {
                       {tier.label}
                       {locked ? (
                         <span className="badge badge-muted" style={{ marginLeft: 8, fontWeight: 600 }}>
-                          {t('template.comingSoon', { defaultValue: 'Coming soon' })}
+                          {t('template.comingSoon', { defaultValue: 'Not open' })}
                         </span>
                       ) : previewUnlock && !openForMetalSelection ? (
                         <span className="badge badge-muted" style={{ marginLeft: 8, fontWeight: 600 }}>
@@ -1985,8 +1995,7 @@ export default function SetupWizard() {
                     {locked && code === 'SILVER' && (
                       <span className="setup-tier-honesty">
                         {t('template.silverLockedHint', {
-                          defaultValue:
-                            'Not open yet. When productized: Sales/Finance Advanced, Governance + Stakeholder desks, optional email/Telegram (off by default).',
+                          defaultValue: 'Not open for selection.',
                         })}
                       </span>
                     )}
@@ -2116,6 +2125,30 @@ export default function SetupWizard() {
                   <li>Open the chat window and send a line. The same bot answers there.</li>
                 </ol>
               </div>
+            ) : null}
+            <label className="setup-check">
+              <input
+                type="checkbox"
+                checked={!!draft.seedKnowledgeTaxonomy}
+                onChange={(e) => patch({ seedKnowledgeTaxonomy: e.target.checked })}
+              />
+              {t('families.seedTaxonomy', {
+                defaultValue: 'Seed the knowledge taxonomy from these menus',
+              })}
+            </label>
+            {draft.seedKnowledgeTaxonomy ? (
+              <p className="setup-tip">
+                {t('families.seedTaxonomyHint', {
+                  count: countTaxonomyNodes(knowledgeTaxonomyTree({
+                    tier: draft.templateTier,
+                    desks: chosenDesks,
+                    hermesAgentAi: !!draft.hermesAgentAi,
+                    t,
+                  })),
+                  defaultValue:
+                    'Finish will add {{count}} taxonomy terms under Knowledge, one for each menu item in this configuration. An existing taxonomy is left unchanged.',
+                })}
+              </p>
             ) : null}
             {needsHrPrivacyAck && (
               <div className="setup-privacy-box" style={{ marginTop: '1.25rem', padding: '0.85rem', border: '1px solid var(--border, #ccc)', borderRadius: 8 }}>
@@ -2528,6 +2561,20 @@ export default function SetupWizard() {
               )}
               <dt>Hermes Agent AI is used</dt>
               <dd>{draft.hermesAgentAi ? t('yes', { ns: 'common' }) : t('no', { ns: 'common' })}</dd>
+              <dt>{t('families.seedTaxonomyShort', { defaultValue: 'Knowledge taxonomy' })}</dt>
+              <dd>
+                {draft.seedKnowledgeTaxonomy
+                  ? t('families.seedTaxonomySummary', {
+                      count: countTaxonomyNodes(knowledgeTaxonomyTree({
+                        tier: draft.templateTier,
+                        desks: chosenDesks,
+                        hermesAgentAi: !!draft.hermesAgentAi,
+                        t,
+                      })),
+                      defaultValue: '{{count}} terms from the menus in this configuration',
+                    })
+                  : t('no', { ns: 'common' })}
+              </dd>
               <dt>{t('books.title', { defaultValue: 'Finance books' })}</dt>
               <dd>
                 {(draft.accountingMode || 'CASH') === 'ACCRUAL'

@@ -219,7 +219,7 @@
   "desk": {
     "new": "Tạo mới",
     "emptyTitle": "Chọn một dòng",
-    "emptyBody": "Ở bàn chia đôi, chọn một dòng để mở khung chi tiết. Bàn một cột mở Xem/Sửa trong hộp thoại.",
+    "emptyBody": "Chọn một dòng để mở bản ghi trong một cửa sổ.",
     "closeSheet": "Đóng chi tiết",
     "discardCreateTitle": "Bỏ biểu mẫu tạo?",
     "discardCreateBody": "Biểu mẫu tạo có thay đổi chưa lưu. Bỏ chúng?",
@@ -605,7 +605,7 @@
       "goldenCodeNote": "MÃ VÀNG ({{version}}) — Đồng mở + Chiến lược/Phát triển/Tài sản mức nhập; hoàn thiện tin cậy; mã nguồn mở Apache-2.0",
       "goldenWhole": "Lát cắt vàng toàn dự án (V0.1.2)",
       "goldenFinance": "Lát cắt vàng đầu của Tài chính cơ bản (F-S0–F-S7)",
-      "goldenTrunkNote": "{{version}} — thân vàng. Quan sát L1–L2: /api/health + ready công khai, Prometheus /api/ops/metrics, Uptime Kuma + Grafana trên Umbrel.",
+      "goldenTrunkNote": "GoldenV0.3.13 — golden X-mas release. Gold template is not a public preview",
       "productLine": "Dòng sản phẩm",
       "productLineNames": {
         "SBM": "Mô hình doanh nghiệp nhỏ (SBM)",

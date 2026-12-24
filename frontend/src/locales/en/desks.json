@@ -670,7 +670,8 @@
       "hives": "Hives",
       "hitl": "HITL",
       "memory": "Memory",
-      "specialists": "Specialists"
+      "specialists": "Specialists",
+      "automation": "Automation"
     },
     "catalogueNote": "These are templates. Promote adds a draft agent. It does not start the agent.",
     "switches": {
@@ -742,11 +743,7 @@
     "activateStepPaste": "Paste token into agent host (Hermes / compatible)",
     "activateStepSmoke": "Smoke read: /api/agent/me",
     "hitlPanelTitle": "Human-in-the-loop (HITL)",
-    "hitlPanelHint": "Pending proposals from Hermes agents and desk submissions. Approve or reject below.",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "body": "Skills, rules, advanced memory, and the late marketplace are planned, not available."
-    }
+    "hitlPanelHint": "Pending proposals from Hermes agents and desk submissions. Approve or reject below."
   },
   "strategy": {
     "title": "Strategy",
@@ -836,10 +833,6 @@
     "createAsset": "Create asset",
     "tabs": {
       "assets": "Assets"
-    },
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "body": "Facility strategy, workspace and facilities operations, capital construction programs, multi-site preventive maintenance, full end of life, and the decommission project type are planned, not available."
     }
   },
   "banking": {
@@ -898,11 +891,7 @@
     "fieldKind": "Kind",
     "fieldStatus": "Status",
     "fieldEffectiveFrom": "Effective from",
-    "deleted": "Deleted {{name}}",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "body": "Enterprise risk appetite, compliance assessments, full remediation, resilience tests, evidence packs, and enterprise agent-policy audit are planned, not available."
-    }
+    "deleted": "Deleted {{name}}"
   },
   "stakeholder": {
     "title": "Stakeholders",
@@ -947,11 +936,7 @@
     "fieldDirection": "Direction",
     "fieldOccurredAt": "Occurred at",
     "fieldSummary": "Summary",
-    "deleted": "Deleted {{name}}",
-    "plannedDepth": {
-      "title": "Future roadmap notes:",
-      "body": "Investor and lender relations, government and industry relations, board packs, the legal suite, disputes, clause packs, and the full public-relations program are planned, not available."
-    }
+    "deleted": "Deleted {{name}}"
   },
   "pricing": {
     "title": "Price lists",

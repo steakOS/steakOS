@@ -16,11 +16,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Handshake, RefreshCw, Plus, Eye, Trash2 } from 'lucide-react'
-import { agentsApi, deliveryApi, domainsApi, meApi, stakeholderApi } from '../api/client'
+import { agentsApi, deliveryApi, meApi, stakeholderApi } from '../api/client'
 import useRecordView from '../hooks/useRecordView'
 import RowActionSlots from '../components/RowActionSlots'
 import DeskShell from '../components/desk/DeskShell'
-import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import DeskNewFab from '../components/DeskNewFab'
 import ConfirmDialog from '../components/ConfirmDialog'
@@ -98,7 +97,7 @@ function statusClass(s) {
 }
 
 /**
- * StakeholderBasics desk (G7) — DeskShell master–detail (ADR-047 / Nielsen).
+ * Stakeholder desk — one column. A selected record opens in a window (ADR-050).
  */
 const ROW_ACTION_CLASS = 'btn btn-ghost btn-danger'
 const ACTION_TH = (t) => t('wb.action', { ns: 'common', defaultValue: 'Action' })
@@ -151,7 +150,6 @@ export default function StakeholderDesk() {
   }, [])
 
   const [parties, setParties] = useState([])
-  const [partyCustomers, setPartyCustomers] = useState([])
   const [comms, setComms] = useState([])
   const [_partyTotal, setPartyTotal] = useState(0)
   const [_commsTotal, setCommsTotal] = useState(0)
@@ -194,23 +192,6 @@ export default function StakeholderDesk() {
         ),
       )
     })
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  useEffect(() => {
-    let cancelled = false
-    domainsApi
-      .list('sales', 'Customer', { max: 100 })
-      .then((data) => {
-        if (cancelled) return
-        const items = Array.isArray(data?.items) ? data.items : []
-        setPartyCustomers(items.filter((row) => row?.stakeholderRole === true))
-      })
-      .catch(() => {
-        if (!cancelled) setPartyCustomers([])
-      })
     return () => {
       cancelled = true
     }
@@ -1074,8 +1055,6 @@ export default function StakeholderDesk() {
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
 
-      <PlannedDepthNote deskKey="stakeholder" itemKeys={['body']} />
-
       {silverGate && (
         <section className="card" style={{ marginBottom: '1rem' }}>
           <strong>
@@ -1096,39 +1075,10 @@ export default function StakeholderDesk() {
         </button>
       </div>
 
-      <section className="card" style={{ marginBottom: '1rem' }}>
-        <h2 className="section-label" style={{ margin: 0 }}>
-          {t('partyLens.title', { ns: 'desks', defaultValue: 'Same party' })}
-        </h2>
-        {partyCustomers.length === 0 ? (
-          <p className="muted" style={{ margin: '0.5rem 0 0' }}>
-            {t('partyLens.empty', {
-              ns: 'desks',
-              defaultValue: 'No parties with this role yet. Set the role on the customer.',
-            })}
-          </p>
-        ) : (
-          <ul className="inv-list">
-            {partyCustomers.map((row) => (
-              <li key={row.id}>
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => openView('sales', 'Customer', row)}
-                >
-                  {row.name || '—'}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
       {!silverGate && (
         <>
           <DeskShell
-            // ADR-050 Wave D: split for party/comms detail + inline edit workspace.
-            layout="split"
+            layout="single"
             title={
               <>
                 <Handshake size={28} style={{ verticalAlign: 'middle', marginRight: 8 }} />

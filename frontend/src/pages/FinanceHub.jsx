@@ -1885,8 +1885,8 @@ export default function FinanceHub() {
       </div>
 
       <DeskShell
-        // ADR-050 Wave D: budgets/control overview + selection detail; never empty col2 (showDetail).
-        layout="split"
+        layout="single"
+        detailPresentation={hasSelection ? 'modal' : 'stack'}
         title={
           <>
             <SectionIcon size={28} style={{ verticalAlign: 'middle', marginRight: 8 }} />

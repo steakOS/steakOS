@@ -38,7 +38,7 @@ export default function useDeskKeyboard({
   onToggleNew,
   onHelp,
   filterSelector = '.desk-shell-col1 select.filter-select, .desk-shell-col1 input[type="search"], .desk-shell-col1 .filter-select',
-  detailSelector = '.desk-shell-col2',
+  detailSelector = '.desk-detail-modal, .record-view-dialog',
 }) {
   useEffect(() => {
     if (!enabled) return undefined

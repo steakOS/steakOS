@@ -76,15 +76,6 @@
     "servicesCount": "Dịch vụ ({{count}})",
     "sku": "SKU",
     "viewReferenceHint": "Chọn đơn mua — các trường liên quan hiện dạng Tên (Mã duy nhất)",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "demandPlans": "Kế hoạch nhu cầu và vật tư là phần dự kiến, chưa có.",
-      "masterSchedule": "Lịch sản xuất tổng thể là phần dự kiến, chưa có.",
-      "distribution": "Hoạch định phân phối là phần dự kiến, chưa có.",
-      "multiWarehouse": "Nhiều kho là phần dự kiến, chưa có.",
-      "lastMile": "Chặng cuối là phần dự kiến, chưa có.",
-      "routing": "Định tuyến sản xuất là phần dự kiến, chưa có."
-    },
     "credits": "Tín dụng SLA",
     "installed": "Cấu hình đã lắp",
     "iboms": "Định mức đã lắp",
@@ -156,13 +147,6 @@
     "assignEmployee": "Giao nhân viên",
     "noAssignee": "— không —",
     "emptyAssignees": "Chưa có nhân viên đang làm — hãy thêm người ở nhân sự trước.",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "running": "Vận hành hệ thống giao hàng là phần dự kiến, chưa có.",
-      "dispatch": "Điều phối nhiều nguồn lực là phần dự kiến, chưa có.",
-      "sla": "Động cơ SLA và các khoản tín dụng là phần dự kiến, chưa có.",
-      "installed": "Độ sâu cấu hình đã lắp trên bàn này là phần dự kiến, chưa có."
-    },
     "runs": "Chuyến giao",
     "dispatches": "Điều phối",
     "emptyRuns": "Chưa có chuyến giao.",
@@ -235,12 +219,6 @@
     "coverLabel": "nhãn bao tùy chọn",
     "productIdOptional": "mã sản phẩm SCM tùy chọn",
     "rmaNoStock": "Đã xác nhận RMA (không tồn kho — hãy đặt mã sản phẩm)",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "fieldJobs": "Công việc hiện trường là phần dự kiến, chưa có.",
-      "recalls": "Thu hồi sản phẩm là phần dự kiến, chưa có.",
-      "contactQueues": "Hàng đợi liên hệ là phần dự kiến, chưa có."
-    },
     "emptyFieldJobs": "Chưa có việc hiện trường.",
     "emptyRecalls": "Chưa có thu hồi.",
     "emptyQueues": "Chưa có hàng đợi liên hệ.",
@@ -297,12 +275,6 @@
     "createPolicy": "Tạo chính sách",
     "newParty": "Quyền truy cập bên",
     "createParty": "Tạo quyền truy cập bên",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "training": "Đào tạo là phần dự kiến, chưa có.",
-      "benefits": "Phúc lợi là phần dự kiến, chưa có.",
-      "workforceAnalytics": "Phân tích lực lượng lao động là phần dự kiến, chưa có."
-    },
     "emptyCourses": "Chưa có khóa học.",
     "emptyTraining": "Chưa có hồ sơ đào tạo.",
     "emptyBenefits": "Chưa có phúc lợi.",
@@ -558,12 +530,6 @@
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "Tải PDF hóa đơn",
     "paidTotal": "Tổng đã trả: {{amount}} EUR",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "fixedAssets": "Tài sản cố định là phần dự kiến, chưa có.",
-      "taxFilings": "Khai thuế là phần dự kiến, chưa có.",
-      "hedgeTreasury": "Kho bạc phòng hộ là phần dự kiến, chưa có."
-    },
     "assets": "Tài sản",
     "depreciationRuns": "Lần khấu hao",
     "hedges": "Phòng hộ",
@@ -754,10 +720,6 @@
     "activateStepSmoke": "Đọc thử: /api/agent/me",
     "hitlPanelTitle": "Người trong vòng lặp (HITL)",
     "hitlPanelHint": "Đề xuất đang chờ từ tác nhân Hermes và từ bàn. Duyệt hoặc từ chối bên dưới.",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "body": "Kỹ năng, quy tắc, bộ nhớ nâng cao và sàn giai đoạn sau là phần dự kiến, chưa có."
-    },
     "switches": {
       "title": "Công tắc tự động",
       "hint": "Mỗi công tắc tắt cho đến khi bạn bật. Tác nhân soạn một bản ghi. Bạn chấp nhận trên bàn này và trên Platform. Tắt thì dừng bản nháp mới. Bản nháp đã chấp nhận vẫn còn. Chấp nhận không ghi sổ tiền. Tin nhắn cho bên liên quan được gửi khi chấp nhận. Ghi chú phân tích tuần chỉ được lưu.",
@@ -863,10 +825,6 @@
     "createAsset": "Tạo tài sản",
     "tabs": {
       "assets": "Tài sản"
-    },
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "body": "Chiến lược cơ sở, vận hành không gian làm việc và cơ sở vật chất, chương trình xây dựng vốn, bảo trì phòng ngừa nhiều địa điểm, hết vòng đời đầy đủ, và loại dự án ngừng vận hành là phần dự kiến, chưa có."
     }
   },
   "banking": {
@@ -925,11 +883,7 @@
     "fieldKind": "Loại",
     "fieldStatus": "Trạng thái",
     "fieldEffectiveFrom": "Hiệu lực từ",
-    "deleted": "Đã xóa {{name}}",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "body": "Khẩu vị rủi ro doanh nghiệp, đánh giá tuân thủ, khắc phục đầy đủ, kiểm thử khả năng chống chịu, gói bằng chứng, và kiểm toán chính sách tác nhân của doanh nghiệp là phần dự kiến, chưa có."
-    }
+    "deleted": "Đã xóa {{name}}"
   },
   "stakeholder": {
     "title": "Các bên liên quan",
@@ -974,11 +928,7 @@
     "fieldDirection": "Chiều",
     "fieldOccurredAt": "Xảy ra lúc",
     "fieldSummary": "Tóm tắt",
-    "deleted": "Đã xóa {{name}}",
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "body": "Quan hệ nhà đầu tư và bên cho vay, quan hệ chính phủ và ngành, hồ sơ hội đồng, bộ pháp lý, tranh chấp, gói điều khoản, và chương trình quan hệ công chúng đầy đủ là phần dự kiến, chưa có."
-    }
+    "deleted": "Đã xóa {{name}}"
   },
   "pricing": {
     "title": "Bảng giá",
@@ -1165,14 +1115,6 @@
     "silverRequired": "Đối chiếu ba chiều cần gói Bạc (hoặc đánh giá Iron). Nâng mẫu công ty trong Cài đặt để dùng Tài chính nâng cao."
   },
   "sales": {
-    "plannedDepth": {
-      "title": "Ghi chú lộ trình tương lai:",
-      "accountHierarchy": "Phân cấp tài khoản là phần dự kiến, chưa có.",
-      "modes": "Các chế độ hiện trường, kỹ thuật số và điểm bán là phần dự kiến, chưa có.",
-      "showroom": "Phòng trưng bày là phần dự kiến, chưa có.",
-      "cpq": "Cấu hình, giá và báo giá là phần dự kiến, chưa có.",
-      "partnerNetworks": "Mạng đối tác là phần dự kiến, chưa có."
-    },
     "emptyCustomers": "Chưa có khách hàng.",
     "newCustomer": "Khách hàng mới",
     "modes": "Chế độ",

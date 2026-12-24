@@ -76,15 +76,6 @@
     "servicesCount": "Serviços ({{count}})",
     "sku": "SKU",
     "viewReferenceHint": "Selecione um PC — campos relacionados aparecem como Nome (ID único)",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "demandPlans": "Os planos de demanda e de materiais estão planejados, não disponíveis.",
-      "masterSchedule": "O programa mestre de produção está planejado, não disponível.",
-      "distribution": "O planejamento de distribuição está planejado, não disponível.",
-      "multiWarehouse": "O multi-armazém está planejado, não disponível.",
-      "lastMile": "A última milha está planejada, não disponível.",
-      "routing": "O roteiro de produção está planejado, não disponível."
-    },
     "credits": "Créditos de SLA",
     "installed": "Configuração instalada",
     "iboms": "Listas instaladas",
@@ -156,13 +147,6 @@
     "assignEmployee": "Atribuir colaborador",
     "noAssignee": "— nenhum —",
     "emptyAssignees": "Nenhum colaborador ativo — cadastre pessoas no RH primeiro.",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "running": "Operar o sistema de entrega está planejado, não disponível.",
-      "dispatch": "O despacho de vários recursos está planejado, não disponível.",
-      "sla": "O motor de SLA e os créditos estão planejados, não disponíveis.",
-      "installed": "A profundidade da configuração instalada nesta mesa está planejada, não disponível."
-    },
     "runs": "Percursos de entrega",
     "dispatches": "Despachos",
     "emptyRuns": "Ainda não há percursos de entrega.",
@@ -235,12 +219,6 @@
     "coverLabel": "rótulo de cobertura opcional",
     "productIdOptional": "ID opcional do produto SCM",
     "rmaNoStock": "RMA confirmado (sem estoque — informe o ID do produto)",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "fieldJobs": "Trabalhos de campo estão planejados, não disponíveis.",
-      "recalls": "As recolhas estão planejadas, não disponíveis.",
-      "contactQueues": "Filas de contato estão planejadas, não disponíveis."
-    },
     "emptyFieldJobs": "Ainda não há trabalhos de campo.",
     "emptyRecalls": "Ainda não há recalls.",
     "emptyQueues": "Ainda não há filas de contato.",
@@ -297,12 +275,6 @@
     "createPolicy": "Criar política",
     "newParty": "Acesso da parte",
     "createParty": "Criar acesso da parte",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "training": "Treinamento está planejado, não disponível.",
-      "benefits": "Benefícios estão planejados, não disponíveis.",
-      "workforceAnalytics": "A análise da força de trabalho está planejada, não disponível."
-    },
     "emptyCourses": "Ainda não há cursos.",
     "emptyTraining": "Ainda não há registros de treinamento.",
     "emptyBenefits": "Ainda não há benefícios.",
@@ -558,12 +530,6 @@
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "Baixar PDF da fatura",
     "paidTotal": "Total pago: {{amount}} EUR",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "fixedAssets": "Ativos imobilizados estão planejados, não disponíveis.",
-      "taxFilings": "Declarações fiscais estão planejadas, não disponíveis.",
-      "hedgeTreasury": "A tesouraria de proteção está planejada, não disponível."
-    },
     "assets": "Ativos",
     "depreciationRuns": "Execuções de depreciação",
     "hedges": "Hedges",
@@ -754,10 +720,6 @@
     "activateStepSmoke": "Leitura de prova: /api/agent/me",
     "hitlPanelTitle": "Humano no circuito (HITL)",
     "hitlPanelHint": "Propostas pendentes de agentes Hermes e envios das mesas. Aprove ou rejeite abaixo.",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "body": "As habilidades, as regras, a memória avançada e o mercado posterior estão planejados, não disponíveis."
-    },
     "switches": {
       "title": "Interruptores de automatização",
       "hint": "Cada interruptor fica desligado até o ligar. Um agente redige então um registo. Aceita-o nesta secretária e em Platform. Desligar pára rascunhos novos. Rascunhos aceites ficam. Aceitar não lança dinheiro. Uma mensagem a um interessado é enviada ao aceitar. A nota semanal de analítica só é guardada.",
@@ -863,10 +825,6 @@
     "createAsset": "Criar ativo",
     "tabs": {
       "assets": "Ativos"
-    },
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "body": "A estratégia de instalações, as operações de espaço de trabalho e de instalações, os programas de construção de capital, a manutenção preventiva em vários locais, o fim de vida completo e o tipo de projeto de descomissionamento estão planejados, não disponíveis."
     }
   },
   "banking": {
@@ -925,11 +883,7 @@
     "fieldKind": "Tipo",
     "fieldStatus": "Status",
     "fieldEffectiveFrom": "Vigente a partir de",
-    "deleted": "{{name}} excluído",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "body": "O apetite de risco empresarial, as avaliações de conformidade, a remediação completa, os testes de resiliência, os pacotes de evidência e a auditoria da política de agentes da empresa estão planejados, não disponíveis."
-    }
+    "deleted": "{{name}} excluído"
   },
   "stakeholder": {
     "title": "Partes interessadas",
@@ -974,11 +928,7 @@
     "fieldDirection": "Direção",
     "fieldOccurredAt": "Ocorreu em",
     "fieldSummary": "Resumo",
-    "deleted": "{{name}} excluído",
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "body": "Relações com investidores e credores, relações com governo e setor, pacotes para o conselho, a suíte jurídica, disputas, pacotes de cláusulas e o programa completo de relações públicas estão planejados, não disponíveis."
-    }
+    "deleted": "{{name}} excluído"
   },
   "pricing": {
     "title": "Listas de preços",
@@ -1165,14 +1115,6 @@
     "silverRequired": "A conferência de três vias exige o pacote Silver (ou avaliação Iron). Atualize o modelo da empresa em Configurações para usar o Financeiro Avançado."
   },
   "sales": {
-    "plannedDepth": {
-      "title": "Notas do roteiro futuro:",
-      "accountHierarchy": "A hierarquia de contas está planejada, não disponível.",
-      "modes": "Os modos de campo, digital e ponto de venda estão planejados, não disponíveis.",
-      "showroom": "A sala de exposição está planejada, não disponível.",
-      "cpq": "Configurar, precificar e cotar está planejado, não disponível.",
-      "partnerNetworks": "As redes de parceiros estão planejadas, não disponíveis."
-    },
     "emptyCustomers": "Ainda não há clientes.",
     "newCustomer": "Novo cliente",
     "modes": "Modos",

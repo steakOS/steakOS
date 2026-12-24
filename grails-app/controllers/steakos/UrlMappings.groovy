@@ -730,7 +730,9 @@ class UrlMappings {
         "/api/capability/knowledge"(controller: 'capabilityApi') {
             action = [GET: 'knowledgeList', POST: 'knowledgeCreate']
         }
-        "/api/capability/knowledge/$id"(controller: 'capabilityApi', action: 'knowledgeShow', method: 'GET')
+        "/api/capability/knowledge/$id"(controller: 'capabilityApi') {
+            action = [GET: 'knowledgeShow', PUT: 'knowledgeUpdate']
+        }
         "/api/capability/knowledge/$id/children"(controller: 'capabilityApi', action: 'knowledgeChildren', method: 'GET')
         "/api/capability/standards"(controller: 'capabilityApi') {
             action = [GET: 'standardList', POST: 'standardCreate']

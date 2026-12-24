@@ -7,6 +7,7 @@ import { Plus } from 'lucide-react'
 import { domainsApi, meApi } from '../api/client'
 import { isGoldMetal } from '../utils/silverSurfaces'
 import { useGoldDomainRegister } from '../components/GoldDeskDomainRegister'
+import TaxonomyTree from '../components/TaxonomyTree'
 import useRecordView from '../hooks/useRecordView'
 
 function GoldListBlock({ title, open, onToggle, reg, newLabel, cancelLabel }) {
@@ -172,6 +173,7 @@ function KnowledgeGold() {
   const { viewModal, openView } = useDeskView()
   const [capOpen, setCapOpen] = useState(false)
   const [termOpen, setTermOpen] = useState(false)
+  const [treeTick, setTreeTick] = useState(0)
   const opts = { openView, pageSize: 100, defaults: { status: 'ACTIVE' } }
   const capsReg = useGoldDomainRegister({
     ...opts,
@@ -187,11 +189,14 @@ function KnowledgeGold() {
     ...opts,
     pkg: 'capability',
     resource: 'TaxonomyTerm',
-    enabled: true,
+    enabled: termOpen,
     empty: t('capability.emptyTerms', { defaultValue: 'No taxonomy terms yet.' }),
     secondaryOf: (row) => row.systemOfRecord || '—',
     secondaryLabel: t('capability.systemOfRecord', { defaultValue: 'System of record' }),
-    onCreated: () => setTermOpen(false),
+    onCreated: () => {
+      setTermOpen(false)
+      setTreeTick((n) => n + 1)
+    },
   })
   const newLabel = t('actions.new', { ns: 'common', defaultValue: 'New' })
   const cancelLabel = t('actions.cancel', { ns: 'common', defaultValue: 'Cancel' })
@@ -199,7 +204,16 @@ function KnowledgeGold() {
     <>
       {viewModal}
       <GoldListBlock title={t('capability.knowledgeCaps', { defaultValue: 'Knowledge capabilities' })} open={capOpen} onToggle={() => setCapOpen((v) => !v)} reg={capsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
-      <GoldListBlock title={t('capability.terms', { defaultValue: 'Taxonomy' })} open={termOpen} onToggle={() => setTermOpen((v) => !v)} reg={termsReg} newLabel={newLabel} cancelLabel={cancelLabel} />
+      <section style={{ marginBottom: '0.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <h2 className="section-label" style={{ margin: 0 }}>{t('capability.terms', { defaultValue: 'Taxonomy' })}</h2>
+          <button type="button" className="btn" onClick={() => setTermOpen((v) => !v)}>
+            <Plus size={14} /> {termOpen ? cancelLabel : newLabel}
+          </button>
+        </div>
+        {termOpen ? <div style={{ marginTop: '0.75rem' }}>{termsReg.createPanel}</div> : null}
+        <TaxonomyTree openView={openView} reloadToken={treeTick} />
+      </section>
     </>
   )
 }

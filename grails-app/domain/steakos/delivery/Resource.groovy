@@ -26,7 +26,8 @@ import steakos.traits.Auditable
 import steakos.traits.DomainTraitConstraints
 
 /**
- * Delivery resource — human / agent / other capacity (D-S0 / APQC 5.2).
+ * Internal row kept one-to-one with an employment file for service-order assignment.
+ * The person is human.HRFile. Agents are not delivery resources.
  */
 @GrailsCompileStatic
 @EqualsAndHashCode(includes = 'name')
@@ -73,5 +74,12 @@ class Resource implements NpubOwned, AccessControl, Classifiable, Attachable, Au
 		capacityHours scale: 8
 		resourceKind index: 'delivery_resource_kind_idx'
 		hrFileId index: 'delivery_resource_hr_file_idx'
+	}
+
+	def beforeInsert() {
+		if (resourceKind != 'HUMAN' || hrFileId == null) {
+			throw new IllegalArgumentException(
+					'A delivery person is an employment file. Agents stay on the Agents desk.')
+		}
 	}
 }

@@ -59,7 +59,13 @@ export default function DeskSwitchBoard() {
         {CATALOG.map((item) => (
           <li key={keyOf(item)} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.35rem 0' }}>
             <span>{t(item.labelKey)}</span>
-            <button type="button" className="btn btn-ghost" disabled={busy === keyOf(item)} onClick={() => toggle(item)}>
+            <button
+              type="button"
+              className={`btn btn-toggle${enabled(item) ? ' is-on' : ''}`}
+              aria-pressed={enabled(item)}
+              disabled={busy === keyOf(item)}
+              onClick={() => toggle(item)}
+            >
               {enabled(item) ? t('agents.switches.on') : t('agents.switches.off')}
             </button>
           </li>

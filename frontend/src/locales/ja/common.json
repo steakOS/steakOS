@@ -219,7 +219,7 @@
   "desk": {
     "new": "新規",
     "emptyTitle": "行を選択",
-    "emptyBody": "分割デスクでは行を選ぶと詳細ペインが開きます。1列のデスクは、代わりにモーダルで表示/編集を開きます。",
+    "emptyBody": "行を選ぶと、記録がウィンドウで開きます。",
     "closeSheet": "詳細を閉じる",
     "discardCreateTitle": "作成フォームを破棄しますか？",
     "discardCreateBody": "作成フォームに未保存の変更があります。破棄しますか？",
@@ -605,7 +605,7 @@
       "goldenCodeNote": "GOLDEN CODE（{{version}}）— ブロンズ開放 + 入門の戦略/開発/資産。信頼の仕上げ。FOSS Apache-2.0",
       "goldenWhole": "プロジェクト全体のゴールデンカット（V0.1.2）",
       "goldenFinance": "財務基本の最初のゴールデンカット（F-S0–F-S7）",
-      "goldenTrunkNote": "{{version}} — ゴールデントランク。可観測性 L1–L2: 公開の /api/health + ready、Prometheus /api/ops/metrics、Umbrel 上の Uptime Kuma と Grafana。",
+      "goldenTrunkNote": "GoldenV0.3.13 — golden X-mas release. Gold template is not a public preview",
       "productLine": "製品ライン",
       "productLineNames": {
         "SBM": "小規模事業モデル (SBM)",

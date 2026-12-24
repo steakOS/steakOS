@@ -15,12 +15,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ShieldAlert, RefreshCw, Plus, Eye, Trash2 } from 'lucide-react'
+import { ShieldAlert, RefreshCw, Plus, Eye, Pencil, Trash2 } from 'lucide-react'
 import { agentsApi, deliveryApi, grrcApi, meApi } from '../api/client'
 import useRecordView from '../hooks/useRecordView'
 import RowActionSlots from '../components/RowActionSlots'
 import DeskShell from '../components/desk/DeskShell'
-import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
 import DeskNewFab from '../components/DeskNewFab'
 import ConfirmDialog from '../components/ConfirmDialog'
@@ -101,7 +100,7 @@ function statusClass(s) {
 }
 
 /**
- * GRRCBasics desk (G7) — DeskShell master–detail (ADR-047 / Nielsen).
+ * Governance desk — one column. View and edit open in a window (ADR-050).
  */
 const ROW_ACTION_CLASS = 'btn btn-ghost btn-danger'
 const ACTION_TH = (t) => t('wb.action', { ns: 'common', defaultValue: 'Action' })
@@ -180,6 +179,7 @@ export default function GrrcDesk() {
   const [compOrder, setCompOrder] = useState('desc')
   const risksRef = useRef([])
   const complianceRef = useRef([])
+  const editOnOpenRef = useRef(false)
   const [assigneeOptions, setAssigneeOptions] = useState([])
   const [meUsername, setMeUsername] = useState(null)
 
@@ -288,20 +288,56 @@ export default function GrrcDesk() {
 
   const items = tab === 'risks' ? risks : compliance
 
+  const fillEditForm = (kind, row) => {
+    if (kind === 'risks') {
+      setEditForm({
+        name: row.name || '',
+        description: row.description || '',
+        severity: row.severity || 'MEDIUM',
+        likelihood: row.likelihood || 'MEDIUM',
+        ownerName: row.ownerName || '',
+        treatmentNote: row.treatmentNote || '',
+        status: row.status || 'OPEN',
+        ...assigneePairFromRow(row),
+      })
+    } else {
+      setEditForm({
+        name: row.name || '',
+        description: row.description || '',
+        itemKind: row.itemKind || 'POLICY',
+        status: row.status || 'DRAFT',
+        ownerName: row.ownerName || '',
+        effectiveFrom: toDateInput(row.effectiveFrom),
+        ...assigneePairFromRow(row),
+      })
+    }
+    setEditing(true)
+  }
+
   useEffect(() => {
-    setEditing(false)
     setCloseNote('')
     if (!selectedId) {
       setSelected(null)
+      setEditing(false)
       return
     }
     const row = items.find((x) => String(x.id) === String(selectedId))
     if (row) {
       setSelected(row)
       setCloseNote(row.treatmentNote || '')
+      if (editOnOpenRef.current) {
+        const kind = editOnOpenRef.current
+        editOnOpenRef.current = false
+        fillEditForm(kind, row)
+      } else {
+        setEditing(false)
+      }
     } else if (!loading) {
       setSelected(null)
+      setEditing(false)
     }
+    // fillEditForm is stable enough for this selection sync
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, selectedId, items, loading])
 
   useEffect(() => {
@@ -376,7 +412,25 @@ export default function GrrcDesk() {
               <Eye size={14} />
             </button>
           }
-          edit={null}
+          edit={
+            <button
+              type="button"
+              className={ROW_ACTION_CLASS}
+              title={t('actions.edit', { ns: 'common' })}
+              aria-label={t('actions.edit', { ns: 'common' })}
+              onClick={(e) => {
+                e.stopPropagation()
+                if (String(selectedId) === String(record.id)) {
+                  fillEditForm(kind, record)
+                  return
+                }
+                editOnOpenRef.current = kind
+                setSelectedId(String(record.id))
+              }}
+            >
+              <Pencil size={14} />
+            </button>
+          }
           delete={
             <button
               type="button"
@@ -394,7 +448,7 @@ export default function GrrcDesk() {
         />
       )
     },
-    [onRowDelete, openView, t],
+    [onRowDelete, openView, selectedId, t],
   )
 
   const resetCreateForms = useCallback(() => {
@@ -1172,8 +1226,6 @@ export default function GrrcDesk() {
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
 
-      <PlannedDepthNote deskKey="grrc" itemKeys={['body']} />
-
       {silverGate && (
         <section className="card" style={{ marginBottom: '1rem' }}>
           <strong>{t('grrc.silverRequired', { defaultValue: 'Silver pack required' })}</strong>
@@ -1195,8 +1247,7 @@ export default function GrrcDesk() {
       {!silverGate && (
         <>
           <DeskShell
-            // ADR-050 Wave D: split for risk/compliance detail + close/edit workspace.
-            layout="split"
+            layout="single"
             title={
               <>
                 <ShieldAlert size={28} style={{ verticalAlign: 'middle', marginRight: 8 }} />

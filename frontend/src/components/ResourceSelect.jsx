@@ -20,8 +20,7 @@ import AsyncEntitySelect, { PICKER_MAX } from './AsyncEntitySelect'
 import { formatReferenceDisplay } from '../utils/referenceDisplay'
 
 /**
- * Typeahead assignee picker — active employed humans from HR (synced to delivery resources).
- * Pass assigneesOnly={false} for the generic resource master (agents / other).
+ * Typeahead assignee picker — active employment files.
  */
 export default function ResourceSelect({
   value,
@@ -51,9 +50,8 @@ export default function ResourceSelect({
       resolveById={resolveById}
       getLabel={(r) => {
         if (!r) return ''
-        const kind = r.hrFileId ? '' : r.resourceKind ? ` · ${r.resourceKind}` : ''
         const email = r.email ? ` · ${r.email}` : ''
-        return formatReferenceDisplay(`${r.name || ''}${kind}${email}`, r.id)
+        return formatReferenceDisplay(`${r.name || ''}${email}`, r.id)
       }}
       disabled={disabled}
       placeholder={

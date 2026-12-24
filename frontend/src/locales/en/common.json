@@ -219,8 +219,9 @@
   "desk": {
     "new": "New",
     "emptyTitle": "Select a row",
-    "emptyBody": "On split desks, choose a row to open the detail pane. Single-column desks open View/Edit in modals instead.",
-    "closeSheet": "Close detail",
+    "emptyBody": "Choose a row to open the record in a window.",
+    "closeSheet": "Close",
+    "recordWindow": "Record",
     "discardCreateTitle": "Discard create form?",
     "discardCreateBody": "You have unsaved changes in the create form. Discard them?",
     "discard": "Discard",
@@ -605,7 +606,7 @@
       "goldenCodeNote": "GOLDEN CODE ({{version}}) — Bronze open + entry-level Strategy/Development/Assets; trust polish; FOSS Apache-2.0",
       "goldenWhole": "Whole-project golden cut (V0.1.2)",
       "goldenFinance": "FinanceBasics first golden cut (F-S0–F-S7)",
-      "goldenTrunkNote": "{{version}} — golden trunk. Observability L1–L2: public /api/health + ready, Prometheus /api/ops/metrics, Uptime Kuma + Grafana on Umbrel.",
+      "goldenTrunkNote": "GoldenV0.3.13 — golden X-mas release. Gold template is not a public preview",
       "productLine": "Product line",
       "productLineNames": {
         "SBM": "Small Business Model (SBM)",

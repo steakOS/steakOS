@@ -31,7 +31,7 @@ import {
   FileText,
   User,
 } from 'lucide-react'
-import { deliveryApi, catalogueApi, salesApi, domainsApi, meApi } from '../api/client'
+import { deliveryApi, catalogueApi, salesApi, domainsApi, hrApi, meApi } from '../api/client'
 import DocumentLinesEditor, {
   emptyDocLine,
   linesToApiPayload,
@@ -81,7 +81,6 @@ export default function DeliveryDesk() {
   const runOrderRef = useRef(async () => {})
   const selectedRef = useRef(null)
   const ordersRef = useRef([])
-  const resourceOptionsRef = useRef([])
   const busyRef = useRef(null)
   const tabs = useMemo(
     () => TAB_DEFS.map((d) => ({ id: d.id, label: t(d.labelKey), icon: d.icon })),
@@ -178,10 +177,12 @@ export default function DeliveryDesk() {
     }
   const [resForm, setResForm] = useState({
     name: '',
-    resourceKind: 'HUMAN',
-    capacityHours: '40',
     email: '',
+    username: '',
+    employmentKind: 'EMPLOYEE',
   })
+  const [pendingFileContent, setPendingFileContent] = useState([])
+  const [fileContentMap, setFileContentMap] = useState({})
   const [orderForm, setOrderForm] = useState({
     resourceId: '',
     customerId: '',
@@ -197,11 +198,10 @@ export default function DeliveryDesk() {
   const [orderPage, setOrderPage] = useState({ max: 25, offset: 0, total: 0 })
   const [orderSort, setOrderSort] = useState('id')
   const [orderOrder, setOrderOrder] = useState('desc')
-  const [resSort, setResSort] = useState('name')
-  const [resOrder, setResOrder] = useState('asc')
+  const [resSort, setResSort] = useState('id')
+  const [resOrder, setResOrder] = useState('desc')
   /** Dropdown options (not paged) — max 100 until typeahead. */
   const [customerOptions, setCustomerOptions] = useState([])
-  const [resourceOptions, setResourceOptions] = useState([])
 
   const ORDER_SORT_MENU = useMemo(
     () => [
@@ -215,12 +215,13 @@ export default function DeliveryDesk() {
   )
   const RESOURCE_SORT_MENU = useMemo(
     () => [
+      { value: 'name', label: t('wb.name', { ns: 'common' }) },
+      { value: 'username', label: 'User' },
+      { value: 'employmentStatus', label: t('wb.status', { ns: 'common' }) },
+      { value: 'employmentKind', label: t('wb.kind', { ns: 'common' }) },
       { value: 'id', label: 'Id' },
-      { value: 'name', label: 'Name' },
-      { value: 'resourceKind', label: 'Kind' },
-      { value: 'status', label: 'Status' },
     ],
-    [],
+    [t],
   )
 
   const onOrderSortChange = useCallback(({ sort: s, order: o }) => {
@@ -230,7 +231,7 @@ export default function DeliveryDesk() {
   }, [])
 
   const onResSortChange = useCallback(({ sort: s, order: o }) => {
-    setResSort(s || 'name')
+    setResSort(s || 'id')
     setResOrder(o === 'asc' ? 'asc' : 'desc')
     setResPage((pg) => ({ ...pg, offset: 0 }))
   }, [])
@@ -245,7 +246,7 @@ export default function DeliveryDesk() {
   } = useRecordView({
     modalEdit: true,
     canModalEdit: ({ resource, record }) => {
-      if (resource === 'Customer' || resource === 'CatalogueItem' || resource === 'Resource') return true
+      if (resource === 'Customer' || resource === 'CatalogueItem') return true
       if (resource === 'ServiceOrder') {
         return (record?.fulfillStatus || record?.status) === 'DRAFT'
       }
@@ -264,7 +265,7 @@ export default function DeliveryDesk() {
   })
 
   const loadAll = useCallback(async () => {
-    const [c, cPick, s, r, rPick, o] = await Promise.all([
+    const [c, cPick, s, r, o] = await Promise.all([
       salesApi.customers.list({ max: custPage.max, offset: custPage.offset }),
       salesApi.customers.list({ max: 100, offset: 0 }),
       catalogueApi.list({
@@ -273,14 +274,12 @@ export default function DeliveryDesk() {
         max: svcPage.max,
         offset: svcPage.offset,
       }),
-      deliveryApi.resources.list({
+      hrApi.files.list({
         max: resPage.max,
         offset: resPage.offset,
         sort: resSort,
         order: resOrder,
       }),
-      // Assignee pickers: active employed humans from HR (not arbitrary delivery resources)
-      deliveryApi.resources.list({ max: 200, offset: 0, assignees: true }),
       deliveryApi.orders.list({
         max: orderPage.max,
         offset: orderPage.offset,
@@ -296,7 +295,6 @@ export default function DeliveryDesk() {
     setCustomerOptions(cPick.items || [])
     setServices(svcs)
     setResources(res)
-    setResourceOptions(rPick.items || [])
     setOrders(os)
     setCustPage((pg) => ({
       ...pg,
@@ -322,12 +320,14 @@ export default function DeliveryDesk() {
       offset: o.offset ?? pg.offset,
       total: o.total ?? os.length,
     }))
-    const [oMap, cMap] = await Promise.all([
+    const [oMap, cMap, fMap] = await Promise.all([
       fetchContentMap('delivery', 'ServiceOrder', os),
       fetchContentMap('sales', 'Customer', cust),
+      fetchContentMap('human', 'HRFile', res),
     ])
     setOrderContentMap(oMap)
     setCustomerContentMap(cMap)
+    setFileContentMap(fMap)
   }, [
     custPage.max,
     custPage.offset,
@@ -346,7 +346,6 @@ export default function DeliveryDesk() {
   loadAllRef.current = loadAll
   selectedRef.current = selected
   ordersRef.current = orders
-  resourceOptionsRef.current = resourceOptions
   busyRef.current = busy
 
   const selectOrder = useCallback(async (id) => {
@@ -379,7 +378,7 @@ export default function DeliveryDesk() {
             : tab === 'services'
               ? ['catalogue', 'CatalogueItem']
               : tab === 'resources'
-                ? ['delivery', 'Resource']
+                ? ['human', 'HRFile']
                 : ['delivery', 'ServiceOrder']
         const [pkg, res] = resource
         let record = null
@@ -390,6 +389,8 @@ export default function DeliveryDesk() {
           record = await domainsApi.get(pkg, res, selectedId)
         } else if (res === 'CatalogueItem') {
           record = await domainsApi.get(pkg, res, selectedId)
+        } else if (res === 'HRFile') {
+          record = await hrApi.files.get(selectedId)
         } else {
           record = await deliveryApi.resources.get(selectedId)
         }
@@ -503,9 +504,25 @@ export default function DeliveryDesk() {
     setBusy('res')
     setError(null)
     try {
-      const r = await deliveryApi.resources.create(resForm)
-      setInfo(t('toast.namedCreated', { ns: 'common', what: t('labels.resource', { ns: 'common' }), name: r.name }))
-      setResForm({ name: '', resourceKind: 'HUMAN', capacityHours: '40', email: '' })
+      const f = await hrApi.files.create({
+        name: resForm.name,
+        email: resForm.email || undefined,
+        username: resForm.username || undefined,
+        employmentKind: resForm.employmentKind || 'EMPLOYEE',
+      })
+      if (pendingFileContent.length && f?.id != null) {
+        await attachPendingContent('human', 'HRFile', f.id, pendingFileContent)
+        setPendingFileContent([])
+      }
+      await deliveryApi.resources.list({ assignees: true, max: 1, offset: 0 }).catch(() => null)
+      setInfo(
+        t('toast.namedCreated', {
+          ns: 'common',
+          what: t('hr.fileLabel', { defaultValue: 'Employment file' }),
+          name: f.name,
+        }),
+      )
+      setResForm({ name: '', email: '', username: '', employmentKind: 'EMPLOYEE' })
       setNewExpanded(false)
       setResPage((pg) => ({ ...pg, offset: 0 }))
       await loadAll()
@@ -625,24 +642,6 @@ export default function DeliveryDesk() {
   }
   runOrderRef.current = runOrder
 
-  const onAssign = async (resourceId) => {
-    const live = selectedRef.current
-    if (!live?.id) return
-    setBusy('assign')
-    setError(null)
-    try {
-      const o = await deliveryApi.orders.assign(live.id, resourceId || null)
-      setSelected(o)
-      updateViewingRecord(o)
-      setInfo(resourceId ? t('toast.assigned', { ns: 'common' }) : t('delivery.unassigned'))
-      await loadAll()
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setBusy(null)
-    }
-  }
-
   const canEditRecord = useCallback((resource, record) => {
     if (resource === 'Customer' || resource === 'CatalogueItem' || resource === 'Resource') return true
     if (resource === 'ServiceOrder') return (record?.fulfillStatus || record?.status) === 'DRAFT'
@@ -756,7 +755,8 @@ export default function DeliveryDesk() {
   const resetCreateForms = useCallback(() => {
     setCustomerForm({ name: '', email: '', contactName: '', customerKind: 'ORGANIZATION' })
     setSvcForm(serviceMasterSpec.empty())
-    setResForm({ name: '', resourceKind: 'HUMAN', capacityHours: '40', email: '' })
+    setResForm({ name: '', email: '', username: '', employmentKind: 'EMPLOYEE' })
+    setPendingFileContent([])
     setOrderForm({ resourceId: '', customerId: '' })
     setOrderLines(DEFAULT_ORDER_LINES())
     setPendingOrderContent([])
@@ -779,8 +779,9 @@ export default function DeliveryDesk() {
       return Boolean(
         (resForm.name || '').trim() ||
           resForm.email ||
-          resForm.resourceKind !== 'HUMAN' ||
-          String(resForm.capacityHours) !== '40',
+          resForm.username ||
+          resForm.employmentKind !== 'EMPLOYEE' ||
+          pendingFileContent.length,
       )
     }
     if (tab === 'orders') {
@@ -807,6 +808,7 @@ export default function DeliveryDesk() {
     orderForm,
     orderLines,
     pendingOrderContent,
+    pendingFileContent,
     salesOrderId,
   ])
 
@@ -876,7 +878,7 @@ export default function DeliveryDesk() {
   const newLabel = useMemo(() => {
     if (tab === 'customers') return t('customer.new', { ns: 'sales' })
     if (tab === 'services') return t('delivery.newService')
-    if (tab === 'resources') return t('delivery.newResource')
+    if (tab === 'resources') return t('hr.newFile', { defaultValue: 'New file' })
     if (tab === 'orders') return t('delivery.newService') + ' order'
     return t('desk.new', { ns: 'common', defaultValue: 'New' })
   }, [tab, t])
@@ -985,6 +987,12 @@ export default function DeliveryDesk() {
 
   const resourceCreatePanel = (
     <form className="form-grid" onSubmit={onCreateResource}>
+      <p className="muted" style={{ fontSize: '0.85rem', marginTop: 0 }}>
+        {t('delivery.sameAsFiles', {
+          defaultValue:
+            'Same person as People → Files. This creates the employment file and its user.',
+        })}
+      </p>
       <label>
         Name *
         <input
@@ -995,35 +1003,42 @@ export default function DeliveryDesk() {
       </label>
       <div className="form-row-2">
         <label>
-          Kind
-          <select
-            value={resForm.resourceKind}
-            onChange={(e) => setResForm((f) => ({ ...f, resourceKind: e.target.value }))}
-          >
-            {['HUMAN', 'AGENT', 'OTHER'].map((k) => (
-              <option key={k} value={k}>
-                {k}
-              </option>
-            ))}
-          </select>
+          Email
+          <input
+            value={resForm.email}
+            onChange={(e) => setResForm((f) => ({ ...f, email: e.target.value }))}
+          />
         </label>
         <label>
-          Capacity hours
+          {t('hr.username', { defaultValue: 'Username (optional)' })}
           <input
-            value={resForm.capacityHours}
-            onChange={(e) => setResForm((f) => ({ ...f, capacityHours: e.target.value }))}
+            value={resForm.username}
+            onChange={(e) => setResForm((f) => ({ ...f, username: e.target.value }))}
+            placeholder={t('wb.autoIfEmpty', { ns: 'common' })}
           />
         </label>
       </div>
       <label>
-        Email
-        <input
-          value={resForm.email}
-          onChange={(e) => setResForm((f) => ({ ...f, email: e.target.value }))}
-        />
+        {t('wb.kind', { ns: 'common' })}
+        <select
+          value={resForm.employmentKind}
+          onChange={(e) => setResForm((f) => ({ ...f, employmentKind: e.target.value }))}
+        >
+          {['EMPLOYEE', 'CONTRACTOR', 'TEMP_WITH_FILE', 'FOUNDER', 'OTHER'].map((k) => (
+            <option key={k} value={k}>
+              {k}
+            </option>
+          ))}
+        </select>
       </label>
+      <PendingContentComposer
+        package="human"
+        resource="HRFile"
+        pending={pendingFileContent}
+        onChange={setPendingFileContent}
+      />
       <button type="submit" className="btn btn-primary" disabled={!!busy}>
-        <Plus size={16} /> {t('delivery.createResource')}
+        <Plus size={16} /> {t('hr.createFile', { defaultValue: 'Create file' })}
       </button>
     </form>
   )
@@ -1246,24 +1261,44 @@ export default function DeliveryDesk() {
 
   const resourcesList = (
     <>
+      <p className="muted" style={{ marginTop: 0 }}>
+        {t('delivery.sameAsFiles', {
+          defaultValue:
+            'Same person as People → Files. This creates the employment file and its user.',
+        })}
+      </p>
       <ResponsiveDataList
         items={resources}
         empty="—"
-        onSelect={(r) => openView('delivery', 'Resource', r)}
+        onSelect={(r) => openView('human', 'HRFile', r)}
         sortFields={RESOURCE_SORT_MENU}
         sort={resSort}
         order={resOrder}
         onSortChange={onResSortChange}
         fields={[
-          { id: 'name', primary: true, render: (r) => r.name },
-          { id: 'kind', secondary: true, render: (r) => r.resourceKind || '—' },
+          { id: 'name', primary: true, render: (f) => f.name },
           {
-            id: 'hours',
+            id: 'user',
+            secondary: true,
+            render: (f) => (
+              <span className="mono">
+                {f.username}
+                {!f.userEnabled && (
+                  <span className="badge badge-muted" style={{ marginLeft: 6 }}>
+                    off
+                  </span>
+                )}
+              </span>
+            ),
+          },
+          { id: 'kind', priority: 'low', render: (f) => f.employmentKind || '—' },
+          {
+            id: 'status',
             meta: true,
-            render: (r) => (r.capacityHours != null ? `${r.capacityHours}h` : '—'),
+            render: (f) => f.employmentStatus || '—',
           },
         ]}
-        actions={(r) => renderRowActions('delivery', 'Resource', r)}
+        actions={(f) => renderRowActions('human', 'HRFile', f)}
       >
         <div className="table-wrap">
           <table className="data">
@@ -1274,35 +1309,65 @@ export default function DeliveryDesk() {
                   label={t('wb.name', { ns: 'common' })}
                   sort={resSort}
                   order={resOrder}
-                  defaultSort="name"
-                  defaultOrder="asc"
+                  defaultSort="id"
+                  defaultOrder="desc"
                   onSortChange={onResSortChange}
                 />
                 <ListSortHeader
-                  field="resourceKind"
+                  field="username"
+                  label="User"
+                  sort={resSort}
+                  order={resOrder}
+                  defaultSort="id"
+                  defaultOrder="desc"
+                  onSortChange={onResSortChange}
+                />
+                <ListSortHeader
+                  field="employmentKind"
                   label={t('wb.kind', { ns: 'common' })}
                   sort={resSort}
                   order={resOrder}
-                  defaultSort="name"
-                  defaultOrder="asc"
+                  defaultSort="id"
+                  defaultOrder="desc"
+                  onSortChange={onResSortChange}
+                  className="col-priority-low"
+                />
+                <th className="col-priority-low">{t('wb.content', { ns: 'common' })}</th>
+                <ListSortHeader
+                  field="employmentStatus"
+                  label={t('wb.status', { ns: 'common' })}
+                  sort={resSort}
+                  order={resOrder}
+                  defaultSort="id"
+                  defaultOrder="desc"
                   onSortChange={onResSortChange}
                 />
-                <th className="col-priority-low">{t('wb.hours', { ns: 'common' })}</th>
                 <th>{t('wb.action', { ns: 'common', defaultValue: 'Action' })}</th>
               </tr>
             </thead>
             <tbody>
-              {resources.map((r) => (
+              {resources.map((f) => (
                 <tr
-                  key={r.id}
+                  key={f.id}
                   className="row-click"
-                  onClick={() => openView('delivery', 'Resource', r)}
+                  onClick={() => openView('human', 'HRFile', f)}
                 >
-                  <td>{r.name}</td>
-                  <td>{r.resourceKind}</td>
-                  <td className="col-priority-low">{r.capacityHours ?? '—'}</td>
+                  <td>{f.name}</td>
+                  <td className="mono">
+                    {f.username}
+                    {!f.userEnabled && (
+                      <span className="badge badge-muted" style={{ marginLeft: 6 }}>
+                        off
+                      </span>
+                    )}
+                  </td>
+                  <td className="col-priority-low">{f.employmentKind}</td>
+                  <td className="col-priority-low">
+                    <ContentChannelIcons summary={fileContentMap[f.id]} />
+                  </td>
+                  <td>{f.employmentStatus}</td>
                   <td onClick={(e) => e.stopPropagation()}>
-                    {renderRowActions('delivery', 'Resource', r)}
+                    {renderRowActions('human', 'HRFile', f)}
                   </td>
                 </tr>
               ))}
@@ -1452,34 +1517,8 @@ export default function DeliveryDesk() {
     if (resource !== 'ServiceOrder' || !record) return null
     const live = selectedRef.current
     const order = live?.id === record.id ? live : record
-    const opts = resourceOptionsRef.current || []
     return (
       <>
-        <label>
-          {t('delivery.assignEmployee', { defaultValue: 'Assign employee' })}
-          <select
-            value={order.resourceId || ''}
-            onChange={(e) => onAssign(e.target.value)}
-            disabled={!!busyRef.current || order.fulfillStatus === 'COMPLETED'}
-          >
-            <option value="">
-              {t('delivery.noAssignee', { defaultValue: '— none —' })}
-            </option>
-            {opts.length === 0 && (
-              <option value="" disabled>
-                {t('delivery.emptyAssignees', {
-                  defaultValue: 'No active employees — add people in HR first.',
-                })}
-              </option>
-            )}
-            {opts.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.name}
-                {r.email ? ` · ${r.email}` : ''}
-              </option>
-            ))}
-          </select>
-        </label>
         <h3 className="section-label">{t('wb.lines', { ns: 'common' })}</h3>
         <div className="table-wrap">
           <table className="data">
@@ -1575,8 +1614,6 @@ export default function DeliveryDesk() {
       {info && <div className="banner-info">{info}</div>}
       {viewModal}
 
-      <DeliveryGoldPanels />
-
       <div className="toolbar" style={{ marginBottom: '1.5rem' }}>
         <button type="button" className="btn" onClick={refresh} disabled={loading || !!busy}>
           <RefreshCw size={16} /> {t('actions.refresh', { ns: 'common' })}
@@ -1615,6 +1652,8 @@ export default function DeliveryDesk() {
         helpContext={helpContext}
         narrowSheetOpen={false}
       />
+
+      <DeliveryGoldPanels />
 
       <DeskNewFab label={newLabel} onClick={() => !newExpanded && requestToggleNew()} />
 

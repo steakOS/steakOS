@@ -1313,6 +1313,7 @@ export const capabilityApi = {
     },
     get: (id) => api(`/api/capability/knowledge/${id}`),
     create: (body) => api('/api/capability/knowledge', { method: 'POST', body }),
+    update: (id, body) => api(`/api/capability/knowledge/${id}`, { method: 'PUT', body }),
     children: (id) => api(`/api/capability/knowledge/${id}/children`),
   },
   standards: {

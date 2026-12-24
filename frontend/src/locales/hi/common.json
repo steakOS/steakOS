@@ -219,7 +219,7 @@
   "desk": {
     "new": "नया",
     "emptyTitle": "पंक्ति चुनें",
-    "emptyBody": "विभाजित डेस्क पर विवरण फलक खोलने के लिए पंक्ति चुनें। एकल-स्तंभ डेस्क इसके बजाय मोडल में देखें/संपादित खोलते हैं।",
+    "emptyBody": "रिकॉर्ड को विंडो में खोलने के लिए एक पंक्ति चुनें।",
     "closeSheet": "विवरण बंद करें",
     "discardCreateTitle": "निर्माण फ़ॉर्म छोड़ें?",
     "discardCreateBody": "निर्माण फ़ॉर्म में असहेजे बदलाव हैं। उन्हें छोड़ें?",
@@ -605,7 +605,7 @@
       "goldenCodeNote": "GOLDEN CODE ({{version}}) — Bronze खुला + प्रवेश-स्तर रणनीति/विकास/संपत्ति; विश्वास पॉलिश; FOSS Apache-2.0",
       "goldenWhole": "पूरे प्रोजेक्ट का golden कट (V0.1.2)",
       "goldenFinance": "FinanceBasics का पहला golden कट (F-S0–F-S7)",
-      "goldenTrunkNote": "{{version}} — golden ट्रंक। अवलोकनीयता L1–L2: सार्वजनिक /api/health + ready, Prometheus /api/ops/metrics, Umbrel पर Uptime Kuma + Grafana।",
+      "goldenTrunkNote": "GoldenV0.3.13 — golden X-mas release. Gold template is not a public preview",
       "productLine": "उत्पाद लाइन",
       "productLineNames": {
         "SBM": "लघु व्यवसाय मॉडल (SBM)",

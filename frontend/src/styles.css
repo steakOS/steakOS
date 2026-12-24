@@ -548,15 +548,16 @@ select {
 
 /*
  * Actionable pills (ADR-039 companion): never plain white for clickable actions.
- * - .btn          soft orange fill (secondary / peer actions)
+ * Every .btn keeps a 1px outline at rest. Hover may darken it. Do not clear the border.
+ * - .btn          soft orange fill and outline (peer actions, + New)
  * - .btn-primary  solid orange (main CTA)
- * - .btn-ghost    chrome only (cancel, close, refresh) — not for primary navigation CTAs
+ * - .btn-ghost    same pill, stone outline, no fill (cancel, close, refresh, off switches)
  */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border: 1px solid transparent;
+  border: 1px solid #fed7aa;
   border-radius: 999px;
   padding: 0.45rem 0.95rem;
   cursor: pointer;
@@ -564,7 +565,6 @@ select {
   font-size: 0.9rem;
   background: #fff7ed;
   color: #c2410c;
-  border-color: #fed7aa;
   text-decoration: none;
 }
 
@@ -598,14 +598,22 @@ select {
 }
 
 .btn-ghost {
-  background: transparent;
-  border-color: transparent;
-  color: var(--steak-muted);
+  background: #fff;
+  border-color: #a8a29e;
+  color: var(--steak-ink, #44403c);
 }
 
 .btn-ghost:hover {
   color: var(--steak-ink);
-  background: rgba(0, 0, 0, 0.04);
+  background: #f5f5f4;
+  border-color: #78716c;
+}
+
+.btn-ghost[aria-pressed='true'] {
+  background: #f5f5f4;
+  border-color: #44403c;
+  color: var(--steak-ink);
+  font-weight: 700;
 }
 
 .btn-danger {
@@ -633,8 +641,8 @@ select {
  */
 .btn-toggle {
   background: #fff;
-  border-color: var(--steak-border);
-  color: var(--steak-muted);
+  border-color: #a8a29e;
+  color: var(--steak-ink, #44403c);
 }
 
 .btn-toggle:hover {
@@ -645,6 +653,8 @@ select {
 
 .btn-toggle.is-on,
 .btn-toggle[aria-pressed='true'] {
+  background: #44403c;
+  border-color: #44403c;
   color: #fff;
   font-weight: 700;
 }
@@ -1039,12 +1049,37 @@ table.data tbody tr.row-selected td:last-child {
   font-size: 0.85rem;
 }
 
-.list-pager-size select {
+.list-pager-size select,
+.list-pager .btn {
+  box-sizing: border-box;
+  height: 2.25rem;
   min-height: 2.25rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 0.85rem;
 }
 
+/* Quieter than action pills, still outlined, and the same height as the page-size select. */
 .list-pager .btn {
-  min-height: var(--touch-min, 44px);
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+  font-weight: 600;
+  background: #fff;
+  border-color: var(--steak-border, #ebe4dc);
+  color: var(--steak-muted, #57534e);
+}
+
+.list-pager .btn:hover:not(:disabled) {
+  background: #fafaf9;
+  border-color: #d6d3d1;
+  color: var(--steak-ink, #1c1917);
+}
+
+.list-pager .btn:disabled {
+  opacity: 1;
+  background: #fff;
+  border-color: var(--steak-border, #ebe4dc);
+  color: #a8a29e;
 }
 
 @media (max-width: 960px) {
@@ -2047,9 +2082,10 @@ table.data tbody tr.row-selected td:last-child {
   font-weight: 700;
 }
 
+/* Legacy class name. V0.3.13: one column. Do not put a list and an editor side by side. */
 .two-col {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1fr;
   gap: 1rem;
   min-width: 0;
   max-width: 100%;
@@ -2843,20 +2879,26 @@ table.data tbody tr.row-selected td:last-child {
   min-width: 0;
 }
 
-/* —— Nielsen DeskShell / ADR-047 —— */
+/* —— DeskShell / ADR-047 · ADR-050. One column as of V0.3.13. —— */
 .desk-shell {
   display: grid;
-  grid-template-columns: minmax(280px, 38%) 1fr;
-
+  grid-template-columns: 1fr;
   gap: 1rem;
   align-items: start;
   min-width: 0;
   max-width: 100%;
 }
 
-/* Full-width list when layout=single OR no row selected (no empty white detail column) */
 .desk-shell--single {
   grid-template-columns: 1fr;
+}
+
+.desk-detail-stack {
+  margin-top: 1rem;
+}
+
+.desk-detail-modal {
+  max-width: min(56rem, 96vw);
 }
 
 .desk-shell-col1,
@@ -4304,4 +4346,142 @@ label.content-rail-file-btn {
   flex: 0 0 auto;
   border-radius: 2px;
   box-shadow: inset 0 0 0 1px rgba(28, 25, 23, 0.28);
+}
+
+/* Knowledge taxonomy: one 16px line per term, collapsed until opened. */
+.tax-tree-wrap {
+  margin: 0;
+}
+.tax-note,
+.tax-tools {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 16px;
+  min-height: 0;
+}
+.tax-note {
+  color: var(--steak-muted);
+}
+.tax-tools {
+  display: flex;
+  gap: 8px;
+}
+.tax-tool,
+.tax-twist,
+.tax-name,
+.tax-act {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 16px;
+  height: 16px;
+  min-height: 0;
+  cursor: pointer;
+}
+.tax-tool {
+  height: auto;
+  min-height: 0;
+  padding: 0 0.45rem;
+  border: 1px solid #a8a29e;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--steak-ink, #44403c);
+  line-height: 16px;
+}
+.tax-tree,
+.tax-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tax-tree ul {
+  padding-left: 10px;
+}
+.tax-tree li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.tax-tree li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 1px solid color-mix(in srgb, var(--steak-ink) 35%, var(--steak-border));
+}
+.tax-tree li:last-child::before {
+  height: 8px;
+  bottom: auto;
+}
+.tax-tree > li:first-child::before {
+  top: 8px;
+}
+.tax-tree > li:only-child::before,
+.tax-tree > li:only-child::after {
+  display: none;
+}
+.tax-tree > li:only-child > .tax-row {
+  padding-left: 0;
+}
+.tax-tree li::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--steak-ink) 35%, var(--steak-border));
+}
+.tax-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  padding-left: 12px;
+  white-space: nowrap;
+}
+.tax-twist {
+  width: 14px;
+  flex: 0 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tax-twist.is-leaf {
+  cursor: default;
+}
+.tax-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.tax-name:hover,
+.tax-name:focus-visible {
+  color: var(--steak-orange);
+}
+.tax-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+}
+.tax-act {
+  width: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--steak-muted);
+}
+@media (hover: hover) {
+  .tax-acts {
+    visibility: hidden;
+  }
+  .tax-row:hover .tax-acts,
+  .tax-row:focus-within .tax-acts {
+    visibility: visible;
+  }
 }

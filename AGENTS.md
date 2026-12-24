@@ -192,7 +192,7 @@ Show boot logs when starting servers. Stop cleanly when asked.
 
 ## Closed-beta framing (when relevant)
 
-Bronze pack, invite-only (small group). Live Bitcoin settlement required on LIVE companies; DEMO stays mock. German VAT operator path is a launch must. Do not claim Silver/Gold depth or Agent Pro until those packs are productized.
+Bronze pack, invite-only (small group). Live Bitcoin settlement required on LIVE companies; DEMO stays mock. German VAT operator path is a launch must. Describe only what this version does. Do not name a feature or a version that is not in this tree.
 
 ## Out of scope unless asked
 

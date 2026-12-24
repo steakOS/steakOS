@@ -75,7 +75,7 @@ const TAB_DEFS = [
 ]
 
 /**
- * Digital Technology desk (DIG0–DIG8) — DeskShell master–detail (ADR-047 / Nielsen).
+ * Digital Technology desk (DIG0–DIG8) — one column. A selected record opens in a window (ADR-050).
  */
 export default function DigitalDesk() {
   const { t } = useTranslation(['desks', 'common', 'content'])
@@ -2345,9 +2345,7 @@ export default function DigitalDesk() {
       </div>
 
       <DeskShell
-        // ADR-050 Wave C: keep split — ITChange/ItTicket need persistent process detail;
-        // master tabs already gate empty col2 via hasSelection=false.
-        layout="split"
+        layout="single"
         title={
           <>
             <Server size={28} style={{ verticalAlign: 'middle', marginRight: 8 }} />

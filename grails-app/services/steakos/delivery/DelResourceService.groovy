@@ -31,16 +31,26 @@ class DelResourceService {
     @Transactional
     Resource createResource(String npubOwner, Map fields) {
         String npub = requireNpub(npubOwner)
+        String kind = (fields.resourceKind ?: 'HUMAN') as String
+        if (kind != 'HUMAN') {
+            throw new IllegalArgumentException(
+                    'Agents are not delivery resources. Use the Agents desk.')
+        }
+        Long hrFileId = fields.hrFileId != null && fields.hrFileId != '' ? fields.hrFileId as Long : null
+        if (hrFileId == null) {
+            throw new IllegalArgumentException(
+                    'A person is an employment file. Create them on People → Files.')
+        }
         String name = fields.name?.toString()?.trim()
         if (!name) throw new IllegalArgumentException('name is required')
         Resource r = new Resource(
                 npubOwner     : npub,
                 name          : name,
                 description   : fields.description as String,
-                resourceKind  : (fields.resourceKind ?: 'HUMAN') as String,
+                resourceKind  : 'HUMAN',
                 capacityHours : toBd(fields.capacityHours),
-                agentRefId    : fields.agentRefId != null && fields.agentRefId != '' ? fields.agentRefId as Long : null,
-                hrFileId      : fields.hrFileId != null && fields.hrFileId != '' ? fields.hrFileId as Long : null,
+                agentRefId    : null,
+                hrFileId      : hrFileId,
                 personRef     : fields.personRef as String,
                 email         : fields.email as String,
                 active        : fields.containsKey('active') ? fields.active as Boolean : Boolean.TRUE,
@@ -55,13 +65,22 @@ class DelResourceService {
         Resource r = load(id, npubOwner)
         if (fields.name) r.name = fields.name as String
         if (fields.containsKey('description')) r.description = fields.description as String
-        if (fields.resourceKind) r.resourceKind = fields.resourceKind as String
+        if (fields.resourceKind && fields.resourceKind != 'HUMAN') {
+            throw new IllegalArgumentException(
+                    'Agents are not delivery resources. Use the Agents desk.')
+        }
+        r.resourceKind = 'HUMAN'
         if (fields.containsKey('capacityHours')) r.capacityHours = toBd(fields.capacityHours)
         if (fields.containsKey('agentRefId')) {
             r.agentRefId = fields.agentRefId != null && fields.agentRefId != '' ? fields.agentRefId as Long : null
         }
         if (fields.containsKey('hrFileId')) {
-            r.hrFileId = fields.hrFileId != null && fields.hrFileId != '' ? fields.hrFileId as Long : null
+            Long linked = fields.hrFileId != null && fields.hrFileId != '' ? fields.hrFileId as Long : null
+            if (linked == null) {
+                throw new IllegalArgumentException(
+                        'A person is an employment file. Create them on People → Files.')
+            }
+            r.hrFileId = linked
         }
         if (fields.containsKey('personRef')) r.personRef = fields.personRef as String
         if (fields.containsKey('email')) r.email = fields.email as String
@@ -90,9 +109,7 @@ class DelResourceService {
     Map listResourcesPage(String npubOwner, boolean activeOnly = true, int max = 25, int offset = 0,
                           String q = null, boolean assigneesOnly = false, Map listOpts = [:]) {
         String npub = requireNpub(npubOwner)
-        if (assigneesOnly) {
-            syncHumanAssigneesFromHr(npub)
-        }
+        syncHumanAssigneesFromHr(npub)
         Map so = steakos.api.ListPaging.requireSortParams(
                 listOpts ?: [:], 'name', 'asc', RESOURCE_SORT_FIELDS)
         String term = steakos.api.ListPaging.likeContains(
@@ -100,10 +117,8 @@ class DelResourceService {
         List items = Resource.createCriteria().list(max: max, offset: offset) {
             eq('npubOwner', npub)
             if (activeOnly) eq('active', Boolean.TRUE)
-            if (assigneesOnly) {
-                eq('resourceKind', 'HUMAN')
-                isNotNull('hrFileId')
-            }
+            eq('resourceKind', 'HUMAN')
+            isNotNull('hrFileId')
             if (term) {
                 or {
                     ilike('name', term)
@@ -116,10 +131,8 @@ class DelResourceService {
         Number total = Resource.createCriteria().count {
             eq('npubOwner', npub)
             if (activeOnly) eq('active', Boolean.TRUE)
-            if (assigneesOnly) {
-                eq('resourceKind', 'HUMAN')
-                isNotNull('hrFileId')
-            }
+            eq('resourceKind', 'HUMAN')
+            isNotNull('hrFileId')
             if (term) {
                 or {
                     ilike('name', term)
@@ -144,6 +157,15 @@ class DelResourceService {
         }
         List<HRFile> active = hrFileService.listActive(npub) as List<HRFile>
         Set<Long> activeIds = active.collect { it.id } as Set<Long>
+
+        Resource.findAllByNpubOwner(npub).each { Resource r ->
+            boolean employment = r.resourceKind == 'HUMAN' && r.hrFileId != null && (r.hrFileId in activeIds)
+            if (!employment && r.active != Boolean.FALSE) {
+                r.active = Boolean.FALSE
+                r.status = 'INACTIVE'
+                r.save(failOnError: true, flush: false)
+            }
+        }
 
         Resource.findAllByNpubOwnerAndHrFileIdIsNotNull(npub).each { Resource r ->
             if (!(r.hrFileId in activeIds)) {

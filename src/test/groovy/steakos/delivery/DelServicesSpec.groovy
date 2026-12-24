@@ -60,20 +60,36 @@ class DelServicesSpec extends Specification implements DataTest {
         )
     }
 
-    def "create catalogue service and resource"() {
+    def "create catalogue service and employment assignee"() {
         when:
         CatalogueItem s = serviceService.createService('npub-d', [
                 name: 'Installation', unit: 'HOUR', listPriceEur: 120G
         ])
-        Resource r = resourceService.createResource('npub-d', [
-                name: 'Founder', resourceKind: 'HUMAN'
-        ])
+        HRFile file = hrFileService.create('npub-d', [name: 'Founder', username: 'founder.d'])
+        resourceService.syncHumanAssigneesFromHr('npub-d')
+        Resource r = Resource.findByNpubOwnerAndHrFileId('npub-d', file.id)
 
         then:
         s.id
         s.listPrice == 120G
         s.nature == CatalogueItem.NATURE_SERVICE
         r.resourceKind == 'HUMAN'
+        r.hrFileId == file.id
+        r.name == 'Founder'
+    }
+
+    def "agent and bare human resources are rejected"() {
+        when:
+        resourceService.createResource('npub-d', [name: 'Bot', resourceKind: 'AGENT'])
+
+        then:
+        thrown(IllegalArgumentException)
+
+        when:
+        resourceService.createResource('npub-d', [name: 'Loose person', resourceKind: 'HUMAN'])
+
+        then:
+        thrown(IllegalArgumentException)
     }
 
     def "assignee list syncs active HR employees only"() {
@@ -81,8 +97,6 @@ class DelServicesSpec extends Specification implements DataTest {
         HRFile active = hrFileService.create('npub-asg', [name: 'Active Emp', username: 'active.emp', email: 'a@ex.com'])
         HRFile exited = hrFileService.create('npub-asg', [name: 'Exited Emp', username: 'exited.emp'])
         hrFileService.separate(exited.id, 'npub-asg', [:])
-        resourceService.createResource('npub-asg', [name: 'Orphan tech', resourceKind: 'HUMAN'])
-        resourceService.createResource('npub-asg', [name: 'Bot', resourceKind: 'AGENT'])
 
         when:
         Map page = resourceService.listResourcesPage('npub-asg', true, 50, 0, null, true)
@@ -92,13 +106,15 @@ class DelServicesSpec extends Specification implements DataTest {
         page.items[0].hrFileId == active.id
         page.items[0].name == 'Active Emp'
         page.items[0].email == 'a@ex.com'
-        !page.items.any { it.name == 'Orphan tech' || it.name == 'Bot' || it.hrFileId == exited.id }
+        !page.items.any { it.hrFileId == exited.id }
     }
 
     def "order lines recompute header; complete without finance"() {
         given:
         CatalogueItem s = serviceService.createService('npub-o', [name: 'Install', listPriceEur: 50G])
-        Resource r = resourceService.createResource('npub-o', [name: 'Tech'])
+        HRFile file = hrFileService.create('npub-o', [name: 'Tech', username: 'tech.o'])
+        resourceService.syncHumanAssigneesFromHr('npub-o')
+        Resource r = Resource.findByNpubOwnerAndHrFileId('npub-o', file.id)
 
         when:
         ServiceOrder o = orderService.createOrder('npub-o', [

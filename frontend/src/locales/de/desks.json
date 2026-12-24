@@ -76,15 +76,6 @@
     "servicesCount": "Services ({{count}})",
     "sku": "SKU",
     "viewReferenceHint": "PO wählen — Verknüpfungen als Name (Eindeutige ID)",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "demandPlans": "Bedarfs- und Materialpläne sind geplant, nicht verfügbar.",
-      "masterSchedule": "Der Hauptproduktionsplan ist geplant, nicht verfügbar.",
-      "distribution": "Die Distributionsplanung ist geplant, nicht verfügbar.",
-      "multiWarehouse": "Mehrlagerführung ist geplant, nicht verfügbar.",
-      "lastMile": "Die letzte Meile ist geplant, nicht verfügbar.",
-      "routing": "Arbeitspläne sind geplant, nicht verfügbar."
-    },
     "credits": "SLA-Gutschriften",
     "installed": "Installierte Konfiguration",
     "iboms": "Installierte Stücklisten",
@@ -156,13 +147,6 @@
     "assignEmployee": "Mitarbeiter zuweisen",
     "noAssignee": "— keine —",
     "emptyAssignees": "Keine aktiven Mitarbeiter — zuerst in HR anlegen.",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "running": "Der Betrieb des Liefersystems ist geplant, nicht verfügbar.",
-      "dispatch": "Die Disposition mehrerer Ressourcen ist geplant, nicht verfügbar.",
-      "sla": "Die SLA-Engine und Gutschriften sind geplant, nicht verfügbar.",
-      "installed": "Die Tiefe der installierten Konfiguration auf diesem Desk ist geplant, nicht verfügbar."
-    },
     "runs": "Lieferläufe",
     "dispatches": "Dispositionen",
     "emptyRuns": "Noch keine Lieferläufe.",
@@ -235,12 +219,6 @@
     "coverLabel": "optionales Cover-Label",
     "productIdOptional": "optionale SCM-Produkt-ID",
     "rmaNoStock": "RMA bestätigt (kein Bestand — Produkt-ID setzen)",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "fieldJobs": "Außendienstaufträge sind geplant, nicht verfügbar.",
-      "recalls": "Rückrufe sind geplant, nicht verfügbar.",
-      "contactQueues": "Kontaktwarteschlangen sind geplant, nicht verfügbar."
-    },
     "emptyFieldJobs": "Noch keine Außeneinsätze.",
     "emptyRecalls": "Noch keine Rückrufe.",
     "emptyQueues": "Noch keine Kontaktwarteschlangen.",
@@ -297,12 +275,6 @@
     "createPolicy": "Policy anlegen",
     "newParty": "Party-Zugriff",
     "createParty": "Party-Zugriff anlegen",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "training": "Schulungen sind geplant, nicht verfügbar.",
-      "benefits": "Leistungen und Vergütungsextras sind geplant, nicht verfügbar.",
-      "workforceAnalytics": "Personalanalysen sind geplant, nicht verfügbar."
-    },
     "emptyCourses": "Noch keine Kurse.",
     "emptyTraining": "Noch keine Schulungsnachweise.",
     "emptyBenefits": "Noch keine Leistungen.",
@@ -560,12 +532,6 @@
     "downloadInvoicePdf": "PDF",
     "downloadInvoicePdfTitle": "Rechnungs-PDF herunterladen",
     "paidTotal": "Bezahlt gesamt: {{amount}} EUR",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "fixedAssets": "Anlagevermögen ist geplant, nicht verfügbar.",
-      "taxFilings": "Steuererklärungen sind geplant, nicht verfügbar.",
-      "hedgeTreasury": "Absicherung in der Treasury ist geplant, nicht verfügbar."
-    },
     "assets": "Anlagen",
     "depreciationRuns": "Abschreibungsläufe",
     "hedges": "Sicherungen",
@@ -756,10 +722,6 @@
     "activateStepSmoke": "Smoke-Read: /api/agent/me",
     "hitlPanelTitle": "Mensch in der Schleife (HITL)",
     "hitlPanelHint": "Ausstehende Vorschläge von Hermes-Agenten und Desk-Eingaben. Unten genehmigen oder ablehnen.",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "body": "Fähigkeiten, Regeln, erweitertes Gedächtnis und der spätere Marktplatz sind geplant, nicht verfügbar."
-    },
     "switches": {
       "title": "Automatisierungsschalter",
       "hint": "Jeder Schalter ist aus, bis Sie ihn einschalten. Ein Agent entwirft dann einen Datensatz. Sie nehmen ihn auf diesem Desk und auf Platform an. Ausschalten stoppt neue Entwürfe. Angenommene Entwürfe bleiben. Annehmen bucht kein Geld. Eine Stakeholder-Nachricht wird beim Annehmen gesendet. Eine wöchentliche Analytics-Notiz wird nur gespeichert.",
@@ -865,10 +827,6 @@
     "createAsset": "Anlage anlegen",
     "tabs": {
       "assets": "Anlagen"
-    },
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "body": "Anlagenstrategie, Arbeitsplatz- und Gebäudebetrieb, Investitionsbauprogramme, standortübergreifende vorbeugende Instandhaltung, das vollständige Lebensende und der Projekttyp Stilllegung sind geplant, nicht verfügbar."
     }
   },
   "banking": {
@@ -927,11 +885,7 @@
     "fieldKind": "Art",
     "fieldStatus": "Status",
     "fieldEffectiveFrom": "Gültig ab",
-    "deleted": "{{name}} gelöscht",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "body": "Unternehmensrisikoappetit, Compliance-Bewertungen, vollständige Abhilfe, Resilienztests, Nachweispakete und die Prüfung der unternehmensweiten Agentenrichtlinie sind geplant, nicht verfügbar."
-    }
+    "deleted": "{{name}} gelöscht"
   },
   "stakeholder": {
     "title": "Stakeholder",
@@ -976,11 +930,7 @@
     "fieldDirection": "Richtung",
     "fieldOccurredAt": "Zeitpunkt",
     "fieldSummary": "Zusammenfassung",
-    "deleted": "{{name}} gelöscht",
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "body": "Investoren- und Kreditgeberbeziehungen, Beziehungen zu Staat und Branche, Vorstandspakete, die Rechtssuite, Streitigkeiten, Klauselpakete und das vollständige Programm für Öffentlichkeitsarbeit sind geplant, nicht verfügbar."
-    }
+    "deleted": "{{name}} gelöscht"
   },
   "pricing": {
     "title": "Preislisten",
@@ -1167,14 +1117,6 @@
     "silverRequired": "Drei-Wege-Abgleich braucht das Silver-Paket (oder Iron-Eval). Firmen-Vorlage in den Einstellungen hochstufen, um Finance Advanced zu nutzen."
   },
   "sales": {
-    "plannedDepth": {
-      "title": "Hinweise zur künftigen Roadmap:",
-      "accountHierarchy": "Die Kontenhierarchie ist geplant, nicht verfügbar.",
-      "modes": "Außendienst-, Digital- und Filialmodi sind geplant, nicht verfügbar.",
-      "showroom": "Der Showroom ist geplant, nicht verfügbar.",
-      "cpq": "Konfiguration, Preis und Angebot sind geplant, nicht verfügbar.",
-      "partnerNetworks": "Partnernetzwerke sind geplant, nicht verfügbar."
-    },
     "emptyCustomers": "Noch keine Kunden.",
     "newCustomer": "Neuer Kunde",
     "modes": "Modi",

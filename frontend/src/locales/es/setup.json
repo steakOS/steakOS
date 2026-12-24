@@ -176,16 +176,16 @@
   },
   "template": {
     "title": "Elija su tamaño de inicio",
-    "blurb": "Bronce, Plata y Oro están abiertos a selección. Oro es una vista previa alfa de desarrollo. No está disponible de forma general.",
+    "blurb": "Bronce, Plata y Oro están abiertos a la selección. Oro es una vista previa pública.",
     "bronzeBlurb": "Paquete de equipo — inicio recomendado",
     "silverBlurb": "Empresa en crecimiento — ventas/finanzas Advanced, Gobernanza, Stakeholder, email/Telegram opcional (desactivado por defecto).",
-    "goldBlurb": "Alfa — vista previa de desarrollo, no disponible de forma general. Listas de materiales de producción, instalación y servicio.",
+    "goldBlurb": "Vista previa pública. Listas de materiales de producción, instalación y servicio.",
     "available": "Abierto a selección",
-    "comingSoon": "Próximamente",
+    "comingSoon": "No abierto",
     "previewOnly": "Solo vista previa",
-    "ladderNote": "Bronce, Plata y Oro son seleccionables. Oro es para vista previa alfa de desarrollo.",
-    "notAvailable": "Aún no productizado — no abierto a selección de metal",
-    "silverLockedHint": "Aún no abierto. Cuando se productice: ventas/finanzas Advanced, escritorios de Gobernanza + Stakeholder, email/Telegram opcional (desactivado por defecto)."
+    "ladderNote": "Bronce, Plata y Oro son seleccionables. Oro es una vista previa pública.",
+    "notAvailable": "No abierto a la selección",
+    "silverLockedHint": "No abierto a la selección."
   },
   "families": {
     "title": "Qué va a usar",

@@ -258,11 +258,12 @@ export const CREATE_META = {
   // —— delivery ——
   'delivery/Resource': {
     entityClass: 'A',
-    createMode: 'domain',
+    createMode: 'deskRedirect',
     interaction: 'deskShell',
     deskPath: '/delivery',
     defaultTab: 'resources',
     deskLabel: 'Delivery desk',
+    reason: 'A person is an employment file. Create them on Delivery resources or People → Files.',
   },
   'delivery/DeliveryRun': {
     entityClass: 'B',

@@ -219,7 +219,7 @@
   "desk": {
     "new": "Nuevo",
     "emptyTitle": "Seleccione una fila",
-    "emptyBody": "En escritorios split, elija una fila para abrir el panel de detalle. Los escritorios de una columna abren Ver/Editar en modales.",
+    "emptyBody": "Elija una fila para abrir el registro en una ventana.",
     "closeSheet": "Cerrar detalle",
     "discardCreateTitle": "¿Descartar el formulario de creación?",
     "discardCreateBody": "Hay cambios sin guardar en el formulario de creación. ¿Descartarlos?",
@@ -605,7 +605,7 @@
       "goldenCodeNote": "CÓDIGO DE ORO ({{version}}) — Bronce abierto + Estrategia/Desarrollo/Activos de nivel básico; pulimento de confianza; Software libre Apache-2.0",
       "goldenWhole": "Corte dorado para todo el proyecto (V0.1.2)",
       "goldenFinance": "Primer corte dorado de FinanceBasics (F-S0–F-S7)",
-      "goldenTrunkNote": "{{version}} — tronco dorado. Observabilidad L1–L2: /api/health + ready públicos, Prometheus /api/ops/metrics, Uptime Kuma + Grafana en Umbrel.",
+      "goldenTrunkNote": "GoldenV0.3.13 — golden X-mas release. Gold template is not a public preview",
       "productLine": "Línea de productos",
       "productLineNames": {
         "SBM": "Modelo de pequeña empresa (SBM)",

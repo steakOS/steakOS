@@ -435,6 +435,12 @@ class CapabilityApiController {
         wrap { String npub -> capKnowledgeService.toMap(capKnowledgeService.get(params.long('id'), npub)) }
     }
 
+    def knowledgeUpdate() {
+        wrapBody { String npub, Map body ->
+            capKnowledgeService.toMap(capKnowledgeService.update(params.long('id'), npub, body))
+        }
+    }
+
     def knowledgeChildren() {
         wrap { String npub ->
             [npubOwner: npub, items: capKnowledgeService.listChildren(npub, params.long('id')).collect { capKnowledgeService.toMap(it) }]

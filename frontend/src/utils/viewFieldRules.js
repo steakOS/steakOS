@@ -62,6 +62,7 @@ export const VIEW_FIELD_LABELS = {
   listPrice: 'List price',
   vendorId: 'Vendor',
   customerId: 'Customer',
+  resourceId: 'Assignee',
   financePayableId: 'Finance payable',
   financeInvoiceId: 'Finance invoice',
   journalEntryId: 'Journal entry',

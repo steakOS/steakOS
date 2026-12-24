@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   Brain,
   Library,
+  SlidersHorizontal,
   RefreshCw,
   Plus,
   Play,
@@ -32,10 +33,9 @@ import {
   Eye,
   Pencil,
 } from 'lucide-react'
-import { agentsApi, agentTokenApi, meApi } from '../api/client'
+import { agentsApi, meApi } from '../api/client'
 import { isGoldMetal } from '../utils/silverSurfaces'
 import DeskProcessSlot from '../components/desk/DeskProcessSlot'
-import PlannedDepthNote from '../components/desk/PlannedDepthNote'
 import ContentRail from '../components/ContentRail'
 import ContentChannelIcons from '../components/ContentChannelIcons'
 import { hasMasterFormSpec } from '../forms/masterFormSpecs'
@@ -117,7 +117,7 @@ function needsHitlRiskConfirm(a) {
 }
 
 /**
- * Agentic Resources — DeskShell master–detail (ADR-047 / Nielsen).
+ * Agentic Resources — one column. A selected record opens in a window (ADR-050).
  * Route sections: /agents/:section — agents · hives · hitl · memory · specialists (Gold catalogue). Selection via ?id=.
  */
 const ROW_ACTION_CLASS = 'btn btn-ghost btn-danger'
@@ -202,9 +202,17 @@ export default function AgentHub() {
         ? [
             ...SECTION_DEFS,
             { id: 'specialists', labelKey: 'agents.tabs.specialists', icon: Library },
+            { id: 'automation', labelKey: 'agents.tabs.automation', icon: SlidersHorizontal },
           ]
         : SECTION_DEFS
-    return defs.map((d) => ({ ...d, label: t(d.labelKey), icon: d.icon }))
+    return defs.map((d) => ({
+      ...d,
+      label:
+        d.id === 'automation'
+          ? t(d.labelKey, { defaultValue: 'Automation' })
+          : t(d.labelKey),
+      icon: d.icon,
+    }))
   }, [t, gold])
   const tabs = useMemo(
     () => SECTIONS.map((s) => ({ id: s.id, label: s.label, icon: s.icon })),
@@ -347,7 +355,6 @@ export default function AgentHub() {
     payloadJson: '',
   })
   const [linkForm, setLinkForm] = useState({ agentId: '', linkKind: 'OWNER' })
-  const [tokenCount, setTokenCount] = useState(null)
 
   useEffect(() => {
     saveMemory({ tab })
@@ -379,13 +386,6 @@ export default function AgentHub() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId])
-
-  useEffect(() => {
-    agentTokenApi
-      .list()
-      .then((r) => setTokenCount((r?.tokens || []).length))
-      .catch(() => setTokenCount(null))
-  }, [tab])
 
   const statusClass = (s) => {
     if (['ACTIVE', 'APPROVED', 'DONE'].includes(s)) return 'badge badge-ok'
@@ -500,7 +500,7 @@ export default function AgentHub() {
   }, [loadSection])
 
   useEffect(() => {
-    if (gold === false && section === 'specialists') {
+    if (gold === false && (section === 'specialists' || section === 'automation')) {
       navigate('/agents/agents', { replace: true })
     }
   }, [gold, section, navigate])
@@ -829,7 +829,7 @@ export default function AgentHub() {
     itemIds: keyboardIds,
     selectedId: keyboardSelectedId,
     setSelectedId: setKeyboardSelectedId,
-    onToggleNew: tab === 'specialists' ? undefined : requestToggleNew,
+    onToggleNew: tab === 'specialists' || tab === 'automation' ? undefined : requestToggleNew,
   })
 
   const sectionMeta = SECTIONS.find((s) => s.id === tab)
@@ -1880,7 +1880,9 @@ export default function AgentHub() {
             ? memoryList
             : tab === 'specialists'
               ? specialistsList
-              : null
+              : tab === 'automation'
+                ? <DeskSwitchBoard />
+                : null
 
   // —— detail ——
   let detail = null
@@ -2265,7 +2267,6 @@ export default function AgentHub() {
     <div className="page delivery-desk-page">
       {error && <div className="banner-error">{error}</div>}
       {info && <div className="banner-info">{info}</div>}
-      <PlannedDepthNote deskKey="agents" itemKeys={['body']} />
       {moneySettleCta && (
         <div className="banner-info" role="status" style={{ marginBottom: '0.75rem' }}>
           <strong>
@@ -2304,71 +2305,8 @@ export default function AgentHub() {
         </p>
       )}
 
-      {gold && tab === 'agents' && <DeskSwitchBoard />}
-      {(tab === 'agents' || tab === 'hitl') && (
-        <div className="banner-info" role="status" style={{ marginBottom: '0.75rem' }}>
-          <strong>
-            {t('pages.settings.activationChecklistTitle', {
-              ns: 'common',
-              defaultValue: 'Activate agent (API)',
-            })}
-          </strong>
-          <p style={{ margin: '0.35rem 0' }}>
-            {t('pages.settings.activationChecklistBlurb', {
-              ns: 'common',
-              defaultValue:
-                'Agent Basics: mint a token under System → Integrations, paste into your operator-owned agent host, prove a read, optionally propose for HITL. Agents do not settle money by default.',
-            })}
-          </p>
-          <ol style={{ margin: '0.25rem 0 0.5rem 1.25rem' }}>
-            <li>
-              <Link to="/system/integrations">Integrations → Hermes agents</Link>
-              {tokenCount === 0 ? (
-                <span className="muted"> — {t('pages.settings.noTokens', { ns: 'common' })}</span>
-              ) : tokenCount != null ? (
-                <span className="muted"> — {tokenCount} token(s)</span>
-              ) : null}
-            </li>
-            <li>
-              {t('agents.activateStepPaste', {
-                defaultValue: 'Paste token into agent host (Hermes / compatible)',
-              })}
-            </li>
-            <li>
-              {t('agents.activateStepSmoke', { defaultValue: 'Smoke read: /api/agent/me' })}
-            </li>
-            <li>
-              <Link to="/agents/hitl">{t('agents.tabs.hitl')}</Link>
-              {' — '}
-              {t('agents.activateStepHitl', {
-                defaultValue: 'optional propose → human approve',
-              })}
-            </li>
-          </ol>
-          <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
-            {t('agents.activateDocs', {
-              defaultValue:
-                'Guide: docs/installation/ACTIVATE-AGENT.md · Help: Activate agent (API)',
-            })}{' '}
-            · <Link to="/help">{t('nav.help', { ns: 'common', defaultValue: 'Help' })}</Link>
-          </p>
-        </div>
-      )}
-
-      <div className="toolbar" style={{ marginBottom: '0.75rem' }}>
-        <button
-          type="button"
-          className="btn"
-          onClick={() => loadSection()}
-          disabled={loading || !!busy}
-        >
-          <RefreshCw size={16} /> {t('actions.refresh', { ns: 'common' })}
-        </button>
-      </div>
-
       <DeskShell
-        // ADR-050 Wave D: split for agent/hive/HITL process detail; col2 gated by hasSelection.
-        layout="split"
+        layout="single"
         title={
           <>
             <SectionIcon size={28} style={{ verticalAlign: 'middle', marginRight: 8 }} />
@@ -2379,9 +2317,19 @@ export default function AgentHub() {
         activeTab={tab}
         onTabChange={requestTabChange}
         newLabel={newLabel}
-        newExpanded={tab === 'specialists' ? false : newExpanded}
-        onToggleNew={tab === 'specialists' ? undefined : requestToggleNew}
-        newPanel={tab === 'specialists' ? null : newPanel}
+        newExpanded={tab === 'specialists' || tab === 'automation' ? false : newExpanded}
+        onToggleNew={tab === 'specialists' || tab === 'automation' ? undefined : requestToggleNew}
+        newPanel={tab === 'specialists' || tab === 'automation' ? null : newPanel}
+        toolbar={
+          <button
+            type="button"
+            className="btn"
+            onClick={() => loadSection()}
+            disabled={loading || !!busy}
+          >
+            <RefreshCw size={16} /> {t('actions.refresh', { ns: 'common' })}
+          </button>
+        }
         list={list}
         hasSelection={hasSelection}
         emptyTitle={t('desk.emptyTitle', { ns: 'common', defaultValue: 'Select an item' })}
@@ -2397,7 +2345,7 @@ export default function AgentHub() {
         onCloseSheet={clearSelection}
       />
 
-      {tab !== 'specialists' && (
+      {tab !== 'specialists' && tab !== 'automation' && (
         <DeskNewFab label={newLabel} onClick={() => !newExpanded && requestToggleNew()} />
       )}
 

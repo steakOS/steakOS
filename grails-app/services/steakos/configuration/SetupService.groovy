@@ -37,6 +37,7 @@ import steakos.capability.CapProcessService
 class SetupService {
 
     FinanceLedgerService financeLedgerService
+    KnowledgeTaxonomySeedService knowledgeTaxonomySeedService
     FinanceTreasuryService financeTreasuryService
     PostingRulesetService postingRulesetService
     CompanyConfigService companyConfigService
@@ -382,6 +383,16 @@ class SetupService {
             pref.save(failOnError: true)
         }
 
+        int taxonomyCount = 0
+        boolean seedTaxonomy = d.seedKnowledgeTaxonomy == true || d.seedKnowledgeTaxonomy?.toString() == 'true'
+        if (seedTaxonomy && knowledgeTaxonomySeedService != null) {
+            try {
+                taxonomyCount = knowledgeTaxonomySeedService.seed(npub, d.knowledgeTaxonomy as List)
+            } catch (Exception e) {
+                log.warn('knowledge taxonomy seed skipped: {}', e.message)
+            }
+        }
+
         boolean seedCoa = d.seedCoa == null || Boolean.valueOf(d.seedCoa as String)
         List coa = []
         int treasuryCount = 0
@@ -424,7 +435,9 @@ class SetupService {
         }
 
         s.templateTier = tier
-        s.draftJson = JsonOutput.toJson(d)
+        Map persistedDraft = new LinkedHashMap(d)
+        persistedDraft.remove('knowledgeTaxonomy')
+        s.draftJson = JsonOutput.toJson(persistedDraft)
         s.draftStep = (d.step as Integer) ?: s.draftStep
         s.save(failOnError: true)
 
@@ -439,6 +452,7 @@ class SetupService {
                 treasuryCount : treasuryCount,
                 accountingMode: accountingMode,
                 postingRulesSeeded: postingSeed != null,
+                taxonomyCount : taxonomyCount,
                 btcIntegration: btcLevel ?: null,
                 nostrIntegration: nostrLevel ?: null
         ]

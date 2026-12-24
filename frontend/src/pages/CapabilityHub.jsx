@@ -83,7 +83,7 @@ const SECTION_DEFS = [
 ]
 
 /**
- * Capability ops — DeskShell master–detail (ADR-047 / Nielsen WP-3).
+ * Capability ops — one column. A selected record opens in a window (ADR-050).
  * Route sections: /capability/:section — portfolios · programs · projects · processes · quality · standards · changes · knowledge.
  */
 const ROW_ACTION_CLASS = 'btn btn-ghost btn-danger'
@@ -255,6 +255,7 @@ export default function CapabilityHub() {
   const [changeItems, setChangeItems] = useState([])
   const [selectedQuality, setSelectedQuality] = useState(null)
   const [selectedStandard, setSelectedStandard] = useState(null)
+  const [selectedKnowledge, setSelectedKnowledge] = useState(null)
 
   const [portPage, setPortPage] = useState({ max: 25, offset: 0, total: 0 })
   const [progPage, setProgPage] = useState({ max: 25, offset: 0, total: 0 })
@@ -781,6 +782,7 @@ export default function CapabilityHub() {
     setSelectedQuality(null)
     setSelectedChange(null)
     setSelectedStandard(null)
+    setSelectedKnowledge(null)
   }
 
   const selectProgram = (p) => {
@@ -791,6 +793,7 @@ export default function CapabilityHub() {
     setSelectedQuality(null)
     setSelectedChange(null)
     setSelectedStandard(null)
+    setSelectedKnowledge(null)
   }
 
   const selectProject = async (p) => {
@@ -801,6 +804,7 @@ export default function CapabilityHub() {
     setSelectedQuality(null)
     setSelectedChange(null)
     setSelectedStandard(null)
+    setSelectedKnowledge(null)
     try {
       const items = await capabilityApi.projects.items(p.id)
       setProjectItems(items.items || [])
@@ -833,6 +837,7 @@ export default function CapabilityHub() {
     setSelectedQuality(null)
     setSelectedChange(null)
     setSelectedStandard(null)
+    setSelectedKnowledge(null)
     setProcessMermaid('')
     try {
       const detail = await capabilityApi.processes.get(p.id)
@@ -902,6 +907,7 @@ export default function CapabilityHub() {
     setSelectedProcess(null)
     setSelectedQuality(null)
     setSelectedStandard(null)
+    setSelectedKnowledge(null)
     try {
       const items = await capabilityApi.changes.items(c.id)
       setChangeItems(items.items || [])
@@ -918,6 +924,7 @@ export default function CapabilityHub() {
     setSelectedProcess(null)
     setSelectedChange(null)
     setSelectedStandard(null)
+    setSelectedKnowledge(null)
     try {
       const items = await capabilityApi.qualities.items(q.id)
       setQualityItems(items.items || [])
@@ -934,12 +941,43 @@ export default function CapabilityHub() {
     setSelectedProcess(null)
     setSelectedQuality(null)
     setSelectedChange(null)
+    setSelectedKnowledge(null)
     try {
       const detail = await capabilityApi.standards.get(s.id)
       setSelectedStandard(detail)
     } catch (e) {
       setError(e.message)
     }
+  }
+
+  const selectKnowledge = async (k) => {
+    setSelectedKnowledge(k)
+    setSelectedPortfolio(null)
+    setSelectedProgram(null)
+    setSelectedProject(null)
+    setSelectedProcess(null)
+    setSelectedQuality(null)
+    setSelectedChange(null)
+    setSelectedStandard(null)
+    try {
+      const detail = await capabilityApi.knowledge.get(k.id)
+      setSelectedKnowledge(detail)
+    } catch (e) {
+      setError(e.message)
+    }
+  }
+
+  const openKnowledgeCreate = () => {
+    if (!newExpanded) setNewExpanded(true)
+    queueMicrotask(() => {
+      document.getElementById('desk-create')?.scrollIntoView({ block: 'start' })
+    })
+  }
+
+  const knowledgeParentName = (id) => {
+    if (id == null || id === '') return '—'
+    const hit = knowledge.find((row) => String(row.id) === String(id))
+    return hit?.name || String(id)
   }
 
 
@@ -950,6 +988,7 @@ export default function CapabilityHub() {
     setSelectedProcess(null)
     setSelectedQuality(null)
     setSelectedStandard(null)
+    setSelectedKnowledge(null)
     setSelectedChange(null)
     setProjectItems([])
     setProcessSteps([])
@@ -1171,6 +1210,7 @@ export default function CapabilityHub() {
     if (tab === 'quality') return selectedQuality?.id ?? null
     if (tab === 'standards') return selectedStandard?.id ?? null
     if (tab === 'changes') return selectedChange?.id ?? null
+    if (tab === 'knowledge') return selectedKnowledge?.id ?? null
     return null
   }, [
     tab,
@@ -1181,6 +1221,7 @@ export default function CapabilityHub() {
     selectedQuality?.id,
     selectedStandard?.id,
     selectedChange?.id,
+    selectedKnowledge?.id,
   ])
 
   const setKeyboardSelectedId = useCallback(
@@ -1211,6 +1252,9 @@ export default function CapabilityHub() {
       } else if (tab === 'changes') {
         const c = changes.find((x) => String(x.id) === sid)
         if (c) selectChange(c)
+      } else if (tab === 'knowledge') {
+        const k = knowledge.find((x) => String(x.id) === sid)
+        if (k) selectKnowledge(k)
       }
     },
     [
@@ -1222,6 +1266,7 @@ export default function CapabilityHub() {
       qualities,
       standards,
       changes,
+      knowledge,
       clearSelection,
       selectPortfolio,
       selectProgram,
@@ -1230,11 +1275,12 @@ export default function CapabilityHub() {
       selectQuality,
       selectStandard,
       selectChange,
+      selectKnowledge,
     ],
   )
 
   useDeskKeyboard({
-    enabled: !newExpanded && tab !== 'knowledge',
+    enabled: !newExpanded,
     itemIds: keyboardIds,
     selectedId: keyboardSelectedId,
     setSelectedId: setKeyboardSelectedId,
@@ -1331,6 +1377,7 @@ export default function CapabilityHub() {
     if (tab === 'quality') return Boolean(selectedQuality?.id)
     if (tab === 'standards') return Boolean(selectedStandard?.id)
     if (tab === 'changes') return Boolean(selectedChange?.id)
+    if (tab === 'knowledge') return Boolean(selectedKnowledge?.id)
     return false
   }, [
     tab,
@@ -1341,6 +1388,7 @@ export default function CapabilityHub() {
     selectedQuality?.id,
     selectedStandard?.id,
     selectedChange?.id,
+    selectedKnowledge?.id,
   ])
 
   const helpContext = useMemo(() => {
@@ -1407,6 +1455,14 @@ export default function CapabilityHub() {
         status: selectedChange.changeStatus,
       }
     }
+    if (tab === 'knowledge' && selectedKnowledge) {
+      return {
+        ...base,
+        resource: 'KnowledgeArea',
+        objectId: selectedKnowledge.id,
+        status: selectedKnowledge.areaStatus,
+      }
+    }
     return base
   }, [
     location.pathname,
@@ -1418,6 +1474,7 @@ export default function CapabilityHub() {
     selectedQuality,
     selectedStandard,
     selectedChange,
+    selectedKnowledge,
   ])
 
   const processSlot = useMemo(() => {
@@ -2149,6 +2206,7 @@ export default function CapabilityHub() {
             setInfo(t('capability.knowledgeAreaCreated'))
             setKnowForm({ name: '', description: '', areaCode: '', parentId: '' })
             setNewExpanded(false)
+            if (created?.id != null) setSelectedKnowledge(created)
           })
         }}
       >
@@ -3474,10 +3532,17 @@ export default function CapabilityHub() {
 
   const knowledgeList = (
     <>
-      <CapabilityGoldPanels which="knowledge" />
-      <h2 className="section-label" style={{ marginTop: 0 }}>
-        Knowledge areas ({knowPage.total || knowledge.length})
-      </h2>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <h2 className="section-label" style={{ margin: 0 }}>
+          {t('capability.knowledgeCount', {
+            defaultValue: 'Knowledge areas ({{count}})',
+            count: knowPage.total || knowledge.length,
+          })}
+        </h2>
+        <button type="button" className="btn" onClick={openKnowledgeCreate}>
+          <Plus size={14} /> {newLabel}
+        </button>
+      </div>
       <ResponsiveDataList
         items={knowledge}
         sortFields={KNOW_SORT_MENU}
@@ -3486,7 +3551,9 @@ export default function CapabilityHub() {
         onSortChange={onKnowSortChange}
         defaultSort="name"
         defaultOrder="asc"
-        empty="—"
+        empty={t('capability.emptyKnowledgeAreas', { defaultValue: 'No knowledge areas yet' })}
+        selectedKey={selectedKnowledge?.id}
+        onSelect={(k) => selectKnowledge(k)}
         fields={[
           { id: 'name', primary: true, render: (k) => k.name },
           {
@@ -3502,7 +3569,7 @@ export default function CapabilityHub() {
           {
             id: 'parent',
             priority: 'low',
-            render: (k) => k.parentId || '—',
+            render: (k) => knowledgeParentName(k.parentId),
           },
           {
             id: 'content',
@@ -3551,21 +3618,37 @@ export default function CapabilityHub() {
             </thead>
             <tbody>
               {knowledge.map((k) => (
-                <tr key={k.id}>
+                <tr
+                  key={k.id}
+                  data-selected={selectedKnowledge?.id === k.id ? 'true' : undefined}
+                  style={{
+                    cursor: 'pointer',
+                    background:
+                      selectedKnowledge?.id === k.id ? 'var(--surface-2, #f0f0f0)' : undefined,
+                  }}
+                  onClick={() => selectKnowledge(k)}
+                >
                   <td>{k.name}</td>
                   <td className="mono col-priority-low">{k.areaCode || '—'}</td>
-                  <td className="col-priority-low">{k.parentId || '—'}</td>
+                  <td className="col-priority-low">{knowledgeParentName(k.parentId)}</td>
                   <td>
                     <span className={statusClass(k.areaStatus)}>{k.areaStatus}</span>
                   </td>
-                  <td className="col-priority-low">
+                  <td className="col-priority-low" onClick={(e) => e.stopPropagation()}>
                     <ContentChannelIcons summary={knowledgeContentMap[k.id]} />
                   </td>
-                  <td style={{ whiteSpace: 'nowrap' }}>
+                  <td style={{ whiteSpace: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
                     {renderRowActions('capability', 'KnowledgeArea', k)}
                   </td>
                 </tr>
               ))}
+              {!knowledge.length && (
+                <tr>
+                  <td colSpan={6} className="muted">
+                    {t('capability.emptyKnowledgeAreas', { defaultValue: 'No knowledge areas yet' })}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -3578,6 +3661,7 @@ export default function CapabilityHub() {
         onOffset={(o) => setKnowPage((pg) => ({ ...pg, offset: o }))}
         onMax={(m) => setKnowPage((pg) => ({ ...pg, max: m, offset: 0 }))}
       />
+      <CapabilityGoldPanels which="knowledge" />
     </>
   )
 
@@ -4189,6 +4273,145 @@ export default function CapabilityHub() {
         />
       </div>
     )
+  } else if (tab === 'knowledge' && selectedKnowledge) {
+    const parentChoices = knowledge.filter((k) => k.id !== selectedKnowledge.id)
+    if (
+      selectedKnowledge.parentId &&
+      !parentChoices.some((k) => String(k.id) === String(selectedKnowledge.parentId))
+    ) {
+      parentChoices.unshift({
+        id: selectedKnowledge.parentId,
+        name: knowledgeParentName(selectedKnowledge.parentId),
+      })
+    }
+    detail = (
+      <div className="card" style={{ boxShadow: 'none', border: 'none', padding: 0 }}>
+        <h2 className="section-label" style={{ marginTop: 0 }}>
+          {selectedKnowledge.name}
+        </h2>
+        <p className="muted" style={{ marginTop: 0 }}>
+          {t('capability.knowledgeArea', { defaultValue: 'Knowledge area' })} ·{' '}
+          <span className={statusClass(selectedKnowledge.areaStatus)}>
+            {selectedKnowledge.areaStatus}
+          </span>
+          {selectedKnowledge.areaCode ? ` · ${selectedKnowledge.areaCode}` : ''}
+        </p>
+        {selectedKnowledge.description ? (
+          <p style={{ fontSize: '0.9rem' }}>{selectedKnowledge.description}</p>
+        ) : null}
+        <p style={{ fontSize: '0.9rem' }}>
+          {t('capability.parent')}: {knowledgeParentName(selectedKnowledge.parentId)}
+        </p>
+        <div className="toolbar" style={{ flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+          {selectedKnowledge.areaStatus === 'ACTIVE' ? (
+            <button
+              type="button"
+              className="btn"
+              disabled={!!busy}
+              onClick={() =>
+                run('knowOff', async () => {
+                  const updated = await capabilityApi.knowledge.update(selectedKnowledge.id, {
+                    areaStatus: 'INACTIVE',
+                  })
+                  setSelectedKnowledge(updated)
+                  setInfo(
+                    t('capability.knowledgeDeactivated', {
+                      defaultValue: 'Knowledge area deactivated',
+                    }),
+                  )
+                })
+              }
+            >
+              {t('capability.deactivate', { defaultValue: 'Deactivate' })}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={!!busy}
+              onClick={() =>
+                run('knowOn', async () => {
+                  const updated = await capabilityApi.knowledge.update(selectedKnowledge.id, {
+                    areaStatus: 'ACTIVE',
+                  })
+                  setSelectedKnowledge(updated)
+                  setInfo(
+                    t('capability.knowledgeActivated', {
+                      defaultValue: 'Knowledge area activated',
+                    }),
+                  )
+                })
+              }
+            >
+              {t('capability.activate', { defaultValue: 'Activate' })}
+            </button>
+          )}
+        </div>
+        <form
+          key={selectedKnowledge.id}
+          className="form-grid"
+          style={{ marginTop: 12 }}
+          onSubmit={(e) => {
+            e.preventDefault()
+            const fd = new FormData(e.currentTarget)
+            run('knowSave', async () => {
+              const updated = await capabilityApi.knowledge.update(selectedKnowledge.id, {
+                name: String(fd.get('name') || '').trim(),
+                description: String(fd.get('description') || '').trim() || null,
+                areaCode: String(fd.get('areaCode') || '').trim() || null,
+                parentId: String(fd.get('parentId') || '').trim() || null,
+              })
+              setSelectedKnowledge(updated)
+              setInfo(t('toast.saved', { ns: 'common', defaultValue: 'Saved' }))
+            })
+          }}
+        >
+          <h2 className="section-label">{t('actions.edit', { ns: 'common' })}</h2>
+          <label>
+            {t('wb.name', { ns: 'common' })} *
+            <input name="name" required defaultValue={selectedKnowledge.name || ''} />
+          </label>
+          <label>
+            Description
+            <textarea
+              name="description"
+              rows={2}
+              defaultValue={selectedKnowledge.description || ''}
+            />
+          </label>
+          <div className="form-row-2">
+            <label>
+              {t('wb.code', { ns: 'common' })}
+              <input name="areaCode" defaultValue={selectedKnowledge.areaCode || ''} />
+            </label>
+            <label>
+              {t('capability.parent')}
+              <select name="parentId" defaultValue={selectedKnowledge.parentId || ''}>
+                <option value="">—</option>
+                {parentChoices.map((k) => (
+                  <option key={k.id} value={k.id}>
+                    {k.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <button type="submit" className="btn btn-primary" disabled={!!busy}>
+            {t('actions.save', { ns: 'common' })}
+          </button>
+        </form>
+        <ContentRail
+          package="capability"
+          resource="KnowledgeArea"
+          id={selectedKnowledge.id}
+          onChanged={async () =>
+            setKnowledgeContentMap(
+              await fetchContentMap('capability', 'KnowledgeArea', knowledge),
+            )
+          }
+        />
+      </div>
+    )
   } else if (tab === 'standards' && selectedStandard) {
     detail = (
       <div className="card" style={{ boxShadow: 'none', border: 'none', padding: 0 }}>
@@ -4457,8 +4680,7 @@ export default function CapabilityHub() {
       </div>
 
       <DeskShell
-        // ADR-050 Wave D: split for portfolio/project/process detail; col2 gated by hasSelection.
-        layout="split"
+        layout="single"
         title={
           <>
             <SectionIcon size={28} style={{ verticalAlign: 'middle', marginRight: 8 }} />

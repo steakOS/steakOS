@@ -98,7 +98,6 @@ export default function About() {
     }
   }, [])
 
-  const semver = data?.softwareVersion || ''
   const tier = setup?.templateTier
   const tierLabel = tier
     ? tier.charAt(0).toUpperCase() + tier.slice(1).toLowerCase()
@@ -110,9 +109,8 @@ export default function About() {
   // Trunk policy: all cuts are golden — no historical GOLDEN-0.1.x footnotes.
   const milestoneBadge = t('pages.about.golden', { defaultValue: 'Golden' })
   const milestoneNote = t('pages.about.goldenTrunkNote', {
-    version: data?.V || (semver ? `V${semver}` : ''),
     defaultValue:
-      '{{version}} — golden trunk. Observability L1–L2: public /api/health + ready, Prometheus /api/ops/metrics, Uptime Kuma + Grafana on Umbrel.',
+      'GoldenV0.3.13 — golden X-mas release. Gold template is not a public preview',
   })
 
   const obs = data?.observability || {}
@@ -146,7 +144,7 @@ export default function About() {
                 <div className="about-milestone">
                   <span className="badge badge-ok">{t('pages.about.template')}</span>
                   <span>
-                    {tierLabel}
+                    {t('pages.about.templateMetals', { defaultValue: 'Bronze, Silver, Gold' })}
                     {setup?.setupComplete ? ` · ${t('pages.about.setupComplete')}` : ` · ${t('pages.about.setupIncomplete')}`}
                   </span>
                 </div>

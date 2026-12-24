@@ -855,8 +855,7 @@ export default function FinanceInvoices() {
       </div>
 
       <DeskShell
-        // ADR-050 Wave C: keep split — issue/settle/BTC receive workspace stays visible with selection.
-        layout="split"
+        layout="single"
         title={
           <>
             <FileText size={28} style={{ verticalAlign: 'middle', marginRight: 8 }} />

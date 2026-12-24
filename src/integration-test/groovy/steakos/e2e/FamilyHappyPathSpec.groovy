@@ -64,18 +64,26 @@ class FamilyHappyPathSpec extends E2eBaseSpec {
                 seed.rowExists('catalogue_item', 'name = ?', ['E2E Product'])
     }
 
-    def "delivery: create resource"() {
+    def "delivery: a person is an employment file"() {
         when:
-        String name = "E2E Resource ${System.currentTimeMillis()}"
-        Map res = http.postJson('/api/delivery/resources', [
-                name        : name,
-                resourceKind: 'HUMAN'
-        ])
+        String name = "E2E Person ${System.currentTimeMillis()}"
+        Map created = http.postJson('/api/hr/files', [name: name, email: 'e2e-person@example.com'])
 
         then:
-        assertJsonOk(res, 201)
-        res.body.id
-        seed.rowExists('resource', 'name = ?', [name])
+        assertJsonOk(created, 201)
+        created.body?.id
+
+        when:
+        Map refused = http.postJson('/api/delivery/resources', [
+                name        : "E2E Loose ${System.currentTimeMillis()}",
+                resourceKind: 'AGENT'
+        ])
+        Map list = http.get('/api/delivery/resources?assignees=true')
+
+        then:
+        refused.status == 400
+        assertJsonOk(list)
+        (list.body?.items ?: []).any { it.hrFileId == created.body.id || it.name == name }
     }
 
     def "delivery: list service orders"() {
